@@ -1,0 +1,85 @@
+% =========================================================================
+% File: NCCU_111_MIS.tex
+% Source: pdf/政治大學/NCCU_111_MIS.pdf
+% =========================================================================
+\section*{111學年 政治大學 資管所 管理資訊系統（MIS）}
+\addcontentsline{toc}{section}{111學年 政治大學 資管所 管理資訊系統（MIS）}
+
+% --- 題組 1 ---
+\begin{examtag}{111}{政治大學}{MIS}{題組}{1}{數位企業與資訊系統導論, 資訊系統的倫理與社會議題, 資訊科技基礎設施與新興科技, 資訊安全與系統控制}
+\end{examtag}
+\begin{exercise}
+    \textbf{Meta} (\textit{NASDAQ: FB}; previously known as Facebook) faced multiple changes and challenges in 2021. One of the big challenges for this company was the incident of a small talk from Frances Haugen, a Facebook whistleblower, in October. She mentioned, \textit{``there were conflicts of interest between what was good for the public and what was good for Facebook. And Facebook, over and over again, chose to optimize for its own interests, like making more money.''} It raised the privacy concern once again after an American docudrama film \textit{``The Social Dilemma''} released in 2020. Please answer the following questions:
+    \begin{enumerate}[(a)]
+        \item Can social media platforms monitor users' personal information and the information generated from usage to help improve user experience? Please explain \underline{in any MIS perspectives}.
+        \item Should the social media use its own standard or algorithm to control the dissemination of misinformation? Use \underline{the sociotechnical approach} to explain.
+        \item Facebook changed its company's name to Meta to highlight the new development focus on metaverse. How will the metaverse have impact on businesses? How will we solve the potential privacy and security issues? What will be the payment method(s) on the metaverse? Describe your vision and reasons.
+        \item Do you believe Meta (Facebook) will dominate the niche market of metaverse? Why or why not?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 2 ---
+\begin{examtag}{111}{政治大學}{MIS}{題組}{2}{資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 企業應用系統（ERP、SCM、CRM）, 資訊系統建置與開發}
+\end{examtag}
+\begin{exercise}
+    \textbf{MOS Burger in Taiwan} (\textit{1259.TWO}; also known as An-Shin Food Services) currently uses their mobile app to ask users make order online and then pick up their meals in-person or using delivery services. The company announced that it will create a new sub-company to help handle all the digital services including social media management and mobile app which is \underline{currently outsourced}. The Tokyo-based international fast-food chain is now the second-largest fast-food company in Taiwan after McDonald's. Please answer the following questions:
+    \begin{enumerate}[(a)]
+        \item \underline{Analyze the pros and cons} for MOS Burger in Taiwan's digital strategy between current outsourcing and future self-built services. And please \underline{provide your suggestions} on MOS Burger's future endeavors on digital services.
+        \item The news about MOS Burger in Taiwan's new direction on digital services astonished its long-term outsourcing partners. Currently, the partner companies typically use operational and analytical CRM systems with some techniques such as data mining and OLAP to catch the hidden patterns from customers at MOS Burger in Taiwan. Such methods can create adequate and efficient O2O marketing campaigns to stimulate the sales of its meals. \underline{Please explain} the above information in detail to describe the possible current collaboration between MOS Burger in Taiwan and its partners. And then, try to \underline{provide a possible solution} for the partner companies to face the upcoming changes.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 3 ---
+\begin{examtag}{111}{政治大學}{MIS}{題組}{3}{資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 電子商務、數位市場與行動商務, 資訊系統建置與開發}
+\end{examtag}
+\begin{exercise}
+    \textbf{Dcard} started its YouTube channel in 2016 and gradually expanded its `Dcard Video' team. As of January 2022, its YouTube channel has more than 66 thousand subscribers and 136 million video views. The Dcard Video team members such as Rio, Leo, Zona, Akimo, Daniel, and Manman can be now seen as YouTubers (though they are actually serving for planning, film editing, and social marketing). The Taiwanese local social media platform also started its own e-commerce platform called ``好物研究室'' (Good Choice Taiwan) in 2018. Instead of just a `forum', Dcard is apparently adopting diversification strategy to achieve its sustainable goal: ``to strike a chord with everyone''. Please answer the following questions:
+    \begin{enumerate}[(a)]
+        \item In your opinion, \underline{analyze the reason} why Dcard adopts the diversification strategy. And \underline{how} will the Dcard Video team and Good Choice Taiwan meet the sustainable goal?
+        \item \underline{Write a SQL query} that'll identify returning active Dcard users of Good Choice Taiwan from the following table. A returning active Dcard user is a Dcard user that has made a second purchase within 7 days of any other of his or her purchases. Output a list of \code{dcard\_id} of these returning active users.
+
+        \medskip
+        \noindent Table name: \code{dcard\_transactions}\\
+        Data types: (id: int, dcard\_id: int, item: varchar, created\_at: datetime, revenue: int)
+
+        \begin{center}
+        \begin{tabular}{r|r|l|c|r}
+            \toprule
+            id & dcard\_id & item & created\_at & revenue \\
+            \midrule
+            1 & 1158 & 燕麥輕食飲 & 2022-01-02 & 274 \\
+            2 & 1377 & 杏仁奶系列 & 2022-01-05 & 151 \\
+            3 & 1619 & 石墨烯塑型機能褲 & 2022-01-05 & 269 \\
+            4 & 1003 & 經典款融蠟燈 & 2022-01-05 & 145 \\
+            5 & 1501 & 氣球狗 LED 氣氛小夜燈 & 2022-01-12 & 133 \\
+            6 & 1619 & 韓版簡約款融蠟燈 & 2022-01-13 & 450 \\
+            7 & 1490 & 護手霜 & 2022-01-24 & 799 \\
+            8 & 1377 & 燕麥輕食飲 & 2022-01-08 & 548 \\
+            9 & 1793 & 燕麥輕食飲 & 2022-01-16 & 258 \\
+            10 & 1490 & 紐西蘭有機植物奶 & 2022-01-07 & 360 \\
+            11 & 1134 & 石墨烯塑型機能褲 & 2022-01-11 & 259 \\
+            12 & 1719 & 護手霜 & 2022-01-09 & 799 \\
+            13 & 1566 & 氣球狗 LED 氣氛小夜燈 & 2022-01-19 & 135 \\
+            14 & 1501 & 燕麥輕食飲 & 2022-01-08 & 274 \\
+            15 & 1793 & 紐西蘭有機植物奶 & 2022-01-21 & 358 \\
+            \bottomrule
+        \end{tabular}
+        \end{center}
+
+        \item The Dcard company is currently hiring for multiple positions at the moment of its $10^{\text{th}}$ anniversary. For the ``Junior Web Frontend Developer'' position, this company provides the following information (we selectively list some as follows):
+        \begin{itemize}
+            \item You will need to join different delivery teams to cooperate with project manages, engineers, and designers for the product development on social media, e-commerce, and advertisement.
+            \item Optimize all the units of the frontend systems with good implementation efficiency plus excellent user interface design and experience under dynamic devices and browsers.
+            \item Strategize how to conduct SEO for the stable optimized websites in different regions with various languages.
+            \item Enjoy the engineering culture of YAGNI, Boy Scout Rule, \& programming quality w/ stability, performance, maintainability, and reusability.
+            \item We use the GitHub flow to conduct the tasks. All the PRs should be reviewed before `merge'. After each PR is created, CI will generate the test environment for PR automatically. 3 to 4 releases per day in average.
+            \item You should have experiences on web development, React, JavaScript, CSS, and html. An open mind to learn and join teamwork is expected.
+        \end{itemize}
+        According to the \underline{above information} provided, please answer the following questions:
+        \begin{enumerate}[(i)]
+            \item What is YAGNI? How will you merge with this engineering culture if your programming style is totally different?
+            \item Git flow, GitHub flow, and Gitlab flow are three major types of work flow commonly adopted by the IT industry in \underline{recent years}. Please briefly introduce and compare the three different types of IT work flow.
+            \item Dcard is now entering the Japanese market with a new name ``Dtto Japan''. It is expected that this company will try to enter more markets in the near future. Please briefly provide your ideas on how to conduct SEO for the stable optimized websites in different regions with various languages for the Dcard company.
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}

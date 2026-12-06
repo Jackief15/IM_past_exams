@@ -1,0 +1,3093 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-06T09:58:00Z",
+  "total_exams": 12,
+  "total_questions": 98,
+  "exams": [
+    {
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "reference_notes": "\\subsection*{I. Multiple Choice}",
+      "question_count": 15,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "reference_notes": "\\subsection*{Short Essay Questions}",
+      "question_count": 5,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "reference_notes": "\\subsection*{I. Multiple Choice}",
+      "question_count": 16,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_111_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_111_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_MIS.tex",
+      "reference_notes": "",
+      "question_count": 3,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "reference_notes": "\\subsection*{I. Multiple Choice}",
+      "question_count": 11,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_112_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_112_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_MIS.tex",
+      "reference_notes": "",
+      "question_count": 3,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "reference_notes": "\\subsection*{I. Multiple choice questions}",
+      "question_count": 17,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "reference_notes": "",
+      "question_count": 5,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "reference_notes": "",
+      "question_count": 8,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_114_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_114_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
+      "reference_notes": "",
+      "question_count": 4,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "reference_notes": "",
+      "question_count": 7,
+      "updated_at": "2026-12-06T09:58:00Z"
+    },
+    {
+      "exam_id": "NCCU_115_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "MIS",
+      "pdf_path": "pdf/政治大學/NCCU_115_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
+      "reference_notes": "",
+      "question_count": 4,
+      "updated_at": "2026-12-06T09:58:00Z"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": "NCCU_110_ITC__01",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "選擇題",
+      "original_qnum": "I.1",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 11,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In an operating system, multiprogramming without swapping is called \\blank; whereas multiprogramming with swapping is called \\blank.\n    \\begin{enumerate}[a.]\n        \\item partitioning, paging\n        \\item partitioning, segmenting\n        \\item queuing, paging\n        \\item queuing, segmenting\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__02",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "選擇題",
+      "original_qnum": "I.2",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 24,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "An operating system can place resource restrictions on processes to prevent \\blank; however, too many resource restrictions can cause \\blank.\n    \\begin{enumerate}[a.]\n        \\item thrash, segmentation\n        \\item segmentation, thrash\n        \\item starvation, deadlock\n        \\item deadlock, starvation\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__03",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "選擇題",
+      "original_qnum": "I.3",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 37,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\blank\\ is a unary operator, and \\blank\\ is a binary operator.\n    \\begin{enumerate}[a.]\n        \\item Intersection, difference\n        \\item Intersection, update\n        \\item Project, difference\n        \\item Project, update\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__04",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "選擇題",
+      "original_qnum": "I.4",
+      "units": [
+        "資料儲存與數位表示",
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-01",
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 50,
+      "unit_label_raw": "資料儲存與數位表示, 資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "A(n) \\blank\\ backup copies the files that have changed since the last full backup.\n    \\begin{enumerate}[a.]\n        \\item striping\n        \\item mirroring\n        \\item incremental\n        \\item differential\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__05",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "選擇題",
+      "original_qnum": "I.5",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 63,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following is NOT true about the NoSQL database:\n    \\begin{enumerate}[a.]\n        \\item Does not require a fixed schema\n        \\item Horizontally scalable\n        \\item Non-relational database management system\n        \\item Best suited for complex queries\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__06",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "選擇題",
+      "original_qnum": "I.6",
+      "units": [
+        "資料儲存與數位表示",
+        "資料處理與計算機架構"
+      ],
+      "unit_codes": [
+        "ITC-01",
+        "ITC-02"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 76,
+      "unit_label_raw": "資料儲存與數位表示, 資料處理與計算機架構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\blank\\ memory is able to provide related information\n    \\begin{enumerate}[a.]\n        \\item Associative\n        \\item Assistive\n        \\item Horizontal\n        \\item Vertical\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__07",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "選擇題",
+      "original_qnum": "I.7",
+      "units": [
+        "資料處理與計算機架構"
+      ],
+      "unit_codes": [
+        "ITC-02"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 89,
+      "unit_label_raw": "資料處理與計算機架構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\blank\\ stores the information that most readily available for the CPU operation.\n    \\begin{enumerate}[a.]\n        \\item Random-access memory\n        \\item Read-only memory\n        \\item Cache\n        \\item Register\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__08",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 8,
+      "question_type": "選擇題",
+      "original_qnum": "I.8",
+      "units": [
+        "程式語言與物件導向"
+      ],
+      "unit_codes": [
+        "ITC-06"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 102,
+      "unit_label_raw": "程式語言與物件導向",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following feature is not included in the OOP?\n    \\begin{enumerate}[a.]\n        \\item Abbreviation\n        \\item Encapsulation\n        \\item Inheritance\n        \\item Polymorphism\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__09",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 9,
+      "question_type": "選擇題",
+      "original_qnum": "I.9",
+      "units": [
+        "軟體工程"
+      ],
+      "unit_codes": [
+        "ITC-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 115,
+      "unit_label_raw": "軟體工程",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following diagram is not included in the UML?\n    \\begin{enumerate}[a.]\n        \\item Behavior diagram\n        \\item Essential diagram\n        \\item Structure diagram\n        \\item Interaction diagram\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__10",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 10,
+      "question_type": "選擇題",
+      "original_qnum": "I.10",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 128,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "When analyzing customers' transactional data, \\blank\\ helps you to examine products that have an affinity for each other.\n    \\begin{enumerate}[a.]\n        \\item Accumulated analysis\n        \\item Accustomed analysis\n        \\item Association analysis\n        \\item Asynchronous analysis\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__11",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 11,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.1",
+      "units": [
+        "演算法基礎",
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-05",
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 143,
+      "unit_label_raw": "演算法基礎, 資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Calculate the big-O notation for taking an array of $N$ random numbers and inserting them into an empty priority queue"
+    },
+    {
+      "question_id": "NCCU_110_ITC__12",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 12,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.2",
+      "units": [
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 150,
+      "unit_label_raw": "資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "The node sequence KSGJVOLTN is the result of inorder traversal, draw the tree"
+    },
+    {
+      "question_id": "NCCU_110_ITC__13",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 13,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.3",
+      "units": [
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 157,
+      "unit_label_raw": "資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "The node sequence DLZSHFCOE is the result of postorder traversal, draw the tree"
+    },
+    {
+      "question_id": "NCCU_110_ITC__14",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 14,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.4",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": true,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 164,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Fill in the blanks of the OS process state diagram and briefly explain each component\n\n    % [TikZ Redraw] Source: NCCU_110_ITC.pdf, Page 3, II.4 (verify visual accuracy)\n    \\begin{center}\n    \\begin{tikzpicture}[\n        state/.style={rectangle, rounded corners=3pt, draw, thick, fill=gray!15, minimum width=1.8cm, minimum height=0.85cm, font=\\sffamily},\n        edge/.style={-{Stealth[length=2.2mm]}, thick}\n    ]\n        \\node[state] (new) at (0, 2.0) {NEW};\n        \\node[state] (b)   at (3.6, 2.0) {(b)};\n        \\node[state] (a)   at (0, 0) {(a)};\n        \\node[state] (c)   at (3.6, 0) {(c)};\n        \\node[state] (d)   at (7.0, 1.0) {(d)};\n\n        \\draw[edge] (new) -- (b);\n        \\draw[edge] (c) -- (a);\n        \\draw[edge] ([xshift=-3.5mm]c.north) -- node[left] {(e)} ([xshift=-3.5mm]b.south);\n        \\draw[edge] ([xshift=3.5mm]b.south) -- node[right] {(f)} ([xshift=3.5mm]c.north);\n        \\draw[edge] (d.north west) -- node[above right] {(g)} (b.east);\n        \\draw[edge] (c.east) -- node[below right] {(h)} (d.south west);\n    \\end{tikzpicture}\n    \\end{center}"
+    },
+    {
+      "question_id": "NCCU_110_ITC__15",
+      "exam_id": "NCCU_110_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "ITC",
+      "seq_in_exam": 15,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.5",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_ITC.tex",
+      "source_line": 192,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Compare the differences between CNN and RNN\n    \\begin{enumerate}[a)]\n        \\item Definitions\n        \\item Type of data\n        \\item Length of input\n        \\item Applications\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_110_MIS__01",
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "1",
+      "units": [
+        "全球電子化企業與協同合作",
+        "資訊系統的倫理與社會議題",
+        "電信、網際網路與無線科技"
+      ],
+      "unit_codes": [
+        "MIS-02",
+        "MIS-04",
+        "MIS-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": true,
+      "unclear_figures": [
+        {
+          "location": "NCCU_110_MIS.pdf (Page 1, Q1)",
+          "description": "掃描解析度不足且中央遭「政大」校徽浮水印遮蔽，第四欄（Used video calling or online conferencing services to attend a work meeting）多項百分比數值嚴重模糊無法辨識（如 College+、HS or less、Some college、Dem/Lean Dem 等），圖表為 Pew Research Center（2020 年 3 月 19–24 日）調查美國成年人於疫情期間使用網路溝通、搜尋與分享疫情資訊、視訊會議及線上聯繫醫療人員之跨人口統計（性別、年齡、種族、教育程度、城鄉與政黨傾向）百分比長條比較矩陣圖。"
+        }
+      ],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "source_line": 11,
+      "unit_label_raw": "全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 電信、網際網路與無線科技",
+      "audit_status": "flagged",
+      "audit_note": "含 1 處無法清楚辨識圖表",
+      "latex_body": "The COVID-19 outbreak has led many countries to issue stay-at-home orders. The Pew Research Center has investigated how Americans are using the Internet to stay connected and track information during the outbreak. The figure below shows part of the survey conducted in March 2020. Please identify and explain the key findings from the information below.\n\n    % TODO-FIG: NCCU_110_MIS.pdf, Page 1, Q1 | 掃描解析度不足且中央遭「政大」校徽浮水印遮蔽，第四欄（Used video calling or online conferencing services to attend a work meeting）多項百分比數值嚴重模糊無法辨識（如 College+、HS or less、Some college、Dem/Lean Dem 等），圖表為 Pew Research Center（2020 年 3 月 19–24 日）調查美國成年人於疫情期間使用網路溝通、搜尋與分享疫情資訊、視訊會議及線上聯繫醫療人員之跨人口統計（性別、年齡、種族、教育程度、城鄉與政黨傾向）百分比長條比較矩陣圖。\n    \\unclearfig{NCCU_110_MIS.pdf (Page 1, Q1)}{掃描解析度不足且中央遭「政大」校徽浮水印遮蔽，第四欄（Used video calling or online conferencing services to attend a work meeting）多項百分比數值嚴重模糊無法辨識（如 College+、HS or less、Some college、Dem/Lean Dem 等），圖表為 Pew Research Center（2020 年 3 月 19–24 日）調查美國成年人於疫情期間使用網路溝通、搜尋與分享疫情資訊、視訊會議及線上聯繫醫療人員之跨人口統計（性別、年齡、種族、教育程度、城鄉與政黨傾向）百分比長條比較矩陣圖。}\n\n    \\noindent Source: Pew Research Center"
+    },
+    {
+      "question_id": "NCCU_110_MIS__02",
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "資訊系統、組織與競爭策略",
+        "資訊科技基礎設施與新興科技",
+        "電信、網際網路與無線科技"
+      ],
+      "unit_codes": [
+        "MIS-03",
+        "MIS-05",
+        "MIS-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "source_line": 23,
+      "unit_label_raw": "資訊系統、組織與競爭策略, 資訊科技基礎設施與新興科技, 電信、網際網路與無線科技",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Digital technologies have unleashed a new era of smart, connected products, which combine hardware, software, data, sensors, and connectivity in myriad ways. The Apple Watch NikePlus is one of such products. Please illustrate how the Apple Watch NikePlus operates to link a variety of devices, networks, data, and services together. Take Nike, please describe how this product has influenced the company's competitive forces and competitive advantage."
+    },
+    {
+      "question_id": "NCCU_110_MIS__03",
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "資訊系統、組織與競爭策略",
+        "電子商務、數位市場與行動商務"
+      ],
+      "unit_codes": [
+        "MIS-03",
+        "MIS-10"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "source_line": 30,
+      "unit_label_raw": "資訊系統、組織與競爭策略, 電子商務、數位市場與行動商務",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Sharing economy is highlighted by Time Magazine as one of the 10 ideas that will change the world. Firms and entrepreneurs are having great interests in placing assessment of the sharing economy applications and forming new business models. What exactly is sharing economy? Please explain your answer, and provide one case exemplar. How does this exemplar manage to map the economics, social, and technological attributes in its sharing economy application?"
+    },
+    {
+      "question_id": "NCCU_110_MIS__04",
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "seq_in_exam": 4,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "4",
+      "units": [
+        "數位企業與資訊系統導論",
+        "知識管理與人工智慧應用"
+      ],
+      "unit_codes": [
+        "MIS-01",
+        "MIS-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "source_line": 37,
+      "unit_label_raw": "數位企業與資訊系統導論, 知識管理與人工智慧應用",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Sundar Pichai, Google's boss, has described the developments in Artificial Intelligence (AI) as ``more profound than fire or electricity''. However, it has been found that AI's progress has lagged in many companies. For example, the self-driving lorry firm Starsky Robotics based in San Francisco, closed down in March 2020. Its founder, Stefan Seltz-Axmacher, stated that the driverless cars show the limits of today's AI. To effectively develop AI-based driverless cars, what people, organization, and technology issues need to be addressed? Considering the driverless cars, what trends do you see pushing or hindering innovation in AI technologies?"
+    },
+    {
+      "question_id": "NCCU_110_MIS__05",
+      "exam_id": "NCCU_110_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 110,
+      "subject": "MIS",
+      "seq_in_exam": 5,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "5",
+      "units": [
+        "全球電子化企業與協同合作",
+        "資訊系統的倫理與社會議題"
+      ],
+      "unit_codes": [
+        "MIS-02",
+        "MIS-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_110_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
+      "source_line": 44,
+      "unit_label_raw": "全球電子化企業與協同合作, 資訊系統的倫理與社會議題",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Fake news has long been a problem, but it becomes increasingly critical when it spreads on social media. Can you identify what do consuming news on social media differ from other media providing news (e.g.\\ TV news, newspapers, and news websites)? Please describe three main characteristics of social media fake news. Which one of these three do you think is the most critical? Why? (To add depth to your answer, please provide cases or events.)"
+    },
+    {
+      "question_id": "NCCU_111_ITC__01",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "選擇題",
+      "original_qnum": "I.1",
+      "units": [
+        "計算理論與密碼學"
+      ],
+      "unit_codes": [
+        "ITC-12"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 11,
+      "unit_label_raw": "計算理論與密碼學",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "By using public key encryption to secure data:\n    \\begin{enumerate}[a.]\n        \\item both the keys used to encrypt and decrypt the data are public\n        \\item both the keys used to encrypt and decrypt the data are private\n        \\item the key used to encrypt is public; the key used to decrypt is private\n        \\item the key used to encrypt is private; the key used to decrypt is public\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__02",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "選擇題",
+      "original_qnum": "I.2",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 24,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following statement is NOT true?\n    \\begin{enumerate}[a.]\n        \\item screen host firewall lacks defense in depth\n        \\item both SSL and TLS provide the same end-to-end security properties\n        \\item the OSI layer 6 (presentation) includes protocols that handle encryption\n        \\item using the same key to encrypt both directions of a communication channel can lead to reflection attacks\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__03",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "選擇題",
+      "original_qnum": "I.3",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 37,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following evaluation metric is available for classification models:\n    \\begin{enumerate}[a.]\n        \\item r squared\n        \\item root mean squared error\n        \\item mean Absolute Error\n        \\item gini coefficient\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__04",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "選擇題",
+      "original_qnum": "I.4",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 50,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Instead of sending documents to a printer, the \\blank\\ process sends them into to a \\blank\\ to wait for the resources.\n    \\begin{enumerate}[a.]\n        \\item buffering; spooler\n        \\item buffering; buffer\n        \\item spooling; spooler\n        \\item spooling; buffer\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__05",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "選擇題",
+      "original_qnum": "I.5",
+      "units": [
+        "資料處理與計算機架構"
+      ],
+      "unit_codes": [
+        "ITC-02"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 63,
+      "unit_label_raw": "資料處理與計算機架構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\blank\\ coordinates most of the operations in the computer; \\blank\\ performs arithmetic and comparison operations.\n    \\begin{enumerate}[a.]\n        \\item control unit; ALU\n        \\item control unit; GPU\n        \\item calculate unit; ALU\n        \\item calculate unit; GPU\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__06",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "選擇題",
+      "original_qnum": "I.6",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 76,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following is \\textit{Not} the functions of data warehouse?\n    \\begin{enumerate}[a.]\n        \\item data Cleaning\n        \\item data Consolidation\n        \\item data Integration\n        \\item data Protection\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__07",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "選擇題",
+      "original_qnum": "I.7",
+      "units": [
+        "資料儲存與數位表示"
+      ],
+      "unit_codes": [
+        "ITC-01"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 89,
+      "unit_label_raw": "資料儲存與數位表示",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "For the RAID configurations, \\blank\\ writes data on two drives at the same time; whereas \\blank\\ splits data, instructions, and information across multiple drives in the array.\n    \\begin{enumerate}[a.]\n        \\item mirroring; striping\n        \\item striping; mirroring\n        \\item extraction; transformation\n        \\item transformation; extraction\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__08",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 8,
+      "question_type": "選擇題",
+      "original_qnum": "I.8",
+      "units": [
+        "資料處理與計算機架構"
+      ],
+      "unit_codes": [
+        "ITC-02"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 102,
+      "unit_label_raw": "資料處理與計算機架構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "CPU use \\blank\\ cycle to execute programs.\n    \\begin{enumerate}[a.]\n        \\item fetch-execute-decode\n        \\item fetch-decode-execute\n        \\item decode-execute-fetch\n        \\item decode-fetch-execute\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__09",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 9,
+      "question_type": "選擇題",
+      "original_qnum": "I.9",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 115,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "The data model of a DBMS is often determined at the \\blank\\ level; the \\blank\\ level defines where data is stored on the storage devices.\n    \\begin{enumerate}[a.]\n        \\item conceptual; internal\n        \\item conceptual; external\n        \\item internal; conceptual\n        \\item external; conceptual\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__10",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 10,
+      "question_type": "選擇題",
+      "original_qnum": "I.10",
+      "units": [
+        "演算法基礎"
+      ],
+      "unit_codes": [
+        "ITC-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 128,
+      "unit_label_raw": "演算法基礎",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\blank\\ search for an unordered list; \\blank\\ search for an ordered list.\n    \\begin{enumerate}[a.]\n        \\item hash; bubble\n        \\item bubble; hash\n        \\item sequential; binary\n        \\item binary; sequential\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__11",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 11,
+      "question_type": "程式題",
+      "original_qnum": "II.1",
+      "units": [
+        "程式語言與物件導向",
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-06",
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": true,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 143,
+      "unit_label_raw": "程式語言與物件導向, 資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is the output most likely to derive from the following code segment?\n    \\begin{lstlisting}[language=C]\n#include <stdio.h>\n#include <string.h>\nint main()\n{\n    char str [10] ;\n    strcpy(str, \"NCCU\" ) ;\n    strcpy(&str [ 1 ], \"MIS\" ) ;\n    printf ( \"%s \\n\" , str ) ;\n}\n    \\end{lstlisting}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__12",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 12,
+      "question_type": "程式題",
+      "original_qnum": "II.2",
+      "units": [
+        "演算法基礎",
+        "程式語言與物件導向"
+      ],
+      "unit_codes": [
+        "ITC-05",
+        "ITC-06"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": true,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 161,
+      "unit_label_raw": "演算法基礎, 程式語言與物件導向",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is the output most likely to derive from the following code segment?\n    \\begin{lstlisting}[language=C]\n#include <stdio.h>\n#include <string.h>\nint main()\n{\n    char str[20];\n    strcpy(str,\"1,3,5,7,9\");\n    int length = strlen(str);\n    for(int i = 0; i < length; i++) {\n        if(str[i] >= '0' && str[i] <= '5')\n            str[i] = (str[i] + '0' - 5) %5 +'0';\n    }\n    printf(\"%s\\n\", str);\n}\n    \\end{lstlisting}"
+    },
+    {
+      "question_id": "NCCU_111_ITC__13",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 13,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.3",
+      "units": [
+        "資料處理與計算機架構"
+      ],
+      "unit_codes": [
+        "ITC-02"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 183,
+      "unit_label_raw": "資料處理與計算機架構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Name and describe three kinds of pipeline hazards."
+    },
+    {
+      "question_id": "NCCU_111_ITC__14",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 14,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.4",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 190,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "How many subset(s) does a screened subnet include? List and describe the subset(s)."
+    },
+    {
+      "question_id": "NCCU_111_ITC__15",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 15,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.5",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 197,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is round-robin scheduling? Provide one advantage and one disadvantage regarding small quantum sizes."
+    },
+    {
+      "question_id": "NCCU_111_ITC__16",
+      "exam_id": "NCCU_111_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "ITC",
+      "seq_in_exam": 16,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.6",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_ITC.tex",
+      "source_line": 204,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is the difference between classification and regression in machine learning? Based on the following evaluation metrics in the table, put a mark (V) on the cell if the evaluation metric is available for evaluating the model type, classification vs. regression.\n    \\begin{center}\n    \\begin{tabular}{l|c|c}\n        \\toprule\n        Metrics & Classification & Regression \\\\\n        \\midrule\n        \\textbf{Accuracy} & & \\\\\n        \\textbf{AUC} & & \\\\\n        \\textbf{F1-score} & & \\\\\n        MAE & & \\\\\n        Recall & & \\\\\n        RMSE & & \\\\\n        \\bottomrule\n    \\end{tabular}\n    \\end{center}"
+    },
+    {
+      "question_id": "NCCU_111_MIS__01",
+      "exam_id": "NCCU_111_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "題組",
+      "original_qnum": "1",
+      "units": [
+        "數位企業與資訊系統導論",
+        "資訊系統的倫理與社會議題",
+        "資訊科技基礎設施與新興科技",
+        "資訊安全與系統控制"
+      ],
+      "unit_codes": [
+        "MIS-01",
+        "MIS-04",
+        "MIS-05",
+        "MIS-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_MIS.tex",
+      "source_line": 9,
+      "unit_label_raw": "數位企業與資訊系統導論, 資訊系統的倫理與社會議題, 資訊科技基礎設施與新興科技, 資訊安全與系統控制",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\textbf{Meta} (\\textit{NASDAQ: FB}; previously known as Facebook) faced multiple changes and challenges in 2021. One of the big challenges for this company was the incident of a small talk from Frances Haugen, a Facebook whistleblower, in October. She mentioned, \\textit{``there were conflicts of interest between what was good for the public and what was good for Facebook. And Facebook, over and over again, chose to optimize for its own interests, like making more money.''} It raised the privacy concern once again after an American docudrama film \\textit{``The Social Dilemma''} released in 2020. Please answer the following questions:\n    \\begin{enumerate}[(a)]\n        \\item Can social media platforms monitor users' personal information and the information generated from usage to help improve user experience? Please explain \\underline{in any MIS perspectives}.\n        \\item Should the social media use its own standard or algorithm to control the dissemination of misinformation? Use \\underline{the sociotechnical approach} to explain.\n        \\item Facebook changed its company's name to Meta to highlight the new development focus on metaverse. How will the metaverse have impact on businesses? How will we solve the potential privacy and security issues? What will be the payment method(s) on the metaverse? Describe your vision and reasons.\n        \\item Do you believe Meta (Facebook) will dominate the niche market of metaverse? Why or why not?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_MIS__02",
+      "exam_id": "NCCU_111_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "題組",
+      "original_qnum": "2",
+      "units": [
+        "資訊系統、組織與競爭策略",
+        "資料庫與商業智慧基礎",
+        "企業應用系統（ERP、SCM、CRM）",
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-03",
+        "MIS-06",
+        "MIS-09",
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_MIS.tex",
+      "source_line": 22,
+      "unit_label_raw": "資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 企業應用系統（ERP、SCM、CRM）, 資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\textbf{MOS Burger in Taiwan} (\\textit{1259.TWO}; also known as An-Shin Food Services) currently uses their mobile app to ask users make order online and then pick up their meals in-person or using delivery services. The company announced that it will create a new sub-company to help handle all the digital services including social media management and mobile app which is \\underline{currently outsourced}. The Tokyo-based international fast-food chain is now the second-largest fast-food company in Taiwan after McDonald's. Please answer the following questions:\n    \\begin{enumerate}[(a)]\n        \\item \\underline{Analyze the pros and cons} for MOS Burger in Taiwan's digital strategy between current outsourcing and future self-built services. And please \\underline{provide your suggestions} on MOS Burger's future endeavors on digital services.\n        \\item The news about MOS Burger in Taiwan's new direction on digital services astonished its long-term outsourcing partners. Currently, the partner companies typically use operational and analytical CRM systems with some techniques such as data mining and OLAP to catch the hidden patterns from customers at MOS Burger in Taiwan. Such methods can create adequate and efficient O2O marketing campaigns to stimulate the sales of its meals. \\underline{Please explain} the above information in detail to describe the possible current collaboration between MOS Burger in Taiwan and its partners. And then, try to \\underline{provide a possible solution} for the partner companies to face the upcoming changes.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_111_MIS__03",
+      "exam_id": "NCCU_111_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 111,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "題組",
+      "original_qnum": "3",
+      "units": [
+        "資訊系統、組織與競爭策略",
+        "資料庫與商業智慧基礎",
+        "電子商務、數位市場與行動商務",
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-03",
+        "MIS-06",
+        "MIS-10",
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_111_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_111_MIS.tex",
+      "source_line": 33,
+      "unit_label_raw": "資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 電子商務、數位市場與行動商務, 資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\textbf{Dcard} started its YouTube channel in 2016 and gradually expanded its `Dcard Video' team. As of January 2022, its YouTube channel has more than 66 thousand subscribers and 136 million video views. The Dcard Video team members such as Rio, Leo, Zona, Akimo, Daniel, and Manman can be now seen as YouTubers (though they are actually serving for planning, film editing, and social marketing). The Taiwanese local social media platform also started its own e-commerce platform called ``好物研究室'' (Good Choice Taiwan) in 2018. Instead of just a `forum', Dcard is apparently adopting diversification strategy to achieve its sustainable goal: ``to strike a chord with everyone''. Please answer the following questions:\n    \\begin{enumerate}[(a)]\n        \\item In your opinion, \\underline{analyze the reason} why Dcard adopts the diversification strategy. And \\underline{how} will the Dcard Video team and Good Choice Taiwan meet the sustainable goal?\n        \\item \\underline{Write a SQL query} that'll identify returning active Dcard users of Good Choice Taiwan from the following table. A returning active Dcard user is a Dcard user that has made a second purchase within 7 days of any other of his or her purchases. Output a list of \\code{dcard\\_id} of these returning active users.\n\n        \\medskip\n        \\noindent Table name: \\code{dcard\\_transactions}\\\\\n        Data types: (id: int, dcard\\_id: int, item: varchar, created\\_at: datetime, revenue: int)\n\n        \\begin{center}\n        \\begin{tabular}{r|r|l|c|r}\n            \\toprule\n            id & dcard\\_id & item & created\\_at & revenue \\\\\n            \\midrule\n            1 & 1158 & 燕麥輕食飲 & 2022-01-02 & 274 \\\\\n            2 & 1377 & 杏仁奶系列 & 2022-01-05 & 151 \\\\\n            3 & 1619 & 石墨烯塑型機能褲 & 2022-01-05 & 269 \\\\\n            4 & 1003 & 經典款融蠟燈 & 2022-01-05 & 145 \\\\\n            5 & 1501 & 氣球狗 LED 氣氛小夜燈 & 2022-01-12 & 133 \\\\\n            6 & 1619 & 韓版簡約款融蠟燈 & 2022-01-13 & 450 \\\\\n            7 & 1490 & 護手霜 & 2022-01-24 & 799 \\\\\n            8 & 1377 & 燕麥輕食飲 & 2022-01-08 & 548 \\\\\n            9 & 1793 & 燕麥輕食飲 & 2022-01-16 & 258 \\\\\n            10 & 1490 & 紐西蘭有機植物奶 & 2022-01-07 & 360 \\\\\n            11 & 1134 & 石墨烯塑型機能褲 & 2022-01-11 & 259 \\\\\n            12 & 1719 & 護手霜 & 2022-01-09 & 799 \\\\\n            13 & 1566 & 氣球狗 LED 氣氛小夜燈 & 2022-01-19 & 135 \\\\\n            14 & 1501 & 燕麥輕食飲 & 2022-01-08 & 274 \\\\\n            15 & 1793 & 紐西蘭有機植物奶 & 2022-01-21 & 358 \\\\\n            \\bottomrule\n        \\end{tabular}\n        \\end{center}\n\n        \\item The Dcard company is currently hiring for multiple positions at the moment of its $10^{\\text{th}}$ anniversary. For the ``Junior Web Frontend Developer'' position, this company provides the following information (we selectively list some as follows):\n        \\begin{itemize}\n            \\item You will need to join different delivery teams to cooperate with project manages, engineers, and designers for the product development on social media, e-commerce, and advertisement.\n            \\item Optimize all the units of the frontend systems with good implementation efficiency plus excellent user interface design and experience under dynamic devices and browsers.\n            \\item Strategize how to conduct SEO for the stable optimized websites in different regions with various languages.\n            \\item Enjoy the engineering culture of YAGNI, Boy Scout Rule, \\& programming quality w/ stability, performance, maintainability, and reusability.\n            \\item We use the GitHub flow to conduct the tasks. All the PRs should be reviewed before `merge'. After each PR is created, CI will generate the test environment for PR automatically. 3 to 4 releases per day in average.\n            \\item You should have experiences on web development, React, JavaScript, CSS, and html. An open mind to learn and join teamwork is expected.\n        \\end{itemize}\n        According to the \\underline{above information} provided, please answer the following questions:\n        \\begin{enumerate}[(i)]\n            \\item What is YAGNI? How will you merge with this engineering culture if your programming style is totally different?\n            \\item Git flow, GitHub flow, and Gitlab flow are three major types of work flow commonly adopted by the IT industry in \\underline{recent years}. Please briefly introduce and compare the three different types of IT work flow.\n            \\item Dcard is now entering the Japanese market with a new name ``Dtto Japan''. It is expected that this company will try to enter more markets in the near future. Please briefly provide your ideas on how to conduct SEO for the stable optimized websites in different regions with various languages for the Dcard company.\n        \\end{enumerate}\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__01",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "選擇題",
+      "original_qnum": "I.1",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 11,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "An OS may put resource restrictions on processes to prevent \\blank; however, if an OS puts too many restrictions, \\blank\\ may occur.\n    \\begin{enumerate}[a.]\n        \\item starvation, deadlock\n        \\item deadlock, starvation\n        \\item segmentation, paging\n        \\item paging, segmentation\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__02",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "選擇題",
+      "original_qnum": "I.2",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 24,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Swapping in OS, multiprogramming with swapping is called \\blank; whereas multiprogramming without swapping is called \\blank.\n    \\begin{enumerate}[a.]\n        \\item partitioning, demand paging\n        \\item demand segmentation, framing\n        \\item demand paging, partitioning\n        \\item framing, demand segmentation\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__03",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "選擇題",
+      "original_qnum": "I.3",
+      "units": [
+        "計算理論與密碼學"
+      ],
+      "unit_codes": [
+        "ITC-12"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 37,
+      "unit_label_raw": "計算理論與密碼學",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In the \\blank\\ key method, \\blank\\ key is publicly known.\n    \\begin{enumerate}[a.]\n        \\item asymmetric, decryption\n        \\item symmetric, decryption\n        \\item asymmetric, encryption\n        \\item symmetric, encryption\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__04",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "選擇題",
+      "original_qnum": "I.4",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 50,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In the TCP/IP protocol, \\blank\\ layer is responsible for node-to-node delivery; whereas \\blank\\ layer is responsible for source-to-destination delivery.\n    \\begin{enumerate}[a.]\n        \\item session, data link\n        \\item application, transport\n        \\item network, session\n        \\item data link, network\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__05",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "選擇題",
+      "original_qnum": "I.5",
+      "units": [
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-08"
+      ],
+      "has_tikz": true,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 63,
+      "unit_label_raw": "資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Given the following expression tree, convert it to the Prefix and Postfix notations.\n\n    % [TikZ Redraw] Source: NCCU_112_ITC.pdf, Page 2, QI.5 (verify visual accuracy)\n    \\begin{center}\n    \\begin{tikzpicture}[\n        treenode/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\\sffamily\\small},\n        edge/.style={thick}\n    ]\n        \\node[treenode] (E) at (0, 2.4) {E};\n        \\node[treenode] (H) at (-1.4, 1.3) {H};\n        \\node[treenode] (G) at (1.4, 1.3) {G};\n        \\node[treenode] (D) at (-2.4, 0.2) {D};\n        \\node[treenode] (B) at (-0.4, 0.2) {B};\n        \\node[treenode] (A) at (2.4, 0.2) {A};\n        \\node[treenode] (F) at (-1.4, -0.9) {F};\n\n        \\draw[edge] (E) -- (H);\n        \\draw[edge] (E) -- (G);\n        \\draw[edge] (H) -- (D);\n        \\draw[edge] (H) -- (B);\n        \\draw[edge] (G) -- (A);\n        \\draw[edge] (B) -- (F);\n    \\end{tikzpicture}\n    \\end{center}\n\n    \\begin{enumerate}[a.]\n        \\item Prefix: DFBHAGE; Postfix: EHDBFGA\n        \\item Prefix: FDBHAGE; Postfix: AGEFBDH\n        \\item Prefix: AGEFBDH; Postfix: FDBHAGE\n        \\item Prefix: EHDBFGA; Postfix: DFBHAGE\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__06",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "選擇題",
+      "original_qnum": "I.6",
+      "units": [
+        "資料抽象與資料結構",
+        "紅黑樹與平衡搜尋樹"
+      ],
+      "unit_codes": [
+        "ITC-08",
+        "DS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 100,
+      "unit_label_raw": "資料抽象與資料結構, 紅黑樹與平衡搜尋樹",
+      "audit_status": "flagged",
+      "audit_note": "跨科單元 紅黑樹與平衡搜尋樹 (DS-13)",
+      "latex_body": "What is the maximum and minimum number of nodes in a balanced AVL tree of height 4?\n    \\begin{enumerate}[a.]\n        \\item Max= 31; Min= 11\n        \\item Max= 30; Min= 12\n        \\item Max= 31; Min= 12\n        \\item Max= 30; Min= 11\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__07",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "選擇題",
+      "original_qnum": "I.7",
+      "units": [
+        "演算法基礎"
+      ],
+      "unit_codes": [
+        "ITC-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 113,
+      "unit_label_raw": "演算法基礎",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "The worst complexity of a selection sort is \\blank, and the worst complexity of a merge sort is \\blank.\n    \\begin{enumerate}[a.]\n        \\item $O(n^2)$; $O(n*\\log n)$\n        \\item $O(n*\\log n)$; $O(n^2)$\n        \\item $O(n^2)$; $O(\\log n)$\n        \\item $O(n^2*\\log n)$; $O(\\log n)$\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__08",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 8,
+      "question_type": "選擇題",
+      "original_qnum": "I.8",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 126,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which of the following statement is NOT true?\n    \\begin{enumerate}[a.]\n        \\item SQL databases are vertically scalable; whereas NoSQL databases are horizontally scalable.\n        \\item Table-based databases is the major type of SQL databases; whereas both document-based and key-value are the types of noSQL databases.\n        \\item SQL databases is relational databases; whereas NoSQL is non-relational databases.\n        \\item SQL databases are built to store data without a predefined schema; whereas NoSQL databases are best suited for complex queries.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__09",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 9,
+      "question_type": "程式題",
+      "original_qnum": "II.1",
+      "units": [
+        "演算法基礎",
+        "程式語言與物件導向"
+      ],
+      "unit_codes": [
+        "ITC-05",
+        "ITC-06"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": true,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 141,
+      "unit_label_raw": "演算法基礎, 程式語言與物件導向",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is the output most likely to derive from the following code segment?\n\n    \\begin{lstlisting}[language=Java]\npublic class Main {\n  public static void main(String[] args) {\n    int result = sum(5, 15);\n    System.out.println(result);\n  }\n  public static int sum(int input, int tmp) {\n    if (tmp >= input) {\n      return tmp + sum(input, tmp - 5);\n    } else {\n      System.out.println(tmp);\n      return tmp;\n    }\n  }\n}\n    \\end{lstlisting}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__10",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 10,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.2",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 165,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "A relation $R$ has three attributes $abc$. Given each of the following functional dependencies, what is the candidate key(s) for $R$?\n    \\begin{enumerate}[(1).]\n        \\item $a \\to b,\\; a \\to c$\n        \\item $c \\to a$\n        \\item $bca \\to a,\\; a \\to b$\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_ITC__11",
+      "exam_id": "NCCU_112_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "ITC",
+      "seq_in_exam": 11,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.3",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_ITC.tex",
+      "source_line": 177,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Briefly explain the differences between supervised and unsupervised learning in machine learning. Based on the following metrics in the table, put a mark (V) on the cell if the model type is a form of supervised/unsupervised learning.\n\n    \\begin{center}\n    \\begin{tabular}{|p{4.6cm}|p{4.2cm}|p{4.2cm}|}\n        \\hline\n        & \\centering\\textbf{Supervised Learning} & \\centering\\textbf{Unsupervised Learning} \\arraybackslash \\\\\n        \\hline\n        \\textbf{Classification} & & \\\\\n        \\hline\n        \\textbf{Clustering} & & \\\\\n        \\hline\n        \\textbf{Dimensionality Reduction} & & \\\\\n        \\hline\n        \\textbf{K-means} & & \\\\\n        \\hline\n        \\textbf{KNN} & & \\\\\n        \\hline\n        \\textbf{Regression} & & \\\\\n        \\hline\n        \\textbf{SVM} & & \\\\\n        \\hline\n    \\end{tabular}\n    \\end{center}"
+    },
+    {
+      "question_id": "NCCU_112_MIS__01",
+      "exam_id": "NCCU_112_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "題組",
+      "original_qnum": "1(a)--1(d)",
+      "units": [
+        "資訊科技基礎設施與新興科技",
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-05",
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_MIS.tex",
+      "source_line": 9,
+      "unit_label_raw": "資訊科技基礎設施與新興科技, 資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "One of the Taiwanese political opinion leaders adopted the idea of ``canary in the mine pit'' to describe the election results in the end of 2022. Actually, the metaphor of ``canary'' is not exclusive to the field of politics. ``Canary in the coal mine'' was widely adopted to describe the economic settings of Singapore in 2019. Likewise, ``canary development'', ``canary testing'', or even ``canary solutions'' has been introduced to the IT industry for decades. In the era of cloud services, the canary tools have been available online. For instance, a tool of ``Automated Canary Analysis'' called Kayenta was introduced by Google and Netflix in 2018. The open-source tool is integrated with various monitoring tools such as Stackdriver, Prometheus, Datadog, and Netflix Atlas.\n\n    \\begin{enumerate}[(a)]\n        \\item What is ``canary development'', ``canary testing'', or ``canary solutions'' in the IT industry?\n\n        \\item Besides the canary, IT developers generally need to follow one of the following frameworks to design their software products/services: MVC, MVP, and MVVM. Please \\underline{explain and compare} these three different software architectural patterns carefully.\n\n        \\item To develop IT products, especially software modules, ``long parameter list'', ``divergent change'', ``shotgun surgery'', and even ``a big ball of mud'' are common problems. Scholars and practitioners have provided multiple solutions such as the agile development methods like Scrum or Kanban with clean architecture and domain-driven design (DDD). Pair programming and mob programming are also increasingly popular due to their contributions to productivity with high quality. Please describe \\underline{how to implement} the DDD with Scrum or Kanban during your information systems development process.\n\n        \\item Apparently, DDD is not the silver bullet. Please \\underline{provide a scenario} when the development group(s) better adopt the traditional analysis or object-oriented analysis and design (OOAD) with waterfall approach instead of the DDD with the agile methods. Also, \\underline{please explain why} you will prefer the traditional analysis or OOAD with the waterfall approach rather than the DDD with the agile development methods in your proposed scenario in details.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_112_MIS__02",
+      "exam_id": "NCCU_112_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "數位企業與資訊系統導論",
+        "資訊系統、組織與競爭策略"
+      ],
+      "unit_codes": [
+        "MIS-01",
+        "MIS-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_MIS.tex",
+      "source_line": 26,
+      "unit_label_raw": "數位企業與資訊系統導論, 資訊系統、組織與競爭策略",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\textit{``Create an environment with digital affordance and for poetic dwelling.''} This is the main slogan proposed by the current president Dr.\\ Tsai-Yen Li for 2022 NCCU Presidential Election. President Li said that he wishes to transform the university into a digital, diverse, strong, public, and poetic place. As a prospective student, you may be interested in what and how the new president will do to make NCCU a better place for faculty, students, and alumni to work, learn, and relax.\n\n    In fact, ``digital affordance'' has been a popular research target in the field of information systems for at least a decade. One of the premier journals, \\textit{MIS Quarterly}, just awarded its ``Impact Award'' to a paper discussed the concept of affordance in 2011. According to your knowledge, please describe and explain the \\underline{definition} of ``digital affordance''. Also, please provide a \\underline{possible solution} to ``create an environment with digital affordance and for poetic dwelling'' for \\underline{an organization}. (Note: it is \\underline{\\textbf{NOT}} necessary to provide a solution for NCCU or any other college campuses.)"
+    },
+    {
+      "question_id": "NCCU_112_MIS__03",
+      "exam_id": "NCCU_112_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 112,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "題組",
+      "original_qnum": "3(a)--3(c)",
+      "units": [
+        "資訊系統、組織與競爭策略",
+        "資料庫與商業智慧基礎",
+        "電信、網際網路與無線科技"
+      ],
+      "unit_codes": [
+        "MIS-03",
+        "MIS-06",
+        "MIS-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_112_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_112_MIS.tex",
+      "source_line": 35,
+      "unit_label_raw": "資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 電信、網際網路與無線科技",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "\\textit{``Squid Game''}, \\textit{``Alice in Borderland''}, \\textit{``Extraordinary Attorney Woo''} \\textit{``First Love''}, \\textit{``Transit Love''}, and \\textit{``Single's Inferno''}. These online video on-demand programs and several others on the over-the-top media services from South Korea and Japan did make people around the world crazy for their stories and cultures. For instance, Utada Hikaru's song which released in 1999 re-entered the 2022 music charts in Taiwan because of \\textit{``First Love''}. \\textit{``Transit Love''} attracted multiple new tourists from around the world to visit Jeju Island. Netflix started a lawsuit with SK Broadband due to the tremendous amount of streaming to watch \\textit{``Squid Game''}. The digital entertainment channels and materials are changing our daily lives in different forms.\n\n    \\begin{enumerate}[(a)]\n        \\item The ongoing lawsuit between Netflix and SK Broadband is about net neutrality. What is net neutrality? Do you support Netflix or SK Broadband? Please \\underline{analyze the possible concerns} regarding to this issue, and then provide a solution if the similar debate occurs in Taiwan. You should consider \\underline{the current situation of net neutrality} \\underline{and the ISPs in Taiwan} to provide your solution.\n\n        \\item In the game of ``The King of Diamonds'' introduced in \\textit{``Alice in Borderland''}, a typical scenario of ``Keynesian beauty contest'' with ``Nash equilibrium'' was adopted to develop the game strategy:\n\n        \\medskip\n        \\noindent\\fbox{\\parbox{0.96\\linewidth}{\\itshape\n            Five participants need to choose an integer from 0 to 100 in the given time. The average of the five chosen numbers will be multiplied by 0.8 to decide the target number. Winner of each round will be the person who chooses the number closest to the calculated target number. This constitutes one round. All losers will lose a point. Participant(s) will be eliminated once they reach -10 points. If participants are all rational, the Nash equilibrium of this game will be apparent. However, the Nash equilibrium may not be optimal solution because people may be irrational. Participants will need to guess others' guess to win this game.\n        }}\n        \\medskip\n\n        Now you are going to do research \\textbf{on information systems (IS)} (including IT strategy, supply chain management, e-commerce, digital marketing, etc.) \\textbf{with the adoption of Nash equilibrium}, please provide a possible \\underline{IS-related research question} and \\underline{simply explain why} it is important to study. It is okay if the topic has been discussed by past scholars. The application of ``Keynesian beauty contest'' is not necessary.\n\n        \\item In the beginning episodes of \\textit{``Transit Love Season 2''}, participants used MBTI to know each other. MBTI (Myers-Briggs Type Indicator) is a tool to know individual's psychological preferences in how the person perceives the world and makes decisions. Specifically, the combination of the four different dichotomies creates 16 personalities.\n\n        \\begin{center}\n        \\begin{tabular}{|c|c|}\n            \\hline\n            \\multicolumn{2}{|c|}{\\textbf{Dichotomies}} \\\\\n            \\hline\n            Extraversion (\\textbf{E}) & (\\textbf{I}) Introversion \\\\\n            \\hline\n            Sensing (\\textbf{S}) & (\\textbf{N}) Intuition \\\\\n            \\hline\n            Thinking (\\textbf{T}) & (\\textbf{F}) Feeling \\\\\n            \\hline\n            Judging (\\textbf{J}) & (\\textbf{P}) Perception \\\\\n            \\hline\n        \\end{tabular}\n        \\end{center}\n\n        Examples can be shown in the following table. For instance, Hsu has a MBTI result of INTJ. It means Hsu may be an introvert person (\\textbf{I}) who prefers to intuitively take in information (\\textbf{N}), think twice when making decision (\\textbf{T}), and generally follow rules and step-by-step instructions (\\textbf{J}). People claim that INTJ individuals are ``masterminds'' who are experts in contingency planning and entailment organizing.\n\n        \\medskip\n        \\noindent\\textbf{Table name:} employee\\\\\n        \\textbf{Data types:} (id: int; last\\_name: varchar; MBTI: varchar; salary: int; supervisor\\_id: int)\n\n        \\begin{center}\n        \\begin{tabular}{|c|c|c|c|c|}\n            \\hline\n            \\textbf{id} & \\textbf{last\\_name} & \\textbf{MBTI} & \\textbf{salary} & \\textbf{supervisor\\_id} \\\\\n            \\hline\n            3 & Hsu & INTJ & 78010 & 7 \\\\\n            \\hline\n            52 & Lin & ENFJ & 78000 & 7 \\\\\n            \\hline\n            6 & Kim & ESTP & 78000 & 7 \\\\\n            \\hline\n            19 & Weng & ENTJ & 72050 & 1 \\\\\n            \\hline\n            2 & Zheng & ISFJ & 78010 & 3 \\\\\n            \\hline\n            4 & Chuang & ISFP & 83040 & 7 \\\\\n            \\hline\n            5 & Chou & INFP & 78200 & 7 \\\\\n            \\hline\n            30 & Lee & ESFP & 72050 & 2 \\\\\n            \\hline\n            22 & Chao & ENFJ & 78000 & 7 \\\\\n            \\hline\n            8 & Shi & INFJ & 78000 & 7 \\\\\n            \\hline\n        \\end{tabular}\n        \\end{center}\n\n        Based on the information provided above, \\underline{\\textbf{write a SQL query}} to find the highest salary received by the employee or employees who works under the supervisor id 7 \\underline{\\textbf{AND}} who is identified as an extravert person. We need to receive the output list with \\underline{the last name, MBTI,} \\underline{and salary}. Also, \\underline{alphabetically sort by the last names} if we have more than one result.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__01",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "選擇題",
+      "original_qnum": "I.1",
+      "units": [
+        "軟體工程"
+      ],
+      "unit_codes": [
+        "ITC-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 11,
+      "unit_label_raw": "軟體工程",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements about software development are most accurate?\n    \\begin{enumerate}[A)]\n        \\item Waterfall development sets clear milestones in each stage and moves to the next stage only after the goal of the current stage is fulfilled.\n        \\item Waterfall development appreciates a high degree of customer involvement so that the project outcome can be adjusted in a timely manner.\n        \\item Waterfall development is more suitable than Agile when multiple software components must be designed in parallel for final integration.\n        \\item Agile allows the team members to be involved with other work depending on the phases, while Waterfall demands highly devoted team members throughout the development.\n        \\item Agile relies on careful documentation and testing to ensure the quality and understanding of the intermediate software deliverables.\n    \\end{enumerate}\n    (1) AD \\quad (2) CD \\quad (3) AE \\quad (4) AC \\quad (5) BE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__02",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "選擇題",
+      "original_qnum": "I.2",
+      "units": [
+        "軟體工程"
+      ],
+      "unit_codes": [
+        "ITC-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 26,
+      "unit_label_raw": "軟體工程",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements about the Unified Modeling Language (UML) are most accurate?\n    \\begin{enumerate}[A)]\n        \\item Sequence diagram shows the interaction between objects in a system by modeling messages exchanged between them over time.\n        \\item Activity diagram shows the workflow of a system by modeling activities, actions, and control flows.\n        \\item Use case diagram shows the functionality of a system by modeling actors, use cases, and their relationships.\n        \\item Composition represents a ``has-a'' relationship, while Aggregation represents an ``is-part-of'' relationship between the aggregated object and the aggregate object.\n        \\item A UML use case describes the overall behavior of the system from the perspective of the system.\n    \\end{enumerate}\n    (1) AED \\quad (2) ABC \\quad (3) BCD \\quad (4) BDE \\quad (5) ABCDE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__03",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "選擇題",
+      "original_qnum": "I.3",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 41,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements about SQL and NoSQL databases are most accurate?\n    \\begin{enumerate}[A)]\n        \\item SQL is based on a structured query language with a fixed schema, while NoSQL is schema-less and can store unstructured data.\n        \\item NoSQL is designed to handle distributed data stores, making them a common choice for cloud storage and big data applications.\n        \\item Database normalization (i.e.\\ 1NF, 2NF, 3NF, and 4NF) typically does not apply to NoSQL databases.\n        \\item NoSQL databases often sacrifice some of the ACID (Atomicity, Consistency, Isolation, Durability) properties for better scalability and performance.\n        \\item SQL is predominantly better at handling complex queries due to its rigid and well-defined schema.\n    \\end{enumerate}\n    (1) ABDE \\quad (2) BCDE \\quad (3) ABCD \\quad (4) ACDE \\quad (5) ABCDE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__04",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "選擇題",
+      "original_qnum": "I.4",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 56,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements are most accurate regarding network protocol behavior and standards?\n    \\begin{enumerate}[A)]\n        \\item OSPF is a routing protocol that calculates the shortest path for data packets to travel within an IP network using a path cost metric.\n        \\item ARP operates at the Internet layer to translate network addresses such as IP addresses into physical MAC (Media Access Control) addresses.\n        \\item ICMP is used for establishing and managing session states, often implemented at the Transport layer, alongside TCP and UDP.\n        \\item HTTP/2 introduces multiplexing of requests over a single TCP connection to reduce the amount of required connections.\n        \\item SSL/TLS protocols work at the Network layer to provide secure encryption capabilities for data packets transmitted across networks.\n    \\end{enumerate}\n    (1) AB \\quad (2) BC \\quad (3) AD \\quad (4) CD \\quad (5) DE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__05",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "選擇題",
+      "original_qnum": "I.5",
+      "units": [
+        "電腦網路與網際網路",
+        "計算理論與密碼學"
+      ],
+      "unit_codes": [
+        "ITC-04",
+        "ITC-12"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 71,
+      "unit_label_raw": "電腦網路與網際網路, 計算理論與密碼學",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements are most accurate regarding cybersecurity?\n    \\begin{enumerate}[A)]\n        \\item A rootkit is a set of specialized tools for system administrators to manage and monitor system security.\n        \\item A Zero-Day attack targets a vulnerability after the vulnerability is disclosed and before it is fixed.\n        \\item Post-quantum cryptography is a technology that exploits quantum mechanics to secure communication and enhance cryptography.\n        \\item Social engineering is a type of attack that manipulates individuals into sharing confidential information that they should not share.\n        \\item Two-factor authentication (2FA) is a security process aiming to prevent the Man-in-the-Middle attack.\n    \\end{enumerate}\n    (1) AB \\quad (2) BC \\quad (3) CD \\quad (4) BD \\quad (5) AE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__06",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "選擇題",
+      "original_qnum": "I.6",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 86,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements are correct for the Open Systems Interconnection (OSI) model?\n    \\begin{enumerate}[A)]\n        \\item IEEE 802 standards (like 802.3 (Ethernet) and 802.11 (Wi-Fi)) operate at the Network layer.\n        \\item TCP is a connection-oriented transmission protocol operating in the Session layer.\n        \\item Protocols such as HTTP, FTP, and SMTP operate in the Application layer.\n        \\item TCP/IP is a simplified version of OSI by removing three layers from the latter model.\n        \\item While the OSI model is more solid in theory, the TCP/IP model is more popular for practical and historical reasons.\n    \\end{enumerate}\n    (1) AB \\quad (2) AD \\quad (3) CE \\quad (4) CD \\quad (5) AC"
+    },
+    {
+      "question_id": "NCCU_113_ITC__07",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "選擇題",
+      "original_qnum": "I.7",
+      "units": [
+        "資訊科技基礎設施與新興科技",
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "MIS-05",
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 101,
+      "unit_label_raw": "資訊科技基礎設施與新興科技, 電腦網路與網際網路",
+      "audit_status": "flagged",
+      "audit_note": "跨科單元 資訊科技基礎設施與新興科技 (MIS-05)",
+      "latex_body": "Which statements about IaaS, PaaS, and SaaS are correct?\n    \\begin{enumerate}[A)]\n        \\item IaaS is the original form of cloud computing and is offered by almost all major cloud service providers nowadays.\n        \\item SaaS provides a cloud-hosted development environment for running and managing application software in a centralized location.\n        \\item Users often interact with IaaS through application programming interfaces (APIs), and access PaaS and SaaS through graphical user interfaces (GUIs).\n        \\item SaaS often supports APIs or protocols for users to migrate between different service providers.\n        \\item Integrating IaaS, PaaS, and SaaS technologies into the enterprise information system can often improve the flexibility and data security of the system.\n    \\end{enumerate}\n    (1) AB \\quad (2) CE \\quad (3) AE \\quad (4) CD \\quad (5) AC"
+    },
+    {
+      "question_id": "NCCU_113_ITC__08",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 8,
+      "question_type": "選擇題",
+      "original_qnum": "I.8",
+      "units": [
+        "軟體工程"
+      ],
+      "unit_codes": [
+        "ITC-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 116,
+      "unit_label_raw": "軟體工程",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What statements about open-source licenses are most accurate?\n    \\begin{enumerate}[A)]\n        \\item If the software uses GPL-licensed code, it must disclose source code when it is distributed.\n        \\item The MIT license requires including the copyright and permission notice in all copies of the software.\n        \\item The Apache license allows the software to be patented but prohibits using the licensor's trademark.\n        \\item GPL allows both the right to patent the software and the right to use the licensor's trademark.\n        \\item MIT and Apache allow commercial use of the licensed software, but GPL does not.\n    \\end{enumerate}\n    (1) ABDE \\quad (2) ABCE \\quad (3) ABCD \\quad (4) BCDE \\quad (5) ABCDE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__09",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 9,
+      "question_type": "選擇題",
+      "original_qnum": "I.9",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 131,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "The CAP theorem explains some of the competing requirements in a distributed system with replication. Which statements are accurate regarding this theorem?\n    \\begin{enumerate}[A)]\n        \\item ``C'' means ``Consistency'', which guarantees that the nodes will have the same copies of a replicated data item in various transactions.\n        \\item ``A'' means ``Atomicity'', which guarantees that each transaction is a single unit that either succeeds completely or fails completely.\n        \\item ``P'' means ``Partition tolerance'', which guarantees that the system can continue operating even if the network fails and the nodes form disconnected partitions.\n        \\item Distributed databases like MongoDB and Cassandra tend to prioritize ``C'' and ``P'' at the cost of sacrificing ``A''.\n        \\item A MySQL database configured in the Master-Slave setting satisfies ``C'' and ``A'' but compromises ``P''.\n    \\end{enumerate}\n    (1) AB \\quad (2) AC \\quad (3) CD \\quad (4) DE \\quad (5) BD"
+    },
+    {
+      "question_id": "NCCU_113_ITC__10",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 10,
+      "question_type": "選擇題",
+      "original_qnum": "I.10",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 146,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Which statements accurately reflect the pros and cons of 4G and 5G technologies?\n    \\begin{enumerate}[A)]\n        \\item 5G enables applications such as VR, AR, and IoT due to its high data rates and low latency.\n        \\item 5G deployment requires a denser network of cells than 4G, which can lead to higher infrastructure costs and more complex network maintenance.\n        \\item 4G networks tend to be more energy-efficient than 5G networks because the latter's higher data rates and lower latency need more power.\n        \\item 4G is currently more widespread and accessible than 5G, offering sufficient speeds for most conventional mobile and broadband uses at a lower operational cost.\n        \\item The higher frequency bands used by 5G can result in reduced penetration through walls and obstacles compared to 4G.\n    \\end{enumerate}\n    (1) ABE \\quad (2) BCD \\quad (3) ACE \\quad (4) BCE \\quad (5) ABCDE"
+    },
+    {
+      "question_id": "NCCU_113_ITC__11",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 11,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.1",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 163,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "For each of the following commands, explain its functionality and give a situation when you need to use that command:\n    \\begin{enumerate}[1.]\n        \\item \\code{ifconfig}\n        \\item \\code{nslookup}\n        \\item \\code{traceroute}\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__12",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 12,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.2",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 175,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Data imbalance is a crucial issue in machine learning. It occurs when one class in a dataset has significantly more instances than another, leading to a skewed distribution.\n    \\begin{enumerate}[1.]\n        \\item What problems would data imbalance cause in supervised machine learning?\n        \\item What characteristics of a trained model indicate possibly imbalanced training data?\n        \\item How do you mitigate the problems caused by imbalanced data?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__13",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 13,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.3",
+      "units": [
+        "程式語言與物件導向",
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-06",
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 187,
+      "unit_label_raw": "程式語言與物件導向, 資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In Java, an interface may be implemented by different data structures.\n    \\begin{enumerate}[1.]\n        \\item The \\code{List} interface is implemented by \\code{LinkedList}, \\code{ArrayList}, and \\code{Vector}, among others. In what situation would you use one implementation instead of another? Why?\n        \\item Similarly, what are the differences between the classes \\code{HashMap} and \\code{TreeMap}? When do you choose to use one class instead of the other?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__14",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 14,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.4",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 198,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "``Machine learning bias'' refers to the phenomenon that a machine learning model makes predictions correlated to sensitive features like gender and race, even though such correlations are not supposed to be present in reality.\n    \\begin{enumerate}[1.]\n        \\item Give two typical sources/causes of biases in supervised machine learning.\n        \\item Mary is training a classifier for a set of labeled data that contains a sensitive feature \\code{gender}. To obtain a fair model, Mary decides to remove this field from the dataset so that the trained model will predict the label based only on nonsensitive features. Will this method work? Why or why not?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__15",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 15,
+      "question_type": "程式題",
+      "original_qnum": "II.5",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 209,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Consider a table \\code{Customers} that contains fields \\code{CustomerID} and \\code{Country}. Write a SQL code to list the number of customers in each country, ordered by the number of customers in the decreasing order.\n\n    \\medskip\n    \\textbf{Sample output:}\n    \\begin{center}\n    \\begin{tabular}{l|r}\n        \\toprule\n        Country & Count \\\\\n        \\midrule\n        Taiwan & 1236 \\\\\n        USA & 452 \\\\\n        Japan & 87 \\\\\n        Korea & 31 \\\\\n        \\bottomrule\n    \\end{tabular}\n    \\end{center}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__16",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 16,
+      "question_type": "程式題",
+      "original_qnum": "II.6",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": true,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 231,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Suppose that you have two tables, \\code{Customers} and \\code{Orders}. Each entry of \\code{Customers} contains two fields: \\code{CustomerID} and \\code{CustomerName}. Each entry of \\code{Orders} contains two fields: \\code{CustomerID} and an \\code{OrderID}. A customer can be related to several orders through \\code{CustomerID}. Write a SQL code to list the customer names and the number of orders associated with each customer.\n\n    \\medskip\n    \\textbf{Sample output:}\n    \\begin{center}\n    \\begin{tabular}{l|r}\n        \\toprule\n        Name & Count \\\\\n        \\midrule\n        Alice & 120 \\\\\n        Bob & 75 \\\\\n        Carl & 256 \\\\\n        \\bottomrule\n    \\end{tabular}\n    \\end{center}"
+    },
+    {
+      "question_id": "NCCU_113_ITC__17",
+      "exam_id": "NCCU_113_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "ITC",
+      "seq_in_exam": 17,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "II.7",
+      "units": [
+        "演算法基礎"
+      ],
+      "unit_codes": [
+        "ITC-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_ITC.tex",
+      "source_line": 252,
+      "unit_label_raw": "演算法基礎",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "We would like to estimate an unknown real number $1 \\leq x < \\infty$. Suppose we have a Boolean function $f(\\cdot)$ such that $f(y)$ returns true if $x \\leq y$, and $f(y)$ returns false otherwise. Describe an optimal algorithm that, given an error bound $0 < \\varepsilon < 1$, computes two nonnegative real numbers $\\mathit{low}$ and $\\mathit{high}$ satisfying\n    \\begin{itemize}\n        \\item $\\mathit{low} \\leq x \\leq \\mathit{high}$\n        \\item $\\mathit{high} - \\mathit{low} \\leq \\varepsilon$\n    \\end{itemize}\n    Argue that your algorithm invokes the function $f$ for at most $O\\left(\\lg\\frac{1}{\\varepsilon} + \\lg x\\right)$ times."
+    },
+    {
+      "question_id": "NCCU_113_MIS__01",
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "1",
+      "units": [
+        "資訊系統專案管理與商業評估"
+      ],
+      "unit_codes": [
+        "MIS-14"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "source_line": 9,
+      "unit_label_raw": "資訊系統專案管理與商業評估",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "How is the term ``business case'' generally defined or understood in MIS?"
+    },
+    {
+      "question_id": "NCCU_113_MIS__02",
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "資訊系統、組織與競爭策略"
+      ],
+      "unit_codes": [
+        "MIS-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "source_line": 16,
+      "unit_label_raw": "資訊系統、組織與競爭策略",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What is the strategic information system? Can you provide several examples from recent news that illustrate its importance?"
+    },
+    {
+      "question_id": "NCCU_113_MIS__03",
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "資訊系統建置與開發",
+        "資訊系統專案管理與商業評估"
+      ],
+      "unit_codes": [
+        "MIS-13",
+        "MIS-14"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "source_line": 23,
+      "unit_label_raw": "資訊系統建置與開發, 資訊系統專案管理與商業評估",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What are the key factors or categories in evaluating the feasibility of information system projects? Can you provide detailed explanations for each?"
+    },
+    {
+      "question_id": "NCCU_113_MIS__04",
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "seq_in_exam": 4,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "4",
+      "units": [
+        "資訊系統的倫理與社會議題",
+        "知識管理與人工智慧應用"
+      ],
+      "unit_codes": [
+        "MIS-04",
+        "MIS-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "source_line": 30,
+      "unit_label_raw": "資訊系統的倫理與社會議題, 知識管理與人工智慧應用",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In the context of companies increasingly using artificial intelligence programs or systems for personnel selection and recruitment processes, what managerial opportunities, risks, and ambiguities would arise?"
+    },
+    {
+      "question_id": "NCCU_113_MIS__05",
+      "exam_id": "NCCU_113_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 113,
+      "subject": "MIS",
+      "seq_in_exam": 5,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "5",
+      "units": [
+        "數位企業與資訊系統導論",
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-01",
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_113_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
+      "source_line": 37,
+      "unit_label_raw": "數位企業與資訊系統導論, 資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What problem does action design research aim to address within the realm of design research in MIS?"
+    },
+    {
+      "question_id": "NCCU_114_ITC__01",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "題組",
+      "original_qnum": "1.1--1.2",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 9,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Answer the following questions about database design.\n    \\begin{enumerate}\n        \\item[\\textbf{1.1.}] What are data normalization and denormalization? What are their purposes?\n        \\item[\\textbf{1.2.}] What are the star and snowflake schema? What are their key differences?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__02",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "題組",
+      "original_qnum": "2.1--2.3",
+      "units": [
+        "程式語言與物件導向",
+        "資料抽象與資料結構"
+      ],
+      "unit_codes": [
+        "ITC-06",
+        "ITC-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 20,
+      "unit_label_raw": "程式語言與物件導向, 資料抽象與資料結構",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Answer the following questions about object-oriented programming.\n    \\begin{enumerate}\n        \\item[\\textbf{2.1.}] What are abstract data types? What is their relationship to data structures?\n        \\item[\\textbf{2.2.}] What is inheritance? What is its purpose?\n        \\item[\\textbf{2.3.}] What is polymorphism? What is its purpose?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__03",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "計算理論與密碼學"
+      ],
+      "unit_codes": [
+        "ITC-12"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 32,
+      "unit_label_raw": "計算理論與密碼學",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Explain the meaning and purpose of hashing, encoding, and encryption. Highlight their differences and how they contribute to data processing and security."
+    },
+    {
+      "question_id": "NCCU_114_ITC__04",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "題組",
+      "original_qnum": "4.1--4.2",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 39,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Answer the following questions about linear models.\n    \\begin{enumerate}\n        \\item[\\textbf{4.1.}] Briefly explain linear regression and logistic regression. Highlight their major differences.\n        \\item[\\textbf{4.2.}] Consider the following method to learn a binary classifier. First, label the two classes as $0$ and $1$. Second, learn a linear regression $y = f(\\vec{x})$ using usual supervised learning. Third, decide a threshold $t$ such that $f(\\vec{x}) \\ge t$ gives classification outcome $1$, and $f(\\vec{x}) < t$ gives classification outcome $0$. Does this method make sense? Please detail your reasons.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__05",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "題組",
+      "original_qnum": "5.1--5.3",
+      "units": [
+        "軟體工程"
+      ],
+      "unit_codes": [
+        "ITC-07"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 50,
+      "unit_label_raw": "軟體工程",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In a software company, several teams simultaneously work on separate features in the same codebase, which is maintained using Git and GitHub.\n    \\begin{enumerate}\n        \\item[\\textbf{5.1.}] Briefly explain a Git workflow and a GitHub workflow. Highlight their major differences.\n        \\item[\\textbf{5.2.}] Suppose two teams create their own feature branch from the main branch. When they attempt to merge their changes back into the main branch, the merge fails due to conflicts in the code. Explain the steps required to identify and resolve the merge conflicts.\n        \\item[\\textbf{5.3.}] Explain how to create a pull request to commit new changes to the main branch. Your explanation should start with forking the repository and end with successfully merging the pull request.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__06",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "題組",
+      "original_qnum": "6.1--6.6",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 62,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "A network packet has different headers. Please answer the following questions regarding the IP header corresponding to the Internet Protocol (IP).\n    \\begin{enumerate}\n        \\item[\\textbf{6.1.}] During the transmission of a network packet, which type of network device typically examines the IP address in the IP header to decide the packet's destination?\n        \\item[\\textbf{6.2.}] Which layer of the OSI model does the action mentioned above correspond to?\n        \\item[\\textbf{6.3.}] The IP header contains a TTL (Time to Live) field. Please explain its functionality.\n        \\item[\\textbf{6.4.}] Do packets transmitted over a network always have an IP header? Why or why not?\n        \\item[\\textbf{6.5.}] Suppose Host $A$ wants to send a packet to Host $B$. Given their IP addresses, how do we determine whether $A$ and $B$ belong to the same subnetwork?\n        \\item[\\textbf{6.6.}] IP addresses are divided into private IPs and public IPs. Please explain their definitions and when each is used. Can a host with a public IP send a packet to a host with a private IP address? Why or why not?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__07",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "程式題",
+      "original_qnum": "7",
+      "units": [
+        "演算法基礎"
+      ],
+      "unit_codes": [
+        "ITC-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": true,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 77,
+      "unit_label_raw": "演算法基礎",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In the following function, $a$, $b$, $n$ are nonnegative integers. Explain what \\code{f(a,b,n)} computes.\n    \\begin{lstlisting}\nfunction f(a, b, n) {\n  if (n==0)\n    return a;\n  if (n%2==0)\n    return f(a, b*b, n/2);\n  else\n    return f(a*b, b, n-1);\n}\n    \\end{lstlisting}"
+    },
+    {
+      "question_id": "NCCU_114_ITC__08",
+      "exam_id": "NCCU_114_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "ITC",
+      "seq_in_exam": 8,
+      "question_type": "程式題",
+      "original_qnum": "8",
+      "units": [
+        "演算法基礎",
+        "資料抽象與資料結構",
+        "基礎圖形演算法"
+      ],
+      "unit_codes": [
+        "ITC-05",
+        "ITC-08",
+        "DS-20"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_ITC.tex",
+      "source_line": 94,
+      "unit_label_raw": "演算法基礎, 資料抽象與資料結構, 基礎圖形演算法",
+      "audit_status": "flagged",
+      "audit_note": "跨科單元 基礎圖形演算法 (DS-20)",
+      "latex_body": "There are a total of $n$ courses you have to take, labeled from $0$ to $n - 1$. You are given an array of prerequisites $p$, where $\\mathrm{len}(p) = n$, and each $p[i]$ is an array $[c_1, \\dots, c_k]$ indicating that you must first take courses $c_1, \\dots, c_k$ if you want to take course $i$. (You may assume that all course IDs fall between $0$ and $n - 1$.) Write a function that takes in $n$ and $p$, and returns true if you can finish all courses. Otherwise, return false.\n\n    \\medskip\\noindent\\textbf{Example 1} Suppose that $n = 3$ and \\code{p = [[1, 2], [], [1]]}. To take course $0$, you should have finished courses $1$ and $2$. To take course $2$, you should have finished course $1$. Since you can finish the courses in the order $1, 2, 0$, your function must return true.\n\n    \\medskip\\noindent\\textbf{Example 2} Suppose that $n = 2$ and \\code{p = [[1], [0]]}. To take course $1$, you should have finished course $0$, and to take course $0$, you should have finished course $1$. This is impossible, so your function must return false.\n\n    \\medskip\\noindent\\textbf{Example 3} Suppose that $n = 2$ and \\code{p = [[0], []]}. Since it's impossible to have finished a course before taking it, your function must return false.\n\n    \\medskip\\noindent To get full points, your algorithm must run in linear time, namely, $O(\\mathrm{len}(p[0]) + \\dots + \\mathrm{len}(p[n-1]))$."
+    },
+    {
+      "question_id": "NCCU_114_MIS__01",
+      "exam_id": "NCCU_114_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "1",
+      "units": [
+        "企業應用系統（ERP、SCM、CRM）",
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-09",
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
+      "source_line": 9,
+      "unit_label_raw": "企業應用系統（ERP、SCM、CRM）, 資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What are the key activities involved in the implementation phase of an SCM system development project?"
+    },
+    {
+      "question_id": "NCCU_114_MIS__02",
+      "exam_id": "NCCU_114_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
+      "source_line": 16,
+      "unit_label_raw": "資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What are the primary approaches to IS installation? How can an organizational manager determine which approach to use?"
+    },
+    {
+      "question_id": "NCCU_114_MIS__03",
+      "exam_id": "NCCU_114_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "電信、網際網路與無線科技",
+        "資訊安全與系統控制"
+      ],
+      "unit_codes": [
+        "MIS-07",
+        "MIS-08"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
+      "source_line": 23,
+      "unit_label_raw": "電信、網際網路與無線科技, 資訊安全與系統控制",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What are the unique security threats to IoT systems? How can they be addressed?"
+    },
+    {
+      "question_id": "NCCU_114_MIS__04",
+      "exam_id": "NCCU_114_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 114,
+      "subject": "MIS",
+      "seq_in_exam": 4,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "4",
+      "units": [
+        "資訊系統的倫理與社會議題",
+        "知識管理與人工智慧應用"
+      ],
+      "unit_codes": [
+        "MIS-04",
+        "MIS-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_114_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
+      "source_line": 30,
+      "unit_label_raw": "資訊系統的倫理與社會議題, 知識管理與人工智慧應用",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "In the current age of AI, the world is preparing for significant changes with excitement and fear. There are possibilities of using generative AIs and AGIs to interface with the world beyond the text. Given this, what opportunities do you think require particular attention? What are your theories?"
+    },
+    {
+      "question_id": "NCCU_115_ITC__01",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 1,
+      "question_type": "題組",
+      "original_qnum": "1.1--1.3",
+      "units": [
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 8,
+      "unit_label_raw": "電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "You are setting up a private testing lab within your office. You have connected your own router (acting as an Access Point/NAT/DHCP server) to the existing router in the office's infrastructure.\n    \\begin{itemize}\n        \\item Office AP IP: 34.56.34.11 (Public/WAN facing)\n        \\item Your AP's WAN IP: 192.168.50.11 (Assigned by the Office AP via DHCP)\n    \\end{itemize}\n    This setup creates a ``Double NAT'' environment where packets from your private network must traverse two translation layers before reaching the Internet.\n    \\begin{enumerate}\n        \\item[\\textbf{1.1.}] A laptop connected to your private AP and was assigned an IP: 10.20.30.50. Suppose it sends a request to a public web server at 1.1.1.1. How are the packet headers translated as they pass through your AP and the Office AP? Please illustrate with a NAT Translation Table.\n        \\item[\\textbf{1.2.}] Several laptops in your private network send requests to the same public web server. How does your private AP ensure that the server's responses are correctly routed back to the senders?\n        \\item[\\textbf{1.3.}] Suppose that your private subnet is configured as 10.20.30.0/22. Calculate the total number of usable IP addresses available for client devices in this subnet.\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_115_ITC__02",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "資料庫系統"
+      ],
+      "unit_codes": [
+        "ITC-09"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 24,
+      "unit_label_raw": "資料庫系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "What are the ACID properties in database transactions? Please illustrate with examples."
+    },
+    {
+      "question_id": "NCCU_115_ITC__03",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "資料處理與計算機架構",
+        "電腦網路與網際網路"
+      ],
+      "unit_codes": [
+        "ITC-02",
+        "ITC-04"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 30,
+      "unit_label_raw": "資料處理與計算機架構, 電腦網路與網際網路",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "You want to upgrade a server for your company. There are two options: (1) upgrade the server so that its processing speed becomes $k$ times faster; (2) replicate the server into $k$ nodes; each node has the same processing speed as the original server. Compare the pros and cons of these two upgrade plans."
+    },
+    {
+      "question_id": "NCCU_115_ITC__04",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 4,
+      "question_type": "題組",
+      "original_qnum": "4.1--4.3",
+      "units": [
+        "作業系統"
+      ],
+      "unit_codes": [
+        "ITC-03"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 36,
+      "unit_label_raw": "作業系統",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "You are monitoring a sluggish server and find a sudden spike in page faults with heavy disk I/O.\n    \\begin{enumerate}\n        \\item[\\textbf{4.1.}] Describe what a page fault is and how an operating system typically handles it.\n        \\item[\\textbf{4.2.}] Explain the concept of ``thrashing'' and how it affects system performance.\n        \\item[\\textbf{4.3.}] What are page replacement algorithms, and how do they impact the frequency of page faults?\n    \\end{enumerate}"
+    },
+    {
+      "question_id": "NCCU_115_ITC__05",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 5,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "5",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 47,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Suppose that a score-based binary classifier accepts an input $x$ if $f(x) > c$, and rejects $x$ otherwise. How does increasing the value of $c$ affect the false positive rate and the false negative rate? Why?"
+    },
+    {
+      "question_id": "NCCU_115_ITC__06",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 6,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "6",
+      "units": [
+        "人工智慧"
+      ],
+      "unit_codes": [
+        "ITC-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 53,
+      "unit_label_raw": "人工智慧",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Please explain the difference between the following three types of AI: chatbot, agent, and Copilot. Demonstrate how a user typically triggers each type of AI to complete a task."
+    },
+    {
+      "question_id": "NCCU_115_ITC__07",
+      "exam_id": "NCCU_115_ITC",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "ITC",
+      "seq_in_exam": 7,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "7",
+      "units": [
+        "演算法基礎",
+        "資料抽象與資料結構",
+        "計算理論與密碼學"
+      ],
+      "unit_codes": [
+        "ITC-05",
+        "ITC-08",
+        "ITC-12"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_ITC.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_ITC.tex",
+      "source_line": 59,
+      "unit_label_raw": "演算法基礎, 資料抽象與資料結構, 計算理論與密碼學",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "An undirected graph is represented by an $n \\times n$ Boolean matrix $G$, where $G[x][y] = \\text{true}$ if and only if the graph has an edge between vertices $x$ and $y$, where $1 \\le x, y \\le n$. Design an efficient algorithm to find the \\textit{longest acyclic path} from vertex $1$ to vertex $n$, and explain why your algorithm is correct."
+    },
+    {
+      "question_id": "NCCU_115_MIS__01",
+      "exam_id": "NCCU_115_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "MIS",
+      "seq_in_exam": 1,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "1",
+      "units": [
+        "資訊系統的倫理與社會議題",
+        "資訊科技基礎設施與新興科技"
+      ],
+      "unit_codes": [
+        "MIS-04",
+        "MIS-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
+      "source_line": 8,
+      "unit_label_raw": "資訊系統的倫理與社會議題, 資訊科技基礎設施與新興科技",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "As mobility systems gradually become connected, autonomous, shared, and electric, how can we align these possibilities with ethical considerations?"
+    },
+    {
+      "question_id": "NCCU_115_MIS__02",
+      "exam_id": "NCCU_115_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "MIS",
+      "seq_in_exam": 2,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "2",
+      "units": [
+        "電子商務、數位市場與行動商務",
+        "知識管理與人工智慧應用"
+      ],
+      "unit_codes": [
+        "MIS-10",
+        "MIS-11"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
+      "source_line": 14,
+      "unit_label_raw": "電子商務、數位市場與行動商務, 知識管理與人工智慧應用",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "Can you explain the long-tail theory and its relevance to recommender systems? What models or solutions will you suggest for recommender systems to handle situations involving new items and new users?"
+    },
+    {
+      "question_id": "NCCU_115_MIS__03",
+      "exam_id": "NCCU_115_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "MIS",
+      "seq_in_exam": 3,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "3",
+      "units": [
+        "數位企業與資訊系統導論",
+        "資訊系統、組織與競爭策略",
+        "資訊科技基礎設施與新興科技"
+      ],
+      "unit_codes": [
+        "MIS-01",
+        "MIS-03",
+        "MIS-05"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
+      "source_line": 20,
+      "unit_label_raw": "數位企業與資訊系統導論, 資訊系統、組織與競爭策略, 資訊科技基礎設施與新興科技",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "To stay competitive in digital business, many organizations integrate various technological components into unique systems. If a synthesis function defines how the performance of each component contributes to overall system performance, what major forms may this function take?"
+    },
+    {
+      "question_id": "NCCU_115_MIS__04",
+      "exam_id": "NCCU_115_MIS",
+      "school_code": "NCCU",
+      "school": "政治大學",
+      "year": 115,
+      "subject": "MIS",
+      "seq_in_exam": 4,
+      "question_type": "簡答（申論）題",
+      "original_qnum": "4",
+      "units": [
+        "資訊系統建置與開發"
+      ],
+      "unit_codes": [
+        "MIS-13"
+      ],
+      "has_tikz": false,
+      "has_unclear_fig": false,
+      "unclear_figures": [],
+      "has_table": false,
+      "has_code": false,
+      "pdf_path": "pdf/政治大學/NCCU_115_MIS.pdf",
+      "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
+      "source_line": 26,
+      "unit_label_raw": "資訊系統建置與開發",
+      "audit_status": "unverified",
+      "audit_note": "",
+      "latex_body": "A university restaurant, frequently used by students and faculty, plans to develop a mobile application to handle order processing, receipt generation, kitchen communication, and management reporting. Based on this scenario, can you draw a use case diagram and data flow diagrams, and clarify any necessary assumptions to support your design logic?"
+    }
+  ]
+}

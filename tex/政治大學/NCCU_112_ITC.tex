@@ -1,0 +1,203 @@
+% =========================================================================
+% File: NCCU_112_ITC.tex
+% Source: pdf/政治大學/NCCU_112_ITC.pdf
+% =========================================================================
+\section*{112學年 政治大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{112學年 政治大學 資管所 計算機概論（ITC）}
+
+\subsection*{I. Multiple Choice}
+
+% --- 選擇題 I.1 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.1}{作業系統}
+\end{examtag}
+\begin{exercise}
+    An OS may put resource restrictions on processes to prevent \blank; however, if an OS puts too many restrictions, \blank\ may occur.
+    \begin{enumerate}[a.]
+        \item starvation, deadlock
+        \item deadlock, starvation
+        \item segmentation, paging
+        \item paging, segmentation
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.2 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Swapping in OS, multiprogramming with swapping is called \blank; whereas multiprogramming without swapping is called \blank.
+    \begin{enumerate}[a.]
+        \item partitioning, demand paging
+        \item demand segmentation, framing
+        \item demand paging, partitioning
+        \item framing, demand segmentation
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.3 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.3}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    In the \blank\ key method, \blank\ key is publicly known.
+    \begin{enumerate}[a.]
+        \item asymmetric, decryption
+        \item symmetric, decryption
+        \item asymmetric, encryption
+        \item symmetric, encryption
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.4 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In the TCP/IP protocol, \blank\ layer is responsible for node-to-node delivery; whereas \blank\ layer is responsible for source-to-destination delivery.
+    \begin{enumerate}[a.]
+        \item session, data link
+        \item application, transport
+        \item network, session
+        \item data link, network
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.5 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.5}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Given the following expression tree, convert it to the Prefix and Postfix notations.
+
+    % [TikZ Redraw] Source: NCCU_112_ITC.pdf, Page 2, QI.5 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        treenode/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily\small},
+        edge/.style={thick}
+    ]
+        \node[treenode] (E) at (0, 2.4) {E};
+        \node[treenode] (H) at (-1.4, 1.3) {H};
+        \node[treenode] (G) at (1.4, 1.3) {G};
+        \node[treenode] (D) at (-2.4, 0.2) {D};
+        \node[treenode] (B) at (-0.4, 0.2) {B};
+        \node[treenode] (A) at (2.4, 0.2) {A};
+        \node[treenode] (F) at (-1.4, -0.9) {F};
+
+        \draw[edge] (E) -- (H);
+        \draw[edge] (E) -- (G);
+        \draw[edge] (H) -- (D);
+        \draw[edge] (H) -- (B);
+        \draw[edge] (G) -- (A);
+        \draw[edge] (B) -- (F);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[a.]
+        \item Prefix: DFBHAGE; Postfix: EHDBFGA
+        \item Prefix: FDBHAGE; Postfix: AGEFBDH
+        \item Prefix: AGEFBDH; Postfix: FDBHAGE
+        \item Prefix: EHDBFGA; Postfix: DFBHAGE
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.6 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.6}{資料抽象與資料結構, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    What is the maximum and minimum number of nodes in a balanced AVL tree of height 4?
+    \begin{enumerate}[a.]
+        \item Max= 31; Min= 11
+        \item Max= 30; Min= 12
+        \item Max= 31; Min= 12
+        \item Max= 30; Min= 11
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.7 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.7}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    The worst complexity of a selection sort is \blank, and the worst complexity of a merge sort is \blank.
+    \begin{enumerate}[a.]
+        \item $O(n^2)$; $O(n*\log n)$
+        \item $O(n*\log n)$; $O(n^2)$
+        \item $O(n^2)$; $O(\log n)$
+        \item $O(n^2*\log n)$; $O(\log n)$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.8 ---
+\begin{examtag}{112}{政治大學}{ITC}{選擇題}{I.8}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following statement is NOT true?
+    \begin{enumerate}[a.]
+        \item SQL databases are vertically scalable; whereas NoSQL databases are horizontally scalable.
+        \item Table-based databases is the major type of SQL databases; whereas both document-based and key-value are the types of noSQL databases.
+        \item SQL databases is relational databases; whereas NoSQL is non-relational databases.
+        \item SQL databases are built to store data without a predefined schema; whereas NoSQL databases are best suited for complex queries.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{II. Answer the following questions}
+
+% --- 程式題 II.1 ---
+\begin{examtag}{112}{政治大學}{ITC}{程式題}{II.1}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    What is the output most likely to derive from the following code segment?
+
+    \begin{lstlisting}[language=Java]
+public class Main {
+  public static void main(String[] args) {
+    int result = sum(5, 15);
+    System.out.println(result);
+  }
+  public static int sum(int input, int tmp) {
+    if (tmp >= input) {
+      return tmp + sum(input, tmp - 5);
+    } else {
+      System.out.println(tmp);
+      return tmp;
+    }
+  }
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 II.2 ---
+\begin{examtag}{112}{政治大學}{ITC}{簡答（申論）題}{II.2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    A relation $R$ has three attributes $abc$. Given each of the following functional dependencies, what is the candidate key(s) for $R$?
+    \begin{enumerate}[(1).]
+        \item $a \to b,\; a \to c$
+        \item $c \to a$
+        \item $bca \to a,\; a \to b$
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 II.3 ---
+\begin{examtag}{112}{政治大學}{ITC}{簡答（申論）題}{II.3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Briefly explain the differences between supervised and unsupervised learning in machine learning. Based on the following metrics in the table, put a mark (V) on the cell if the model type is a form of supervised/unsupervised learning.
+
+    \begin{center}
+    \begin{tabular}{|p{4.6cm}|p{4.2cm}|p{4.2cm}|}
+        \hline
+        & \centering\textbf{Supervised Learning} & \centering\textbf{Unsupervised Learning} \arraybackslash \\
+        \hline
+        \textbf{Classification} & & \\
+        \hline
+        \textbf{Clustering} & & \\
+        \hline
+        \textbf{Dimensionality Reduction} & & \\
+        \hline
+        \textbf{K-means} & & \\
+        \hline
+        \textbf{KNN} & & \\
+        \hline
+        \textbf{Regression} & & \\
+        \hline
+        \textbf{SVM} & & \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{exercise}

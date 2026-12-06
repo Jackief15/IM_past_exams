@@ -1,0 +1,74 @@
+\usepackage{xeCJK}
+\setCJKmainfont{LiSongPro}
+
+\setCJKfamilyfont{kai}{BiauKaiTC-Regular}
+\newcommand{\kai}{\CJKfamily{kai}}
+
+\usepackage{lmodern}
+\usepackage{titling}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath, amsthm, amssymb, amsfonts, mathrsfs}
+\usepackage{upgreek}
+
+\usepackage[shortlabels]{enumitem}
+\usepackage{setspace}
+\renewcommand{\baselinestretch}{1.45}
+\usepackage[colorlinks]{hyperref}
+\usepackage{fancyvrb}
+\usepackage{fancyhdr}
+\usepackage{multicol}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{bm}
+\usepackage{bbm}
+\usepackage{centernot}
+\usepackage{mdframed}
+\usepackage{tikz}
+\usepackage[nameinlink, capitalise]{cleveref}
+\usepackage{diagbox}
+\usepackage{booktabs}
+\usepackage{multirow, array}
+\usepackage{tabularx}
+\usepackage{mathtools}
+\usepackage{indentfirst}
+\usepackage{cancel}
+\setcounter{MaxMatrixCols}{20}
+\usepackage{datetime2}
+\usepackage{adjustbox}
+\usepackage{pgfplots}
+\usetikzlibrary{
+    patterns, arrows.meta, positioning, calc,
+    decorations.pathmorphing, decorations.pathreplacing,
+    decorations.markings, decorations.shapes,
+    angles, quotes, 3d, matrix,
+    shapes.geometric, shapes.multipart, fit, trees, automata, backgrounds
+}
+
+% Clean code listing defaults for C/C++, Python, Java, SQL, and pseudocode
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray!50},
+    backgroundcolor=\color{gray!5},
+    numbers=none,
+    tabsize=4,
+    showstringspaces=false,
+    columns=flexible,
+    keepspaces=true,
+    xleftmargin=4pt,
+    xrightmargin=4pt,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{6pt}
+ \setlength{\belowdisplayskip}{6pt}
+ \setlength{\abovedisplayshortskip}{4pt}
+ \setlength{\belowdisplayshortskip}{4pt}
+}
+
+\hypersetup{citecolor=blue, linkcolor=blue, urlcolor=blue}

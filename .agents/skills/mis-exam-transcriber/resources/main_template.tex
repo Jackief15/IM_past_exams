@@ -1,0 +1,93 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=0.8in,right=0.8in,top=0.85in,bottom=0.85in]{geometry}
+
+\usepackage{xeCJK}
+\usepackage{noteblock_no_section}
+
+\input{preamble.tex}
+\input{exam_style.tex}
+\pgfplotsset{compat=1.18}
+
+\newcommand{\redtext}[1]{{\color{red} #1}}
+\newcommand{\bluetext}[1]{{\color{blue} #1}}
+\setlength{\headheight}{15pt}
+\setlength{\parindent}{0pt}
+
+\usepackage{needspace}
+
+% =========================================================================
+% Custom Environment for MIS Graduate Exam Question Metadata (6 Arguments)
+% Usage (placed directly before \begin{exercise}):
+% \begin{examtag}{<年度>}{<學校>}{<考科>}{<題型>}{<原始題號>}{<單元1, 單元2>}
+% \end{examtag}
+% \begin{exercise}
+%     ...
+% \end{exercise}
+% =========================================================================
+\NewDocumentEnvironment{examtag}{m m m m m m}{%
+    \par\medskip
+    \needspace{7\baselineskip}%
+    \noindent
+    \begin{tcolorbox}[
+        enhanced,
+        size=small,
+        colback=blue!4!gray!10!white,
+        colframe=gray!60!black,
+        arc=1.2mm,
+        boxrule=0.5pt,
+        left=2.5mm, right=2.5mm, top=1.2mm, bottom=1.2mm,
+        nobeforeafter,
+        after={\par\nopagebreak\vspace{-1.6mm}\nopagebreak}
+    ]
+    \footnotesize\sffamily
+    \textbf{出處：}#1學年\ #2\ [#3] \quad\textbar\quad
+    \textbf{題型：}#4\ 第#5題 \quad\textbar\quad
+    \textbf{單元：}#6
+    \end{tcolorbox}%
+}{\par\nopagebreak}
+
+% =========================================================================
+% Placeholder Macro for Unclear / Illegible / Complex Figures
+% All occurrences are also automatically collected into reports/unclear_figures.md
+% Usage:
+% \unclearfig{<PDF_Filename (Page P, QN)>}{<辨識問題與圖表內容描述>}
+% =========================================================================
+\newcommand{\unclearfig}[2]{%
+    \begin{center}
+    \begin{tcolorbox}[
+        enhanced,
+        width=0.86\textwidth,
+        colback=orange!6!white,
+        colframe=orange!80!black,
+        boxrule=0.8pt,
+        arc=2mm,
+        halign=center,
+        valign=center,
+        top=3.5mm, bottom=3.5mm
+    ]
+    \textbf{\color{orange!85!black}[TODO: 無法清楚辨識之圖表 — 待人工核對／截圖替換]}\\[4pt]
+    \footnotesize\texttt{\detokenize{#1}}\\[2pt]
+    \footnotesize #2
+    \end{tcolorbox}
+    \end{center}
+}
+
+\begin{document}
+
+\pagestyle{fancy}
+\fancyhead{}
+\lhead{資管所考古題資料庫（MIS / ITC / DS）}
+\rhead{更新時間：\DTMnow}
+
+\tableofcontents
+\newpage
+
+% =========================================================================
+% 匯入各校考古題 .tex 檔案（純題目片段）
+% =========================================================================
+% \input{tex/成功大學/NCKU_114_MIS.tex}
+% \input{tex/成功大學/NCKU_114_ITC.tex}
+% \input{tex/成功大學/NCKU_114_DS.tex}
+% \input{tex/政治大學/NCCU_114_MIS.tex}
+
+\end{document}

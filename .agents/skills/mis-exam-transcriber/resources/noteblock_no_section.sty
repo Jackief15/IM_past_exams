@@ -1,0 +1,70 @@
+% noteblock_no_section.sty
+\ProvidesPackage{noteblock_no_section}[2026/12/06 Custom exercise and solution styles for MIS graduate exam bank]
+
+\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage[skins,theorems,breakable,most]{tcolorbox}
+\RequirePackage{xparse}
+\RequirePackage{amsthm}
+
+\newtcbtheorem{mytheo}{Theorem}{%
+    enhanced,
+    colback=yellow!10!white,
+    colframe=yellow!85!black,
+    fonttitle=\bfseries,
+    fontupper=\itshape,
+    fontlower=\itshape,
+    arc=2mm,
+    breakable
+}{th}
+
+\newtcbtheorem{mydef}{Definition}{%
+    enhanced,
+    colback=red!5!white,
+    colframe=red!80!black,
+    fonttitle=\bfseries,
+    arc=2mm,
+    breakable
+}{def}
+
+\newtcbtheorem{myexample}{Example}{%
+    enhanced,
+    colback=white,
+    colframe=green!40!black,
+    fonttitle=\bfseries,
+    arc=0.5mm,
+    breakable
+}{ex}
+
+\newtcbtheorem{myexer}{題目}{%
+    enhanced,
+    colback=white,
+    colframe=gray!70!black,
+    coltitle=white,
+    colbacktitle=gray!65!black,
+    fonttitle=\bfseries\sffamily,
+    boxrule=0.6pt,
+    arc=1.2mm,
+    left=3mm, right=3mm, top=2.5mm, bottom=2.5mm,
+    breakable
+}{exer}
+
+\newtcolorbox{solutionbox}[1][完整詳解]{%
+    enhanced,
+    colback=teal!4!white,
+    colframe=teal!65!black,
+    coltitle=white,
+    colbacktitle=teal!65!black,
+    fonttitle=\bfseries\sffamily\small,
+    title=#1,
+    boxrule=0.6pt,
+    arc=1.2mm,
+    left=3mm, right=3mm, top=2.5mm, bottom=2.5mm,
+    breakable
+}
+
+\NewDocumentEnvironment{theorem}{O{} O{}}{\begin{mytheo}{#1}{#2}}{\end{mytheo}}
+\NewDocumentEnvironment{definition}{O{} O{}}{\begin{mydef}{#1}{#2}}{\end{mydef}}
+\NewDocumentEnvironment{example}{O{} O{}}{\begin{myexample}{#1}{#2}}{\end{myexample}}
+\NewDocumentEnvironment{exercise}{O{} O{}}{\begin{myexer}{#1}{#2}}{\end{myexer}}
+
+\endinput

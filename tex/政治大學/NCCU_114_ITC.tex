@@ -1,0 +1,106 @@
+% =========================================================================
+% File: NCCU_114_ITC.tex
+% Source: pdf/政治大學/NCCU_114_ITC.pdf
+% =========================================================================
+\section*{114學年 政治大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{114學年 政治大學 資管所 計算機概論（ITC）}
+
+% --- 題組 1.1--1.2 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{1.1--1.2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Answer the following questions about database design.
+    \begin{enumerate}
+        \item[\textbf{1.1.}] What are data normalization and denormalization? What are their purposes?
+        \item[\textbf{1.2.}] What are the star and snowflake schema? What are their key differences?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 2.1--2.3 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{2.1--2.3}{程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Answer the following questions about object-oriented programming.
+    \begin{enumerate}
+        \item[\textbf{2.1.}] What are abstract data types? What is their relationship to data structures?
+        \item[\textbf{2.2.}] What is inheritance? What is its purpose?
+        \item[\textbf{2.3.}] What is polymorphism? What is its purpose?
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 3 ---
+\begin{examtag}{114}{政治大學}{ITC}{簡答（申論）題}{3}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Explain the meaning and purpose of hashing, encoding, and encryption. Highlight their differences and how they contribute to data processing and security.
+\end{exercise}
+
+% --- 題組 4.1--4.2 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{4.1--4.2}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Answer the following questions about linear models.
+    \begin{enumerate}
+        \item[\textbf{4.1.}] Briefly explain linear regression and logistic regression. Highlight their major differences.
+        \item[\textbf{4.2.}] Consider the following method to learn a binary classifier. First, label the two classes as $0$ and $1$. Second, learn a linear regression $y = f(\vec{x})$ using usual supervised learning. Third, decide a threshold $t$ such that $f(\vec{x}) \ge t$ gives classification outcome $1$, and $f(\vec{x}) < t$ gives classification outcome $0$. Does this method make sense? Please detail your reasons.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 5.1--5.3 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{5.1--5.3}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    In a software company, several teams simultaneously work on separate features in the same codebase, which is maintained using Git and GitHub.
+    \begin{enumerate}
+        \item[\textbf{5.1.}] Briefly explain a Git workflow and a GitHub workflow. Highlight their major differences.
+        \item[\textbf{5.2.}] Suppose two teams create their own feature branch from the main branch. When they attempt to merge their changes back into the main branch, the merge fails due to conflicts in the code. Explain the steps required to identify and resolve the merge conflicts.
+        \item[\textbf{5.3.}] Explain how to create a pull request to commit new changes to the main branch. Your explanation should start with forking the repository and end with successfully merging the pull request.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 6.1--6.6 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{6.1--6.6}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A network packet has different headers. Please answer the following questions regarding the IP header corresponding to the Internet Protocol (IP).
+    \begin{enumerate}
+        \item[\textbf{6.1.}] During the transmission of a network packet, which type of network device typically examines the IP address in the IP header to decide the packet's destination?
+        \item[\textbf{6.2.}] Which layer of the OSI model does the action mentioned above correspond to?
+        \item[\textbf{6.3.}] The IP header contains a TTL (Time to Live) field. Please explain its functionality.
+        \item[\textbf{6.4.}] Do packets transmitted over a network always have an IP header? Why or why not?
+        \item[\textbf{6.5.}] Suppose Host $A$ wants to send a packet to Host $B$. Given their IP addresses, how do we determine whether $A$ and $B$ belong to the same subnetwork?
+        \item[\textbf{6.6.}] IP addresses are divided into private IPs and public IPs. Please explain their definitions and when each is used. Can a host with a public IP send a packet to a host with a private IP address? Why or why not?
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 7 ---
+\begin{examtag}{114}{政治大學}{ITC}{程式題}{7}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    In the following function, $a$, $b$, $n$ are nonnegative integers. Explain what \code{f(a,b,n)} computes.
+    \begin{lstlisting}
+function f(a, b, n) {
+  if (n==0)
+    return a;
+  if (n%2==0)
+    return f(a, b*b, n/2);
+  else
+    return f(a*b, b, n-1);
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 8 ---
+\begin{examtag}{114}{政治大學}{ITC}{程式題}{8}{演算法基礎, 資料抽象與資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    There are a total of $n$ courses you have to take, labeled from $0$ to $n - 1$. You are given an array of prerequisites $p$, where $\mathrm{len}(p) = n$, and each $p[i]$ is an array $[c_1, \dots, c_k]$ indicating that you must first take courses $c_1, \dots, c_k$ if you want to take course $i$. (You may assume that all course IDs fall between $0$ and $n - 1$.) Write a function that takes in $n$ and $p$, and returns true if you can finish all courses. Otherwise, return false.
+
+    \medskip\noindent\textbf{Example 1} Suppose that $n = 3$ and \code{p = [[1, 2], [], [1]]}. To take course $0$, you should have finished courses $1$ and $2$. To take course $2$, you should have finished course $1$. Since you can finish the courses in the order $1, 2, 0$, your function must return true.
+
+    \medskip\noindent\textbf{Example 2} Suppose that $n = 2$ and \code{p = [[1], [0]]}. To take course $1$, you should have finished course $0$, and to take course $0$, you should have finished course $1$. This is impossible, so your function must return false.
+
+    \medskip\noindent\textbf{Example 3} Suppose that $n = 2$ and \code{p = [[0], []]}. Since it's impossible to have finished a course before taking it, your function must return false.
+
+    \medskip\noindent To get full points, your algorithm must run in linear time, namely, $O(\mathrm{len}(p[0]) + \dots + \mathrm{len}(p[n-1]))$.
+\end{exercise}
