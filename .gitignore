@@ -1,0 +1,27 @@
+# macOS system files
+.DS_Store
+._*
+
+# Textbook TOC PDFs (copyrighted extracts; units already cataloged in curriculum_units.md)
+*_TOC.pdf
+
+# Exported exam papers / build outputs
+output/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# LaTeX auxiliary files
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Temporary database staging files
+db/*.tmp
+db/.exam-build-*/

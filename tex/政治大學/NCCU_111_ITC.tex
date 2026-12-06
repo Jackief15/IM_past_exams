@@ -1,0 +1,222 @@
+% =========================================================================
+% File: NCCU_111_ITC.tex
+% Source: pdf/政治大學/NCCU_111_ITC.pdf
+% =========================================================================
+\section*{111學年 政治大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{111學年 政治大學 資管所 計算機概論（ITC）}
+
+\subsection*{I. Multiple Choice}
+
+% --- 選擇題 I.1 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.1}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    By using public key encryption to secure data:
+    \begin{enumerate}[a.]
+        \item both the keys used to encrypt and decrypt the data are public
+        \item both the keys used to encrypt and decrypt the data are private
+        \item the key used to encrypt is public; the key used to decrypt is private
+        \item the key used to encrypt is private; the key used to decrypt is public
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.2 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following statement is NOT true?
+    \begin{enumerate}[a.]
+        \item screen host firewall lacks defense in depth
+        \item both SSL and TLS provide the same end-to-end security properties
+        \item the OSI layer 6 (presentation) includes protocols that handle encryption
+        \item using the same key to encrypt both directions of a communication channel can lead to reflection attacks
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.3 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which of the following evaluation metric is available for classification models:
+    \begin{enumerate}[a.]
+        \item r squared
+        \item root mean squared error
+        \item mean Absolute Error
+        \item gini coefficient
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.4 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Instead of sending documents to a printer, the \blank\ process sends them into to a \blank\ to wait for the resources.
+    \begin{enumerate}[a.]
+        \item buffering; spooler
+        \item buffering; buffer
+        \item spooling; spooler
+        \item spooling; buffer
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.5 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.5}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    \blank\ coordinates most of the operations in the computer; \blank\ performs arithmetic and comparison operations.
+    \begin{enumerate}[a.]
+        \item control unit; ALU
+        \item control unit; GPU
+        \item calculate unit; ALU
+        \item calculate unit; GPU
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.6 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.6}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is \textit{Not} the functions of data warehouse?
+    \begin{enumerate}[a.]
+        \item data Cleaning
+        \item data Consolidation
+        \item data Integration
+        \item data Protection
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.7 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.7}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    For the RAID configurations, \blank\ writes data on two drives at the same time; whereas \blank\ splits data, instructions, and information across multiple drives in the array.
+    \begin{enumerate}[a.]
+        \item mirroring; striping
+        \item striping; mirroring
+        \item extraction; transformation
+        \item transformation; extraction
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.8 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.8}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    CPU use \blank\ cycle to execute programs.
+    \begin{enumerate}[a.]
+        \item fetch-execute-decode
+        \item fetch-decode-execute
+        \item decode-execute-fetch
+        \item decode-fetch-execute
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.9 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.9}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    The data model of a DBMS is often determined at the \blank\ level; the \blank\ level defines where data is stored on the storage devices.
+    \begin{enumerate}[a.]
+        \item conceptual; internal
+        \item conceptual; external
+        \item internal; conceptual
+        \item external; conceptual
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.10 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I.10}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    \blank\ search for an unordered list; \blank\ search for an ordered list.
+    \begin{enumerate}[a.]
+        \item hash; bubble
+        \item bubble; hash
+        \item sequential; binary
+        \item binary; sequential
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{II. Answer the following questions}
+
+% --- 程式題 II.1 ---
+\begin{examtag}{111}{政治大學}{ITC}{程式題}{II.1}{程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the output most likely to derive from the following code segment?
+    \begin{lstlisting}[language=C]
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char str [10] ;
+    strcpy(str, "NCCU" ) ;
+    strcpy(&str [ 1 ], "MIS" ) ;
+    printf ( "%s \n" , str ) ;
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 II.2 ---
+\begin{examtag}{111}{政治大學}{ITC}{程式題}{II.2}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    What is the output most likely to derive from the following code segment?
+    \begin{lstlisting}[language=C]
+#include <stdio.h>
+#include <string.h>
+int main()
+{
+    char str[20];
+    strcpy(str,"1,3,5,7,9");
+    int length = strlen(str);
+    for(int i = 0; i < length; i++) {
+        if(str[i] >= '0' && str[i] <= '5')
+            str[i] = (str[i] + '0' - 5) %5 +'0';
+    }
+    printf("%s\n", str);
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 II.3 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II.3}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Name and describe three kinds of pipeline hazards.
+\end{exercise}
+
+% --- 簡答（申論）題 II.4 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II.4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    How many subset(s) does a screened subnet include? List and describe the subset(s).
+\end{exercise}
+
+% --- 簡答（申論）題 II.5 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II.5}{作業系統}
+\end{examtag}
+\begin{exercise}
+    What is round-robin scheduling? Provide one advantage and one disadvantage regarding small quantum sizes.
+\end{exercise}
+
+% --- 簡答（申論）題 II.6 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II.6}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    What is the difference between classification and regression in machine learning? Based on the following evaluation metrics in the table, put a mark (V) on the cell if the evaluation metric is available for evaluating the model type, classification vs. regression.
+    \begin{center}
+    \begin{tabular}{l|c|c}
+        \toprule
+        Metrics & Classification & Regression \\
+        \midrule
+        \textbf{Accuracy} & & \\
+        \textbf{AUC} & & \\
+        \textbf{F1-score} & & \\
+        MAE & & \\
+        Recall & & \\
+        RMSE & & \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
