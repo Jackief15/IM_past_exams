@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_108_ITC.tex
 % Source: pdf/成功大學/NCKU_108_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{108學年 成功大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{108學年 成功大學 資管所 計算機概論（ITC）}
@@ -135,16 +136,16 @@
 \begin{exercise}
     Briefly explain what the following two SQL statements do.
     \begin{enumerate}[(a)]
-        \item
+        \item \mbox{}
         \begin{lstlisting}[language=SQL]
 SELECT DISTINCT(Client_ID) FROM Order;
         \end{lstlisting}
-        \item
+        \item \mbox{}
         \begin{lstlisting}[language=SQL]
 UPDATE Client SET Lastname = 'Hughs' WHERE Client_ID = '19362010';
 COMMIT;
         \end{lstlisting}
-        \item
+        \item \mbox{}
         \begin{lstlisting}[language=SQL]
 INSERT INTO Small_Client
     SELECT * FROM Client WHERE credit_limit <= 2000;
@@ -211,6 +212,6 @@ int main()
     \end{lstlisting}
     \begin{enumerate}[(a)]
         \item Some errors exist between Lines 2 and 11 in the above C++ program. Please identify each of them via the line number and make the corresponding correction. (No credit will be given if you modify the structure of the program.)
-        \item You are now asked to roll two eight-sided dice 100 times and store the results in a 2D array with the first dimension indicating the face of the first dice and the second dimension indicating the face of the second dice. Please develop a C++ program based on the above program. (Assume again that all preprocessor directives and using declarations have already been given.)
+        \item You are now asked to roll two eight-sided dice 100 times and store the results in a 2D array with the first dimension indicating the face of the first dice and the second dimension indicating the face of the second dice. Please develop a C++ program based on the above program. (Assume again that all preprocessor directives and using declarations have been given.)
     \end{enumerate}
 \end{exercise}

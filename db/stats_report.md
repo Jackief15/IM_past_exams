@@ -2,7 +2,7 @@
 
 共 **114** 份已轉錄試卷、**1889** 道試題區塊（題組以單一區塊計）。
 標準路徑與檔名的 PDF 已轉錄 **114 / 129** 份，整體進度 **88.4%**。
-轉錄稽核進度（`% Audited:`）：**69 / 114** 份試卷已稽核；題目狀態 `verified=1339`、`unverified=549`、`flagged=1`。
+轉錄稽核進度（`% Audited:`）：**102 / 114** 份試卷已稽核；題目狀態 `verified=1791`、`unverified=97`、`flagged=1`。
 
 ## 各校轉錄進度
 
@@ -43,9 +43,9 @@
 | 題型 | 題數 |
 | --- | --- |
 | 選擇題 | 1308 |
-| 簡答（申論）題 | 344 |
-| 程式題 | 66 |
-| 題組 | 171 |
+| 簡答（申論）題 | 327 |
+| 程式題 | 63 |
+| 題組 | 191 |
 
 ## 64 個標準單元題數分布（MIS / ITC / DS）
 
@@ -130,30 +130,30 @@
 | NCCU_112_ITC__06 | ITC | DS | DS-13 | 紅黑樹與平衡搜尋樹 | tex/政治大學/NCCU_112_ITC.tex:101 |
 | NCCU_113_ITC__07 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/政治大學/NCCU_113_ITC.tex:102 |
 | NCCU_114_ITC__08 | ITC | DS | DS-20 | 基礎圖形演算法 | tex/政治大學/NCCU_114_ITC.tex:95 |
-| NCKU_105_MIS__06 | MIS | ITC | ITC-05 | 演算法基礎 | tex/成功大學/NCKU_105_MIS.tex:45 |
-| NCKU_105_MIS__06 | MIS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_105_MIS.tex:45 |
-| NCKU_106_MIS__01 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:12 |
-| NCKU_106_MIS__03 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:41 |
-| NCKU_106_MIS__05 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:70 |
-| NCKU_106_MIS__11 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_106_MIS.tex:124 |
-| NCKU_106_MIS__14 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_106_MIS.tex:146 |
-| NCKU_106_MIS__15 | MIS | ITC | ITC-03 | 作業系統 | tex/成功大學/NCKU_106_MIS.tex:154 |
-| NCKU_107_ITC__05 | ITC | DS | DS-21 | 最小生成樹 | tex/成功大學/NCKU_107_ITC.tex:79 |
-| NCKU_107_ITC__05 | ITC | DS | DS-22 | 單源最短路徑 | tex/成功大學/NCKU_107_ITC.tex:79 |
-| NCKU_107_ITC__07 | ITC | DS | DS-04 | 分治法與遞迴式求解 | tex/成功大學/NCKU_107_ITC.tex:115 |
-| NCKU_108_ITC__03 | ITC | MIS | MIS-09 | 企業應用系統（ERP、SCM、CRM） | tex/成功大學/NCKU_108_ITC.tex:40 |
-| NCKU_109_ITC__16 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_109_ITC.tex:210 |
-| NCKU_111_ITC__04 | ITC | MIS | MIS-08 | 資訊安全與系統控制 | tex/成功大學/NCKU_111_ITC.tex:52 |
-| NCKU_112_ITC__01 | ITC | DS | DS-14 | 動態規劃 | tex/成功大學/NCKU_112_ITC.tex:10 |
-| NCKU_112_ITC__02 | ITC | DS | DS-33 | 機器學習演算法 | tex/成功大學/NCKU_112_ITC.tex:18 |
-| NCKU_112_ITC__04 | ITC | DS | DS-33 | 機器學習演算法 | tex/成功大學/NCKU_112_ITC.tex:33 |
-| NCKU_112_MIS__01 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_112_MIS.tex:10 |
-| NCKU_112_MIS__01 | MIS | ITC | ITC-03 | 作業系統 | tex/成功大學/NCKU_112_MIS.tex:10 |
-| NCKU_115_DS__01 | DS | ITC | ITC-09 | 資料庫系統 | tex/成功大學/NCKU_115_DS.tex:10 |
-| NCKU_115_DS__02 | DS | ITC | ITC-09 | 資料庫系統 | tex/成功大學/NCKU_115_DS.tex:24 |
-| NCKU_115_DS__08 | DS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_115_DS.tex:141 |
-| NCKU_115_DS__08 | DS | ITC | ITC-07 | 軟體工程 | tex/成功大學/NCKU_115_DS.tex:141 |
-| NCKU_115_ITC__06 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_115_ITC.tex:77 |
+| NCKU_105_MIS__06 | MIS | ITC | ITC-05 | 演算法基礎 | tex/成功大學/NCKU_105_MIS.tex:50 |
+| NCKU_105_MIS__06 | MIS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_105_MIS.tex:50 |
+| NCKU_106_MIS__01 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:13 |
+| NCKU_106_MIS__03 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:42 |
+| NCKU_106_MIS__05 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:71 |
+| NCKU_106_MIS__11 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_106_MIS.tex:125 |
+| NCKU_106_MIS__14 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_106_MIS.tex:147 |
+| NCKU_106_MIS__15 | MIS | ITC | ITC-03 | 作業系統 | tex/成功大學/NCKU_106_MIS.tex:155 |
+| NCKU_107_ITC__05 | ITC | DS | DS-21 | 最小生成樹 | tex/成功大學/NCKU_107_ITC.tex:80 |
+| NCKU_107_ITC__05 | ITC | DS | DS-22 | 單源最短路徑 | tex/成功大學/NCKU_107_ITC.tex:80 |
+| NCKU_107_ITC__07 | ITC | DS | DS-04 | 分治法與遞迴式求解 | tex/成功大學/NCKU_107_ITC.tex:116 |
+| NCKU_108_ITC__03 | ITC | MIS | MIS-09 | 企業應用系統（ERP、SCM、CRM） | tex/成功大學/NCKU_108_ITC.tex:41 |
+| NCKU_109_ITC__16 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_109_ITC.tex:211 |
+| NCKU_111_ITC__04 | ITC | MIS | MIS-08 | 資訊安全與系統控制 | tex/成功大學/NCKU_111_ITC.tex:55 |
+| NCKU_112_ITC__01 | ITC | DS | DS-14 | 動態規劃 | tex/成功大學/NCKU_112_ITC.tex:13 |
+| NCKU_112_ITC__02 | ITC | DS | DS-33 | 機器學習演算法 | tex/成功大學/NCKU_112_ITC.tex:21 |
+| NCKU_112_ITC__04 | ITC | DS | DS-33 | 機器學習演算法 | tex/成功大學/NCKU_112_ITC.tex:36 |
+| NCKU_112_MIS__01 | MIS | ITC | ITC-02 | 資料處理與計算機架構 | tex/成功大學/NCKU_112_MIS.tex:11 |
+| NCKU_112_MIS__01 | MIS | ITC | ITC-03 | 作業系統 | tex/成功大學/NCKU_112_MIS.tex:11 |
+| NCKU_115_DS__01 | DS | ITC | ITC-09 | 資料庫系統 | tex/成功大學/NCKU_115_DS.tex:11 |
+| NCKU_115_DS__02 | DS | ITC | ITC-09 | 資料庫系統 | tex/成功大學/NCKU_115_DS.tex:25 |
+| NCKU_115_DS__08 | DS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_115_DS.tex:142 |
+| NCKU_115_DS__08 | DS | ITC | ITC-07 | 軟體工程 | tex/成功大學/NCKU_115_DS.tex:142 |
+| NCKU_115_ITC__06 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_115_ITC.tex:78 |
 | NCU_105_ITC__06 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:102 |
 | NCU_105_ITC__07 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:110 |
 | NCU_111_DS__09 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_111_DS.tex:94 |
@@ -261,18 +261,18 @@
 | NSYSU_115_DS__24 | tex/中山大學/NSYSU_115_DS.tex:539 | I-25 | 最小生成樹 |
 | NSYSU_115_DS__26 | tex/中山大學/NSYSU_115_DS.tex:644 | I-27 | 基礎圖形演算法 |
 | NSYSU_115_ITC__12 | tex/中山大學/NSYSU_115_ITC.tex:208 | III-1 | 人工智慧 |
-| NCKU_107_DS__03 | tex/成功大學/NCKU_107_DS.tex:51 | I-3 | 堆積排序與優先佇列 |
-| NCKU_107_DS__06 | tex/成功大學/NCKU_107_DS.tex:224 | II-2 | 基礎圖形演算法, 全點對最短路徑 |
-| NCKU_108_DS__05 | tex/成功大學/NCKU_108_DS.tex:48 | I-5 | 漸近符號與時間複雜度, 堆積排序與優先佇列, 線性時間排序與排序下界, 單源最短路徑 |
-| NCKU_108_MIS__14 | tex/成功大學/NCKU_108_MIS.tex:146 | III-2 | 全球電子化企業與協同合作, 資料庫與商業智慧基礎, 知識管理與人工智慧應用 |
-| NCKU_110_ITC__11 | tex/成功大學/NCKU_110_ITC.tex:149 | II-1 | 軟體工程, 資料庫系統 |
-| NCKU_111_DS__07 | tex/成功大學/NCKU_111_DS.tex:72 | II-2 | 基礎圖形演算法, 最小生成樹 |
-| NCKU_113_DS__02 | tex/成功大學/NCKU_113_DS.tex:16 | I-2 | 基礎圖形演算法, 最小生成樹 |
-| NCKU_113_DS__04 | tex/成功大學/NCKU_113_DS.tex:62 | I-4 | 紅黑樹與平衡搜尋樹 |
-| NCKU_114_DS__12 | tex/成功大學/NCKU_114_DS.tex:146 | III-1 | 堆積排序與優先佇列 |
-| NCKU_114_DS__13 | tex/成功大學/NCKU_114_DS.tex:207 | III-2 | 基礎圖形演算法 |
-| NCKU_114_DS__17 | tex/成功大學/NCKU_114_DS.tex:279 | III-6 | 二元搜尋樹 |
-| NCKU_115_DS__04 | tex/成功大學/NCKU_115_DS.tex:50 | I-4 | 基礎資料結構 |
+| NCKU_107_DS__03 | tex/成功大學/NCKU_107_DS.tex:52 | I-3 | 堆積排序與優先佇列 |
+| NCKU_107_DS__06 | tex/成功大學/NCKU_107_DS.tex:225 | II-2 | 基礎圖形演算法, 全點對最短路徑 |
+| NCKU_108_DS__05 | tex/成功大學/NCKU_108_DS.tex:49 | I-5 | 漸近符號與時間複雜度, 堆積排序與優先佇列, 線性時間排序與排序下界, 單源最短路徑 |
+| NCKU_108_MIS__14 | tex/成功大學/NCKU_108_MIS.tex:147 | III-2 | 全球電子化企業與協同合作, 資料庫與商業智慧基礎, 知識管理與人工智慧應用 |
+| NCKU_110_ITC__11 | tex/成功大學/NCKU_110_ITC.tex:154 | II-1 | 軟體工程, 資料庫系統 |
+| NCKU_111_DS__07 | tex/成功大學/NCKU_111_DS.tex:73 | II-2 | 基礎圖形演算法, 最小生成樹 |
+| NCKU_113_DS__02 | tex/成功大學/NCKU_113_DS.tex:17 | I-2 | 基礎圖形演算法, 最小生成樹 |
+| NCKU_113_DS__04 | tex/成功大學/NCKU_113_DS.tex:63 | I-4 | 紅黑樹與平衡搜尋樹 |
+| NCKU_114_DS__12 | tex/成功大學/NCKU_114_DS.tex:147 | III-1 | 堆積排序與優先佇列 |
+| NCKU_114_DS__13 | tex/成功大學/NCKU_114_DS.tex:208 | III-2 | 基礎圖形演算法 |
+| NCKU_114_DS__17 | tex/成功大學/NCKU_114_DS.tex:280 | III-6 | 二元搜尋樹 |
+| NCKU_115_DS__04 | tex/成功大學/NCKU_115_DS.tex:51 | I-4 | 基礎資料結構 |
 | NCCU_110_ITC__14 | tex/政治大學/NCCU_110_ITC.tex:164 | II-4 | 作業系統 |
 | NCCU_112_ITC__05 | tex/政治大學/NCCU_112_ITC.tex:63 | I-5 | 資料抽象與資料結構 |
 | NTU_111_MIS__01 | tex/臺灣大學/NTU_111_MIS.tex:10 | I-1 | 資訊系統、組織與競爭策略, 資訊系統專案管理與商業評估 |

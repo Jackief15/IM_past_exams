@@ -1,9 +1,12 @@
 % =========================================================================
 % File: NCKU_110_ITC.tex
 % Source: pdf/成功大學/NCKU_110_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{110學年 成功大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{110學年 成功大學 資管所 計算機概論（ITC）}
+
+\subsection*{A-1 Multiple Choice Questions: (Choose only ONE answer for a question)}
 
 % --- 選擇題 A-1(1) ---
 \begin{examtag}{110}{成功大學}{ITC}{選擇題}{I-1}{電腦網路與網際網路}
@@ -145,11 +148,13 @@
     \end{enumerate}
 \end{exercise}
 
+\subsection*{A-2 Short Answer Questions:}
+
 % --- 簡答（申論）題 A-2(1) ---
 \begin{examtag}{110}{成功大學}{ITC}{簡答（申論）題}{II-1}{軟體工程, 資料庫系統}
 \end{examtag}
 \begin{exercise}
-    Convert all the class associations in the following class diagram to tables in RDBMS (Data types can be ignored).
+    Convert all the class associations in the following class diagram to tables in RDBMS (Data types can be ignored)
 
     % [TikZ Redraw] Source: NCKU_110_ITC.pdf, Page 3, QA-2(1) (verify visual accuracy)
     \begin{center}
@@ -165,10 +170,10 @@
             inner sep=4pt,
             minimum width=3.2cm
         },
-        gen/.style={-{Triangle[open, length=3mm, width=3mm]}, thick}
+        gen/.style={-{Triangle[length=3mm, width=3mm]}, thick}
     ]
         \node[classbox] (student) at (0, 3.8) {
-            \textbf{Student}\\\textbf{\{abstract\}}
+            \shortstack{\textbf{Student}\\\textbf{\{abstract\}}}
             \nodepart{two}
             name\\
             address\\
@@ -187,7 +192,7 @@
             enrollment()
         };
 
-        \node[classbox] (grad) at (-2.0, -0.3) {
+        \node[classbox, anchor=north] (grad) at (-2.0, 0.4) {
             \textbf{Graduate Student}
             \nodepart{two}
             undergradMajor\\
@@ -198,7 +203,7 @@
             calc-tuition()
         };
 
-        \node[classbox] (undergrad) at (2.0, -0.1) {
+        \node[classbox, anchor=north] (undergrad) at (2.0, 0.4) {
             \textbf{Undergrad Student}
             \nodepart{two}
             satScore\\
@@ -208,7 +213,7 @@
             calc-tuition()
         };
 
-        \node[classbox] (course) at (6.0, -0.1) {
+        \node[classbox, anchor=north] (course) at (6.0, 0.4) {
             \textbf{Course}
             \nodepart{two}
             crseCode\\
@@ -226,7 +231,7 @@
             node[left, pos=0.15, font=\small\sffamily] {*}
             node[left, pos=0.85, font=\small\sffamily] {1} (course.north);
 
-        \coordinate (genjoin) at (0, 2.0);
+        \coordinate (genjoin) at (0, 0.9);
         \draw[gen] (genjoin) -- (student.south);
         \draw[thick] (grad.north) |- (genjoin);
         \draw[thick] (undergrad.north) |- (genjoin);

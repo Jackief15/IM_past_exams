@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_115_DS.tex
 % Source: pdf/成功大學/NCKU_115_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{115學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{115學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -176,6 +177,8 @@
     \end{enumerate}
 \end{exercise}
 
+\subsection*{Part B. Multiple-Choice Questions. Please note that there is exactly one correct answer for each question.}
+
 % --- 選擇題 B-1 ---
 \begin{examtag}{115}{成功大學}{DS}{選擇題}{II-1}{堆積排序與優先佇列}
 \end{examtag}
@@ -198,16 +201,16 @@
     Consider the following algorithm that takes an integer $n$ as input. What is the asymptotic time complexity of Algorithm-X as a function of $n$?
     \begin{lstlisting}
 Algorithm-X(n)
-    c = 0
-    a = n
-    while a > 1
-        b = 1
-        while b <= a^2
-            c = c + 1
-            b = 2 * b
-        a = a / 2
-    return c
-    \end{lstlisting}
+c = 0
+a = n
+while a > 1
+    b = 1
+    while b <= a^2
+        c = c + 1
+        b = 2 * b
+    a = a / 2
+return c
+\end{lstlisting}
     \begin{enumerate}[(A)]
         \item $O(\log n)$
         \item $O(n)$

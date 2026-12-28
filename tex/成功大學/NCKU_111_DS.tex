@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_111_DS.tex
 % Source: pdf/成功大學/NCKU_111_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{111學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{111學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -8,7 +9,7 @@
 \begin{examtag}{111}{成功大學}{DS}{簡答（申論）題}{I-1}{漸近符號與時間複雜度}
 \end{examtag}
 \begin{exercise}
-    Rank the following functions $f_1, f_2, \dots, f_5$ by the order of growth and justify your answer: (note, if $f_i = O(f_j)$, then $f_i < f_j$):
+    Rank the following functions $f_1, f_2, \dots, f_5$ by the order of growth and justify your answer: (note, if $f_i = O(f_j)$, then $f_i \prec f_j$):
     \begin{align*}
         f_1 &= \left(\frac{n}{2}\right)\log\left(\frac{n}{2}\right) \\
         f_2 &= \log n! \\
@@ -38,13 +39,13 @@
     Suppose we have an array $b$ containing $n$ integers. Initially the integers are in some random order. Implement a function to rearrange the array so all the negative integers precede all the zeros, and the positive integers appear at the end. \textit{Requirement}: Your algorithm must partition the array in linear ($O(n)$) time.
 \end{exercise}
 
-\begin{examtag}{111}{成功大學}{DS}{簡答（申論）題}{I-4}{堆積排序與優先佇列}
+\begin{examtag}{111}{成功大學}{DS}{題組}{I-4}{堆積排序與優先佇列}
 \end{examtag}
 \begin{exercise}
     A 3-ary min heap with $n$ elements can be stored in an array $A$, where $A[0]$ contains the root of the tree.
     \begin{enumerate}[a)]
         \item Draw the 3-ary min heap that results from inserting $5, 2, 8, 3, 6, 4, 9, 7, 1$ in that order into an initially empty 3-ary min heap. You do not need to show the array representation of the heap. You are only required to show the final tree, although if you draw intermediate trees, please circle your final result for ANY credit.
-        \item Draw the result of doing 1 \textit{deletemin} on the heap you created in part a. You are only required to show the final tree, although if you draw intermediate trees, please circle your final result for ANY credit.
+        \item Draw the result of doing 1 \textit{deletemin} on the heap you created in part a. You are only required to show the final tree, although if you draw intermediate trees, please circle your final result for ANY credit
         \item Assuming that elements are placed in the array starting at location $A[0]$, give expressions to calculate the left, middle, and right children of the element stored in $A[i]$.
     \end{enumerate}
 \end{exercise}
@@ -59,12 +60,12 @@
     \end{enumerate}
 \end{exercise}
 
-\begin{examtag}{111}{成功大學}{DS}{簡答（申論）題}{II-1}{快速排序}
+\begin{examtag}{111}{成功大學}{DS}{題組}{II-1}{快速排序}
 \end{examtag}
 \begin{exercise}
     \noindent [Sort]
     \begin{enumerate}[i.]
-        \item In quick sort, pivot selection will affect the performance of the sorting process. One way called median of three rule, please use the list as an example to explain what is median of three rule $\{11, 19, 13, 20, 21, 6, 7, 1, 10, 15, 14, 17, 35\}$.
+        \item In quick sort, pivot selection will affect the performance of the sorting process. One way called median of three rule, please use the list as an example to explain what is median of three rule $\{11, 19, 13, 20, 21, 6, 7, 1, 10, 15, 14, 17, 35\}$
         \item Please use the median of three rule to choose the pivot and demonstrate the complete sorting process of the above numbers in an additional memory.
     \end{enumerate}
 \end{exercise}
@@ -75,7 +76,7 @@
     \noindent [Graph-1]
     \begin{enumerate}
         \item[iii.] Please write a pseudo code to determine whether a graph contains a cycle.
-        \item[iv.] Starting from the point $1$ in diagram below, if the smaller value is preferred, please explain in detail how to use stack or queue and Depth-First Search (DFS) to construct a spanning tree. Please draw the detailed construction process of the spanning tree and the used data structure (stack or queue) content.
+        \item[iv.] Starting from the point $1$ in diagram below, if the smaller value is preferred, please explain in detail how to use stack or queue and Depth-First Search (DFS) to construct a spanning tree. Please draw the detailed construction process of the spanning tree and the used data structure (stack or queue) content
         \item[v.] Using the diagram below, please use Kruskal's method to find the min spanning trees of the component with the largest vertex degree. (please explain the process in detail)
     \end{enumerate}
 
@@ -118,13 +119,13 @@
     \end{center}
 \end{exercise}
 
-\begin{examtag}{111}{成功大學}{DS}{程式題}{II-3}{全點對最短路徑}
+\begin{examtag}{111}{成功大學}{DS}{題組}{II-3}{全點對最短路徑}
 \end{examtag}
 \begin{exercise}
     \noindent [Graph-2]
     \begin{enumerate}[i.]
-        \item Assum $c(i, j, k)$ is the short path from vertex $i$ to vertex $j$ that has no intermediate vertex larger than $k$ where $k = 1, \dots, n$. Please write a pseudo code to explain Floyd's Shortest Paths Algorithm.
-        \item If you have Cost Matrix (left figure) and Kay Matrix(right figure) of the algorithm from vertex $i$ to vertex $j$ ($i = 1..8, j = 1..8$), please find the shortest path from vertex $4$ to $7$.
+        \item Assum $c(i, j\ k)$ is the short path from vertex $i$ to vertex $j$ that has no intermediate vertex larger than $k$ where $k = 1, \dots, n$. Please write a pseudo code to explain Floyd's Shortest Paths Algorithm
+        \item If you have Cost Matrix (left figure) and Kay Matrix(right figure) of the algorithm from vertex $i$ to vertex $j$ ($i = 1..8, j = 1..8$), please find the shortest path from vertex $4$ to $7$
     \end{enumerate}
 
     \begin{center}

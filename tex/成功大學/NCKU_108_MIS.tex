@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_108_MIS.tex
 % Source: pdf/成功大學/NCKU_108_MIS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{108學年 成功大學 資管所 管理資訊系統（MIS）}
 \addcontentsline{toc}{section}{108學年 成功大學 資管所 管理資訊系統（MIS）}
@@ -125,7 +126,7 @@
     What is the crowdfunding? How does it work? Illustrate one popular representative of crowdfunding platform and describe its business model.
 \end{exercise}
 
-\begin{examtag}{108}{成功大學}{MIS}{簡答（申論）題}{II-4}{資料庫與商業智慧基礎, 知識管理與人工智慧應用}
+\begin{examtag}{108}{成功大學}{MIS}{題組}{II-4}{資料庫與商業智慧基礎, 知識管理與人工智慧應用}
 \end{examtag}
 \begin{exercise}
     An email database is a database storing a large number of email messages. It can be viewed as a semistructured database containing mainly text data. Discuss the following.
@@ -152,172 +153,122 @@
     \begin{center}
     \begin{adjustbox}{max width=\linewidth}
     \begin{tikzpicture}[
-        msg/.style={circle, draw, minimum size=2.1mm, inner sep=0pt, line width=0.45pt},
-        msgbig/.style={circle, draw, minimum size=3.4mm, inner sep=0pt, line width=0.45pt},
+        msg/.style={circle, draw, minimum size=2.2mm, inner sep=0pt, line width=0.45pt},
+        msgbig/.style={circle, draw, minimum size=4.4mm, inner sep=0pt, line width=0.45pt},
         lblbox/.style={draw, rectangle, align=center, font=\scriptsize\sffamily, inner sep=2.5pt, fill=white, line width=0.5pt},
         arr/.style={-{Stealth[length=1.8mm, width=1.4mm]}, line width=0.5pt},
         turnaxis/.style={dashed, -{Stealth[length=2mm, width=1.5mm]}, line width=0.55pt}
     ]
         % ================= Panel 1: Web Forum =================
         \begin{scope}[xshift=0cm]
-            \node[font=\footnotesize\bfseries\sffamily] at (1.5, 0.95) {Web Forum};
-            \node[font=\scriptsize\sffamily] at (1.5, 0.60) {Thread Conversations};
+            \node[font=\footnotesize\bfseries\sffamily] at (2.07, 1.05) {Web Forum};
+            \node[font=\scriptsize\sffamily] at (2.07, 0.70) {Thread Conversations};
 
             % Horizontal axis ticks 1..6
-            \draw (0.0, 0.15) -- (3.0, 0.15);
-            \foreach \c/\x in {1/0.25, 2/0.75, 3/1.25, 4/1.75, 5/2.25, 6/2.75} {
-                \node[font=\scriptsize\sffamily] at (\x, 0.30) {\c};
-            }
-            \foreach \tx in {0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0} {
-                \draw (\tx, 0.03) -- (\tx, 0.27);
-            }
+            \draw (0, 0.15) -- (4.14, 0.15);
+            \foreach \c in {1,...,6} { \node[font=\scriptsize\sffamily] at (0.69*\c-0.345, 0.35) {\c}; }
+            \foreach \c in {0,...,6} { \draw (0.69*\c, 0) -- (0.69*\c, 0.40); }
 
             % Vertical axis
-            \draw[turnaxis] (-0.25, 0.0) -- (-0.25, -10.85);
-            \node[rotate=90, font=\scriptsize\sffamily] at (-0.48, -5.4) {Thread Turn Position};
+            \draw[turnaxis] (-0.25, -0.10) -- (-0.25, -12.75);
+            \node[rotate=90, font=\scriptsize\sffamily] at (-0.52, -6.40) {Thread Turn Position};
 
-            % Circles (53 turns mapped to y = -0.20*t)
-            % Col 1 (x=0.25): 1, 3, 5..7, 9, 11..14, 23..25, 30..31, 38
-            \foreach \t in {1, 3, 5, 6, 7, 9, 11, 12, 13, 14, 23, 24, 25, 30, 31, 38} {
-                \node[msg] (wf1_\t) at (0.25, -0.20*\t) {};
-            }
-            % Col 2 (x=0.75): 2, 4, 8, 10, 15..22, 29, 34, 39
-            \foreach \t in {2, 4, 8, 10, 15, 16, 17, 18, 19, 20, 21, 22, 29, 34, 39} {
-                \node[msg] (wf2_\t) at (0.75, -0.20*\t) {};
-            }
-            % Col 3 (x=1.25): 26..28, 35, 40
-            \foreach \t in {26, 27, 28, 35, 40} {
-                \node[msg] (wf3_\t) at (1.25, -0.20*\t) {};
-            }
-            % Col 4 (x=1.75): 32..33, 36..37
-            \foreach \t in {32, 33, 36, 37} {
-                \node[msg] (wf4_\t) at (1.75, -0.20*\t) {};
-            }
-            % Col 5 (x=2.25): 41..44, 47, 49
-            \foreach \t in {41, 42, 43, 44, 47, 49} {
-                \node[msg] (wf5_\t) at (2.25, -0.20*\t) {};
-            }
-            % Col 6 (x=2.75): 45..46, 48, 50..53
-            \foreach \t in {45, 46, 48, 50, 51, 52, 53} {
-                \node[msg] (wf6_\t) at (2.75, -0.20*\t) {};
-            }
+            % 53 circles; turn 48 is empty in the original figure
+            % Col 1: turns 1, 3, 5, 6, 7, 9, 11, 12, 13, 14, 23, 24, 25, 33, 34, 38
+            \foreach \t in {1, 3, 5, 6, 7, 9, 11, 12, 13, 14, 23, 24, 25, 33, 34, 38} { \node[msg] (wf1_\t) at (0.345, -0.23*\t) {}; }
+            % Col 2: turns 2, 4, 8, 10, 15, 16, 17, 18, 19, 20, 21, 22, 28, 35, 39
+            \foreach \t in {2, 4, 8, 10, 15, 16, 17, 18, 19, 20, 21, 22, 28, 35, 39} { \node[msg] (wf2_\t) at (1.035, -0.23*\t) {}; }
+            % Col 3: turns 26, 27, 29, 31, 40
+            \foreach \t in {26, 27, 29, 31, 40} { \node[msg] (wf3_\t) at (1.725, -0.23*\t) {}; }
+            % Col 4: turns 30, 32, 36, 37
+            \foreach \t in {30, 32, 36, 37} { \node[msg] (wf4_\t) at (2.415, -0.23*\t) {}; }
+            % Col 5: turns 41, 42, 43, 44, 47, 50
+            \foreach \t in {41, 42, 43, 44, 47, 50} { \node[msg] (wf5_\t) at (3.105, -0.23*\t) {}; }
+            % Col 6: turns 45, 46, 49, 51, 52, 53, 54
+            \foreach \t in {45, 46, 49, 51, 52, 53, 54} { \node[msg] (wf6_\t) at (3.795, -0.23*\t) {}; }
 
-            % Annotation boxes & arrows
-            \node[lblbox] (wf_b1) at (2.25, -0.45) {Positive\\feedback};
-            \draw[arr] (wf_b1.north west) -- (0.38, -0.20);
-
-            \node[lblbox] (wf_b2) at (2.15, -1.65) {Excited, but with\\questions about\\applicability};
-            \draw[arr] (wf_b2.north west) -- (0.88, -0.45);
-
-            \node[lblbox] (wf_b3) at (2.10, -3.15) {Telcorp only cares\\about elite premium\\customers};
-            \draw[arr] (wf_b3.south) -- (1.40, -5.05);
-
-            \node[lblbox] (wf_b4) at (2.25, -5.50) {At least reduce\\us non-\\premiums' rates};
-            \draw[arr] (wf_b4.south) -- (1.88, -6.30);
-
-            \node[lblbox, font=\tiny\sffamily] (wf_b5) at (0.85, -8.85) {Wish they did more\\charitable work};
-            \draw[arr] (wf_b5.south east) -- (2.12, -8.35);
-
-            \node[lblbox] (wf_b6) at (0.95, -9.90) {Switching\\providers};
-            \draw[arr] (wf_b6.north east) -- (2.62, -9.05);
+            % Annotation boxes & arrows (first message of each conversation -> topic box)
+            \node[lblbox] (wf_b1) at (3.29, -0.53) {Positive\\feedback};
+            \draw[arr] (wf1_1) -- (wf_b1.west);
+            \node[lblbox] (wf_b2) at (3.00, -1.75) {Excited, but with\\questions about\\applicability};
+            \draw[arr] (wf2_2) -- (wf_b2.north -| 2.32,0);
+            \node[lblbox] (wf_b3) at (2.90, -3.35) {Telcorp only cares\\about elite premium\\customers};
+            \draw[arr] (wf3_26) -- (wf_b3.south -| 2.06,0);
+            \node[lblbox] (wf_b4) at (3.09, -5.68) {At least reduce\\us non-\\premiums' rates};
+            \draw[arr] (wf5_41) -- (wf_b4.south -| 3.40,0);
+            \node[lblbox] (wf_b5) at (1.20, -10.30) {Wish they did more\\charitable work};
+            \draw[arr] (wf4_30) -- (wf_b5.north -| 1.15,0);
+            \node[lblbox] (wf_b6) at (1.44, -11.60) {Switching\\providers};
+            \draw[arr] (wf6_45) -- (wf_b6.north -| 1.78,0);
         \end{scope}
 
         % ================= Panel 2: Social Networking (Facebook) =================
-        \begin{scope}[xshift=4.2cm]
-            \node[font=\footnotesize\bfseries\sffamily] at (1.5, 0.95) {Social Networking (Facebook)};
-            \node[font=\scriptsize\sffamily] at (1.5, 0.60) {Thread Conversations};
+        \begin{scope}[xshift=5.3cm]
+            \node[font=\footnotesize\bfseries\sffamily] at (2.30, 1.05) {Social Networking (Facebook)};
+            \node[font=\scriptsize\sffamily] at (2.30, 0.70) {Thread Conversations};
 
             % Horizontal axis ticks 1..5
-            \draw (0.0, 0.15) -- (3.0, 0.15);
-            \foreach \c/\x in {1/0.30, 2/0.90, 3/1.50, 4/2.10, 5/2.70} {
-                \node[font=\scriptsize\sffamily] at (\x, 0.30) {\c};
-            }
-            \foreach \tx in {0.0, 0.6, 1.2, 1.8, 2.4, 3.0} {
-                \draw (\tx, 0.03) -- (\tx, 0.27);
-            }
+            \draw (0, 0.15) -- (4.60, 0.15);
+            \foreach \c in {1,...,5} { \node[font=\scriptsize\sffamily] at (0.92*\c-0.460, 0.35) {\c}; }
+            \foreach \c in {0,...,5} { \draw (0.92*\c, 0) -- (0.92*\c, 0.40); }
 
             % Vertical axis
-            \draw[turnaxis] (-0.25, 0.0) -- (-0.25, -10.85);
-            \node[rotate=90, font=\scriptsize\sffamily] at (-0.48, -5.4) {Thread Turn Position};
+            \draw[turnaxis] (-0.25, -0.10) -- (-0.25, -12.75);
+            \node[rotate=90, font=\scriptsize\sffamily] at (-0.52, -6.40) {Thread Turn Position};
 
-            % Circles (23 turns mapped to y = -0.45*t)
-            % Col 1 (x=0.30): 1, 2, 3, 5, 6, 7, 11, 17, 18
-            \foreach \t in {1, 2, 3, 5, 6, 7, 11, 17, 18} {
-                \node[msgbig] (fb1_\t) at (0.30, -0.45*\t) {};
-            }
-            % Col 2 (x=0.90): 4, 8, 9, 10, 12
-            \foreach \t in {4, 8, 9, 10, 12} {
-                \node[msgbig] (fb2_\t) at (0.90, -0.45*\t) {};
-            }
-            % Col 3 (x=1.50): 13, 14, 15, 16, 19
-            \foreach \t in {13, 14, 15, 16, 19} {
-                \node[msgbig] (fb3_\t) at (1.50, -0.45*\t) {};
-            }
-            % Col 4 (x=2.10): 20, 21
-            \foreach \t in {20, 21} {
-                \node[msgbig] (fb4_\t) at (2.10, -0.45*\t) {};
-            }
-            % Col 5 (x=2.70): 22, 23
-            \foreach \t in {22, 23} {
-                \node[msgbig] (fb5_\t) at (2.70, -0.45*\t) {};
-            }
+            % Col 1: turns 1, 2, 3, 5, 7, 8, 12, 15, 20, 21
+            \foreach \t in {1, 2, 3, 5, 7, 8, 12, 15, 20, 21} { \node[msgbig] (fb1_\t) at (0.450, -0.46*\t) {}; }
+            % Col 2: turns 4, 6, 9, 10, 11, 14
+            \foreach \t in {4, 6, 9, 10, 11, 14} { \node[msgbig] (fb2_\t) at (1.360, -0.46*\t) {}; }
+            % Col 3: turns 13, 16, 17, 18, 19, 23
+            \foreach \t in {13, 16, 17, 18, 19, 23} { \node[msgbig] (fb3_\t) at (2.270, -0.46*\t) {}; }
+            % Col 4: turns 22, 24, 25
+            \foreach \t in {22, 24, 25} { \node[msgbig] (fb4_\t) at (3.180, -0.46*\t) {}; }
+            % Col 5: turns 26, 27
+            \foreach \t in {26, 27} { \node[msgbig] (fb5_\t) at (4.090, -0.46*\t) {}; }
 
-            % Annotation boxes & arrows
-            \node[lblbox] (fb_b1) at (2.25, -0.75) {Elated};
-            \draw[arr] (fb_b1.north west) -- (0.48, -0.45);
-
-            \node[lblbox] (fb_b2) at (2.45, -2.05) {Happy, but\\why did it\\take so long?};
-            \draw[arr] (fb_b2.west) -- (1.08, -1.80);
-
-            \node[lblbox] (fb_b3) at (2.30, -3.55) {This doesn't apply\\to most of us};
-            \draw[arr] (fb_b3.south west) -- (1.62, -5.60);
-
-            \node[lblbox] (fb_b4) at (2.40, -7.45) {Switched\\to XYZ\\and happy};
-            \draw[arr] (fb_b4.south) -- (2.25, -8.80);
-
-            \node[lblbox] (fb_b5) at (0.55, -9.85) {Competitors\\provide\\better value};
-            \draw[arr] (fb_b5.north east) -- (1.92, -9.00);
+            % Annotation boxes & arrows (first message of each conversation -> topic box)
+            \node[lblbox, minimum width=1.4cm, minimum height=0.8cm] (fb_b1) at (3.16, -0.80) {Elated};
+            \draw[arr] (fb1_1) -- (fb_b1.west);
+            \node[lblbox] (fb_b2) at (3.67, -2.30) {Happy, but\\why did it\\take so long?};
+            \draw[arr] (fb2_4) -- (fb_b2.west);
+            \node[lblbox] (fb_b3) at (3.43, -3.75) {This doesn't apply\\to most of us};
+            \draw[arr] (fb3_13) -- (fb_b3.south -| 2.50,0);
+            \node[lblbox] (fb_b4) at (3.84, -8.05) {Switched\\to XYZ\\and happy};
+            \draw[arr] (fb5_26) -- (fb_b4.south);
+            \node[lblbox] (fb_b5) at (0.70, -11.15) {Competitors\\provide\\better value};
+            \draw[arr] (fb4_22) -- (fb_b5.north -| 0.40,0);
         \end{scope}
 
         % ================= Panel 3: Microblog (Twitter) =================
-        \begin{scope}[xshift=8.5cm]
-            \node[font=\footnotesize\bfseries\sffamily] at (1.05, 0.95) {Microblog (Twitter)};
-            \node[font=\scriptsize\sffamily] at (1.05, 0.60) {Thread Conversations};
+        \begin{scope}[xshift=11.1cm]
+            \node[font=\footnotesize\bfseries\sffamily] at (1.38, 1.05) {Microblog (Twitter)};
+            \node[font=\scriptsize\sffamily] at (1.38, 0.70) {Thread Conversations};
 
             % Horizontal axis ticks 1..3
-            \draw (0.0, 0.15) -- (2.1, 0.15);
-            \foreach \c/\x in {1/0.35, 2/1.05, 3/1.75} {
-                \node[font=\scriptsize\sffamily] at (\x, 0.30) {\c};
-            }
-            \foreach \tx in {0.0, 0.7, 1.4, 2.1} {
-                \draw (\tx, 0.03) -- (\tx, 0.27);
-            }
+            \draw (0, 0.15) -- (2.76, 0.15);
+            \foreach \c in {1,...,3} { \node[font=\scriptsize\sffamily] at (0.92*\c-0.460, 0.35) {\c}; }
+            \foreach \c in {0,...,3} { \draw (0.92*\c, 0) -- (0.92*\c, 0.40); }
 
             % Vertical axis
-            \draw[turnaxis] (-0.25, 0.0) -- (-0.25, -10.85);
-            \node[rotate=90, font=\scriptsize\sffamily] at (-0.48, -5.4) {Thread Turn Position};
+            \draw[turnaxis] (-0.25, -0.10) -- (-0.25, -12.75);
+            \node[rotate=90, font=\scriptsize\sffamily] at (-0.52, -6.40) {Thread Turn Position};
 
-            % Circles (23 turns mapped to y = -0.45*t)
-            % Col 1 (x=0.35): 1, 3, 4, 8, 9, 10, 12..17, 22, 23
-            \foreach \t in {1, 3, 4, 8, 9, 10, 12, 13, 14, 15, 16, 17, 22, 23} {
-                \node[msgbig] (tw1_\t) at (0.35, -0.45*\t) {};
-            }
-            % Col 2 (x=1.05): 2, 5, 6, 7, 11, 18, 19
-            \foreach \t in {2, 5, 6, 7, 11, 18, 19} {
-                \node[msgbig] (tw2_\t) at (1.05, -0.45*\t) {};
-            }
-            % Col 3 (x=1.75): 20, 21
-            \foreach \t in {20, 21} {
-                \node[msgbig] (tw3_\t) at (1.75, -0.45*\t) {};
-            }
+            % As in the original: columns 1 and 2 both have a circle at turn 8; turns 21-22 are empty
+            % Col 1: turns 1, 3, 4, 5, 8, 9, 10, 12, 13, 14, 15, 16, 17, 25, 26
+            \foreach \t in {1, 3, 4, 5, 8, 9, 10, 12, 13, 14, 15, 16, 17, 25, 26} { \node[msgbig] (tw1_\t) at (0.450, -0.46*\t) {}; }
+            % Col 2: turns 2, 6, 7, 8, 11, 18, 19
+            \foreach \t in {2, 6, 7, 8, 11, 18, 19} { \node[msgbig] (tw2_\t) at (1.360, -0.46*\t) {}; }
+            % Col 3: turns 20, 23, 24
+            \foreach \t in {20, 23, 24} { \node[msgbig] (tw3_\t) at (2.270, -0.46*\t) {}; }
 
-            % Annotation boxes & arrows
-            \node[lblbox] (tw_b1) at (1.75, -1.05) {Excited};
-            \draw[arr] (tw_b1.north west) -- (0.53, -0.45);
-
-            \node[lblbox] (tw_b2) at (1.55, -5.65) {My upload\\speeds seem to\\be the same};
-
-            \node[lblbox] (tw_b3) at (1.75, -7.25) {Done with\\Telcorp};
+            % Annotation boxes & arrows (first message of each conversation -> topic box)
+            \node[lblbox] (tw_b1) at (2.35, -1.30) {Excited};
+            \draw[arr] (tw1_1) -- (tw_b1.north);
+            \node[lblbox] (tw_b2) at (2.00, -6.15) {My upload\\speeds seem to\\be the same};
+            \draw[arr] (tw2_2) -- (tw_b2.north);
+            \node[lblbox] (tw_b3) at (2.27, -7.50) {Done with\\Telcorp};
+            \draw[arr] (tw3_20) -- (tw_b3.south);
         \end{scope}
     \end{tikzpicture}
     \end{adjustbox}

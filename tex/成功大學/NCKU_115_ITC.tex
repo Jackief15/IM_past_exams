@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_115_ITC.tex
 % Source: pdf/成功大學/NCKU_115_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{115學年 成功大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{115學年 成功大學 資管所 計算機概論（ITC）}
@@ -217,13 +218,13 @@
 \end{examtag}
 \begin{exercise}
     The following C code attempts to implement an \underline{optimized Bubble Sort}. What should be filled in at the missing part?
-    \begin{lstlisting}[language=C, numbers=left]
+    \begin{lstlisting}[language=C, numbers=left, xleftmargin=24pt]
 void bubbleSort(int arr[], int n) {
     int i, j, temp;
     int swapped;
     for (i=0; i<n-1; i++) {
         swapped=0;
-        for (j=0; j<n-i-1; j++)  {
+        for (j=0; j<n-i-1; j++)   {
             if (arr[j]>arr[j+1]) {
                 temp = arr[j];
                 arr[j]=arr[j+1];
@@ -232,9 +233,9 @@ void bubbleSort(int arr[], int n) {
             }
         }
     }
-            // Missing Part
+        // Missing Part
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[(A).]
         \item \code{if (swapped == 0) break;}
         \item \code{if (swapped == 1) continue;}
@@ -246,8 +247,8 @@ void bubbleSort(int arr[], int n) {
 
 \subsection*{II. Free Response (Answer concisely)}
 
-% --- 簡答（申論）題 B.8 ---
-\begin{examtag}{115}{成功大學}{ITC}{簡答（申論）題}{IV-1}{人工智慧}
+% --- 題組 B.8 ---
+\begin{examtag}{115}{成功大學}{ITC}{題組}{IV-1}{人工智慧}
 \end{examtag}
 \begin{exercise}
     \underline{Fine-tuning} and \underline{Retrieval-Augmented Generation} (RAG) are two common techniques applied to Large Language Models (LLMs) in recent years. Please answer the following questions about the two techniques.
@@ -258,12 +259,12 @@ void bubbleSort(int arr[], int n) {
     \end{enumerate}
 \end{exercise}
 
-% --- 程式題 B.9 ---
-\begin{examtag}{115}{成功大學}{ITC}{程式題}{IV-2}{程式語言與物件導向}
+% --- 題組 B.9 ---
+\begin{examtag}{115}{成功大學}{ITC}{題組}{IV-2}{程式語言與物件導向}
 \end{examtag}
 \begin{exercise}
     Please read the following \underline{program fragment} carefully and answer the subsequent questions.
-    \begin{lstlisting}[language=C, numbers=left]
+    \begin{lstlisting}[language=C, numbers=left, xleftmargin=24pt]
 #include<stdio.h>
 int counter = 10;
 void increment() {
@@ -278,7 +279,7 @@ int main() {
     increment();
     printf("Global counter = %d\n", counter);
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[i.]
         \item Identify all the variables declared in this program and specify whether they are \textbf{global} or \textbf{local}.
         \item What will be the \underline{output results} of each variable?

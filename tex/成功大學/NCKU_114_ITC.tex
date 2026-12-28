@@ -1,11 +1,12 @@
 % =========================================================================
 % File: NCKU_114_ITC.tex
 % Source: pdf/成功大學/NCKU_114_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{114學年 成功大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{114學年 成功大學 資管所 計算機概論（ITC）}
 
-\subsection*{Part A. I. Multiple choice questions}
+\subsection*{Part A. I. Multiple choice questions. Choose the alternative that \underline{best} completes the statement or answers the question.}
 
 % --- 選擇題 I.1 ---
 \begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-1}{作業系統}
@@ -51,7 +52,7 @@
 \begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-4}{作業系統}
 \end{examtag}
 \begin{exercise}
-    A user reports that their system slows down significantly when running multiple applications, and the hard drive activity increases. This behavior is due to:
+    A user reports that their system slows down significantly when running multiple applications, and the hard drive activity increases. This behavior is likely due to:
     \begin{enumerate}[A.]
         \item Insufficient CPU cores for multitasking.
         \item Virtual memory swapping due to insufficient RAM.
@@ -241,13 +242,13 @@ int Calculate(int n)
 \begin{examtag}{114}{成功大學}{ITC}{題組}{III-4}{資料庫系統}
 \end{examtag}
 \begin{exercise}
-    Describe the definition of superkey, primary key, and foreign key in the database, respectively. If there is a reservation system for a class, please describe the following. Write a \underline{SQL} command for each of the following 3 questions.
+    Describe the definition of superkey, primary key, and foreign key in the database, respectively. If there is a reservation system for a class, please describe the following. Write \underline{a SQL} command for each of the following 3 questions.
 
     \medskip
     \noindent\fbox{\parbox{0.96\linewidth}{
         Hotel (\pk{hotelNo}, hotelName, city)\\
         Room (\pk{roomNo}, \pk{hotelNo}, type, price)\\
-        Booking (\pk{hotelNo}, \pk{guestNo}, dateFrom, dateTo, roomNo)\\
+        Booking (\pk{hotelNo}, \pk{guestNo}, \pk{dateFrom}, dateTo, roomNo)\\
         Guest (\pk{guestNo}, guestName, guestTel)
     }}
     \begin{enumerate}

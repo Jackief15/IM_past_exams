@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_114_DS.tex
 % Source: pdf/成功大學/NCKU_114_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{114學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{114學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -175,7 +176,7 @@
     \end{tikzpicture}
     \end{center}
 
-    \begin{enumerate}
+    \begin{enumerate}[leftmargin=3.6em]
         \item[\textbf{B-1-1.}] Which of the following must be done to ensure that this tree is a min-heap?
         \begin{enumerate}[a)]
             \item Remove x
@@ -225,12 +226,12 @@
         \draw[gedge] (A) -- node[above] {8} (D);
         \draw[gedge] (B) -- node[above] {3} (C);
         \draw[gedge] (D) -- node[left] {3} (C);
-        \draw[gedge] (E) -- node[above right] {5} (C);
-        \draw[gedge] (E) -- node[below] {8} (B);
+        \draw[gedge] (C) -- node[above right] {5} (E);
+        \draw[gedge] (E) -- node[below, pos=0.32] {8} (B);
     \end{tikzpicture}
     \end{center}
 
-    \begin{enumerate}
+    \begin{enumerate}[leftmargin=3.6em]
         \item[\textbf{B-2-1.}] If possible, provide two (2) valid topological orderings of the nodes in the graph above. If only one valid topological ordering exists, list that single ordering. If no valid topological ordering is possible, explain why.
         \item[\textbf{B-2-2.}] What is the worst-case Big-O running time of performing a topological sort on a graph represented using an adjacency list? Express your answer in terms of $V$ (the number of nodes) and $E$ (the number of arcs). No explanation is required.
         \item[\textbf{B-2-3.}] This graph is (Choose all that are true):
@@ -250,7 +251,7 @@
 \end{examtag}
 \begin{exercise}
     Provide exact answers (not in Big-O notation) to questions B-3-1 through B-3-3 in terms of $V$ (the number of nodes). Do not include $E$ (the number of arcs) in your answers. Explanations are not required.
-    \begin{enumerate}
+    \begin{enumerate}[leftmargin=3.6em]
         \item[\textbf{B-3-1.}] The maximum number of arcs in a directed graph if self-loops are not allowed.
         \item[\textbf{B-3-2.}] The minimum number of arcs in a connected undirected graph without self-loops.
         \item[\textbf{B-3-3.}] The minimum degree of a node in a complete undirected graph with self-loops.
@@ -262,7 +263,7 @@
 \end{examtag}
 \begin{exercise}
     Provide the Big-O running time for each of the following operations.
-    \begin{enumerate}
+    \begin{enumerate}[leftmargin=3.6em]
         \item[\textbf{B-4-1.}] Inserting an element into a binary search tree.
         \item[\textbf{B-4-2.}] Performing a pre-order traversal of all elements in a binary search tree.
     \end{enumerate}

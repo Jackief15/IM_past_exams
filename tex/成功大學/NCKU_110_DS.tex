@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_110_DS.tex
 % Source: pdf/成功大學/NCKU_110_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{110學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{110學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -21,7 +22,7 @@
 \begin{exercise}
     The heapsort algorithm has two main steps: \texttt{build\_heap} and \texttt{delete-heap}.
     \begin{enumerate}[(a)]
-        \item Show the results of \texttt{build\_heap} and \texttt{delete\_heap} by using only an array to sort $\{22, 45, 8, 19, 6, 39, 51\}$.
+        \item Show the results of \texttt{build\_heap} and \texttt{delete\_heap} by using only an array to sort $\{22, 45, 8, 19, 6, 39, 51\}$
         \item Show that the time complexity of the heapsort algorithm is $O(n \log n)$.
         \item Argue whether the heapsort algorithm has the fastest running time among all sorting algorithms.
     \end{enumerate}
@@ -49,17 +50,17 @@
     \begin{enumerate}[(a)]
         \setcounter{enumi}{3}
         \item If the weights of all edges in $G$ are increased by $7$, then any MST in $G$ is an MST in the modified edge-weighted graph. Also, such an MST must be unique.
-        \item If the weights of all edges outgoing from the source node $s$ are increased by $7$, then any shortest path originated from $s$ is still a shortest path in the modified edge-weighted graph from $s$.
+        \item If the weights of all edges outging from the source node $s$ are increased by $7$, then any shortest path originated from $s$ is still a shortest path in the modified edge-weighted graph from $s$.
     \end{enumerate}
 \end{exercise}
 
-\begin{examtag}{110}{成功大學}{DS}{簡答（申論）題}{I-5}{堆積排序與優先佇列, 二元搜尋樹}
+\begin{examtag}{110}{成功大學}{DS}{題組}{I-5}{堆積排序與優先佇列, 二元搜尋樹}
 \end{examtag}
 \begin{exercise}
     If we have $n = 2^{h+1} - 1$ integers with value $2^i$ for $i = 1, 2, \dots, n$. Answer the following quesionts:
     \begin{enumerate}[(a)]
         \item Draw a complete BST of height $h = 3$ that stores these $n = 15$ integers.
-        \item Can we store these $n$ integers by a complete BST of height $h$ in $O(n)$ time? If yes, briefly explain how to do it and why it is $O(n)$ time; Otherwise, explain why not and estimate a lower bound $\omega(n)$ time.
+        \item Can we store these $n$ integers by a complete BST of height $h$ in $O(n)$ time? If yes, briefly explain how to do it and why it is $O(n)$ time; Otherwise, explain why not and estimate a lower bound $\varpi(n)$ time.
         \item Draw a max heap of height $h = 3$ that stores these $n = 15$ integers.
         \item Can we store these $n$ integers as a max heap in $O(n)$ time? Why or why not?
     \end{enumerate}
@@ -70,7 +71,7 @@
 \begin{exercise}
     Answer the following questions:
     \begin{enumerate}[(a)]
-        \item List the following functions by \textbf{increasing} asymptotic growth rate. \underline{Circle those functions of the same} asymptotic growth rate:
+        \item List the following functions by \textbf{increasing} asymptotic growth rate. \underline{Circle those functions} of the same asymptotic growth rate:
         \[
             \lg n \qquad 1.00001^n \qquad 9999n\log n \qquad n(\lg n)^2 \qquad 0.001\lg(n^n) \qquad 2^{9999} \qquad n^{34}
         \]
@@ -81,6 +82,6 @@
             \item $50, 25, 27, 40, 44, 42, 46$
             \item $60, 21, 40, 44$
         \end{enumerate}
-        \item Please draw the red-black tree constructed by adding the following numbers in the sequence: $50, 10, 25, 75, 100, 0, 5$ (please use a Square to represent a black node, and a circle for a red node).
+        \item Please draw the red-black tree constructed by adding the following numbers in the sequence: $50, 10, 25, 75, 100, 0, 5$ (please use a Square to represent a black node, and a circle for a red node)
     \end{enumerate}
 \end{exercise}

@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_107_DS.tex
 % Source: pdf/成功大學/NCKU_107_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{107學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{107學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -60,16 +61,16 @@ public class Node {        // Binary tree node
         tedge/.style={thick}
     ]
         \node[tnode] (Y) at (4.2, 3.3) {Y};
-        \node[tnode] (X) at (2.1, 2.2) {X};
+        \node[tnode] (X) at (2.0, 2.2) {X};
         \node[tnode] (H) at (5.6, 2.2) {H};
-        \node[tnode] (G) at (1.0, 1.1) {G};
-        \node[tnode] (T) at (3.0, 1.1) {T};
+        \node[tnode] (G) at (0.8, 1.1) {G};
+        \node[tnode] (T) at (3.1, 1.1) {T};
         \node[tnode] (C) at (4.9, 1.1) {C};
         \node[tnode] (A) at (6.3, 1.1) {A};
-        \node[tnode] (F) at (0.3, 0.0) {F};
-        \node[tnode] (B) at (1.7, 0.0) {B};
-        \node[tnode] (Q) at (2.4, 0.0) {Q};
-        \node[tnode] (R) at (3.6, 0.0) {R};
+        \node[tnode] (F) at (0.2, 0.0) {F};
+        \node[tnode] (B) at (1.4, 0.0) {B};
+        \node[tnode] (Q) at (2.5, 0.0) {Q};
+        \node[tnode] (R) at (3.7, 0.0) {R};
 
         \draw[tedge] (Y) -- (X);
         \draw[tedge] (Y) -- (H);
@@ -127,15 +128,15 @@ public class Node {        // Binary tree node
             \node[tnode] (LZ) at (3.0, 3.0) {Z};
             \node[tnode] (LY) at (1.5, 2.0) {Y};
             \node[tnode] (LR) at (4.5, 2.0) {R};
-            \node[tnode] (LL) at (0.7, 1.0) {L};
-            \node[tnode] (LU) at (2.3, 1.0) {U};
-            \node[tnode] (LN) at (3.8, 1.0) {N};
+            \node[tnode] (LL) at (0.5, 1.0) {L};
+            \node[tnode] (LU) at (2.35, 1.0) {U};
+            \node[tnode] (LN) at (4.0, 1.0) {N};
             \node[tnode] (LK2) at (5.1, 1.0) {K};
-            \node[tnode] (LA) at (0.1, 0.0) {A};
-            \node[tnode] (LK1) at (1.2, 0.0) {K};
+            \node[tnode] (LA) at (0.0, 0.0) {A};
+            \node[tnode] (LK1) at (1.0, 0.0) {K};
             \node[tnode] (LH) at (1.9, 0.0) {H};
             \node[tnode] (LG) at (2.8, 0.0) {G};
-            \node[tnode] (LQ) at (3.5, 0.0) {?};
+            \node[tnode] (LQ) at (3.7, 0.0) {?};
 
             \draw[tedge] (LZ) -- (LY);
             \draw[tedge] (LZ) -- (LR);
@@ -154,12 +155,12 @@ public class Node {        // Binary tree node
             \node[tnode] (RY) at (3.0, 3.0) {Y};
             \node[tnode] (RU) at (1.5, 2.0) {U};
             \node[tnode] (RR) at (4.5, 2.0) {R};
-            \node[tnode] (RL) at (0.7, 1.0) {L};
-            \node[tnode] (RQ) at (2.3, 1.0) {?};
-            \node[tnode] (RN) at (3.8, 1.0) {N};
+            \node[tnode] (RL) at (0.5, 1.0) {L};
+            \node[tnode] (RQ) at (2.35, 1.0) {?};
+            \node[tnode] (RN) at (4.0, 1.0) {N};
             \node[tnode] (RK2) at (5.1, 1.0) {K};
-            \node[tnode] (RA) at (0.1, 0.0) {A};
-            \node[tnode] (RK1) at (1.2, 0.0) {K};
+            \node[tnode] (RA) at (0.0, 0.0) {A};
+            \node[tnode] (RK1) at (1.0, 0.0) {K};
             \node[tnode] (RH) at (1.9, 0.0) {H};
             \node[tnode] (RG) at (2.8, 0.0) {G};
 
@@ -231,48 +232,48 @@ public class Node {        // Binary tree node
     \begin{tikzpicture}[
         headbox/.style={rectangle, draw, thick, minimum width=0.65cm, minimum height=0.6cm},
         nodebox/.style={rectangle, draw, thick, minimum width=1.1cm, minimum height=0.6cm, font=\sffamily},
-        nullbox/.style={rectangle, draw, thick, fill=gray!70, minimum width=0.5cm, minimum height=0.6cm},
+        linkbox/.style={rectangle, draw, thick, fill=gray!70, minimum width=0.4cm, minimum height=0.6cm, anchor=west},
         ptr/.style={-{Stealth[length=2.2mm]}, thick}
     ]
         % Row 1
         \node[anchor=east, font=\sffamily] at (0, 3.0) {Vertex[1]};
         \node[headbox] (h1) at (0.4, 3.0) {};
         \node[nodebox] (n11) at (2.1, 3.0) {2(2)};
-        \node[nodebox] (n12) at (3.9, 3.0) {3(6)};
-        \node[nodebox] (n13) at (5.7, 3.0) {4(8)};
-        \node[nullbox] (x1) at (7.0, 3.0) {};
+        \node[linkbox] (x11) at (n11.east) {};
+        \node[nodebox] (n12) at (4.5, 3.0) {3(6)};
+        \node[linkbox] (x12) at (n12.east) {};
+        \node[nodebox] (n13) at (6.9, 3.0) {4(8)};
+        \node[linkbox] (x13) at (n13.east) {};
         \draw[ptr] (h1) -- (n11);
-        \draw[ptr] (n11) -- (n12);
-        \draw[ptr] (n12) -- (n13);
-        \draw[ptr] (n13) -- (x1);
+        \draw[ptr] (x11.center) -- (n12);
+        \draw[ptr] (x12.center) -- (n13);
 
         % Row 2
         \node[anchor=east, font=\sffamily] at (0, 2.0) {[2]};
         \node[headbox] (h2) at (0.4, 2.0) {};
         \node[nodebox] (n21) at (2.1, 2.0) {3(-2)};
-        \node[nodebox] (n22) at (3.9, 2.0) {4(3)};
-        \node[nullbox] (x2) at (5.2, 2.0) {};
+        \node[linkbox] (x21) at (n21.east) {};
+        \node[nodebox] (n22) at (4.5, 2.0) {4(3)};
+        \node[linkbox] (x22) at (n22.east) {};
         \draw[ptr] (h2) -- (n21);
-        \draw[ptr] (n21) -- (n22);
-        \draw[ptr] (n22) -- (x2);
+        \draw[ptr] (x21.center) -- (n22);
 
         % Row 3
         \node[anchor=east, font=\sffamily] at (0, 1.0) {[3]};
         \node[headbox] (h3) at (0.4, 1.0) {};
         \node[nodebox] (n31) at (2.1, 1.0) {1(4)};
-        \node[nodebox] (n32) at (3.9, 1.0) {4(1)};
-        \node[nullbox] (x3) at (5.2, 1.0) {};
+        \node[linkbox] (x31) at (n31.east) {};
+        \node[nodebox] (n32) at (4.5, 1.0) {4(1)};
+        \node[linkbox] (x32) at (n32.east) {};
         \draw[ptr] (h3) -- (n31);
-        \draw[ptr] (n31) -- (n32);
-        \draw[ptr] (n32) -- (x3);
+        \draw[ptr] (x31.center) -- (n32);
 
         % Row 4
         \node[anchor=east, font=\sffamily] at (0, 0.0) {[4]};
         \node[headbox] (h4) at (0.4, 0.0) {};
         \node[nodebox] (n41) at (2.1, 0.0) {3(2)};
-        \node[nullbox] (x4) at (3.4, 0.0) {};
+        \node[linkbox] (x41) at (n41.east) {};
         \draw[ptr] (h4) -- (n41);
-        \draw[ptr] (n41) -- (x4);
     \end{tikzpicture}
     \end{center}
 \end{exercise}

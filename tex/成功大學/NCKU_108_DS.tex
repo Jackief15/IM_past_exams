@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCKU_108_DS.tex
 % Source: pdf/成功大學/NCKU_108_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{108學年 成功大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{108學年 成功大學 資管所 資料結構與演算法（DS）}
@@ -17,7 +18,7 @@
     For any given positive integers $x$ and $n$, write a program that uses the minimum number of multiplications to calculate $x^n$, and justify your answer.
 \end{exercise}
 
-\begin{examtag}{108}{成功大學}{DS}{簡答（申論）題}{I-3}{數論演算法}
+\begin{examtag}{108}{成功大學}{DS}{題組}{I-3}{數論演算法}
 \end{examtag}
 \begin{exercise}
     Let an integer $m$ be expressed as a binary number $b_k b_{k-1} \dots b_0$ for some integer $k$, and let the remainder of $a$ divided by $n$ be denoted as $a \bmod n$. For example, integer $10$ can be expressed as binary number $1010$ for $k = 3$, and $10 \bmod 8 = 2$.
@@ -65,12 +66,12 @@ Return f
             \node[vnode] (n8) at (-0.9, 1.0) {8};
             \node[vnode] (n5) at (0.9, 1.0) {5};
             \node[vnode] (n9a) at (-1.5, 0) {9};
-            \node[vnode] (n9b) at (-0.3, 0) {9};
+            \node[vnode] (n9b) at (0.3, 0) {9};
 
             \draw[tedge] (n1) -- (n8);
             \draw[tedge] (n1) -- (n5);
             \draw[tedge] (n8) -- (n9a);
-            \draw[tedge] (n8) -- (n9b);
+            \draw[tedge] (n5) -- (n9b);
 
             \node[font=\small] at (0, -0.65) {Fig.~1};
         \end{tikzpicture}
@@ -86,10 +87,10 @@ Return f
 \begin{examtag}{108}{成功大學}{DS}{題組}{I-6}{基礎圖形演算法}
 \end{examtag}
 \begin{exercise}
-    Given a social simple network $G = (N, A)$ for $n = |N|$ persons. Let node $i$ be person $i$ and $d_{ij}$ be the number of ``likes'' given to $j$ from $i$ (so, $d_{ij}$ may not equal to $d_{ji}$). $D$ is a given positive integer as a threshold. We construct a directed arc $(i, j)$ if $d_{ij} \ge D$, and $\deg_i^{\mathrm{out}}$ and $\deg_i^{\mathrm{in}}$ are the outdegree and indegree of node $i$. Note that it is not necessarily both $(i, j)$ and $(j, i)$ exist at the same time. Suppose there are $m = |A|$ arcs in $G$, where $m < n(n-1)$. Person $i$ and $j$ are \textbf{\textit{direct friends}} if both $(i, j)$ and $(j, i)$ exist, and are \textbf{\textit{potential friends}} if they are NOT friends but still \underline{connect to each other} by directed paths in $G$.
+    Given a social simple network $G = (N, A)$ for $n = |N|$ persons. Let node $i$ be person $i$ and $d_{ij}$ be the number of ``likes'' given to $j$ from $i$ (so, $d_{ij}$ may not equal to $d_{ji}$). $D$ is a given positive integer as a threshold. We construct a directed arc $(i, j)$ if $d_{ij} \ge D$, and $\deg_i^{\mathrm{out}}$ and $\deg_i^{\mathrm{in}}$ are the outdegree and indegree of node $i$. Note that it is not necessarily both $(i, j)$ and $(j, i)$ exist at the same time. Suppose there are $m = |A|$ arcs in $G$, where $m < n(n-1)$. Person $i$ and $j$ are \textbf{\textit{direct friends}} if both $(i, j)$ and $(j, i)$ exist, and are \textbf{\textit{potential friends}} if they are NOT friends but \underline{still connect to each other} by directed paths in $G$.
     \begin{enumerate}[(a)]
         \item To identify all the direct and potential friends for a person $k$, can you do this in $O(m)$ time? Why or why not?
-        \item Let $G_i = \sum_{(i,j)\in A} d_{ij} / \deg_i^{\mathrm{out}}$, $R_i = \sum_{(j,i)\in A} d_{ji} / \deg_i^{\mathrm{in}}$ represent the average \textbf{\textit{Giver}} and \textbf{\textit{Receiver index}} of person $i$. Can you calculate $G_i$ and $R_i$ for all $i \in N$ within $O(m)$ or better time? Why or why not?
+        \item Let $G_i = \sum_{(i,j)\in A} d_{ij} / \deg_i^{\mathrm{out}} \quad R_i = \sum_{(j,i)\in A} d_{ji} / \deg_i^{\mathrm{in}}$ represent the average \textbf{\textit{Giver}} and \textbf{\textit{Receiver index}} of person $i$. Can you calculate $G_i$ and $R_i$ for all $i \in N$ within $O(m)$ or better time? Why or why not?
         \item Suppose we \underline{have already calculated} the $G_i$ and $R_i$ for all $i \in N$. Let $F_i = R_i - G_i$ represent an average \textbf{\textit{Fortune index}}. Suppose $\deg_i^{\mathrm{out}}$ and $\deg_i^{\mathrm{in}}$ for all $i \in N$ \underline{are also given}. For a person $k$, we want to find the \textbf{\textit{most fortunate person}} among his (direct and potential) friends and friends of his friends (i.e., within $2$ arcs \textbf{to or from} node $k$). Can you identify this person in $O(1)$ time, why or why not?
     \end{enumerate}
 \end{exercise}
