@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NSYSU_115_ITC.tex
 % Source: pdf/中山大學/NSYSU_115_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{115學年 中山大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{115學年 中山大學 資管所 計算機概論（ITC）}
@@ -127,7 +128,7 @@
     \end{enumerate}
 \end{exercise}
 
-\subsection*{單選題}
+\subsection*{Question Group 1}
 
 \begin{examtag}{115}{中山大學}{ITC}{題組}{II-1}{程式語言與物件導向, 資料抽象與資料結構}
 \end{examtag}
@@ -156,7 +157,7 @@ int main() {
         free(p);
         return 0;
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}
         \item[11.] Which option is the best completion for \textbf{statement A} to ensure correctness and avoid unnecessary overhead?
         \begin{enumerate}[A.]
@@ -165,21 +166,21 @@ int main() {
 int *tmp = (int*)realloc(arr, (n + 1) * sizeof(int));
 if (tmp == NULL) { free(arr); return NULL; }
 arr = tmp;
-            \end{lstlisting}
+\end{lstlisting}
             \item \mbox{}
             \begin{lstlisting}[language=C]
 arr = (int*)realloc(arr, (n + 1) * sizeof(int));
-            \end{lstlisting}
+\end{lstlisting}
             \item \mbox{}
             \begin{lstlisting}[language=C]
 int *tmp = (int*)malloc((n + 1) * sizeof(int));
 for (int i = 0; i < n; i++) tmp[i] = arr[i];
 arr = tmp;
-            \end{lstlisting}
+\end{lstlisting}
             \item \mbox{}
             \begin{lstlisting}[language=C]
 arr = (int*)realloc(arr, (n + 1) * sizeof(int*));
-            \end{lstlisting}
+\end{lstlisting}
         \end{enumerate}
         \item[12.] Assume the programmer chose the best answer for statement A. Which memory-related issue can still occur in the full program?
         \begin{enumerate}[A.]
@@ -192,7 +193,7 @@ arr = (int*)realloc(arr, (n + 1) * sizeof(int*));
         \begin{lstlisting}[language=C]
 p = p + 1;
 *p = *(p + 3);
-        \end{lstlisting}
+\end{lstlisting}
         \begin{enumerate}[A.]
             \item 0
             \item 2
@@ -202,7 +203,7 @@ p = p + 1;
     \end{enumerate}
 \end{exercise}
 
-\subsection*{單選題}
+\subsection*{Question Group 2}
 
 \begin{examtag}{115}{中山大學}{ITC}{題組}{III-1}{人工智慧}
 \end{examtag}
@@ -258,7 +259,7 @@ p = p + 1;
             \item Variational Autoencoder
             \item Decoder-only Transformer
         \end{enumerate}
-        \item[15.] A user asks an agentic LLM: \textit{"Find the current stock price of TSMC and calculate how much 100 shares would cost in USD and TWD."} Assume the system has access to a stock API and a currency conversion API. Which behavior correctly follows the agentic workflow?
+        \item[15.] A user asks an agentic LLM: \textit{``Find the current stock price of TSMC and calculate how much 100 shares would cost in USD and TWD.''} Assume the system has access to a stock API and a currency conversion API. Which behavior correctly follows the agentic workflow?
         \begin{enumerate}[A.]
             \item Call stock API $\to$ Call currency API $\to$ Calculate both values in parallel $\to$ Return results
             \item Identify two sub-tasks $\to$ Call stock API $\to$ Evaluate result $\to$ Plan currency conversion $\to$ Call currency API $\to$ Calculate $\to$ Verify $\to$ Return results
@@ -282,7 +283,7 @@ p = p + 1;
     \end{enumerate}
 \end{exercise}
 
-\subsection*{單選題}
+\subsection*{Question Group 3}
 
 \begin{examtag}{115}{中山大學}{ITC}{題組}{IV-1}{電腦網路與網際網路}
 \end{examtag}
@@ -292,7 +293,7 @@ p = p + 1;
 IPv4 Address . . . . . . . . . . : 192.168.1.23
 Subnet Mask  . . . . . . . . . . : [hidden]
 Default Gateway . . . . . . . .  : 192.168.1.1
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}
         \item[18.] Which operating system is \textbf{most likely} being used?
         \begin{enumerate}[A.]

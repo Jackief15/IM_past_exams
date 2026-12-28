@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NSYSU_111_DS.tex
 % Source: pdf/中山大學/NSYSU_111_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{111學年 中山大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{111學年 中山大學 資管所 資料結構與演算法（DS）}
@@ -86,7 +87,7 @@ int i, j, sum = 0;
           }
       }
  }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[A.]
         \item O(1)
         \item O(n)
@@ -187,43 +188,43 @@ int i, j, sum = 0;
 \begin{examtag}{111}{中山大學}{DS}{題組}{I-10}{基礎資料結構}
 \end{examtag}
 \begin{exercise}
-    % [TikZ Redraw] Source: NSYSU_111_DS.pdf, Page 4, Q10 (verify visual accuracy)
-    \begin{center}
-    \begin{tikzpicture}[
-        nd/.style={circle, draw, very thick, minimum size=7mm, inner sep=0pt, font=\sffamily},
-        ed/.style={-{Stealth[length=2.2mm]}, very thick}
-    ]
-        \node[nd] (n30) at (0, 0) {30};
-        \node[nd] (n17) at (-2.8, -1.5) {17};
-        \node[nd] (n52) at (2.8, -1.5) {52};
-        \node[nd] (n14) at (-4.0, -3.1) {14};
-        \node[nd] (n20) at (-1.7, -3.0) {20};
-        \node[nd] (n47) at (2.1, -3.1) {47};
-        \node[nd] (n53) at (3.8, -2.9) {53};
-        \node[nd] (n8) at (-4.9, -4.8) {8};
-        \node[nd] (n15) at (-3.5, -4.8) {15};
-        \node[nd] (n19) at (-2.0, -4.8) {19};
-        \node[nd] (n21) at (-0.5, -4.8) {21};
-        \node[nd] (n40) at (1.2, -4.8) {40};
-        \node[nd] (n49) at (2.6, -4.8) {49};
-        \node[nd] (n39) at (0.8, -6.4) {39};
-        \draw[ed] (n30) -- (n17);
-        \draw[ed] (n30) -- (n52);
-        \draw[ed] (n17) -- (n14);
-        \draw[ed] (n17) -- (n20);
-        \draw[ed] (n52) -- (n47);
-        \draw[ed] (n52) -- (n53);
-        \draw[ed] (n14) -- (n8);
-        \draw[ed] (n14) -- (n15);
-        \draw[ed] (n20) -- (n19);
-        \draw[ed] (n20) -- (n21);
-        \draw[ed] (n47) -- (n40);
-        \draw[ed] (n47) -- (n49);
-        \draw[ed] (n40) -- (n39);
-    \end{tikzpicture}
-    \end{center}
     \begin{enumerate}
         \item[\textbf{10.}] For the following tree, what is the 5\textsuperscript{th} node we visit if we perform a pre-order traversal?
+        % [TikZ Redraw] Source: NSYSU_111_DS.pdf, Page 4, Q10 (verify visual accuracy)
+        \begin{center}
+        \begin{tikzpicture}[
+            nd/.style={circle, draw, very thick, minimum size=7mm, inner sep=0pt, font=\sffamily},
+            ed/.style={-{Stealth[length=2.2mm]}, very thick}
+        ]
+            \node[nd] (n30) at (0, 0) {30};
+            \node[nd] (n17) at (-2.8, -1.5) {17};
+            \node[nd] (n52) at (2.8, -1.5) {52};
+            \node[nd] (n14) at (-4.0, -3.1) {14};
+            \node[nd] (n20) at (-1.7, -3.0) {20};
+            \node[nd] (n47) at (2.1, -3.1) {47};
+            \node[nd] (n53) at (3.8, -2.9) {53};
+            \node[nd] (n8) at (-4.9, -4.8) {8};
+            \node[nd] (n15) at (-3.5, -4.8) {15};
+            \node[nd] (n19) at (-2.0, -4.8) {19};
+            \node[nd] (n21) at (-0.5, -4.8) {21};
+            \node[nd] (n40) at (1.2, -4.8) {40};
+            \node[nd] (n49) at (2.6, -4.8) {49};
+            \node[nd] (n39) at (0.8, -6.4) {39};
+            \draw[ed] (n30) -- (n17);
+            \draw[ed] (n30) -- (n52);
+            \draw[ed] (n17) -- (n14);
+            \draw[ed] (n17) -- (n20);
+            \draw[ed] (n52) -- (n47);
+            \draw[ed] (n52) -- (n53);
+            \draw[ed] (n14) -- (n8);
+            \draw[ed] (n14) -- (n15);
+            \draw[ed] (n20) -- (n19);
+            \draw[ed] (n20) -- (n21);
+            \draw[ed] (n47) -- (n40);
+            \draw[ed] (n47) -- (n49);
+            \draw[ed] (n40) -- (n39);
+        \end{tikzpicture}
+        \end{center}
         \begin{enumerate}[A.]
             \item 20
             \item 21
