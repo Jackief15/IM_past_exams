@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NSYSU_114_DS.tex
 % Source: pdf/中山大學/NSYSU_114_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{114學年 中山大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{114學年 中山大學 資管所 資料結構與演算法（DS）}
@@ -83,7 +84,7 @@ for (int i = 1; i <= N; i = i * 2){
         aggregate += i+j;
     }
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[A.]
         \item $O(1)$
         \item $O(N)$
@@ -323,29 +324,28 @@ for (int i = 1; i <= N; i = i * 2){
 
     \begin{center}
     \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|}
-        \toprule
-         & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} & \textbf{I} & \textbf{J} \\
-        \midrule
+         \multicolumn{1}{c}{} & \multicolumn{1}{c}{\textbf{A}} & \multicolumn{1}{c}{\textbf{B}} & \multicolumn{1}{c}{\textbf{C}} & \multicolumn{1}{c}{\textbf{D}} & \multicolumn{1}{c}{\textbf{E}} & \multicolumn{1}{c}{\textbf{F}} & \multicolumn{1}{c}{\textbf{G}} & \multicolumn{1}{c}{\textbf{H}} & \multicolumn{1}{c}{\textbf{I}} & \multicolumn{1}{c}{\textbf{J}} \\
+        \cline{2-11}
         \textbf{A} & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
-        \midrule
+        \cline{2-11}
         \textbf{B} & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{C} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{D} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{E} & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{F} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{G} & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{H} & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{I} & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
-        \midrule
+        \cline{2-11}
         \textbf{J} & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
-        \bottomrule
+        \cline{2-11}
     \end{tabular}
     \end{center}
     \begin{enumerate}[A.]
@@ -401,7 +401,7 @@ for i := 1 to n do
 for i := 2 to n do
   for j := 1 to i-1 do
     <statement>
-    \end{lstlisting}
+\end{lstlisting}
     The missing $<$statement$>$ in the code is:
     \begin{enumerate}[A.]
         \item $x[i] := x[i] - L[i,j]*x[j]$
@@ -435,7 +435,7 @@ If x = a[M], then terminate (success).
 If x < a[M] and M > L, use the same algorithm on a[L..M - 1].
 If x > a[M] and M < R, use the same algorithm on a[M + 1..R].
 Otherwise terminate (failure).
-    \end{lstlisting}
+\end{lstlisting}
     Which of the following statements is (are) true about binary search in $a[1..N]$, where $N$ is a positive integer.
     \begin{enumerate}[I.]
         \item If $x$ is present in $a[1..N]$, then $x$ is always found within $O(\log N)$ comparisons.
@@ -462,7 +462,7 @@ int nodecount(struct test *a)
   if (a->mark) return 0 ;
   return nodecount(a->p) + nodecount(a->q) + 1 ;
 }
-    \end{lstlisting}
+\end{lstlisting}
     Which change should be made to make the code work properly?
     \begin{enumerate}[A.]
         \item Add ``\textit{a->mark}=1;'' as the first statement.
@@ -587,7 +587,7 @@ Element = record
             Value    : integer;
             Fwd, Bwd : $\uparrow$Element
           end;
-    \end{lstlisting}
+\end{lstlisting}
     Where \textit{Fwd} and \textit{Bwd} represent forward and backward links to adjacent elements of the list.
 
     Which of the following codes deletes the element pointed to by $X$ from the doubly linked list, if it is assumed that $X$ points to neither the first nor the last element of the list?
@@ -645,7 +645,7 @@ begin
   else
     FindColor := FindColor(Parent(n))
 end;
-    \end{lstlisting}
+\end{lstlisting}
     If \textit{FindColor}($n$) is evaluated for each node $n$, how many evaluations of \textit{FindColor}($n$) will result in \textit{Red}?
     \begin{enumerate}[A.]
         \item 2
