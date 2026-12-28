@@ -160,6 +160,14 @@ const mdNames = page.run(`unitText(byId.get('${essay}'))`);
 assert.ok(md({ source: true, units: true, space: true }).includes(`單元：${mdNames}`));
 assert.equal(md({ space: true }).split('作答筆記').length, 2);
 
+// 試卷排序：依年度由大到小／由小到大，同年度維持原卷題序
+const yearSample = page.run("[110, 115, 112, 115].map((y, idx) => DATA.questions.filter((q) => q.y === y)[idx].id)");
+page.sample_ = yearSample;
+const descYears = [...page.run("paper.ids = [...sample_]; sortPaper('year-desc'); paper.ids.map((id) => byId.get(id).y)")];
+assert.deepEqual(descYears, [115, 115, 112, 110]);
+const ascYears = [...page.run("paper.ids = [...sample_]; sortPaper('year-asc'); paper.ids.map((id) => byId.get(id).y)")];
+assert.deepEqual(ascYears, [110, 112, 115, 115]);
+
 // 分組試卷（如政大資管組）：標題、精簡列、Markdown 與 LaTeX 下載皆標註組別
 const groupedId = page.run("DATA.questions.find((q) => q.g === '資管組')?.id");
 assert.ok(groupedId, '應存在標註資管組的題目');

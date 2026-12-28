@@ -544,7 +544,7 @@ function drawPaper() {
   $('p-units').checked = paper.units;
   $('p-space').checked = paper.space;
   const none = !paper.ids.length;
-  for (const id of ['print', 'md-copy', 'md-dl', 'tex', 'empty', 'sort', 'shuffle']) $(id).disabled = none;
+  for (const id of ['print', 'md-copy', 'md-dl', 'tex', 'empty', 'sort', 'sort-year-desc', 'sort-year-asc', 'shuffle']) $(id).disabled = none;
   const sheet = $('sheet');
   sheet.replaceChildren();
   if (none) {
@@ -1099,12 +1099,21 @@ $('title').addEventListener('input', (e) => {
 for (const [id, key] of [['p-source', 'source'], ['p-units', 'units'], ['p-space', 'space']]) {
   $(id).addEventListener('change', (e) => { paper[key] = e.target.checked; savePaper(); drawPaper(); });
 }
-$('sort').addEventListener('click', () => {
-  const order = new Map(DATA.questions.map((q, i) => [q.id, TYPES.indexOf(q.t) * 1e5 + i]));
-  paper.ids.sort((a, b) => order.get(a) - order.get(b));
+const DATA_INDEX = new Map(DATA.questions.map((q, i) => [q.id, i]));
+function sortPaper(mode) {
+  paper.ids.sort((a, b) => {
+    const qa = byId.get(a);
+    const qb = byId.get(b);
+    if (mode === 'year-desc') return (qb.y - qa.y) || (DATA_INDEX.get(a) - DATA_INDEX.get(b));
+    if (mode === 'year-asc') return (qa.y - qb.y) || (DATA_INDEX.get(a) - DATA_INDEX.get(b));
+    return (TYPES.indexOf(qa.t) - TYPES.indexOf(qb.t)) || (DATA_INDEX.get(a) - DATA_INDEX.get(b));
+  });
   savePaper();
   drawPaper();
-});
+}
+$('sort').addEventListener('click', () => sortPaper('type'));
+$('sort-year-desc').addEventListener('click', () => sortPaper('year-desc'));
+$('sort-year-asc').addEventListener('click', () => sortPaper('year-asc'));
 $('shuffle').addEventListener('click', () => { shuffle(paper.ids); savePaper(); drawPaper(); });
 $('empty').addEventListener('click', () => {
   if (!confirm(`要移除試卷裡的 ${paper.ids.length} 題嗎？`)) return;
