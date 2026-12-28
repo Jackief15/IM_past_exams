@@ -40,11 +40,14 @@ const REPORT_FORM = {
 };
 const texPath = (q) => `tex/${q.s}/${q.id.split('__')[0]}.tex`;
 
-function questionUrl(q) {
-  const base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? `${location.origin}${location.pathname}`
+function siteBaseUrl() {
+  return /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}`
     : SITE_URL;
-  return `${base}#id=${encodeURIComponent(q.id)}`;
+}
+
+function questionUrl(q) {
+  return `${siteBaseUrl()}#id=${encodeURIComponent(q.id)}`;
 }
 
 function reportUrl(q) {
@@ -434,6 +437,11 @@ function wireAddButton(btn, q) {
 }
 
 const reportLinkHtml = (q) => `<a class="q-report" href="${reportUrl(q)}" target="_blank" rel="noopener noreferrer" title="回報本題錯字、排版、附圖或分類問題">回報問題</a>`;
+const copyMdBtnHtml = '<button type="button" class="q-copy" title="複製本題 Markdown（適合貼入 Notion、Heptabase、HackMD）">複製 MD</button>';
+
+function wireCopyButton(btn, q) {
+  btn.addEventListener('click', () => copyText(questionToMd(q), '已複製本題 Markdown'));
+}
 
 function questionCard(q) {
   const el = document.createElement('article');
@@ -457,7 +465,8 @@ function questionCard(q) {
     toggleBtn.addEventListener('click', () => {
       const open = detail.hidden;
       if (open && !detail.dataset.filled) {
-        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)} ｜ ${q.v ? '✓ 已核對原卷' : '未核對原卷'}</span>${reportLinkHtml(q)}</div><div class="body">${bodyHtml(q)}</div>`;
+        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)} ｜ ${q.v ? '✓ 已核對原卷' : '未核對原卷'}</span><span class="q-compact-actions">${copyMdBtnHtml}${reportLinkHtml(q)}</span></div><div class="body">${bodyHtml(q)}</div>`;
+        wireCopyButton(detail.querySelector('.q-copy'), q);
         renderMath(detail);
         detail.dataset.filled = '1';
       }
@@ -478,11 +487,13 @@ function questionCard(q) {
         <p class="meta">${unitText(q)}</p>
       </div>
       <div class="q-actions">
+        ${copyMdBtnHtml}
         ${reportLinkHtml(q)}
         <button type="button" class="q-add"></button>
       </div>
     </header>
     <div class="body">${bodyHtml(q)}</div>`;
+  wireCopyButton(el.querySelector('.q-copy'), q);
   wireAddButton(el.querySelector('.q-add'), q);
   renderMath(el);
   return el;
@@ -532,7 +543,7 @@ function drawPaper() {
   $('p-units').checked = paper.units;
   $('p-space').checked = paper.space;
   const none = !paper.ids.length;
-  for (const id of ['print', 'tex', 'empty', 'sort', 'shuffle']) $(id).disabled = none;
+  for (const id of ['print', 'md-copy', 'md-dl', 'tex', 'empty', 'sort', 'shuffle']) $(id).disabled = none;
   const sheet = $('sheet');
   sheet.replaceChildren();
   if (none) {
@@ -578,6 +589,363 @@ function move(act, i) {
   else return;
   savePaper();
   drawPaper();
+}
+
+/* ---------- Markdown 匯出與複製（適用 Notion / Heptabase / HackMD） ---------- */
+const HTML_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const decodeHtml = (s) => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, k) => {
+  if (k[0] === '#') {
+    const code = k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : parseInt(k.slice(1), 10);
+    return Number.isNaN(code) ? m : String.fromCodePoint(code);
+  }
+  return HTML_ENTITIES[k.toLowerCase()] ?? m;
+});
+
+function parseHtmlTree(html) {
+  const VOID = new Set(['br', 'img', 'hr', 'input']);
+  const root = { tag: '#root', attrs: {}, children: [] };
+  const stack = [root];
+  const rx = /<(\/?)([a-z0-9]+)([^>]*)>|([^<]+)/gi;
+  let m;
+  while ((m = rx.exec(html)) !== null) {
+    const top = stack[stack.length - 1];
+    if (m[4] !== undefined) {
+      top.children.push({ text: decodeHtml(m[4]) });
+      continue;
+    }
+    const closing = Boolean(m[1]);
+    const tag = m[2].toLowerCase();
+    if (closing) {
+      for (let i = stack.length - 1; i > 0; i--) {
+        if (stack[i].tag === tag) { stack.length = i; break; }
+      }
+      continue;
+    }
+    const attrs = {};
+    for (const a of m[3].matchAll(/([a-z0-9-]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/gi)) {
+      attrs[a[1].toLowerCase()] = decodeHtml(a[2] ?? a[3] ?? a[4] ?? '');
+    }
+    const node = { tag, attrs, children: [] };
+    top.children.push(node);
+    if (!VOID.has(tag) && !m[3].trim().endsWith('/')) stack.push(node);
+  }
+  return root;
+}
+
+// 展開自訂 KaTeX 巨集，讓 Notion / Heptabase / HackMD 的標準 KaTeX 直接正確渲染。
+function expandLatexMacros(tex) {
+  let out = tex;
+  for (let pass = 0; pass < 3; pass++) {
+    let changed = false;
+    for (const [name, tpl] of Object.entries(MACROS)) {
+      if (!out.includes(name)) continue;
+      if (tpl.includes('#1')) {
+        let idx = 0;
+        let res = '';
+        while (idx < out.length) {
+          const hit = out.indexOf(name, idx);
+          if (hit < 0) { res += out.slice(idx); break; }
+          const after = hit + name.length;
+          if (/[a-zA-Z]/.test(out[after] || '')) { res += out.slice(idx, after); idx = after; continue; }
+          let j = after;
+          while (j < out.length && /\s/.test(out[j])) j++;
+          if (out[j] !== '{') { res += out.slice(idx, after); idx = after; continue; }
+          let depth = 0;
+          let end = j;
+          while (end < out.length) {
+            if (out[end] === '\\') { end += 2; continue; }
+            if (out[end] === '{') depth++;
+            else if (out[end] === '}' && --depth === 0) break;
+            end++;
+          }
+          if (depth !== 0) { res += out.slice(idx, after); idx = after; continue; }
+          res += out.slice(idx, hit) + tpl.replace(/#1/g, () => out.slice(j + 1, end));
+          idx = end + 1;
+          changed = true;
+        }
+        out = res;
+      } else {
+        const re = new RegExp(`${name.replace('\\', '\\\\')}(?![a-zA-Z])`, 'g');
+        const next = out.replace(re, () => { changed = true; return tpl; });
+        out = next;
+      }
+    }
+    if (!changed) break;
+  }
+  return out;
+}
+
+const CODE_MATH_SYMS = [
+  [/\\leftarrow\b/g, '←'], [/\\rightarrow\b/g, '→'], [/\\leftrightarrow\b/g, '↔'],
+  [/\\(?:leq|le)\b/g, '≤'], [/\\(?:geq|ge)\b/g, '≥'], [/\\(?:neq|ne)\b/g, '≠'],
+  [/\\times\b/g, '×'], [/\\cdot\b/g, '·'], [/\\pm\b/g, '±'], [/\\infty\b/g, '∞'],
+  [/\\lfloor\b/g, '⌊'], [/\\rfloor\b/g, '⌋'], [/\\lceil\b/g, '⌈'], [/\\rceil\b/g, '⌉'],
+  [/\\(?:ldots|dots|cdots)\b/g, '...'], [/\\([{}])/g, '$1'],
+  [/\\(?:text|textbf|mathrm)\{([^{}]*)\}/g, '$1'],
+];
+
+function codeMathText(tex) {
+  return CODE_MATH_SYMS.reduce((s, [re, rep]) => s.replace(re, rep), expandLatexMacros(tex)).trim();
+}
+
+function inlineCodeMd(text) {
+  const runs = text.match(/`+/g);
+  const fence = '`'.repeat((runs ? Math.max(...runs.map((r) => r.length)) : 0) + 1);
+  const pad = text.startsWith('`') || text.endsWith('`') || (text.startsWith(' ') && text.endsWith(' ') && text.trim()) ? ' ' : '';
+  return `${fence}${pad}${text}${pad}${fence}`;
+}
+
+function hasDescendant(node, tags) {
+  if (!node.children) return false;
+  return node.children.some((c) => tags.has(c.tag) || hasDescendant(c, tags));
+}
+
+function quoteLines(text) {
+  return text.trim().split('\n').map((line) => (line ? `> ${line}` : '>')).join('\n');
+}
+
+function renderCodeNode(node) {
+  const numbered = (node.attrs.class || '').split(/\s+/).includes('numbered');
+  const extract = (n) => {
+    if (n.text !== undefined) return n.text;
+    if (n.tag === 'span' && (n.attrs.class || '').includes('math')) return codeMathText(n.children.map(extract).join(''));
+    return n.children.map(extract).join('');
+  };
+  let text;
+  if (numbered) {
+    const lines = node.children.filter((c) => c.tag === 'span' && (c.attrs.class || '').includes('ln'));
+    const width = String(lines.length).length;
+    text = lines.map((ln, i) => `${String(i + 1).padStart(width, ' ')}  ${ln.children.map(extract).join('')}`).join('\n');
+  } else {
+    text = node.children.map(extract).join('');
+  }
+  text = text.replace(/^\n+|\n+$/g, '');
+  const runs = text.match(/`{3,}/g);
+  const fence = '`'.repeat((runs ? Math.max(...runs.map((r) => r.length)) : 2) + 1);
+  return `${fence}\n${text}\n${fence}`;
+}
+
+function renderTableNode(node) {
+  // 內含巢狀表格／程式碼／清單的版面配置表格直接拆解為區塊，避免破壞 GFM 表格結構。
+  if (hasDescendant(node, new Set(['table', 'pre', 'ol', 'ul']))) {
+    const blocks = [];
+    for (const tr of node.children.filter((c) => c.tag === 'tr')) {
+      for (const td of tr.children.filter((c) => c.tag === 'td' || c.tag === 'th')) {
+        const part = renderBlocks(td.children).trim();
+        if (part) blocks.push(part);
+      }
+    }
+    return blocks.join('\n\n');
+  }
+  const rows = [];
+  for (const tr of node.children.filter((c) => c.tag === 'tr')) {
+    const cells = [];
+    for (const td of tr.children.filter((c) => c.tag === 'td' || c.tag === 'th')) {
+      const span = Math.max(1, parseInt(td.attrs.colspan, 10) || 1);
+      const cell = renderCell(td.children).replace(/\|/g, '\\|').trim();
+      cells.push(cell);
+      for (let k = 1; k < span; k++) cells.push('');
+    }
+    if (cells.length) rows.push(cells);
+  }
+  if (!rows.length) return '';
+  const width = Math.max(...rows.map((r) => r.length));
+  const pad = (r) => [...r, ...Array(width - r.length).fill('')];
+  const line = (r) => `| ${pad(r).join(' | ')} |`;
+  const head = line(rows[0]);
+  const sep = `| ${Array(width).fill('---').join(' | ')} |`;
+  return [head, sep, ...rows.slice(1).map(line)].join('\n');
+}
+
+function renderCell(children) {
+  const parts = [];
+  let buf = '';
+  const flush = () => {
+    const clean = buf.replace(/[ \t]*\n[ \t]*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+    if (clean) parts.push(clean);
+    buf = '';
+  };
+  for (const c of children) {
+    if (c.tag === 'p' || c.tag === 'div') {
+      flush();
+      const inner = renderCell(c.children);
+      if (inner) parts.push(inner);
+    } else if (c.tag === 'br') {
+      flush();
+    } else {
+      buf += renderInline(c, true);
+    }
+  }
+  flush();
+  return parts.join('<br>');
+}
+
+function renderInline(node, inCell = false) {
+  if (node.text !== undefined) return node.text;
+  const cls = (node.attrs.class || '').split(/\s+/);
+  const inner = () => node.children.map((c) => renderInline(c, inCell)).join('');
+  switch (node.tag) {
+    case 'br': return inCell ? '<br>' : '  \n';
+    case 'b': case 'strong': { const t = inner().trim(); return t ? `**${t}**` : ''; }
+    case 'i': case 'em': { const t = inner().trim(); return t ? `*${t}*` : ''; }
+    case 'u': { const t = inner().trim(); return t ? `<u>${t}</u>` : ''; }
+    case 'sup': { const t = inner().trim(); return t ? `<sup>${t}</sup>` : ''; }
+    case 'sub': { const t = inner().trim(); return t ? `<sub>${t}</sub>` : ''; }
+    case 'code': return inlineCodeMd(inner());
+    case 'img': {
+      const src = node.attrs.src || '';
+      const full = /^https?:\/\//.test(src) ? src : `${siteBaseUrl()}${src.replace(/^\//, '')}`;
+      return `![${node.attrs.alt || '題目附圖'}](${full})`;
+    }
+    case 'span': {
+      if (cls.includes('math')) {
+        const tex = expandLatexMacros(inner().trim());
+        if (cls.includes('display') && !inCell) return `\n\n$$\n${tex}\n$$\n\n`;
+        return `$${tex.replace(/\s*\n\s*/g, ' ')}$`;
+      }
+      if (cls.includes('blank')) return '________';
+      if (cls.includes('url')) { const t = inner().trim(); return t ? `<${t}>` : ''; }
+      if (cls.includes('pbar')) return inner().trim();
+      if (cls.includes('phantom')) return '';
+      return inner();
+    }
+    case 'p': case 'div': return inner();
+    default: return inner();
+  }
+}
+
+function renderListNode(node) {
+  const items = [];
+  for (const li of node.children.filter((c) => c.tag === 'li')) {
+    const labNode = li.children.find((c) => c.tag === 'span' && (c.attrs.class || '').includes('lab'));
+    const bodyNode = li.children.find((c) => c.tag === 'div');
+    const lab = labNode ? renderInline(labNode).trim() : '';
+    const content = renderBlocks(bodyNode ? bodyNode.children : li.children.filter((c) => c !== labNode)).trim();
+    const lines = content.split('\n');
+    const prefix = lab && lab !== '•' ? `- ${lab} ` : '- ';
+    const first = `${prefix}${lines[0] || ''}`.trimEnd();
+    const rest = lines.slice(1).map((l) => (l ? `  ${l}` : '')).join('\n');
+    items.push(rest ? `${first}\n${rest}` : first);
+  }
+  return items.join('\n');
+}
+
+function renderBlocks(children) {
+  const BLOCKS = new Set(['p', 'div', 'ol', 'ul', 'pre', 'table', 'blockquote', 'h4']);
+  const out = [];
+  let run = '';
+  const flush = () => {
+    const clean = run.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+    if (clean) out.push(clean);
+    run = '';
+  };
+  for (const node of children) {
+    if (!BLOCKS.has(node.tag)) {
+      run += renderInline(node);
+      continue;
+    }
+    flush();
+    const cls = (node.attrs.class || '').split(/\s+/);
+    if (node.tag === 'p') {
+      const text = node.children.map((c) => renderInline(c)).join('').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+      if (text) out.push(text);
+    } else if (node.tag === 'h4') {
+      const text = node.children.map((c) => renderInline(c)).join('').trim();
+      if (text) out.push(`#### ${text}`);
+    } else if (node.tag === 'ol' || node.tag === 'ul') {
+      const list = renderListNode(node);
+      if (list) out.push(list);
+    } else if (node.tag === 'pre') {
+      out.push(renderCodeNode(node));
+    } else if (node.tag === 'table') {
+      const tbl = renderTableNode(node);
+      if (tbl) out.push(tbl);
+    } else if (node.tag === 'blockquote' || cls.includes('box')) {
+      const inner = renderBlocks(node.children);
+      if (inner) out.push(quoteLines(inner));
+    } else if (cls.includes('unclear')) {
+      const inner = renderBlocks(node.children);
+      if (inner) out.push(quoteLines(`⚠️ ${inner}`));
+    } else {
+      const inner = renderBlocks(node.children);
+      if (inner) out.push(inner);
+    }
+  }
+  flush();
+  return out.join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
+}
+
+function htmlToMd(html) {
+  return html ? renderBlocks(parseHtmlTree(html).children) : '';
+}
+
+function questionToMd(q) {
+  const parts = [
+    `### ${label(q)}`,
+    `> 題型：${q.t}｜單元：${unitText(q)}｜[題庫連結](${questionUrl(q)})`,
+  ];
+  if (q.c !== undefined) parts.push(quoteLines(`**共用情境**\n\n${htmlToMd(DATA.shared[q.c])}`));
+  if (q.i) parts.push(`> **原卷說明**：${htmlToMd(q.i).replace(/\n+/g, ' ')}`);
+  parts.push(htmlToMd(q.h));
+  return `${parts.join('\n\n')}\n`;
+}
+
+function buildMd({ ids, title, source, units, space }) {
+  const firstUse = {};
+  const out = [`# ${title}`, `共 ${ids.length} 題`];
+  ids.forEach((id, i) => {
+    const q = byId.get(id);
+    const block = [];
+    if (q.c !== undefined) {
+      if (firstUse[q.c] === undefined) {
+        firstUse[q.c] = i + 1;
+        block.push(quoteLines(`**共用情境**\n\n${htmlToMd(DATA.shared[q.c])}`));
+      } else {
+        block.push(`> 情境同第 ${firstUse[q.c]} 題。`);
+      }
+    }
+    block.push(source ? `## 第 ${i + 1} 題 — ${label(q)}` : `## 第 ${i + 1} 題`);
+    const meta = [];
+    if (units) meta.push(`單元：${unitText(q)}`);
+    if (source) meta.push(`[題庫連結](${questionUrl(q)})`);
+    if (meta.length) block.push(`> ${meta.join('｜')}`);
+    if (q.i) block.push(`> **原卷說明**：${htmlToMd(q.i).replace(/\n+/g, ' ')}`);
+    block.push(htmlToMd(q.h));
+    if (space && q.t !== '選擇題') block.push('> **作答筆記：**\n>');
+    out.push(block.join('\n\n'));
+  });
+  return `${out.join('\n\n---\n\n')}\n`;
+}
+
+async function copyText(text, successMsg) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.append(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (!ok) throw new Error('copy failed');
+    }
+    toast(successMsg);
+  } catch {
+    toast('無法存取剪貼簿，請改用下載 .md');
+  }
+}
+
+function downloadMd() {
+  const text = buildMd(paper);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
+  a.download = `${paper.title.replace(/[\\/:*?"<>|\s]+/g, '_') || '練習卷'}.md`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  toast('已下載 Markdown (.md)');
 }
 
 /* ---------- LaTeX 下載 ---------- */
@@ -748,6 +1116,8 @@ $('print').addEventListener('click', () => {
   print();
   document.title = old;
 });
+$('md-copy').addEventListener('click', () => copyText(buildMd(paper), `已複製整份試卷 Markdown（共 ${paper.ids.length} 題）`));
+$('md-dl').addEventListener('click', downloadMd);
 $('tex').addEventListener('click', downloadTex);
 addEventListener('hashchange', () => { readHash(); update(); });
 

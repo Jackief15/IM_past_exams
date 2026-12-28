@@ -135,8 +135,29 @@ assert.equal(plainTex.split('情境同第 1 題').length, 3);
 assert.equal(plainTex.split('\\begin{exercise}').length, ids.length + 1);
 assert.ok(tex({ source: true }).includes('{}\n\\end{examtag}') && !tex({ source: true }).includes(names));
 assert.ok(tex({ units: true }).includes(`單元：${names}`) && !tex({ units: true }).includes('examtag'));
-assert.ok(tex({ source: true, units: true }).includes(`{${names}}\n\\end{examtag}`));
+assert.equal(tex({ source: true, units: true }).includes(`{${names}}\n\\end{examtag}`), true);
 assert.equal(tex({ space: true }).split('\\vspace{55mm}').length, 2);
+
+// Markdown 轉換與試卷匯出：全題庫可轉換、巨集展開、反引號/巢狀表格/附圖網址與試卷勾選
+assert.equal(page.run('DATA.questions.every((q) => questionToMd(q).trim().length > 0)'), true);
+const pkMd = page.run("questionToMd(byId.get('NCU_113_ITC__07'))");
+assert.ok(!pkMd.includes('\\pk{') && pkMd.includes('\\underline{\\textbf{A}}'));
+const btMd = page.run("questionToMd(byId.get('NCU_114_ITC__35'))");
+assert.ok(btMd.includes('`` echo Today is = `date` ``'));
+const nestMd = page.run("questionToMd(byId.get('NSYSU_110_ITC__37'))");
+assert.ok(nestMd.includes('| <u>**id**</u> | **val** |') && nestMd.includes('| --- | --- |'));
+const figQ = page.run("DATA.questions.find((q) => q.h.includes('figures/')).id");
+assert.ok(page.run(`questionToMd(byId.get('${figQ}'))`).includes('https://jackief15.github.io/IM_past_exams/figures/'));
+const md = (options) => {
+  page.paper_ = { ids, title: '練習卷', source: false, units: false, space: false, ...options };
+  return page.run('buildMd(paper_)');
+};
+const plainMd = md();
+assert.ok(plainMd.includes('# 練習卷') && !plainMd.includes(names) && !plainMd.includes('作答筆記'));
+assert.equal(plainMd.split('情境同第 1 題').length, 3);
+const mdNames = page.run(`unitText(byId.get('${essay}'))`);
+assert.ok(md({ source: true, units: true, space: true }).includes(`單元：${mdNames}`));
+assert.equal(md({ space: true }).split('作答筆記').length, 2);
 
 // 載入中連點只載入、下載一次；失敗後可以重試
 let finished = false; // 若有 Promise 永遠不結束，node 會直接退出，不能當成通過

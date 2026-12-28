@@ -122,13 +122,17 @@
       </div>
     </fieldset>
     <fieldset class="aside-section">
-      <legend>輸出項目（列印與 LaTeX 共用）</legend>
+      <legend>輸出項目（列印、Markdown 與 LaTeX 共用）</legend>
       <label class="check"><input type="checkbox" id="p-source"> 顯示題目出處</label>
       <label class="check"><input type="checkbox" id="p-units"> 顯示單元名稱</label>
       <label class="check"><input type="checkbox" id="p-space"> 非選擇題預留作答空間</label>
     </fieldset>
     <div class="stack">
       <button type="button" id="print" class="primary">列印 / 另存 PDF</button>
+      <div class="row">
+        <button type="button" id="md-copy">複製 Markdown</button>
+        <button type="button" id="md-dl">下載 .md</button>
+      </div>
       <button type="button" id="tex">下載 LaTeX (.tex)</button>
       <button type="button" id="empty" class="link danger">清空試卷</button>
     </div>
