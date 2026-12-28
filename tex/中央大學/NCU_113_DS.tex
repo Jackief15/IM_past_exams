@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCU_113_DS.tex
 % Source: pdf/中央大學/NCU_113_DS.pdf
+% Audited: 2026-12-28 | Claude | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{113學年 中央大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{113學年 中央大學 資管所 資料結構與演算法（DS）}
@@ -85,13 +86,13 @@
 
         \draw[uedge] (a) -- node[above, wlabel] {20} (b);
         \draw[uedge] (a) -- node[above left, wlabel] {3} (f);
-        \draw[uedge] (a) -- node[left, wlabel] {28} (e);
+        \draw[uedge] (a) -- node[left=2pt, wlabel] {28} (e);
         \draw[uedge] (a) -- node[above right, wlabel, pos=0.45] {35} (g);
         \draw[uedge] (b) -- node[above right, wlabel] {7} (c);
-        \draw[uedge] (b) -- node[left, wlabel, pos=0.55] {5} (h);
+        \draw[uedge] (b) -- node[left=3pt, wlabel, pos=0.55] {5} (h);
         \draw[uedge] (b) -- node[above left, wlabel] {16} (g);
         \draw[uedge] (c) -- node[below right, wlabel] {13} (d);
-        \draw[uedge] (h) -- node[left, wlabel, pos=0.45] {9} (d);
+        \draw[uedge] (h) -- node[left=3pt, wlabel, pos=0.45] {9} (d);
         \draw[uedge] (g) -- node[above left, wlabel] {38} (e);
         \draw[uedge] (g) -- node[below left, wlabel] {17} (d);
         \draw[uedge] (f) -- node[below left, wlabel] {11} (e);
@@ -124,7 +125,7 @@
 \begin{examtag}{113}{中央大學}{DS}{簡答（申論）題}{I-8}{雜湊表}
 \end{examtag}
 \begin{exercise}
-    Consider a hash table with the following characteristics: size = 10, hash function $h(k) = k \bmod 10$ (i.e., \texttt{k \% 10}), and using open addressing with linear probing as the collision resolution strategy. Insert the keys 25, 35, 14, 5, 16, 26, and 19 into the hash table. Show the resulting hash table after each insertion and demonstrate how linear probing resolves collisions.
+    Consider a hash table with the following characteristics: size = 10, hash function $h(k) = k~\%~10$, and using open addressing with linear probing as the collision resolution strategy. Insert the keys 25, 35, 14, 5, 16, 26, and 19 into the hash table. Show the resulting hash table after each insertion and demonstrate how linear probing resolves collisions.
 \end{exercise}
 
 \begin{examtag}{113}{中央大學}{DS}{簡答（申論）題}{I-9}{雜湊表}
@@ -136,7 +137,7 @@
 \begin{examtag}{113}{中央大學}{DS}{程式題}{I-10}{紅黑樹與平衡搜尋樹}
 \end{examtag}
 \begin{exercise}
-    You are asked to design a database management system that efficiently stores and retrieves data using \textbf{AVL trees for indexing}. Assume the database contains information about patients, where each record has the following attributes:
+    You are asked to design a database management system that efficiently stores and retrieves data using \textbf{AVL trees for indexing}. Assume that the database contains information about patients, where each record has the following attributes:
 
     \medskip
     \noindent Patient ID (integer)\\

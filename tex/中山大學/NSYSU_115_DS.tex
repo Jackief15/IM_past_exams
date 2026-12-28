@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NSYSU_115_DS.tex
 % Source: pdf/中山大學/NSYSU_115_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{115學年 中山大學 資管所 資料結構與演算法（DS）}
 \addcontentsline{toc}{section}{115學年 中山大學 資管所 資料結構與演算法（DS）}
@@ -36,7 +37,7 @@
 \begin{examtag}{115}{中山大學}{DS}{選擇題}{I-3}{基礎資料結構, 離散數學與基礎數學工具}
 \end{examtag}
 \begin{exercise}
-    A "strictly binary tree" is a binary tree in which every node that is not a leaf has two children. Suppose that for a class of strictly binary trees there exists $c > 0$ such that, for any tree in the class, the ratio of the lengths of any two root-to-leaf paths is bounded above by $c$. Which of the following best characterizes the height $h$ of any tree in this class, where N is the number of nodes in the tree and $N > 1$ ?
+    A ``strictly binary tree'' is a binary tree in which every node that is not a leaf has two children. Suppose that for a class of strictly binary trees there exists $c > 0$ such that, for any tree in the class, the ratio of the lengths of any two root-to-leaf paths is bounded above by $c$. Which of the following best characterizes the height $h$ of any tree in this class, where N is the number of nodes in the tree and $N > 1$ ?
     \begin{enumerate}[A.]
         \item $h \leqq \log_2(N)$
         \item $h < c \log_2(N)$
@@ -122,7 +123,7 @@ begin
         if a[i] < a[j] then
           j := i
 end
-    \end{lstlisting}
+\end{lstlisting}
     Which of the following is (are) true each time the condition of the if-then statement is tested?
     \begin{enumerate}[I.]
         \item $2 \leqq$ i $\leqq$ N
@@ -143,7 +144,7 @@ end
 \begin{exercise}
     Support a stack is defined abstractly by the following rules. Let $s$ be a stack, and $X$ be a symbol. The rules are:
     \begin{enumerate}[(1)]
-        \item $e$, the "empty stack," is a stack.
+        \item $e$, the ``empty stack,'' is a stack.
         \item PUSH(s, X) is a stack.
         \item POP(PUSH(s, X))= s
         \item TOP(PUSH(s, X))= X
@@ -170,7 +171,7 @@ begin
     else
         X := X(N - 1) + X(N - 3) + 1
 end ;
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}
         \item[10.] How many times is the function X called when X(X(5)) is evaluated?
         \begin{enumerate}[A.]
@@ -210,7 +211,7 @@ public void display()
                 }
         }
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[A.]
         \item reverse the list
         \item display the list
@@ -230,7 +231,7 @@ public void display()
 0 0 0 1 0
 1 0 1 0 0
 1 1 0 0 0
-    \end{lstlisting}
+\end{lstlisting}
     \begin{lstlisting}[language=C++]
 #include <bits/stdc++.h>
 using namespace std;
@@ -258,7 +259,7 @@ int main()
         fun(0);
                 return 0;
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[A.]
         \item 0 2 3 1 4
         \item 0 2 3 4 1
@@ -321,7 +322,7 @@ int main()
     \end{quote}
     Suppose that the first step in the binary search algorithm given above is changed to
 
-    "Let M = (3L + R) div 4."
+    ``Let M = (3L + R) div 4.''
 
     What effect does this have on the worst-case number of comparisons for searching in a[1..N], where N is a large positive integer?
     \begin{enumerate}[A.]
@@ -344,7 +345,7 @@ public void parta(int n) {
    Grid g = new Grid(n);
    g.flip();
 }
-        \end{lstlisting}
+\end{lstlisting}
         \item \mbox{}
         \begin{lstlisting}[language=Java]
 public void partb(int n) {
@@ -353,7 +354,7 @@ public void partb(int n) {
       g.smash(1, 1);
    }
 }
-        \end{lstlisting}
+\end{lstlisting}
         \item \mbox{}
         \begin{lstlisting}[language=Java]
 public void partc(int n) {
@@ -362,7 +363,7 @@ public void partc(int n) {
       g.reverse(r);
    }
 }
-        \end{lstlisting}
+\end{lstlisting}
         \item \mbox{}
         \begin{lstlisting}[language=Java]
 public void partd(int n) {
@@ -371,7 +372,7 @@ public void partd(int n) {
       g.smash(x,x);
    }
 }
-        \end{lstlisting}
+\end{lstlisting}
     \end{enumerate}
     \begin{enumerate}[A.]
         \item The smallest time complexity class for code (a) is O(n2)
@@ -417,7 +418,7 @@ int total = 0;
 for(int i = 0; i <= n; i++){
     total += i;
 }
-    \end{lstlisting}
+\end{lstlisting}
     \begin{enumerate}[A.]
         \item $O(n)$
         \item $O(\log n)$

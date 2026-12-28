@@ -26,6 +26,13 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 
-# Temporary database staging files
+# Temporary database staging files & conflict copies
 db/*.tmp
 db/.exam-build-*/
+db/* [0-9]*.sqlite
+
+# Local agent / dev server config
+.claude/launch.json
+
+# Obsolete / temporary patches
+reports/*.patch

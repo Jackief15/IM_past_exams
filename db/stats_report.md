@@ -2,7 +2,7 @@
 
 共 **114** 份已轉錄試卷、**1889** 道試題區塊（題組以單一區塊計）。
 標準路徑與檔名的 PDF 已轉錄 **114 / 129** 份，整體進度 **88.4%**。
-轉錄稽核進度（`% Audited:`）：**22 / 114** 份試卷已稽核；題目狀態 `verified=334`、`unverified=1554`、`flagged=1`。
+轉錄稽核進度（`% Audited:`）：**69 / 114** 份試卷已稽核；題目狀態 `verified=1339`、`unverified=549`、`flagged=1`。
 
 ## 各校轉錄進度
 
@@ -43,9 +43,9 @@
 | 題型 | 題數 |
 | --- | --- |
 | 選擇題 | 1308 |
-| 簡答（申論）題 | 349 |
+| 簡答（申論）題 | 344 |
 | 程式題 | 66 |
-| 題組 | 166 |
+| 題組 | 171 |
 
 ## 64 個標準單元題數分布（MIS / ITC / DS）
 
@@ -54,7 +54,7 @@
 | MIS | MIS-01 | 數位企業與資訊系統導論 | 39 |  |
 | MIS | MIS-02 | 全球電子化企業與協同合作 | 60 |  |
 | MIS | MIS-03 | 資訊系統、組織與競爭策略 | 74 |  |
-| MIS | MIS-04 | 資訊系統的倫理與社會議題 | 58 |  |
+| MIS | MIS-04 | 資訊系統的倫理與社會議題 | 59 |  |
 | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | 119 |  |
 | MIS | MIS-06 | 資料庫與商業智慧基礎 | 100 |  |
 | MIS | MIS-07 | 電信、網際網路與無線科技 | 61 |  |
@@ -154,14 +154,14 @@
 | NCKU_115_DS__08 | DS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_115_DS.tex:141 |
 | NCKU_115_DS__08 | DS | ITC | ITC-07 | 軟體工程 | tex/成功大學/NCKU_115_DS.tex:141 |
 | NCKU_115_ITC__06 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_115_ITC.tex:77 |
-| NCU_105_ITC__06 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:101 |
-| NCU_105_ITC__07 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:109 |
-| NCU_111_DS__09 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_111_DS.tex:93 |
-| NCU_111_ITC__01 | ITC | DS | DS-12 | 二元搜尋樹 | tex/中央大學/NCU_111_ITC.tex:10 |
-| NCU_112_DS__06 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_112_DS.tex:72 |
-| NSYSU_110_ITC__10 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:119 |
-| NSYSU_110_ITC__34 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:436 |
-| NSYSU_112_ITC__19 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_112_ITC.tex:248 |
+| NCU_105_ITC__06 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:102 |
+| NCU_105_ITC__07 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:110 |
+| NCU_111_DS__09 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_111_DS.tex:94 |
+| NCU_111_ITC__01 | ITC | DS | DS-12 | 二元搜尋樹 | tex/中央大學/NCU_111_ITC.tex:11 |
+| NCU_112_DS__06 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_112_DS.tex:73 |
+| NSYSU_110_ITC__10 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:120 |
+| NSYSU_110_ITC__34 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:437 |
+| NSYSU_112_ITC__19 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_112_ITC.tex:249 |
 | NTU_105_ITC__36 | ITC | DS | DS-12 | 二元搜尋樹 | tex/臺灣大學/NTU_105_ITC.tex:518 |
 | NTU_106_ITC__05 | ITC | MIS | MIS-10 | 電子商務、數位市場與行動商務 | tex/臺灣大學/NTU_106_ITC.tex:81 |
 | NTU_106_ITC__15 | ITC | MIS | MIS-10 | 電子商務、數位市場與行動商務 | tex/臺灣大學/NTU_106_ITC.tex:213 |
@@ -220,47 +220,47 @@
 
 | 題目 ID | LaTeX 來源 | 原題號 | 單元 |
 | --- | --- | --- | --- |
-| NCU_107_DS__01 | tex/中央大學/NCU_107_DS.tex:11 | I-1 | 基礎資料結構 |
-| NCU_107_DS__03 | tex/中央大學/NCU_107_DS.tex:44 | I-3 | 基礎資料結構 |
-| NCU_108_DS__03 | tex/中央大學/NCU_108_DS.tex:25 | I-C | 基礎圖形演算法 |
-| NCU_109_DS__03 | tex/中央大學/NCU_109_DS.tex:25 | I-3 | 基礎圖形演算法 |
-| NCU_109_DS__04 | tex/中央大學/NCU_109_DS.tex:60 | I-4 | 基礎圖形演算法, 離散數學與基礎數學工具 |
-| NCU_110_DS__04 | tex/中央大學/NCU_110_DS.tex:47 | I-4 | 基礎資料結構 |
-| NCU_112_MIS__04 | tex/中央大學/NCU_112_MIS.tex:37 | I-4 | 全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 決策支援與商業分析 |
-| NCU_113_DS__04 | tex/中央大學/NCU_113_DS.tex:35 | I-4 | B 樹與多路搜尋樹 |
-| NCU_113_DS__05 | tex/中央大學/NCU_113_DS.tex:60 | I-5 | 最小生成樹 |
-| NCU_114_DS__02 | tex/中央大學/NCU_114_DS.tex:18 | I-2 | 基礎資料結構, 二元搜尋樹 |
-| NCU_114_DS__03 | tex/中央大學/NCU_114_DS.tex:50 | I-3 | 堆積排序與優先佇列 |
-| NCU_114_DS__04 | tex/中央大學/NCU_114_DS.tex:82 | I-4 | 基礎圖形演算法, 最小生成樹 |
-| NCU_114_DS__09 | tex/中央大學/NCU_114_DS.tex:164 | I-9 | B 樹與多路搜尋樹 |
-| NSYSU_110_ITC__40 | tex/中山大學/NSYSU_110_ITC.tex:540 | I-40 | 資料抽象與資料結構 |
-| NSYSU_111_DS__03 | tex/中山大學/NSYSU_111_DS.tex:34 | I-3 | 基礎資料結構, 基礎圖形演算法 |
-| NSYSU_111_DS__07 | tex/中山大學/NSYSU_111_DS.tex:124 | I-7 | 最小生成樹 |
-| NSYSU_111_DS__10 | tex/中山大學/NSYSU_111_DS.tex:187 | I-10 | 基礎資料結構 |
-| NSYSU_111_DS__12 | tex/中山大學/NSYSU_111_DS.tex:255 | I-13 | 基礎圖形演算法 |
-| NSYSU_111_ITC__14 | tex/中山大學/NSYSU_111_ITC.tex:210 | I-14 | 資料抽象與資料結構 |
-| NSYSU_111_ITC__16 | tex/中山大學/NSYSU_111_ITC.tex:258 | I-16 | 資料抽象與資料結構 |
-| NSYSU_112_DS__26 | tex/中山大學/NSYSU_112_DS.tex:332 | I-26 | 基礎資料結構, 二元搜尋樹 |
-| NSYSU_112_DS__27 | tex/中山大學/NSYSU_112_DS.tex:372 | I-27 | 最小生成樹 |
-| NSYSU_112_DS__30 | tex/中山大學/NSYSU_112_DS.tex:435 | I-30 | 基礎資料結構, 二元搜尋樹 |
-| NSYSU_112_DS__34 | tex/中山大學/NSYSU_112_DS.tex:563 | I-34 | 基礎圖形演算法 |
-| NSYSU_112_DS__38 | tex/中山大學/NSYSU_112_DS.tex:689 | I-38 | 堆積排序與優先佇列 |
-| NSYSU_112_DS__39 | tex/中山大學/NSYSU_112_DS.tex:737 | I-39 | 最小生成樹 |
-| NSYSU_112_ITC__06 | tex/中山大學/NSYSU_112_ITC.tex:70 | I-6 | 資料抽象與資料結構 |
-| NSYSU_113_DS__10 | tex/中山大學/NSYSU_113_DS.tex:127 | I-10 | 基礎圖形演算法 |
-| NSYSU_114_DS__03 | tex/中山大學/NSYSU_114_DS.tex:36 | I-3 | 基礎資料結構, 二元搜尋樹 |
-| NSYSU_114_DS__05 | tex/中山大學/NSYSU_114_DS.tex:96 | I-5 | 基礎圖形演算法 |
-| NSYSU_114_DS__09 | tex/中山大學/NSYSU_114_DS.tex:190 | I-9 | 最小生成樹 |
-| NSYSU_114_DS__10 | tex/中山大學/NSYSU_114_DS.tex:242 | I-10 | 基礎圖形演算法 |
+| NCU_107_DS__01 | tex/中央大學/NCU_107_DS.tex:12 | I-1 | 基礎資料結構 |
+| NCU_107_DS__03 | tex/中央大學/NCU_107_DS.tex:45 | I-3 | 基礎資料結構 |
+| NCU_108_DS__03 | tex/中央大學/NCU_108_DS.tex:26 | I-C | 基礎圖形演算法 |
+| NCU_109_DS__03 | tex/中央大學/NCU_109_DS.tex:26 | I-3 | 基礎圖形演算法 |
+| NCU_109_DS__04 | tex/中央大學/NCU_109_DS.tex:61 | I-4 | 基礎圖形演算法, 離散數學與基礎數學工具 |
+| NCU_110_DS__04 | tex/中央大學/NCU_110_DS.tex:48 | I-4 | 基礎資料結構 |
+| NCU_112_MIS__04 | tex/中央大學/NCU_112_MIS.tex:38 | I-4 | 全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 決策支援與商業分析 |
+| NCU_113_DS__04 | tex/中央大學/NCU_113_DS.tex:36 | I-4 | B 樹與多路搜尋樹 |
+| NCU_113_DS__05 | tex/中央大學/NCU_113_DS.tex:61 | I-5 | 最小生成樹 |
+| NCU_114_DS__02 | tex/中央大學/NCU_114_DS.tex:19 | I-2 | 基礎資料結構, 二元搜尋樹 |
+| NCU_114_DS__03 | tex/中央大學/NCU_114_DS.tex:51 | I-3 | 堆積排序與優先佇列 |
+| NCU_114_DS__04 | tex/中央大學/NCU_114_DS.tex:83 | I-4 | 基礎圖形演算法, 最小生成樹 |
+| NCU_114_DS__09 | tex/中央大學/NCU_114_DS.tex:165 | I-9 | B 樹與多路搜尋樹 |
+| NSYSU_110_ITC__40 | tex/中山大學/NSYSU_110_ITC.tex:541 | I-40 | 資料抽象與資料結構 |
+| NSYSU_111_DS__03 | tex/中山大學/NSYSU_111_DS.tex:35 | I-3 | 基礎資料結構, 基礎圖形演算法 |
+| NSYSU_111_DS__07 | tex/中山大學/NSYSU_111_DS.tex:125 | I-7 | 最小生成樹 |
+| NSYSU_111_DS__10 | tex/中山大學/NSYSU_111_DS.tex:188 | I-10 | 基礎資料結構 |
+| NSYSU_111_DS__12 | tex/中山大學/NSYSU_111_DS.tex:256 | I-13 | 基礎圖形演算法 |
+| NSYSU_111_ITC__14 | tex/中山大學/NSYSU_111_ITC.tex:211 | I-14 | 資料抽象與資料結構 |
+| NSYSU_111_ITC__16 | tex/中山大學/NSYSU_111_ITC.tex:259 | I-16 | 資料抽象與資料結構 |
+| NSYSU_112_DS__26 | tex/中山大學/NSYSU_112_DS.tex:333 | I-26 | 基礎資料結構, 二元搜尋樹 |
+| NSYSU_112_DS__27 | tex/中山大學/NSYSU_112_DS.tex:373 | I-27 | 最小生成樹 |
+| NSYSU_112_DS__30 | tex/中山大學/NSYSU_112_DS.tex:436 | I-30 | 基礎資料結構, 二元搜尋樹 |
+| NSYSU_112_DS__34 | tex/中山大學/NSYSU_112_DS.tex:564 | I-34 | 基礎圖形演算法 |
+| NSYSU_112_DS__38 | tex/中山大學/NSYSU_112_DS.tex:690 | I-38 | 堆積排序與優先佇列 |
+| NSYSU_112_DS__39 | tex/中山大學/NSYSU_112_DS.tex:738 | I-39 | 最小生成樹 |
+| NSYSU_112_ITC__06 | tex/中山大學/NSYSU_112_ITC.tex:71 | I-6 | 資料抽象與資料結構 |
+| NSYSU_113_DS__10 | tex/中山大學/NSYSU_113_DS.tex:128 | I-10 | 基礎圖形演算法 |
+| NSYSU_114_DS__03 | tex/中山大學/NSYSU_114_DS.tex:37 | I-3 | 基礎資料結構, 二元搜尋樹 |
+| NSYSU_114_DS__05 | tex/中山大學/NSYSU_114_DS.tex:97 | I-5 | 基礎圖形演算法 |
+| NSYSU_114_DS__09 | tex/中山大學/NSYSU_114_DS.tex:191 | I-9 | 最小生成樹 |
+| NSYSU_114_DS__10 | tex/中山大學/NSYSU_114_DS.tex:243 | I-10 | 基礎圖形演算法 |
 | NSYSU_114_DS__20 | tex/中山大學/NSYSU_114_DS.tex:476 | I-20 | 基礎資料結構 |
 | NSYSU_114_DS__25 | tex/中山大學/NSYSU_114_DS.tex:603 | I-25 | 基礎資料結構 |
 | NSYSU_114_DS__26 | tex/中山大學/NSYSU_114_DS.tex:659 | I-26 | 基礎圖形演算法 |
-| NSYSU_114_ITC__19 | tex/中山大學/NSYSU_114_ITC.tex:200 | III-6 | 演算法基礎, 資料抽象與資料結構 |
-| NSYSU_115_DS__13 | tex/中山大學/NSYSU_115_DS.tex:271 | I-14 | 字串比對與字串結構 |
-| NSYSU_115_DS__23 | tex/中山大學/NSYSU_115_DS.tex:485 | I-24 | 最小生成樹 |
-| NSYSU_115_DS__24 | tex/中山大學/NSYSU_115_DS.tex:538 | I-25 | 最小生成樹 |
-| NSYSU_115_DS__26 | tex/中山大學/NSYSU_115_DS.tex:643 | I-27 | 基礎圖形演算法 |
-| NSYSU_115_ITC__12 | tex/中山大學/NSYSU_115_ITC.tex:207 | III-1 | 人工智慧 |
+| NSYSU_114_ITC__19 | tex/中山大學/NSYSU_114_ITC.tex:201 | III-6 | 演算法基礎, 資料抽象與資料結構 |
+| NSYSU_115_DS__13 | tex/中山大學/NSYSU_115_DS.tex:272 | I-14 | 字串比對與字串結構 |
+| NSYSU_115_DS__23 | tex/中山大學/NSYSU_115_DS.tex:486 | I-24 | 最小生成樹 |
+| NSYSU_115_DS__24 | tex/中山大學/NSYSU_115_DS.tex:539 | I-25 | 最小生成樹 |
+| NSYSU_115_DS__26 | tex/中山大學/NSYSU_115_DS.tex:644 | I-27 | 基礎圖形演算法 |
+| NSYSU_115_ITC__12 | tex/中山大學/NSYSU_115_ITC.tex:208 | III-1 | 人工智慧 |
 | NCKU_107_DS__03 | tex/成功大學/NCKU_107_DS.tex:51 | I-3 | 堆積排序與優先佇列 |
 | NCKU_107_DS__06 | tex/成功大學/NCKU_107_DS.tex:224 | II-2 | 基礎圖形演算法, 全點對最短路徑 |
 | NCKU_108_DS__05 | tex/成功大學/NCKU_108_DS.tex:48 | I-5 | 漸近符號與時間複雜度, 堆積排序與優先佇列, 線性時間排序與排序下界, 單源最短路徑 |
