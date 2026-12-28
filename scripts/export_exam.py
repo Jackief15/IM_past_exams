@@ -38,6 +38,10 @@ SUBJECT_SHORT_ZH = {
     "ITC": "計算機概論",
     "DS": "資料結構",
 }
+GROUP_ZH = {
+    "IM": "資管組",
+    "TECH": "科技組",
+}
 QUESTION_TYPES = ("選擇題", "簡答（申論）題", "程式題", "題組")
 DEFAULT_PER_PAGE_BY_TYPE: dict[str, int] = {}
 ZH_NUMS = ("一", "二", "三", "四", "五", "六", "七", "八", "九", "十")
@@ -130,6 +134,22 @@ def list_filters(con: sqlite3.Connection) -> None:
     ):
         print(f"  {subj}（{SUBJECT_ZH.get(subj, subj)}）: {ecnt} 卷 / {qcnt} 題")
 
+    if "exam_group" in {r[1] for r in cur.execute("PRAGMA table_info(exams)")}:
+        group_rows = cur.execute(
+            """
+            SELECT e.exam_group, COUNT(DISTINCT e.exam_id), COUNT(q.question_id)
+            FROM exams e
+            LEFT JOIN questions q ON e.exam_id = q.exam_id
+            WHERE e.exam_group != ''
+            GROUP BY e.exam_group
+            ORDER BY e.exam_group
+            """
+        ).fetchall()
+        if group_rows:
+            print("\n【組別 (--groups，支援中文組名或代碼如 IM、TECH)】")
+            for grp, ecnt, qcnt in group_rows:
+                print(f"  {grp}: {ecnt} 卷 / {qcnt} 題")
+
     print("\n【題型 (--types)】")
     type_counts = dict(
         cur.execute("SELECT question_type, COUNT(*) FROM questions GROUP BY question_type")
@@ -210,6 +230,8 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
     schools = split_csv_args(args.schools)
     years = parse_int_ranges(args.years)
     subjects = [s.upper() for s in split_csv_args(args.subjects)]
+    groups_raw = split_csv_args(getattr(args, "groups", None))
+    groups = [GROUP_ZH.get(g.upper(), g) for g in groups_raw]
     units = split_csv_args(args.units)
     qtypes = split_csv_args(args.types)
 
@@ -238,9 +260,15 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
     if years:
         where.append(f"e.year IN ({','.join('?' * len(years))})")
         params.extend(years)
+    has_exam_group = "exam_group" in {r[1] for r in con.execute("PRAGMA table_info(exams)")}
     if subjects:
         where.append(f"e.subject IN ({','.join('?' * len(subjects))})")
         params.extend(subjects)
+    if groups:
+        if not has_exam_group:
+            raise SystemExit("錯誤：目前資料庫尚未包含 exam_group 欄位，請先執行 `python3 scripts/build_exam_db.py --build`。")
+        where.append(f"e.exam_group IN ({','.join('?' * len(groups))})")
+        params.extend(groups)
     if qtypes:
         where.append(f"q.question_type IN ({','.join('?' * len(qtypes))})")
         params.extend(qtypes)
@@ -284,25 +312,26 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
             params.extend(resolved_units_flat)
 
     order_map = {
-        "year_desc": "e.year DESC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
-        "year_asc": "e.year ASC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
-        "school": "e.school ASC, e.year DESC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
-        "subject": "CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.year DESC, e.school ASC, q.seq_in_exam ASC",
+        "year_desc": "e.year DESC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.exam_id ASC, q.seq_in_exam ASC",
+        "year_asc": "e.year ASC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.exam_id ASC, q.seq_in_exam ASC",
+        "school": "e.school ASC, e.year DESC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.exam_id ASC, q.seq_in_exam ASC",
+        "subject": "CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.year DESC, e.school ASC, e.exam_id ASC, q.seq_in_exam ASC",
         "exam": "e.exam_id ASC, q.seq_in_exam ASC",
     }
     effective_order = args.order or ("school" if args.group_by == "exam" else "year_desc")
     order_clause = order_map[effective_order]
 
-    # Older standalone databases predate the optional section heading.
+    # Older standalone databases predate the optional section heading and exam_group.
     section_field = ("q.section_instructions" if "section_instructions" in
                      {r[1] for r in con.execute("PRAGMA table_info(questions)")}
                      else "'' AS section_instructions")
+    group_field = "e.exam_group" if has_exam_group else "'' AS exam_group"
     sql = f"""
         SELECT
             q.question_id, q.exam_id, q.seq_in_exam, q.question_type,
             q.section_num, {section_field}, q.question_num, q.original_qnum, q.problem_label,
             q.latex_body, q.unit_label_raw, q.has_tikz, q.has_unclear_fig, q.has_table, q.has_code,
-            e.year, e.school, e.school_code, e.subject, e.reference_notes,
+            e.year, e.school, e.school_code, e.subject, {group_field}, e.reference_notes,
             s.final_answer_latex, s.key_concepts_json, s.solution_latex, s.common_pitfalls,
             s.verification_status AS sol_status
         FROM questions q
@@ -353,6 +382,9 @@ def build_filter_summary(args: argparse.Namespace) -> list[tuple[str, str]]:
     if args.subjects:
         subjs = [f"{s.upper()}（{SUBJECT_ZH.get(s.upper(), s)}）" for s in split_csv_args(args.subjects)]
         summary.append(("考科", "、".join(subjs)))
+    if getattr(args, "groups", None):
+        grps = [GROUP_ZH.get(g.upper(), g) for g in split_csv_args(args.groups)]
+        summary.append(("組別", "、".join(grps)))
     if args.schools:
         summary.append(("學校", "、".join(split_csv_args(args.schools))))
     if args.years:
@@ -383,6 +415,9 @@ def default_title_and_filename(args: argparse.Namespace) -> tuple[str, str]:
     parts: list[str] = []
     if args.subjects:
         parts.append("_".join(s.upper() for s in split_csv_args(args.subjects)))
+    if getattr(args, "groups", None):
+        grps = [GROUP_ZH.get(g.upper(), g) for g in split_csv_args(args.groups)]
+        parts.append("、".join(grps))
     if args.schools:
         s = split_csv_args(args.schools)
         parts.append("、".join(s[:2]) + (f"等{len(s)}校" if len(s) > 2 else ""))
@@ -436,7 +471,8 @@ def render_latex(
         for exam_id, items in by_exam.items():
             q0 = items[0]
             subj_zh = SUBJECT_SHORT_ZH.get(q0["subject"], q0["subject"])
-            sec_title = f"{q0['school']}-{q0['year']}年-{subj_zh}"
+            grp_suffix = f"（{q0['exam_group']}）" if q0.get("exam_group") else ""
+            sec_title = f"{q0['school']}-{q0['year']}年-{subj_zh}{grp_suffix}"
             groups.append((exam_id, sec_title, items))
         overview_label = "試卷總覽："
         overview_items = [
@@ -668,8 +704,9 @@ def render_latex(
                     scenario_at[q["exam_id"]] = number
                     lines.extend([r"\par\medskip", scenario[0], r"\par\medskip"])
             if not args.hide_tag:
+                subj_tag = f"{q['subject']}（{escape_latex(q['exam_group'])}）" if q.get("exam_group") else q["subject"]
                 lines.append(
-                    f"\\begin{{examtag}}{{{q['year']}}}{{{school_str}}}{{{q['subject']}}}"
+                    f"\\begin{{examtag}}{{{q['year']}}}{{{school_str}}}{{{subj_tag}}}"
                     f"{{{qtype_str}}}{{{qnum_str}}}{{{units_str}}}"
                 )
                 lines.append(r"\end{examtag}")
@@ -781,6 +818,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--year", "--years", dest="years", action="append", help="年度或範圍（如 112-115 或 111,114）")
     parser.add_argument("--school", "--schools", dest="schools", action="append", help="學校名稱或代碼（逗號分隔，如 成功大學,政治大學 或 NCKU,NCCU）")
     parser.add_argument("--subject", "--subjects", dest="subjects", action="append", help="考科（MIS, ITC, DS，逗號分隔）")
+    parser.add_argument("--group", "--groups", dest="groups", action="append", help="試卷組別（如 資管組,科技組 或 IM,TECH，逗號分隔）")
     parser.add_argument("--unit", "--units", dest="units", action="append", help="標準單元小標、單元編碼（如 DS-14）或中英關鍵字（逗號分隔）")
     parser.add_argument("--match-all-units", action="store_true", help="多單元條件改為 AND（題目須同時包含所有指定單元）")
     parser.add_argument("--only-units", action="store_true", help="限定題目的所有單元皆須落在指定 --units 範圍內")

@@ -16,13 +16,17 @@ RESOURCES = ROOT / "resources"
 CURRICULUM = RESOURCES / "curriculum_units.md"
 SCHEMA = RESOURCES / "db_schema.md"
 
-FILENAME = re.compile(r"([A-Z0-9]+)_(\d{3})_(MIS|ITC|DS)")
+FILENAME = re.compile(r"([A-Z0-9]+)_(\d{3})_(MIS|ITC|DS)(?:_([A-Z0-9]+))?")
 UNIT_CODE = re.compile(r"(MIS|ITC|DS)-(?:\d{2}|APP)")
 SUBJECTS = ("MIS", "ITC", "DS")
 SUBJECT_ZH = {
     "MIS": "管理資訊系統",
     "ITC": "計算機概論",
     "DS": "資料結構與演算法",
+}
+GROUP_ZH = {
+    "IM": "資管組",
+    "TECH": "科技組",
 }
 TYPES = ("選擇題", "簡答（申論）題", "程式題", "題組")
 QNUM_PATTERN = re.compile(r"^([IVXLCDM]+)-((?:[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*|\([A-Za-z0-9]+\))(?:\([A-Za-z0-9]+\))*(?:--[A-Za-z0-9]+)?)$")
@@ -244,10 +248,15 @@ def read_exam(path, catalog, issues, *, source=None):
 
     stem = FILENAME.fullmatch(path.stem)
     if not stem:
-        report(0, "error", "檔名須符合 <學校代碼>_<年度>_<MIS|ITC|DS>.tex（例如 NCKU_114_MIS.tex）")
+        report(0, "error", "檔名須符合 <學校代碼>_<年度>_<MIS|ITC|DS>[_<組別代碼>].tex（例如 NCKU_114_MIS.tex、NCCU_114_ITC_TECH.tex）")
         return None, []
 
-    school_code, year, subject = stem.groups()
+    school_code, year, subject, group_code = stem.groups()
+    if group_code is not None and group_code not in GROUP_ZH:
+        allowed = "、".join(f"{k}({v})" for k, v in GROUP_ZH.items())
+        report(0, "error", f"未知的組別代碼 {group_code!r}，允許：{allowed}")
+        return None, []
+    exam_group = GROUP_ZH.get(group_code, "")
     school = path.parent.name
     expected = (year, school, subject)
 
@@ -390,6 +399,7 @@ def read_exam(path, catalog, issues, *, source=None):
         else:
             audit_status = "unverified"
 
+        subject_label = f"{subject}（{exam_group}）" if exam_group else subject
         questions.append({
             "question_id": question_id,
             "exam_id": path.stem,
@@ -399,7 +409,7 @@ def read_exam(path, catalog, issues, *, source=None):
             "section_instructions": section_instructions,
             "question_num": question_num,
             "original_qnum": original_qnum,
-            "problem_label": f"{school}-{year}-{subject}-{original_qnum}",
+            "problem_label": f"{school}-{year}-{subject_label}-{original_qnum}",
             "latex_body": body_raw,
             "plain_text": plain_text(body_raw),
             "has_tikz": int(bool(re.search(r"\\begin\s*\{tikzpicture\}", active_body))),
@@ -432,6 +442,7 @@ def read_exam(path, catalog, issues, *, source=None):
         "school": school,
         "year": int(year),
         "subject": subject,
+        "exam_group": exam_group,
         "pdf_path": pdf_path.as_posix(),
         "tex_path": relative,
         "reference_notes": "\n".join(line.rstrip() for line in header.splitlines()).strip(),
@@ -472,8 +483,9 @@ def make_unclear_figures_report(exams, questions):
         loc = fig["location"].replace("|", "\\|")
         desc = fig["description"].replace("|", "\\|").replace("\n", " ")
         tex_ref = f"`{e['tex_path']}:{q['source_line']}`"
+        subj_disp = f"{e['subject']}（{e['exam_group']}）" if e.get("exam_group") else e["subject"]
         lines.append(
-            f"| [ ] | `{q['question_id']}` | {e['year']} | {e['school']} | {e['subject']} "
+            f"| [ ] | `{q['question_id']}` | {e['year']} | {e['school']} | {subj_disp} "
             f"| {q['original_qnum']} | `{loc}` | {tex_ref} | {desc} |"
         )
     lines.append("")
@@ -657,6 +669,7 @@ def build(exams, questions, catalog, repairs):
             "school": e["school"],
             "year": e["year"],
             "subject": e["subject"],
+            "exam_group": e.get("exam_group", ""),
             "seq_in_exam": q["seq_in_exam"],
             "question_type": q["question_type"],
             "section_num": q["section_num"],
@@ -701,6 +714,8 @@ def build(exams, questions, catalog, repairs):
             with db:
                 db.executescript("BEGIN;\n" + ddl)
                 # Allow builds against the earlier 1.0 DDL as well.
+                if "exam_group" not in {r[1] for r in db.execute("PRAGMA table_info(exams)")}:
+                    db.execute("ALTER TABLE exams ADD COLUMN exam_group TEXT NOT NULL DEFAULT ''")
                 if "section_instructions" not in {r[1] for r in db.execute("PRAGMA table_info(questions)")}:
                     db.execute("ALTER TABLE questions ADD COLUMN section_instructions TEXT NOT NULL DEFAULT ''")
                 for table_name, rows in (

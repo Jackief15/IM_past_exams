@@ -712,6 +712,8 @@ def convert_all(data, figures):
             "t": q["question_type"], "n": q["original_qnum"], "u": q["unit_codes"],
             "h": convert(q["question_id"], without_number(q)),
         }
+        if q.get("exam_group"):
+            row["g"] = q["exam_group"]
         if q["section_instructions"]:
             row["i"] = convert(q["question_id"], q["section_instructions"])
         if q["question_id"] in context_of:

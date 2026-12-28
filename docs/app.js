@@ -28,8 +28,9 @@ const EXAMS = new Set(DATA.questions.map((q) => q.e));
 // 每種篩選的所有合法值；網址裡不在這份清單的值一律忽略。
 const ALL = { k: SUBJECTS.map(([code]) => code), e: [...EXAMS], t: TYPES, u: DATA.units.map(([code]) => code) };
 
-const label = (q) => `${q.s} ${q.y} 年 ${SUBJECT_NAME[q.k]} ${q.n}`;
-const compactOrigin = (q) => `${q.s} ${q.y} · ${q.n}`;
+const subjectLabel = (q) => (q.g ? `${SUBJECT_NAME[q.k]}（${q.g}）` : SUBJECT_NAME[q.k]);
+const label = (q) => `${q.s} ${q.y} 年 ${subjectLabel(q)} ${q.n}`;
+const compactOrigin = (q) => `${q.s} ${q.y}${q.g ? ` ${q.g}` : ''} · ${q.n}`;
 const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
 const SITE_URL = 'https://jackief15.github.io/IM_past_exams/';
 const REPORT_FORM = {
@@ -448,7 +449,7 @@ function questionCard(q) {
   el.className = 'q';
   if (viewMode === 'compact' && !filters.id) {
     el.innerHTML = `<div class="q-compact-row">
-      <span class="q-compact-origin">${compactOrigin(q)}</span>
+      <span class="q-compact-origin" title="${label(q)}">${compactOrigin(q)}</span>
       <span class="subj-tag subj-${q.k}">${q.k}</span>
       <span class="type-tag">${q.t === '簡答（申論）題' ? '簡答申論' : q.t}</span>
       <button type="button" class="q-compact-preview compact-toggle" aria-expanded="false">
@@ -480,7 +481,7 @@ function questionCard(q) {
       <div class="q-head-info">
         <div class="q-title-line">
           <span class="subj-tag subj-${q.k}">${q.k}</span>
-          <h3>${q.s} ${q.y} 年 · ${q.n}</h3>
+          <h3>${q.s} ${q.y} 年${q.g ? `（${q.g}）` : ''} · ${q.n}</h3>
           <span class="type-tag">${q.t === '簡答（申論）題' ? '簡答申論' : q.t}</span>
           <span class="${q.v ? 'verified-dot' : 'unverified-dot'}">${q.v ? '✓ 已核對' : '未核對'}</span>
         </div>
@@ -987,7 +988,8 @@ function buildTex(tex, { ids, title, source, units, space }) {
     }
     out.push(`\n% 第 ${i + 1} 題${source ? `：${id}` : ''}`);
     if (source) {
-      out.push(`\\begin{examtag}{${q.y}}{${q.s}}{${q.k}}{${q.t}}{${texEscape(q.n)}}{${names}}`, '\\end{examtag}');
+      const subj = q.g ? `${q.k}（${q.g}）` : q.k;
+      out.push(`\\begin{examtag}{${q.y}}{${q.s}}{${subj}}{${q.t}}{${texEscape(q.n)}}{${names}}`, '\\end{examtag}');
     }
     out.push('\\begin{exercise}');
     if (names && !source) out.push(`{\\footnotesize\\sffamily 單元：${names}\\par}\\smallskip`);

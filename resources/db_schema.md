@@ -11,11 +11,12 @@ PRAGMA foreign_keys = ON;
 
 -- 1. Exam-level metadata (1 row per transcribed .tex exam)
 CREATE TABLE IF NOT EXISTS exams (
-    exam_id          TEXT PRIMARY KEY,  -- e.g. 'NCKU_114_MIS', 'NCCU_114_ITC'
+    exam_id          TEXT PRIMARY KEY,  -- e.g. 'NCKU_114_MIS', 'NCCU_114_ITC_IM', 'NCCU_114_ITC_TECH'
     school_code      TEXT NOT NULL,     -- e.g. 'NCKU', 'NCCU'
     school           TEXT NOT NULL,     -- e.g. '成功大學', '政治大學'
     year             INTEGER NOT NULL,  -- 3-digit ROC year, e.g. 110..115
     subject          TEXT NOT NULL CHECK (subject IN ('MIS', 'ITC', 'DS')),
+    exam_group       TEXT NOT NULL DEFAULT '', -- optional division/track label, e.g. '資管組', '科技組'
     pdf_path         TEXT NOT NULL,     -- relative path: 'pdf/成功大學/NCKU_114_MIS.pdf'
     tex_path         TEXT NOT NULL,     -- relative path: 'tex/成功大學/NCKU_114_MIS.tex'
     reference_notes  TEXT NOT NULL DEFAULT '', -- exam-wide notes/instructions if retained
@@ -35,7 +36,7 @@ CREATE TABLE IF NOT EXISTS questions (
     section_instructions TEXT NOT NULL DEFAULT '', -- source heading for this Roman section
     question_num     TEXT NOT NULL,     -- question number within section: '1', '3', 'a', ...
     original_qnum    TEXT NOT NULL,     -- unified '<大題>-<題號>' label: 'I-3', 'II-2', 'III-1', ...
-    problem_label    TEXT NOT NULL,     -- '<學校>-<年度>-<考科>-<大題>-<題號>', e.g. '成功大學-114-ITC-I-1'
+    problem_label    TEXT NOT NULL,     -- '<學校>-<年度>-<考科>[（<組別>）]-<大題>-<題號>', e.g. '成功大學-114-ITC-I-1'
     latex_body       TEXT NOT NULL,     -- exact LaTeX inside \begin{exercise}...\end{exercise}
     plain_text       TEXT NOT NULL,     -- lightly stripped text for FTS5 & keyword search
     has_tikz         INTEGER NOT NULL DEFAULT 0 CHECK (has_tikz IN (0, 1)),
@@ -120,6 +121,7 @@ CREATE INDEX IF NOT EXISTS idx_solutions_status ON solutions(verification_status
       "school": "成功大學",
       "year": 114,
       "subject": "MIS",
+      "exam_group": "",
       "pdf_path": "pdf/成功大學/NCKU_114_MIS.pdf",
       "tex_path": "tex/成功大學/NCKU_114_MIS.tex",
       "reference_notes": "",
@@ -135,6 +137,7 @@ CREATE INDEX IF NOT EXISTS idx_solutions_status ON solutions(verification_status
       "school": "成功大學",
       "year": 114,
       "subject": "MIS",
+      "exam_group": "",
       "seq_in_exam": 7,
       "question_type": "選擇題",
       "section_num": "II",

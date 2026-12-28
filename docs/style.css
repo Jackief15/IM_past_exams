@@ -706,7 +706,7 @@ input::placeholder { color: var(--muted); }
 #list.compact .q { padding: 0; }
 .q-compact-row {
   display: grid;
-  grid-template-columns: 168px 44px 72px minmax(0, 1fr) auto;
+  grid-template-columns: 200px 44px 72px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   padding: 9px 6px;
