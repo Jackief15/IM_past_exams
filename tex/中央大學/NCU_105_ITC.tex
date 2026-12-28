@@ -1,0 +1,157 @@
+% =========================================================================
+% File: NCU_105_ITC.tex
+% Source: pdf/中央大學/NCU_105_ITC.pdf
+% =========================================================================
+\section*{105學年 中央大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{105學年 中央大學 資管所 計算機概論（ITC）}
+
+% --- 題組 I-1 ---
+\begin{examtag}{105}{中央大學}{ITC}{題組}{I-1}{作業系統, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    1.
+    \begin{enumerate}[(1)]
+        \item 何謂 DLL (Dynamic Linking Library)?
+        \item DLL Hijacking 是一種常見的駭客攻擊方法，請詳述其攻擊原理。
+        \item 有哪些方法可以降低遭受 DLL Hijacking 攻擊的風險，請詳述。
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{105}{中央大學}{ITC}{題組}{I-2}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    2.
+    \begin{enumerate}[(1)]
+        \item 何謂 Cache?其功用為何？
+        \item 請比較下列兩種 cache write policy 的優缺點：write-through and write-back。
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{105}{中央大學}{ITC}{題組}{I-3}{資料儲存與數位表示, 電腦網路與網際網路, 計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    3. 試簡單回答以下電腦網路相關問題：
+    \begin{enumerate}[(a)]
+        \item 什麼時候會採用 Mesh 拓撲形狀建置網路？
+        \item 為何雜湊函式(Hash Function)常被用來確保資料的完整性 (Integrity)？
+        \item 使用 FHSS 為何能在無線傳輸過程中避免資料遭竊聽？
+        \item CRC (Cyclic Redundancy Checksum)通常使用在 OSI 七層架構中那一層？
+        \item 什麼時候會使用到調變(Modulation)技術？
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 I-4 ---
+\begin{examtag}{105}{中央大學}{ITC}{程式題}{I-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    4. 試寫出以下 HTML 碼在瀏覽器的顯示結果：
+    \begin{lstlisting}[language=HTML]
+<!DOCTYPE html>
+<html>
+<body>
+<p id="demo"></p>
+Where is the text?
+
+<script>
+document.getElementById("demo").innerHTML = "Hello!";
+</script>
+
+</body>
+</html>
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 I-5 ---
+\begin{examtag}{105}{中央大學}{ITC}{程式題}{I-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    5. 試寫出以下 HTML 碼的顯示結果，並清楚標示 CSS 屬性的影響：
+    \begin{lstlisting}[language=HTML]
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+h1.h {
+    color: red;
+    display: none;
+}
+p {
+    background-color: lightgrey;
+    width: 300px;
+    padding: 10px;
+    border: 2px solid;
+}
+</style>
+</head>
+<body>
+
+<h1>This is heading1</h1>
+<h1 class="h">This is heading2</h1>
+<p>CSS describes how HTML elements are to be displayed on screen, paper, or in other media.</p>
+
+</body>
+</html>
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 I-6 ---
+% [Audit-OK]
+\begin{examtag}{105}{中央大學}{ITC}{簡答（申論）題}{I-6}{資訊系統專案管理與商業評估, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    6. CPM(Critical Path Method)是專案管理上的一個方法，試問在該方法裏，``Float'' 或是 ``Slack'' 是指甚麼？並請說明它與專案執行時間的關係？
+\end{exercise}
+
+% --- 簡答（申論）題 I-7 ---
+% [Audit-OK]
+\begin{examtag}{105}{中央大學}{ITC}{簡答（申論）題}{I-7}{資訊系統專案管理與商業評估, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    7. 有關電腦與軟體的系統發展，對於系統分析與設計，我們會將他們的工作大綱與工作細部項目一一列出在 Gantt chart 上 (typically categorized within a work breakdown structure)，以安排工作時程。試問有那些因素會使這些工作大綱與工作細部項目有所不同？(作答時，需先一一列出這些因素，有所說明時再做說明)
+\end{exercise}
+
+% --- 程式題 I-8 ---
+\begin{examtag}{105}{中央大學}{ITC}{程式題}{I-8}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    8. 有三個 relations 如下：1. 學生(\pk{學號}, 姓名, 系名, 地址, 電話), 2. 教室(\pk{教室代號}, 位置), 3. 修課(\pk{課程代號}, \pk{學號}, 成績), 4. 課程(\pk{課程代號}, 課程名稱)，其中畫底線之 attribute(s)為 relation 的主鍵。試以最簡之 SQL 完成下列：擷取每一個課程的修課學生，列出課程名稱以及修課學生的名字、系別。
+\end{exercise}
+
+% --- 簡答（申論）題 I-9 ---
+\begin{examtag}{105}{中央大學}{ITC}{簡答（申論）題}{I-9}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    9. 設有 A, B 兩 entities，其為多對多的對應關係，試以 ERD (Chen notation 或 Crow's Foot notation) 圖示這兩 entities 及其對應關係。(註：若使用 Chen notation，ERD 圖內需包含 composite entity，以及 entities 間對應情況的資訊)
+\end{exercise}
+
+% --- 題組 I-10 ---
+\begin{examtag}{105}{中央大學}{ITC}{題組}{I-10}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    10. ``downcast'' is important for polymorphism. Answer the following three questions with example code to illustrate your answers (you may use Java, C++, or C\# for the code)
+    \begin{enumerate}[(A)]
+        \item When should it be used?
+        \item How can it cause run-time exception if not used properly and how to avoid potential run time error during downcasting ?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-11 ---
+\begin{examtag}{105}{中央大學}{ITC}{題組}{I-11}{演算法基礎, 程式語言與物件導向, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    11. 針對下面這個問題，盡量用物件導向的概念來設計你的程式，(A)請畫出 class diagram，(B)寫出你的程式流程。(沒畫出 class diagram 則程式流程不予記分，程式與 class diagram 無法配合的會扣分)
+
+    輸入是一行分數的運算式，其中分數最多 3 個，運算子只有 + 和 -，請輸出運算結果。分數格式為 X/Y (X, Y 為小於 100 的正整數)，內無空格，分數和運算子間均有一空格隔開。
+
+    \medskip
+    \noindent Sample Input:
+    \begin{lstlisting}
+1/2 + 1/3 - 1/6
+    \end{lstlisting}
+    Sample Output:
+    \begin{lstlisting}
+2/3
+    \end{lstlisting}
+\end{exercise}

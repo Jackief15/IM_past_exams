@@ -1,0 +1,471 @@
+% =========================================================================
+% File: NSYSU_111_ITC.tex
+% Source: pdf/中山大學/NSYSU_111_ITC.pdf
+% =========================================================================
+\section*{111學年 中山大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{111學年 中山大學 資管所 計算機概論（ITC）}
+
+\subsection*{第 1\textasciitilde 20 題為單選題，第 21\textasciitilde 30 題為複選題（選項全對才給分）。}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-1}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which data structure is often used when implementing the depth first search algorithm?
+    \begin{enumerate}[A.]
+        \item Heap
+        \item Queue
+        \item Stack
+        \item Tree
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-2}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes a NAND gate?
+    \begin{enumerate}[A.]
+        \item An AND followed by a NOT
+        \item A NOT followed by an AND
+        \item An XOR followed by a NOT
+        \item A NOT followed by an OR
+        \item An OR followed by a NOT
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-3}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    What is the 8-bit 2's complement representation of the decimal number -5?
+    \begin{enumerate}[A.]
+        \item 00000101
+        \item 11111010
+        \item 11111011
+        \item 10000101
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes paging?
+    \begin{enumerate}[A.]
+        \item The process a computer goes through when dividing data into disk sectors.
+        \item The technique of swapping items between memory and storage.
+        \item When a computer or mobile device executes instructions.
+        \item The conversion of data into readable, usable information.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-5}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements about storage devices/media is FALSE?
+    \begin{enumerate}[A.]
+        \item A group of two or more integrated hard drives is called a RAID.
+        \item Solid-state drives have less power consumption than traditional hard disks.
+        \item Defragmentation is not required for solid-state drives.
+        \item USB flash drives normally run faster than solid-state drives.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-6}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the below C program.
+    \begin{lstlisting}[language=C]
+#include <stdio.h>
+int getSteps(int n);
+
+int main() {
+    printf("%d", getSteps(3));
+}
+
+int getSteps(int n) {
+    if (1 == n) return 0;
+
+    if (0 == n % 2)
+        return 1 + getSteps(n/2);
+    else
+        return 1 + getSteps(3*n+1);
+}
+    \end{lstlisting}
+    We would like to compile and run the program. Which of the following is TRUE?
+    \begin{enumerate}[A.]
+        \item It will show compilation errors
+        \item It will show run-time errors
+        \item It will show 6
+        \item It will show 7
+        \item It will show 8
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Consider the relation Product(pNo, pName, unitPrice, category). Which attribute(s) is the best choice to be used as a search key to build a B+ tree for efficiently evaluating the following SQL statement?
+    \begin{lstlisting}[language=SQL]
+SELECT pName
+FROM Product
+WHERE unitPrice <= 1000 AND unitPrice >= 300
+    \end{lstlisting}
+    \begin{enumerate}[A.]
+        \item pNo
+        \item pName
+        \item unitPrice
+        \item category
+        \item pNo, category
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-8}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity of the binary search algorithm? Assume the number of elements in the array is N.
+    \begin{enumerate}[A.]
+        \item O(1)
+        \item O(N)
+        \item O($\log_2$N)
+        \item O(loglogN)
+        \item (N$\log_2$N)
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-9}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following C code.
+    \begin{lstlisting}[language=C]
+#include<stdio.h>
+int main() {
+    int array[] = {0, 3, 5, 1, 4};
+    printf("%d", array[5]);
+}
+    \end{lstlisting}
+    We would like to compile and run the program. Which of the following is TRUE?
+    \begin{enumerate}[A.]
+        \item It will show compilation errors
+        \item It will show run-time errors
+        \item It will show 1
+        \item It will show 4
+        \item It will show some junk value
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-10}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about operation systems is TRUE?
+    \begin{enumerate}[A.]
+        \item An operating system is an application software that manages the computer hardware and provides an interface between the hardware and the user.
+        \item Microsoft Windows is an open-source software.
+        \item Android is a Windows-like operating system.
+        \item iOS is an operating system for Mac computers.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-11}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    With the even parity and ASCII code, which of the following is correct?
+    \begin{enumerate}[A.]
+        \item 0110101\textbf{1}
+        \item 0001101\textbf{1}
+        \item 0010010\textbf{1}
+        \item 1011011\textbf{0}
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-12}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    What is the network number of the IP address 140.117.17.200 with the subnet mask 255.255.255.224?
+    \begin{enumerate}[A.]
+        \item 140.117.17.0
+        \item 140.117.17.128
+        \item 140.117.17.192
+        \item 140.117.17.224
+        \item 140.117.17.240
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-13}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the height of a complete binary tree with 8192 nodes?
+    \begin{enumerate}[A.]
+        \item 8192
+        \item 4096
+        \item 12
+        \item 13
+        \item 14
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-14}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    What postfix expression does the expression tree below represent?
+
+    % [TikZ Redraw] Source: NSYSU_111_ITC.pdf, Page 5, Q14 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        nd/.style={circle, draw, minimum size=7mm, inner sep=0pt, font=\ttfamily},
+        ed/.style={-{Stealth[length=3mm, width=2.2mm]}, thick}
+    ]
+        \node[nd] (r) at (0, 0) {*};
+        \node[nd] (p) at (-1.2, -1.2) {+};
+        \node[nd] (m) at (1.2, -1.2) {$-$};
+        \node[nd] (a) at (-1.8, -2.4) {a};
+        \node[nd] (b) at (-0.6, -2.4) {b};
+        \node[nd] (c) at (0.6, -2.4) {c};
+        \node[nd] (d) at (1.8, -2.4) {d};
+        \draw[ed] (r) -- (p);
+        \draw[ed] (r) -- (m);
+        \draw[ed] (p) -- (a);
+        \draw[ed] (p) -- (b);
+        \draw[ed] (m) -- (c);
+        \draw[ed] (m) -- (d);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item a + b * c - d
+        \item ( a + b ) * ( c - d )
+        \item a b c d + - *
+        \item a b + c d - *
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-15}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    The IPv6 specification uses addresses to identify hosts that consist of:
+    \begin{enumerate}[A.]
+        \item 16 bits
+        \item 32 bits
+        \item 64 bits
+        \item 128 bits
+        \item 256 bits
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-16}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    % [TikZ Redraw] Source: NSYSU_111_ITC.pdf, Page 5, Q16 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[nd/.style={circle, draw, minimum size=7mm, inner sep=0pt}]
+        \node[nd] (A) at (0, 0) {A};
+        \node[nd] (B) at (-1.8, -1.35) {B};
+        \node[nd] (C) at (1.8, -1.35) {C};
+        \node[nd] (D) at (0.9, -2.7) {D};
+        \node[nd] (E) at (2.7, -2.7) {E};
+        \draw (A) -- (B) (A) -- (C) (C) -- (D) (C) -- (E);
+    \end{tikzpicture}
+    \end{center}
+    Which of the following is an in-order traversal of the above tree?
+    \begin{enumerate}[A.]
+        \item ABCDE
+        \item ABDCE
+        \item BDECA
+        \item EDCBA
+        \item BADCE
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-17}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    What is reinforcement learning?
+    \begin{enumerate}[A.]
+        \item A kind of e-learning reinforced by classmates
+        \item An educational technology to improve the learning performance
+        \item A machine learning method based on maximizing the reward
+        \item An unsupervised machine learning algorithm
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-18}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following technique is for using in local area network?
+    \begin{enumerate}[A.]
+        \item Long-Term Evolution
+        \item Ultra-Wide Band
+        \item 5G
+        \item Bluetooth
+        \item Ethernet
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-19}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following instruction level parallelism mechanisms highly depends on the compiler optimization but requires only a simple hardware?
+    \begin{enumerate}[A.]
+        \item Out-of-order execution
+        \item Branch prediction
+        \item Superscalar
+        \item Pipelining
+        \item VLIW
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-20}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following operating systems is not a Unix-like system?
+    \begin{enumerate}[A.]
+        \item FreeBSD
+        \item Linux
+        \item Solaris
+        \item macOS
+        \item DOS
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-21}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following are main components of a CPU?
+    \begin{enumerate}[A.]
+        \item Arithmetic Logic Unit
+        \item Codec
+        \item Registers
+        \item Control Unit
+        \item USB Controller
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-22}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following principles are associated with object-oriented programming?
+    \begin{enumerate}[A.]
+        \item Opcode mnemonics
+        \item Inheritance
+        \item Encapsulation
+        \item Polymorphism
+        \item Abstraction
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-23}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following encryption methods are symmetric-key algorithms?
+    \begin{enumerate}[A.]
+        \item AES
+        \item RSA
+        \item 3DES
+        \item DES
+        \item ChaCha20
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-24}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    (複選) Wi-Fi 6E can run on which of the following frequency spectrums?
+    \begin{enumerate}[A.]
+        \item 2.4 GHz
+        \item 3.5 GHz
+        \item 5 GHz
+        \item 6 GHz
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-25}{電腦網路與網際網路, 計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following descriptions for blockchain technology is correct?
+    \begin{enumerate}[A.]
+        \item Using daisy chain topology
+        \item A decentralized mechanism
+        \item Proof of work is popularly used
+        \item Using cryptographic hash algorithms
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-26}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following about recursion is TRUE?
+    \begin{enumerate}[A.]
+        \item A recursive function is a function that calls itself.
+        \item When a problem can be solved either recursively or iteratively, the recursive version usually incurs extra computational overheads.
+        \item One cannot use for-loops in a recursive function.
+        \item When a base case is never reached in a recursive function, it results in stack overflow.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-27}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    (複選) Consider the relation T(A1, A2, A3, A4, A5, A6, A7) and the following functional dependencies:\\
+    A1 $\rightarrow$ A3\\
+    A2 $\rightarrow$ A4\\
+    A4 $\rightarrow$ A5\\
+    \{A1, A2\} $\rightarrow$ \{A6, A7\}\\
+    A6 $\rightarrow$ A1\\
+    A7 $\rightarrow$ A2
+
+    \medskip
+    Which of the following statements is TRUE?
+    \begin{enumerate}[A.]
+        \item (A1, A3) is a key.
+        \item (A3, A6, A7) is a key.
+        \item (A1, A4, A7) is a key.
+        \item (A2, A6) is a key.
+        \item (A1, A2) is a key.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-28}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following about deep learning is TRUE?
+    \begin{enumerate}[A.]
+        \item Convolutional neural networks (CNNs) are commonly used to process images.
+        \item Recurrent neural networks (RNNs) can be used to process sequential data.
+        \item Deep learning is loosely inspired by the human brain.
+        \item The ``deep'' in deep learning refers to the number of nodes.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-29}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following storage are non-volatile?
+    \begin{enumerate}[A.]
+        \item SDRAM
+        \item DRAM
+        \item ROM
+        \item Flash memory
+        \item Static RAM
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{中山大學}{ITC}{選擇題}{I-30}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following about the relational database is TRUE?
+    \begin{enumerate}[A.]
+        \item If a relation is in BCNF, it also satisfies 3NF.
+        \item A relation may have multiple candidate keys.
+        \item A key is a minimal set of attributes that can uniquely identify tuples in a relation.
+        \item A foreign key is also a superkey.
+        \item If a relation is in 2NF, it also satisfies 3NF.
+    \end{enumerate}
+\end{exercise}

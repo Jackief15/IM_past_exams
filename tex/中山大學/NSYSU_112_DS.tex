@@ -1,0 +1,790 @@
+% =========================================================================
+% File: NSYSU_112_DS.tex
+% Source: pdf/中山大學/NSYSU_112_DS.pdf
+% =========================================================================
+\section*{112學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{112學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{單選題}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the output of the following C program?
+\begin{lstlisting}[language=C++]
+float array[5];
+print("%d", sizeof(array));
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item 5
+        \item 10
+        \item 20
+        \item 40
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider that we are implementing linked list in C with C Structures.
+
+    We have defined a non-empty list with an integer value named ``data'' and a C pointer to a node named ``link''. Assume nPtr is a C pointer to the new node and lPtr is a pointer to the last node of the list. Which of the following is the code in the function that adds a node to the end of the linked list?
+    \begin{enumerate}[A.]
+        \item lPtr = nPtr; nPtr->link = lPtr;
+        \item lPtr = nPtr; lPtr-> link = nPtr;
+        \item nPtr->link = lPtr; lPtr = nPtr;
+        \item lPtr -> link = nPtr; lPtr = nPtr;
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-3}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a common operation defined on associative arrays?
+    \begin{enumerate}[A.]
+        \item Push: to add a new value to the top of the collection.
+        \item Lookup: to find the value (if any) bound to a given key.
+        \item Re-assign: bind an old key to a new value.
+        \item Delete: to remove a pair of data from the collection.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-4}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT considered a characteristic of a good hash function?
+    \begin{enumerate}[A.]
+        \item able to avoid collisions
+        \item able to spread keys evenly
+        \item able to generate different values given the same input
+        \item is fast and easy to compute
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-5}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which of the following about AVL tree is FALSE?
+    \begin{enumerate}[A.]
+        \item It is a kind of binary search tree.
+        \item The heights of the children of every internal node can differ by at most 2.
+        \item It rebalances itself through tree rotation operations.
+        \item Its search and traversal operations are similar to a binary search tree.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-6}{快速排序}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a common variant of quicksort?
+    \begin{enumerate}[A.]
+        \item Shell quicksort
+        \item External quicksort
+        \item Quick radix sort
+        \item Three-way radix quicksort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-7}{單源最短路徑, 全點對最短路徑}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT an algorithm used to solve the shortest path problem?
+    \begin{enumerate}[A.]
+        \item Dijkstra's algorithm
+        \item Forward--backward algorithm
+        \item Floyd--Warshall algorithm
+        \item Viterbi algorithm
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-8}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following about array and linked list is FALSE?
+    \begin{enumerate}[A.]
+        \item Arrays are dense and static data structure.
+        \item Arrays are usually more efficient to access than linked lists.
+        \item Typical linked lists are collections of the nodes that contain an information part and a link to next node.
+        \item The data in the linked list must be stored in contiguous space in memory.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-9}{雜湊表, 字串比對與字串結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following about hash tables and tries is FALSE?
+    \begin{enumerate}[A.]
+        \item Tries are ordered prefix trees used to store strings.
+        \item Tries are usually faster on average at insertion than full hash tables.
+        \item Tries perform faster than hash tables when tries are used to store many long strings.
+        \item Tries usually require less memory than hash tables because they do not need additional memory to store the hash indexation table.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-10}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following data structures is NOT commonly used for graph representation?
+    \begin{enumerate}[A.]
+        \item Adjacency list
+        \item Adjacency matrix
+        \item Incidence list
+        \item Confusion matrix
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-11}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following definitions of graphs is TRUE?
+    \begin{enumerate}[A.]
+        \item A bipartite graph is a graph in which vertices can be divided into two disjoint and independent sets U and V such that every edge connects a vertex in U to one in V.
+        \item A sparse graph is a graph in which the number of edges is close to the maximum number of edges.
+        \item A dual graph is a graph in which every pair of vertices in the graph is connected.
+        \item A circular graph is a directed graph that consists of multiple cycles.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-12}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements about iteration and recursion is FALSE?
+    \begin{enumerate}[A.]
+        \item Recursion breaks down a problem into smaller and solvable parts, then combines/aggregates the results.
+        \item Using recursion consumes less resources necessary to execute equivalent function call.
+        \item Both iteration and recursion can occur infinitely.
+        \item Iteration is usually faster than an equivalent recursion.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-13}{演算法與計算角色, 貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following about algorithms is FALSE?
+    \begin{enumerate}[A.]
+        \item Greedy algorithms are able to find local optimal solutions.
+        \item Brute-force algorithms are guaranteed to find the best solution.
+        \item Backtracking algorithms are commonly used to solve constraint satisfaction problems.
+        \item Hill climbing will eventually converge on a global maximum.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-14}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Which of the following about merge sort is FALSE?
+    \begin{enumerate}[A.]
+        \item To sort a data array in ascending order, it selects the smallest element from the unsorted array at each iteration and places that element at the beginning of the array.
+        \item It is a divide-and-conquer algorithm.
+        \item It is considered a stable sort.
+        \item Its worst case complexity is O(n log n).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-15}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following data structures is better suited to help store information about the active subroutines of a program?
+    \begin{enumerate}[A.]
+        \item Stack
+        \item Queue
+        \item Linked list
+        \item Tree
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-16}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    What is the worst case time complexity of the binary search algorithm?
+    \begin{enumerate}[A.]
+        \item O(1)
+        \item O(log n)
+        \item O(n)
+        \item O(n\^{}2)
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-17}{二元搜尋樹, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Let's say we have a 2000-element balanced binary search tree, what is the maximum number of comparisons that may be needed to find an element in the tree?
+    \begin{enumerate}[A.]
+        \item 8
+        \item 11
+        \item 20
+        \item 2000
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-18}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Suppose we have a graph with 10 vertices, if we represent the graph with an adjacency matrix, what is the number of elements/cells?
+    \begin{enumerate}[A.]
+        \item 10
+        \item 30
+        \item 100
+        \item 1024
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-19}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What does the following C function do for a given character array ``str''?
+\begin{lstlisting}[language=C++]
+void fun1(char str[ ] ) {
+  char c = str[0];
+  if(c != '\0') fun1(++str);
+
+  printf("%c",c);
+}
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item Print the array.
+        \item Print the array in reverse order.
+        \item Reverse and update the array.
+        \item Reverse without updating the array.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-20}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    Which computational complexity represents an algorithm that runs the fastest in the worst-case scenario?
+    \begin{enumerate}[A.]
+        \item O(n)
+        \item O(n2)
+        \item O(log(n))
+        \item O(nlog(n))
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-21}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the postfix expression for (5+3)*7+1*5 ?
+    \begin{enumerate}[A.]
+        \item 53+*71*5+
+        \item +*+537*15
+        \item 53715+**+
+        \item 53+7*15*+
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-22}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    After the following operations on a stack, what will the remaining data be in the data structure?
+
+    push(``A''), push(``C''), push(``B''), pop(), push(``F''), pop(), push(``K''), push(``J''), pop()
+    \begin{enumerate}[A.]
+        \item FKJ
+        \item ACK
+        \item JKF
+        \item ACBFKJ
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-23}{堆積排序與優先佇列, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which data structure has the longest worst-case insertion time?
+    \begin{enumerate}[A.]
+        \item Stack
+        \item Queue
+        \item Binary heap
+        \item Singly linked list
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-24}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity of the following C code?
+\begin{lstlisting}[language=C++]
+int total = 0;
+for(int i = 1; i <= n; i = i * 2){
+  total += i;
+}
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item O(n)
+        \item O(log(n))
+        \item O(n2)
+        \item O(1)
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-25}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    For a binary search tree whose pre-order traversal is 5 3 1 2 10 9 7 12 and in-order traversal is 1 2 3 5 7 9 10 12, what would be its post-order traversal?
+    \begin{enumerate}[A.]
+        \item 12 7 9 10 2 1 3 5
+        \item 2 1 3 7 9 12 10 5
+        \item 12 10 9 7 5 3 2 1
+        \item 12 5 7 9 3 2 1 10
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-26}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    After inserting 12 next into the binary search tree below, what would be the resulting tree's pre-order traversal?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 6, Q26 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={-{Stealth[length=2mm]}, thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (n25) at (5.42, -18.48) {25};
+        \node[v] (n18) at (3.62, -19.81) {18};
+        \node[v] (n50) at (7.15, -19.79) {50};
+        \node[v] (n10) at (2.95, -21.18) {10};
+        \node[v] (n20) at (4.12, -21.10) {20};
+        \node[v] (n40) at (6.69, -21.07) {40};
+        \node[v] (n52) at (7.85, -21.07) {52};
+        \node[v] (n15) at (3.42, -22.41) {15};
+        \node[v] (n23) at (4.84, -22.43) {23};
+        \node[v] (n38) at (6.10, -22.39) {38};
+        \draw[e] (n25) -- (n18);
+        \draw[e] (n25) -- (n50);
+        \draw[e] (n18) -- (n10);
+        \draw[e] (n18) -- (n20);
+        \draw[e] (n50) -- (n40);
+        \draw[e] (n50) -- (n52);
+        \draw[e] (n10) -- (n15);
+        \draw[e] (n20) -- (n23);
+        \draw[e] (n40) -- (n38);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 25 18 10 15 12 20 23 50 40 38 52
+        \item 25 18 12 10 15 20 23 50 40 38 52
+        \item 10 12 15 18 20 23 25 38 40 50 52
+        \item 10 15 12 23 20 18 38 40 52 50 25
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-27}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    Using Kruskal's algorithm on the following graph, which edge is the 5\textsuperscript{th} edge that will be added to the minimal spanning tree?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 7, Q27 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (A) at (4.71, -5.50) {A};
+        \node[v] (B) at (2.74, -8.19) {B};
+        \node[v] (C) at (4.31, -8.00) {C};
+        \node[v] (D) at (5.29, -6.85) {D};
+        \node[v] (E) at (6.78, -8.81) {E};
+        \node[v] (F) at (3.85, -9.74) {F};
+        \node[v] (G) at (5.79, -10.06) {G};
+        \draw[e] (A) -- node[w, above left] {7} (B);
+        \draw[e] (A) -- node[w, right] {1} (D);
+        \draw[e] (D) -- node[w, above left] {4} (C);
+        \draw[e] (D) -- node[w, above right] {2} (E);
+        \draw[e] (B) -- node[w, above] {2} (C);
+        \draw[e] (C) -- node[w, above] {4} (E);
+        \draw[e] (B) -- node[w, below left] {1} (F);
+        \draw[e] (F) -- node[w, above] {5} (G);
+        \draw[e] (G) -- node[w, above left] {3} (E);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item DE
+        \item AD
+        \item FG
+        \item EG
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-28}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the answer to the prefix expression \textbf{\textquotedbl+5+*79-8*2/93\textquotedbl}? (numbers are in single digits)
+    \begin{enumerate}[A.]
+        \item 83
+        \item 394
+        \item 60
+        \item 70
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-29}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    A binary search tree is generated in order with the following numbers:
+
+    1, 4, 5, 10, 11, 3, 2, 8, 12. What is its root?
+    \begin{enumerate}[A.]
+        \item 1
+        \item 5
+        \item 12
+        \item 10
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-30}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    For the following tree, what is the 7\textsuperscript{th} node we visit if we perform an in-order traversal?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 7, Q30 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={-{Stealth[length=2mm]}, thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (n15) at (5.70, -21.45) {15};
+        \node[v] (n9) at (4.10, -22.64) {9};
+        \node[v] (n20) at (7.25, -22.62) {20};
+        \node[v] (n2) at (3.49, -23.86) {2};
+        \node[v] (n11) at (4.56, -23.80) {11};
+        \node[v] (n16) at (6.83, -23.77) {16};
+        \node[v] (n1) at (2.91, -25.05) {1};
+        \node[v] (n4) at (3.92, -24.99) {4};
+        \node[v] (n12) at (5.20, -24.99) {12};
+        \node[v] (n17) at (7.42, -24.99) {17};
+        \draw[e] (n15) -- (n9);
+        \draw[e] (n15) -- (n20);
+        \draw[e] (n9) -- (n2);
+        \draw[e] (n9) -- (n11);
+        \draw[e] (n20) -- (n16);
+        \draw[e] (n2) -- (n1);
+        \draw[e] (n2) -- (n4);
+        \draw[e] (n11) -- (n12);
+        \draw[e] (n16) -- (n17);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 1
+        \item 15
+        \item 12
+        \item 20
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-31}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which is the best order of insertion of a binary search tree that has the shortest worse case search time?
+    \begin{enumerate}[A.]
+        \item 1, 2, 3, 4, 5, 6, 7
+        \item 1, 7, 2, 6, 3, 5, 4
+        \item 5, 6, 4, 7, 3, 2, 1
+        \item 4, 2, 6, 1, 3, 5, 7
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-32}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Which of the following array implements a min heap?
+    \begin{enumerate}[A.]
+        \item {}[1,2,3,4,5,6,7,8,9,10]
+        \item {}[10,9,8,7,6,5,4,3,2,1]
+        \item {}[1,3,5,7,9,2,4,6,8,10]
+        \item {}[5,6,4,7,3,8,2,9,1,10]
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-33}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which adjacency matrix represents an undirected graph with 2 connected components?
+    \begin{enumerate}[A.]
+        \item \mbox{}
+
+        \begin{tabular}{c|c|c|c|c|}
+            \multicolumn{1}{c}{} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{1} & 0 & 1 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{2} & 1 & 0 & 0 & 1 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{3} & 0 & 0 & 0 & 1 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{4} & 0 & 1 & 1 & 0 \\
+            \cline{2-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{c|c|c|c|c|}
+            \multicolumn{1}{c}{} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{1} & 0 & 1 & 1 & 1 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{2} & 1 & 0 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{3} & 1 & 0 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{4} & 1 & 0 & 0 & 0 \\
+            \cline{2-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{c|c|c|c|c|}
+            \multicolumn{1}{c}{} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{1} & 0 & 0 & 0 & 1 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{2} & 0 & 0 & 1 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{3} & 0 & 1 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{4} & 1 & 0 & 0 & 0 \\
+            \cline{2-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{c|c|c|c|c|}
+            \multicolumn{1}{c}{} & \multicolumn{1}{c}{1} & \multicolumn{1}{c}{2} & \multicolumn{1}{c}{3} & \multicolumn{1}{c}{4} \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{1} & 0 & 1 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{2} & 1 & 0 & 1 & 1 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{3} & 0 & 1 & 0 & 0 \\
+            \cline{2-5}
+            \multicolumn{1}{c|}{4} & 0 & 1 & 0 & 0 \\
+            \cline{2-5}
+        \end{tabular}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-34}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    What is the correct adjacency list representation for the following directed graph?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 9, Q34 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={-{Stealth[length=2mm]}, thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (n1) at (4.53, -4.94) {1};
+        \node[v] (n2) at (2.74, -6.30) {2};
+        \node[v] (n3) at (6.26, -6.25) {3};
+        \node[v] (n4) at (3.26, -7.58) {4};
+        \node[v] (n5) at (5.80, -7.54) {5};
+        \draw[e] (n1) -- (n2);
+        \draw[e] (n3) -- (n1);
+        \draw[e] ([yshift=1.2mm]n3.west) -- ([yshift=1.2mm]n2.east);
+        \draw[e] ([yshift=-1.2mm]n2.east) -- ([yshift=-1.2mm]n3.west);
+        \draw[e] (n2) -- (n5);
+        \draw[e] (n3) -- (n4);
+        \draw[e] (n5) -- (n1);
+        \draw[e] (n5) -- (n4);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item \mbox{}
+
+        \begin{tabular}{cc|c|c|c|}
+            \cline{3-5}
+            1 & -$>$ & \makebox[1em]{3} & \makebox[1em]{5} & \makebox[1em]{} \\
+            \cline{3-5}
+            2 & -$>$ & \makebox[1em]{1} & \makebox[1em]{3} & \makebox[1em]{} \\
+            \cline{3-5}
+            3 & -$>$ & \makebox[1em]{2} & \makebox[1em]{} & \makebox[1em]{} \\
+            \cline{3-5}
+            4 & -$>$ & \makebox[1em]{3} & \makebox[1em]{5} & \makebox[1em]{} \\
+            \cline{3-5}
+            5 & -$>$ & \makebox[1em]{} & \makebox[1em]{} & \makebox[1em]{} \\
+            \cline{3-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{cc|c|c|c|}
+            \cline{3-5}
+            1 & -$>$ & \makebox[1em]{2} & \makebox[1em]{3} & \makebox[1em]{5} \\
+            \cline{3-5}
+            2 & -$>$ & \makebox[1em]{1} & \makebox[1em]{3} & \makebox[1em]{5} \\
+            \cline{3-5}
+            3 & -$>$ & \makebox[1em]{1} & \makebox[1em]{2} & \makebox[1em]{4} \\
+            \cline{3-5}
+            4 & -$>$ & \makebox[1em]{3} & \makebox[1em]{5} & \makebox[1em]{} \\
+            \cline{3-5}
+            5 & -$>$ & \makebox[1em]{1} & \makebox[1em]{2} & \makebox[1em]{4} \\
+            \cline{3-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{cc|c|c|c|}
+            \cline{3-5}
+            1 & -$>$ & \makebox[1em]{2} & \makebox[1em]{} & \makebox[1em]{} \\
+            \cline{3-5}
+            2 & -$>$ & \makebox[1em]{3} & \makebox[1em]{5} & \makebox[1em]{} \\
+            \cline{3-5}
+            3 & -$>$ & \makebox[1em]{1} & \makebox[1em]{2} & \makebox[1em]{4} \\
+            \cline{3-5}
+            4 & -$>$ & \makebox[1em]{} & \makebox[1em]{} & \makebox[1em]{} \\
+            \cline{3-5}
+            5 & -$>$ & \makebox[1em]{1} & \makebox[1em]{4} & \makebox[1em]{} \\
+            \cline{3-5}
+        \end{tabular}
+        \item \mbox{}
+
+        \begin{tabular}{cc|c|c|c|}
+            \cline{3-5}
+            1 & -$>$ & \makebox[1em]{2} & \makebox[1em]{3} & \makebox[1em]{} \\
+            \cline{3-5}
+            2 & -$>$ & \makebox[1em]{1} & \makebox[1em]{3} & \makebox[1em]{5} \\
+            \cline{3-5}
+            3 & -$>$ & \makebox[1em]{1} & \makebox[1em]{2} & \makebox[1em]{} \\
+            \cline{3-5}
+            4 & -$>$ & \makebox[1em]{3} & \makebox[1em]{5} & \makebox[1em]{} \\
+            \cline{3-5}
+            5 & -$>$ & \makebox[1em]{1} & \makebox[1em]{2} & \makebox[1em]{} \\
+            \cline{3-5}
+        \end{tabular}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-35}{基本排序與演算法分析入門, 快速排序}
+\end{examtag}
+\begin{exercise}
+    Which algorithm is the slowest for sorting [1,2,3\ldots,100000] from small to large?
+    \begin{enumerate}[A.]
+        \item Quicksort
+        \item Insertion Sort
+        \item Selection Sort
+        \item Merge Sort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-36}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    For sorting from small to large with insertion sort, with [1,3,6,10,7,50,5], what are the two numbers that need to be swapped during the second exchange?
+    \begin{enumerate}[A.]
+        \item 3, 6
+        \item 7, 10
+        \item 6, 7
+        \item 5, 50
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-37}{線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    What is a ``stable'' sorting algorithm?
+    \begin{enumerate}[A.]
+        \item the algorithm has the same performance on inputs of different sizes
+        \item the algorithm keeps the original order of items when the items are equal
+        \item the algorithm performs the same no matter how it is implemented
+        \item the algorithm does not move items more than one slot away in each round
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-38}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    In the following min heap, if we remove the minimal item 5 times, what would the two nodes with height 1 after the removals?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 10, Q38 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={-{Stealth[length=2mm]}, thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (n20) at (6.49, -9.74) {20};
+        \node[v] (n25) at (4.64, -11.10) {25};
+        \node[v] (n31) at (8.24, -11.07) {31};
+        \node[v] (n50) at (3.96, -12.47) {50};
+        \node[v] (n40) at (5.17, -12.40) {40};
+        \node[v] (n51) at (7.76, -12.36) {51};
+        \node[v] (n39) at (8.94, -12.36) {39};
+        \node[v] (n300) at (3.37, -13.77) {300};
+        \node[v] (n200) at (4.27, -13.74) {200};
+        \node[v] (n75) at (5.03, -13.71) {75};
+        \node[v] (n55) at (5.90, -13.73) {55};
+        \node[v] (n100) at (7.17, -13.70) {100};
+        \node[v] (n101) at (7.93, -13.71) {101};
+        \node[v] (n70) at (8.73, -13.69) {70};
+        \draw[e] (n20) -- (n25);
+        \draw[e] (n20) -- (n31);
+        \draw[e] (n25) -- (n50);
+        \draw[e] (n25) -- (n40);
+        \draw[e] (n31) -- (n51);
+        \draw[e] (n31) -- (n39);
+        \draw[e] (n50) -- (n300);
+        \draw[e] (n50) -- (n200);
+        \draw[e] (n40) -- (n75);
+        \draw[e] (n40) -- (n55);
+        \draw[e] (n51) -- (n100);
+        \draw[e] (n51) -- (n101);
+        \draw[e] (n39) -- (n70);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 25, 31
+        \item 50, 51
+        \item 55, 51
+        \item 75, 70
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-39}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    How many minimal spanning trees are in the following undirected graph?
+
+    % [TikZ Redraw] Source: NSYSU_112_DS.pdf, Page 10, Q39 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[x=1cm, y=1cm,
+        v/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\sffamily\footnotesize},
+        e/.style={thick},
+        w/.style={font=\sffamily\footnotesize, inner sep=2pt}]
+        \node[v] (A) at (5.47, -16.18) {A};
+        \node[v] (B) at (3.60, -18.71) {B};
+        \node[v] (C) at (5.11, -18.54) {C};
+        \node[v] (D) at (6.03, -17.46) {D};
+        \node[v] (E) at (7.42, -19.31) {E};
+        \node[v] (F) at (4.66, -20.19) {F};
+        \node[v] (G) at (6.09, -19.95) {G};
+        \node[v] (H) at (3.23, -16.95) {H};
+        \node[v] (I) at (3.09, -20.23) {I};
+        \draw[e] (A) -- node[w, above left] {2} (B);
+        \draw[e] (A) -- node[w, right] {1} (D);
+        \draw[e] (H) -- node[w, right] {3} (B);
+        \draw[e] (D) -- node[w, above left] {1} (C);
+        \draw[e] (D) -- node[w, above right] {2} (E);
+        \draw[e] (B) -- node[w, above] {2} (C);
+        \draw[e] (C) -- node[w, above] {1} (E);
+        \draw[e] (B) -- node[w, left] {1} (I);
+        \draw[e] (B) -- node[w, right] {3} (F);
+        \draw[e] (C) -- node[w, right] {2} (F);
+        \draw[e] (I) -- node[w, below] {2} (F);
+        \draw[e] (F) -- node[w, below] {1} (G);
+        \draw[e] (G) -- node[w, below right] {1} (E);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 2
+        \item 3
+        \item 4
+        \item 5
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{中山大學}{DS}{選擇題}{I-40}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    What is the minimal number of nodes in an AVL tree with a height of 10?
+    \begin{enumerate}[A.]
+        \item 1023
+        \item 1024
+        \item 10
+        \item 9
+    \end{enumerate}
+\end{exercise}

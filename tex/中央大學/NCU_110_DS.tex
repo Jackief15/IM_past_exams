@@ -1,0 +1,119 @@
+% =========================================================================
+% File: NCU_110_DS.tex
+% Source: pdf/中央大學/NCU_110_DS.pdf
+% =========================================================================
+\section*{110學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{110學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{【題型說明：除第2(b)題為證明題外，其餘皆依題意為問答題或程式設計題】}
+
+% --- 題組 I-1 ---
+% [Audit-OK]
+\begin{examtag}{110}{中央大學}{DS}{題組}{I-1}{基本排序與演算法分析入門, 堆積排序與優先佇列, 快速排序, 雜湊表}
+\end{examtag}
+\begin{exercise}
+    1. Please process the given data $\{71, 66, 2, 18, 9, 23, 17, 61, 52, 81\}$ from small to large according to the specified method of each question.
+    \begin{enumerate}[(a)]
+        \item Please show the process in detail and the result of \textbf{Quick Sort} (use pivot).
+        \item Please show the process in detail and the result of \textbf{Bubble Sort}.
+        \item Please show the process in detail and the result of \textbf{Heap Sort}.
+        \item Please use the hash function $h(m)=m\%11$ and linear probing collision resolution to create a hash table with 11 elements. Then, show this \textbf{hash table}.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{110}{中央大學}{DS}{題組}{I-2}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    2. Let $T$ denote a 2-3 tree. The height of $T$ is $h$.
+    \begin{enumerate}[(a)]
+        \item What is the maximum number of leaves ?
+        \item Prove your answer to (a).
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{110}{中央大學}{DS}{題組}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    3. Link list is one of the popular data structures.
+    \begin{enumerate}[(a)]
+        \item Please briefly explain linked list and doubly linked list by drawing their structures.
+        \item Please use C code (ANSI C) to implement corresponding functions for inserting node at the head of linked list and doubly linked list.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{110}{中央大學}{DS}{題組}{I-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    4. Binary tree is another popular data structure.
+    \begin{enumerate}[(a)]
+        \item According to the binary tree shown below, please provide final results of pre-order, in-order, and post-order traversals.
+        \item As mentioned above, please use C code (ANSI C) to implement corresponding functions for printing visited elements by using pre-order, in-order, and post-order.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NCU_110_DS.pdf, Page 1, Q4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        tnode/.style={circle, draw, thick, minimum size=8mm, inner sep=1pt, font=\sffamily},
+        tedge/.style={thick}
+    ]
+        \node[tnode] (n48) at (0, 3.0) {48};
+        \node[tnode] (n25) at (-1.6, 1.5) {25};
+        \node[tnode] (n61) at (1.6, 1.5) {61};
+        \node[tnode] (n13) at (-2.4, 0) {13};
+        \node[tnode] (n37) at (-0.8, 0) {37};
+        \node[tnode] (n59) at (0.8, 0) {59};
+        \node[tnode] (n72) at (2.4, 0) {72};
+
+        \draw[tedge] (n48) -- (n25);
+        \draw[tedge] (n48) -- (n61);
+        \draw[tedge] (n25) -- (n13);
+        \draw[tedge] (n25) -- (n37);
+        \draw[tedge] (n61) -- (n59);
+        \draw[tedge] (n61) -- (n72);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 題組 I-5 ---
+\begin{examtag}{110}{中央大學}{DS}{題組}{I-5}{基礎資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    5. This question concerns with the Depth First Search (DFS) or Depth First Traversal algorithm.
+    \begin{enumerate}[(a)]
+        \item It is common to implement the DFS algorithm with a Stack. However, the stack may be used differently in different implementations. You are tasked to implement the DFS algorithm for any given graphs. Explain how you are going to use the stack in your implementation.
+        \item Next, write down the pseudocode for your DFS algorithm following implementation specifications below. You must include your idea given in (a) in your pseudocode. You may include any additional functions required for your implementation. Note: your pseudocode should be clearly written so that any programmer is able to read and implement your pseudocode.
+        \begin{lstlisting}
+Global visited = [] //array for visited vertices, you don't have to use it
+                    //depending on your implementation.
+
+Global s = new Stack() //the stack object
+
+Global G = new Graph() //the graph object
+
+//Both array and stack have standard operations: push() and pop()
+
+//In addition, stack has top() operation which points to the top element in the stack.
+
+//Graph.adj(vx) returns a list of vertices adjacent to the given vertex vx
+//in ascending order
+
+//The DFS algorithm, vx is the starting vertex.
+DFS(G, vx) {
+
+}
+        \end{lstlisting}
+        \item Refer to the pseudocode below for this question. Given a graph $G$, use your pseudocode in part (b) above to traverse $G$ and print the order in which the vertices are visited. Your answer should be printed like this:
+        $0 \rightarrow 1 \rightarrow 2 \rightarrow 3 \rightarrow 4 \rightarrow 5$
+        \begin{lstlisting}
+V = {0,1,2,3,4,5}
+E = {(0,1),(0,2),(0,3),(1,4),(2,3),(2,5),(3,4),(4,5)}
+G = {V, E}
+
+vx = V[0]
+DFS(G,vx)
+        \end{lstlisting}
+    \end{enumerate}
+\end{exercise}

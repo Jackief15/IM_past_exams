@@ -1,0 +1,102 @@
+% =========================================================================
+% File: NCKU_106_DS.tex
+% Source: pdf/成功大學/NCKU_106_DS.pdf
+% =========================================================================
+\section*{106學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{106學年 成功大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{一、Fill in the blank}
+
+% --- 簡答（申論）題 I-1 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{I-1}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    A \blank\ is a complete binary tree whose root contains no element and the left subtree is a min heap while the right tree is a max heap.
+\end{exercise}
+
+% --- 簡答（申論）題 I-2 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{I-2}{雜湊表, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Assuming that there is a hash table which is partitioned into $b$ buckets, while each bucket has $s$ slots and each slot can hold exactly one record. The address of an identifier, $x$, is determined by a hash function $f$. If we limit the identifier to be exactly eight characters long, with the first one being a letter, and the second one being one of the three smallest prime numbers, and the remaining ones either letters or the three smallest prime numbers, there will thus be \blank\ distinct possible values for $x$. Assuming we have $n$ identifiers in the hash table, the loading density of the hash table is \blank.
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{I-3}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    A \blank\ consists of a sequence of rotations, in which a failure can be modeled as a different successful operation.
+\end{exercise}
+
+% --- 簡答（申論）題 I-4 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{I-4}{演算法與計算角色}
+\end{examtag}
+\begin{exercise}
+    The difference between an algorithm and a computer program is that an algorithm must be \blank.
+\end{exercise}
+
+\subsection*{二、Short-Answer Questions}
+
+% --- 程式題 II-1 ---
+\begin{examtag}{106}{成功大學}{DS}{程式題}{II-1}{基本排序與演算法分析入門, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Use any program language you prefer to develop a function that inserts a positive number $E$ into a sequence of ordered numbers (size is equal to $i$), which are in ascending order, in a way that the resulting sequence of $i+1$ is also ordered.
+\end{exercise}
+
+% --- 程式題 II-2 ---
+\begin{examtag}{106}{成功大學}{DS}{程式題}{II-2}{中位數與順序統計量}
+\end{examtag}
+\begin{exercise}
+    Use any program language you prefer to develop a function that takes in $n$ positive numbers ($n$ must be larger than $10$) and returns the largest number and the second smallest number in the end.
+\end{exercise}
+
+% --- 程式題 II-3 ---
+\begin{examtag}{106}{成功大學}{DS}{程式題}{II-3}{演算法與計算角色, 動態規劃}
+\end{examtag}
+\begin{exercise}
+    In a classic knapsack problem, there are $n$ items, each of which has a specific weight ($w_i$) monetary value ($v_i$), for you to carry away using your knapsack, which can hold a maximum weight of $W$ kilograms. One extra condition is that you have to take your loaded knapsack to a train station that is $10$ kilometers away in $3$ hours to catch the train that can take you away from the city. Normally you can travel $5$ kilometers per hour with an empty knapsack, while one kilogram increase in the weight of your knapsack will slow you down by $0.1$ kilogram per hour. Assuming that it does not take a significant time for you to select and pack the items you want to take away using you knapsack, your goal is to maximize the total values of the items you carry away while taking into considerations those constraints. Please use any program language you prefer to develop a program that can help you achieve the purpose specified above using backtracking method and the state space tree.
+\end{exercise}
+
+% --- 簡答（申論）題 II-4 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{II-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Briefly describe why a circular queue is more efficient than an array queue.
+\end{exercise}
+
+% --- 題組 III-1 ---
+\begin{examtag}{106}{成功大學}{DS}{題組}{III-1}{堆積排序與優先佇列, 快速排序}
+\end{examtag}
+\begin{exercise}
+    Let the values in a set be $22, 65, 79, 34, 8, 53, 60, 41, 15$, and $90$.
+    \begin{enumerate}[1.]
+        \item Show how heapsort processes these values.
+        \item Show how quicksort processes these values.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 IV-1 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{IV-1}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    The worst-case running times of two programs A and B are no greater than $cn\log_2 n$ and $n^2$, respectively, where $c$ is a positive integer. Which program will you use? Please justify your answer.
+\end{exercise}
+
+% --- 題組 V-1 ---
+\begin{examtag}{106}{成功大學}{DS}{題組}{V-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    The numeric values in a set are all different and sorted in ascending order. Those sorted values will then be stored in a linked list, a stack, or a queue.
+    \begin{enumerate}[1.]
+        \item Which data structure will you choose to store two sets of values when the task is to find the largest common value in the two sets? Please justify your answer.
+        \item Which data structure will you choose to store two sets of values when the task is to compare the mean values of the two sets? Please justify your answer.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 VI-1 ---
+\begin{examtag}{106}{成功大學}{DS}{簡答（申論）題}{VI-1}{基礎資料結構, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    For any nonempty binary tree, show that the number of terminal nodes (the nodes that have no subtrees) is equal to the number of nodes of degree $2$ (the nodes that have two subtrees) plus $1$.
+\end{exercise}

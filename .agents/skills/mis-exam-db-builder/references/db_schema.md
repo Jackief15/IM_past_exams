@@ -31,7 +31,11 @@ CREATE TABLE IF NOT EXISTS questions (
     question_type    TEXT NOT NULL CHECK (question_type IN (
                          '選擇題', '簡答（申論）題', '程式題', '題組'
                      )),
-    original_qnum    TEXT NOT NULL,     -- e.g. 'A1', 'B-1-1--B-1-3', 'II.1', '1'
+    section_num      TEXT NOT NULL,     -- unified Roman section numeral: 'I', 'II', 'III', 'IV', ...
+    section_instructions TEXT NOT NULL DEFAULT '', -- source heading for this Roman section
+    question_num     TEXT NOT NULL,     -- question number within section: '1', '3', 'a', ...
+    original_qnum    TEXT NOT NULL,     -- unified '<大題>-<題號>' label: 'I-3', 'II-2', 'III-1', ...
+    problem_label    TEXT NOT NULL,     -- '<學校>-<年度>-<考科>-<大題>-<題號>', e.g. '成功大學-114-ITC-I-1'
     latex_body       TEXT NOT NULL,     -- exact LaTeX inside \begin{exercise}...\end{exercise}
     plain_text       TEXT NOT NULL,     -- lightly stripped text for FTS5 & keyword search
     has_tikz         INTEGER NOT NULL DEFAULT 0 CHECK (has_tikz IN (0, 1)),
@@ -133,7 +137,11 @@ CREATE INDEX IF NOT EXISTS idx_solutions_status ON solutions(verification_status
       "subject": "MIS",
       "seq_in_exam": 7,
       "question_type": "選擇題",
-      "original_qnum": "B3",
+      "section_num": "II",
+      "section_instructions": "",
+      "question_num": "3",
+      "original_qnum": "II-3",
+      "problem_label": "成功大學-114-MIS-II-3",
       "units": ["資訊安全與系統控制", "知識管理與人工智慧應用"],
       "unit_codes": ["MIS-08", "MIS-11"],
       "has_tikz": false,
@@ -144,6 +152,9 @@ CREATE INDEX IF NOT EXISTS idx_solutions_status ON solutions(verification_status
       "pdf_path": "pdf/成功大學/NCKU_114_MIS.pdf",
       "tex_path": "tex/成功大學/NCKU_114_MIS.tex",
       "source_line": 95,
+      "unit_label_raw": "資訊安全與系統控制, 知識管理與人工智慧應用",
+      "audit_status": "unverified",
+      "audit_note": "",
       "latex_body": "What is the primary objective of a \\textbf{Prompt Injection}?..."
     }
   ]
@@ -179,13 +190,13 @@ GROUP BY q.question_id
 ORDER BY e.year DESC, e.school, q.seq_in_exam;
 ```
 
-### C. Find Cross-Subject Unit Tags for Audit
+### C. Find Pending Cross-Subject Unit Tags for Audit
 ```sql
 SELECT q.question_id, e.subject AS exam_subject, qu.unit_subject, qu.unit_code, qu.unit_name, e.tex_path, q.source_line
 FROM questions q
 JOIN exams e ON q.exam_id = e.exam_id
 JOIN question_units qu ON q.question_id = qu.question_id
-WHERE qu.unit_subject != e.subject
+WHERE qu.unit_subject != e.subject AND instr(q.audit_note, '跨科單元') > 0
 ORDER BY q.question_id, qu.unit_rank;
 ```
 

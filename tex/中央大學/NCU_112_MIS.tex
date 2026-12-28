@@ -1,0 +1,138 @@
+% =========================================================================
+% File: NCU_112_MIS.tex
+% Source: pdf/中央大學/NCU_112_MIS.pdf
+% =========================================================================
+\section*{112學年 中央大學 資管所 管理資訊系統（MIS）}
+\addcontentsline{toc}{section}{112學年 中央大學 資管所 管理資訊系統（MIS）}
+
+\subsection*{申論題}
+
+% --- 簡答（申論）題 1 ---
+\begin{examtag}{112}{中央大學}{MIS}{簡答（申論）題}{I-1}{數位企業與資訊系統導論}
+\end{examtag}
+\begin{exercise}
+    什麼是資訊管理？請分別說明你研讀過的所有教科書作者的觀點、以及你自己融會貫通後的觀點。
+\end{exercise}
+
+% --- 簡答（申論）題 2 ---
+\begin{examtag}{112}{中央大學}{MIS}{簡答（申論）題}{I-2}{全球電子化企業與協同合作, 資訊系統的倫理與社會議題}
+\end{examtag}
+\begin{exercise}
+    社群媒體已經成為假消息或謠言傳遞的管道，請舉例說明此現象，並以資訊管理觀點分析問題及提供可能解決方案。
+\end{exercise}
+
+% --- 題組 3 ---
+\begin{examtag}{112}{中央大學}{MIS}{題組}{I-3}{數位企業與資訊系統導論, 資訊系統、組織與競爭策略, 資訊科技基礎設施與新興科技}
+\end{examtag}
+\begin{exercise}
+    Regarding digital transformation, please answer the following questions from the perspective of management information systems, and give an example to support your explanations.
+    \begin{enumerate}[(a)]
+        \item Define digital transformation, and explain how digital transformation provide value to businesses.
+        \item Describe the possible benefits of digital transformation for business resilience.
+        \item Distinguish between digital transformation and green transformation.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 4 ---
+\begin{examtag}{112}{中央大學}{MIS}{題組}{I-4}{全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 決策支援與商業分析}
+\end{examtag}
+\begin{exercise}
+    Digital news has become as the major source of information for people across the world, with social media playing a crucial role in news consumption. According to a 2022 survey by the Pew Research Center, half of U.S. adults get news at least sometimes from social media. The figures below show some of the findings from this investigation. Please answer the following questions from the perspective of management information systems, and give an example to support your explanations.
+    \begin{enumerate}[(a)]
+        \item Identify and explain the key findings from the figures below.
+        \item Develop a research hypothesis based on the findings, and explain the rationale for the hypothesis.
+    \end{enumerate}
+
+    \medskip
+    \noindent\textbf{Social media sites by portion of users who regularly get news there}\\
+    \textit{\% of each social media site's users who \textbf{regularly} get news there}
+
+    % [TikZ Redraw] Source: NCU_112_MIS.pdf, Page 2, Q4 Fig. 1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        x=0.38cm, y=0.042cm,
+        pt/.style={circle, draw, thick, fill=white, inner sep=1.3pt},
+        lbl/.style={font=\scriptsize\sffamily}
+    ]
+        \foreach \idx/\name/\vtwenty/\vtwentyone/\vtwentytwo in {
+            0/Twitter/59/55/53,
+            1/Facebook/54/47/44,
+            2/Reddit/42/39/37,
+            3/YouTube/32/30/30,
+            4/Instagram/28/27/29,
+            5/TikTok/22/29/33,
+            6/Snapchat/19/16/15,
+            7/LinkedIn/15/14/13,
+            8/WhatsApp/13/14/10,
+            9/Twitch/11/13/13%
+        }{
+            \pgfmathsetmacro{\bx}{\idx*3.8}
+            \node[font=\scriptsize\sffamily] at (\bx+1.1, 75) {\name};
+            \draw[thick] (\bx, \vtwenty) -- (\bx+1.1, \vtwentyone) -- (\bx+2.2, \vtwentytwo);
+            \node[pt] at (\bx, \vtwenty) {};
+            \node[pt] at (\bx+1.1, \vtwentyone) {};
+            \node[pt] at (\bx+2.2, \vtwentytwo) {};
+            \node[lbl, above=2pt] at (\bx, \vtwenty) {\vtwenty};
+            \node[lbl, above=2pt] at (\bx+1.1, \vtwentyone) {\vtwentyone};
+            \node[lbl, above=2pt] at (\bx+2.2, \vtwentytwo) {\vtwentytwo};
+            \draw[dashed, gray] (\bx-0.3, 0) -- (\bx+2.5, 0);
+            \draw (\bx, 0) -- (\bx, -3);
+            \draw (\bx+1.1, 0) -- (\bx+1.1, -3);
+            \draw (\bx+2.2, 0) -- (\bx+2.2, -3);
+            \node[font=\tiny\sffamily] at (\bx, -7) {'20};
+            \node[font=\tiny\sffamily] at (\bx+1.1, -7) {'21};
+            \node[font=\tiny\sffamily] at (\bx+2.2, -7) {'22};
+        }
+    \end{tikzpicture}
+    \end{center}
+
+    \noindent\footnotesize
+    Note: Nextdoor was first asked about this year so there is no trend data.\\
+    Source: Survey of U.S. adults conducted July 18-Aug. 21, 2022.\\
+    \textbf{PEW RESEARCH CENTER}
+
+    \medskip
+    \normalsize
+    \noindent\textbf{Demographic profiles and party identification of regular social media news consumers in the U.S.}\\
+    \textit{\% of each social media site's \textbf{regular} news consumers who are ...}
+
+    \begin{center}
+    \scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \newcommand{\pbar}[1]{\rule{\dimexpr #1pt * 18 / 100\relax}{1.3ex}\,#1}
+    \begin{tabular}{@{}lccccccccc@{}}
+        \toprule
+        & \textbf{Facebook} & \textbf{YouTube} & \textbf{Twitter} & \textbf{Instagram} & \textbf{TikTok} & \textbf{Reddit} & \textbf{LinkedIn} & \textbf{Snapchat} & \textbf{Nextdoor} \\
+        \midrule
+        Men & \rule{6.3pt}{1.3ex}\,35\% & \pbar{55} & \pbar{57} & \pbar{37} & \pbar{37} & \pbar{67} & \pbar{52} & \pbar{38} & \pbar{33} \\
+        Women & \pbar{63} & \pbar{43} & \pbar{40} & \pbar{60} & \pbar{59} & \pbar{29} & \pbar{46} & \pbar{57} & \pbar{66} \\
+        \midrule
+        Ages 18-29 & \pbar{26} & \pbar{31} & \pbar{42} & \pbar{46} & \pbar{52} & \pbar{50} & \pbar{28} & \pbar{67} & \pbar{12} \\
+        30-49 & \pbar{40} & \pbar{38} & \pbar{37} & \pbar{38} & \pbar{35} & \pbar{41} & \pbar{40} & \pbar{29} & \pbar{37} \\
+        50-64 & \pbar{21} & \pbar{19} & \pbar{16} & \pbar{10} & \pbar{11} & \pbar{7} & \pbar{24} & \pbar{3} & \pbar{27} \\
+        65+ & \pbar{13} & \pbar{11} & \pbar{5} & \pbar{5} & \pbar{2} & \pbar{2} & \pbar{8} & \pbar{1} & \pbar{25} \\
+        \midrule
+        High school or less & \pbar{43} & \pbar{40} & \pbar{27} & \pbar{37} & \pbar{45} & \pbar{26} & \pbar{17} & \pbar{42} & \pbar{29} \\
+        Some college & \pbar{31} & \pbar{34} & \pbar{31} & \pbar{30} & \pbar{35} & \pbar{34} & \pbar{23} & \pbar{37} & \pbar{34} \\
+        College+ & \pbar{26} & \pbar{26} & \pbar{42} & \pbar{33} & \pbar{19} & \pbar{40} & \pbar{60} & \pbar{20} & \pbar{37} \\
+        \midrule
+        White & \pbar{56} & \pbar{45} & \pbar{51} & \pbar{36} & \pbar{40} & \pbar{51} & \pbar{45} & \pbar{29} & \pbar{53} \\
+        Black & \pbar{14} & \pbar{19} & \pbar{18} & \pbar{24} & \pbar{21} & \pbar{12} & \pbar{20} & \pbar{30} & \pbar{17} \\
+        Hispanic & \pbar{21} & \pbar{24} & \pbar{18} & \pbar{27} & \pbar{29} & \pbar{21} & \pbar{20} & \pbar{27} & \pbar{16} \\
+        Asian* & \pbar{5} & \pbar{8} & \pbar{9} & \pbar{10} & \pbar{6} & \pbar{13} & \pbar{11} & \pbar{9} & \pbar{10} \\
+        \midrule
+        Rep/Lean Rep & 43 & 42 & 31 & 32 & 33 & 27 & 39 & 28 & 44 \\
+        Dem/Lean Dem & 51 & 54 & 65 & 65 & 63 & 72 & 60 & 69 & 53 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \noindent\footnotesize
+    *Estimates for Asian adults are representative of English speakers only.\\
+    Note: Respondents who did not answer not shown. Twitch and WhatsApp not shown due to small sample size. White, Black and Asian adults include those who report being only one race and are not Hispanic; Hispanic adults are of any race.\\
+    Source: Survey of U.S. adults conducted July 18-Aug. 21, 2022.\\
+    \textbf{PEW RESEARCH CENTER}
+
+    \medskip
+    \noindent\normalsize Source: Pew Research Center (2022) Social Media and News Fact Sheet
+\end{exercise}

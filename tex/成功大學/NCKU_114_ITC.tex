@@ -1,0 +1,272 @@
+% =========================================================================
+% File: NCKU_114_ITC.tex
+% Source: pdf/成功大學/NCKU_114_ITC.pdf
+% =========================================================================
+\section*{114學年 成功大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{114學年 成功大學 資管所 計算機概論（ITC）}
+
+\subsection*{Part A. I. Multiple choice questions}
+
+% --- 選擇題 I.1 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-1}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following scenarios best illustrates the use of a virtual machine (VM) in a business environment?
+    \begin{enumerate}[A.]
+        \item Hosting a single operating system on a physical server for file storage.
+        \item Running legacy software on a modern operating system without modifying the hardware.
+        \item Using a high-performance cluster to solve parallel computing problems.
+        \item Utilizing a dedicated physical server to increase network bandwidth.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.2 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    In a multitasking operating system, how does the OS ensure that multiple processes execute efficiently without interfering with each other?
+    \begin{enumerate}[A.]
+        \item By using a single CPU core to execute all processes sequentially.
+        \item By dividing available memory equally among all processes.
+        \item By implementing process scheduling and memory protection mechanisms.
+        \item By prioritizing user applications over system processes to maximize responsiveness.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.3 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-3}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Suppose that items I, J, K, L, and M are inserted into an initially empty queue, in that order. The queue is then dequeued four times, and each item removed is pushed onto an initially empty stack. If two items are then popped from the stack, what is the next item that will be popped from the stack?
+    \begin{enumerate}[A.]
+        \item item I
+        \item item J
+        \item item K
+        \item item L
+        \item item M
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.4 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    A user reports that their system slows down significantly when running multiple applications, and the hard drive activity increases. This behavior is due to:
+    \begin{enumerate}[A.]
+        \item Insufficient CPU cores for multitasking.
+        \item Virtual memory swapping due to insufficient RAM.
+        \item A failed hard drive partition.
+        \item An outdated operating system.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.5 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A company implements a stateful firewall in its network. How does this type of firewall enhance security?
+    \begin{enumerate}[A.]
+        \item By encrypting all outgoing traffic to prevent data leaks.
+        \item By analyzing and filtering packets based on predefined rules.
+        \item By monitoring the state of active connections and allowing packets that are part of established connections.
+        \item By scanning incoming packets for malware before allowing them to enter the network.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.6 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-6}{作業系統}
+\end{examtag}
+\begin{exercise}
+    A computer system uses virtual memory with a paging mechanism to manage memory. The virtual address space is divided into pages, and the physical memory is divided into frames of the same size. Which of the following statements about paging and virtual memory is correct?
+    \begin{enumerate}[A.]
+        \item Paging eliminates the need for swapping data between RAM and disk.
+        \item The page table stores the mapping between virtual page numbers and physical frame numbers.
+        \item Virtual memory allows the entire program to be loaded into RAM before execution.
+        \item A page fault occurs when the operating system allocates a physical frame to a new process.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.7 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-7}{作業系統}
+\end{examtag}
+\begin{exercise}
+    In a multitasking operating system, which of the following statements correctly differentiates foreground and background jobs?
+    \begin{enumerate}[A.]
+        \item Foreground jobs run without user interaction, while background jobs require constant user input.
+        \item Foreground jobs are directly controlled by the user, while background jobs run independently without direct user control.
+        \item Only one foreground job can run at a time, but multiple background jobs cannot run simultaneously.
+        \item Background jobs always have higher priority than foreground jobs to ensure smooth system operation.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.8 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-8}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    In an object-oriented programming system, consider the following scenario:
+    A base class \code{Vehicle} defines a method \code{startEngine()}. Two derived classes, \code{Car} and \code{Motorcycle}, override the \code{startEngine()} method to provide their specific implementations. At runtime, a \code{Vehicle} reference is used to invoke the \code{startEngine()} method on an instance of either \code{Car} or \code{Motorcycle}.
+    Which of the following concepts ensures that the correct implementation of \code{startEngine()} is invoked based on the object type at runtime?
+    \begin{enumerate}[A.]
+        \item Encapsulation, which hides internal state and restricts direct access to it.
+        \item Polymorphism, which allows a single interface to be used for different data types or objects.
+        \item Inheritance, which allows the \code{Car} and \code{Motorcycle} classes to derive properties and behaviors from the \code{Vehicle} class.
+        \item Abstraction, which defines abstract methods for subclasses to implement.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.9 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-9}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    An adjacency matrix is a two-dimensional array commonly used to represent the edges of a graph. It is ideal for certain types of graphs due to its characteristics. In which of the following scenarios would an adjacency matrix be the most efficient choice?
+    \begin{enumerate}[A.]
+        \item A graph with 150 vertices and 200 edges
+        \item A network with 40 nodes and 600 connections
+        \item A dataset representing 300 elements with 500 relationships
+        \item A diagram with 25 points and 50 connections
+        \item An adjacency matrix is never efficient for any graph.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I.10 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{I-10}{資料處理與計算機架構, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A user performs an internet speed test and sees a result of 50 Mbps for their download speed. Which of the following statements correctly interprets this value?
+    \begin{enumerate}[1.]
+        \item Mbps stands for megabytes per second, representing data transfer in bytes.
+        \item Mbps stands for megabits per second, representing data transfer in bits.
+        \item To convert Mbps to megabytes per second (MBps), divide the value by 8.
+        \item A speed of 50 Mbps means approximately 6.25 megabytes per second can be downloaded.
+    \end{enumerate}
+    Which of the following options is correct?
+    \begin{enumerate}[A.]
+        \item Statements 1 and 3 are true.
+        \item Statements 2 and 3 are true.
+        \item Statements 2 and 4 are true.
+        \item Statements 1 and 4 are true.
+        \item All statements are true.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{II. Short-Answer Questions}
+
+% --- 程式題 II.1 ---
+\begin{examtag}{114}{成功大學}{ITC}{程式題}{II-1}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following recursive function.
+    \begin{lstlisting}[language=C++]
+int Calculate(int n)
+{
+    if (n <= 2)
+        return 1;
+    else
+        return Calculate(n - 2) + n;
+}
+    \end{lstlisting}
+    What is the value returned by the function call \code{Calculate(7)}?
+\end{exercise}
+
+% --- 簡答（申論）題 II.2 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{II-2}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    What is the difference between a virtual function and a pure virtual function in C++? Explain their purposes and provide an example to illustrate how each is used.
+\end{exercise}
+
+% --- 簡答（申論）題 II.3 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{II-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A company is exploring the possibility of optimizing its web services by implementing a lightweight UDP-based HTTP service alongside an existing TCP-based web server on port 80. Is it technically feasible to run both the UDP-based HTTP service and the TCP-based web server on the same port (80) simultaneously? Discuss in detail the technical limitations or conditions under which this might be possible, including how the transport layer handles such cases and its implications for client-server communication.
+\end{exercise}
+
+% --- 簡答（申論）題 II.4 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{II-4}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    The Intel Core i7-13700K processor is characterized by the following specifications:
+
+    \medskip
+    \noindent\fbox{\parbox{0.96\linewidth}{
+        Series: Intel i7 series\\
+        Cores and Threads: 16 cores and 24 threads\\
+        Clock Speed: A base frequency of 3.4 GHz
+    }}
+
+    \medskip
+    Analyze the significance of each specification in terms of the CPU's architecture and machine cycles.
+    Additionally, evaluate how these features contribute to the processor's performance in multitasking, gaming, and professional workloads.
+\end{exercise}
+
+\subsection*{Part B}
+
+% --- 選擇題 B-1 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{III-1}{資料儲存與數位表示, 資料庫系統}
+\end{examtag}
+\begin{exercise}
+    When an enterprise performs data backup, which of the following processes can best ensure the security and integrity of the backup data?
+    \begin{enumerate}[(A)]
+        \item Delete the original data immediately after backup to save storage space
+        \item Regularly store the backup data in an off-site storage space
+        \item In order to complete the backup quickly, only perform backups when important files have changed
+        \item Back up all Stored on the same server as the original data
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-2 ---
+\begin{examtag}{114}{成功大學}{ITC}{選擇題}{III-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A router is a common network hardware device. Which of the following is the most important function of a router?
+    \begin{enumerate}[(A)]
+        \item A device that allocates hardware locations
+        \item A device that specifically determines whether data is sent from one line to another in a local area network (LAN)
+        \item Responsible for forwarding data packets from one network to another network
+        \item encrypts all data packets on the network
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 B-3 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{III-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Under the IPv6 prefix, \code{2001:b030:10e:10::/60}, how many more subnets can be created at most, why?
+    Under the IPv4 class B address of \code{140.116.0.0} in NCKU, how many class C subnets can be assigned at most, why?
+    These two IP standards (IPv6 and IPv4) are standards for which layer in the 5-layer architecture of TCP/IP?
+\end{exercise}
+
+% --- 題組 B-4 ---
+\begin{examtag}{114}{成功大學}{ITC}{題組}{III-4}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Describe the definition of superkey, primary key, and foreign key in the database, respectively. If there is a reservation system for a class, please describe the following. Write a \underline{SQL} command for each of the following 3 questions.
+
+    \medskip
+    \noindent\fbox{\parbox{0.96\linewidth}{
+        Hotel (\pk{hotelNo}, hotelName, city)\\
+        Room (\pk{roomNo}, \pk{hotelNo}, type, price)\\
+        Booking (\pk{hotelNo}, \pk{guestNo}, dateFrom, dateTo, roomNo)\\
+        Guest (\pk{guestNo}, guestName, guestTel)
+    }}
+    \begin{enumerate}
+        \item[甲、] Show the price of all rooms in Taipei by increasing 10 percent of the original price.
+        \item[乙、] List the guest names who book more than five times in one hotel.
+        \item[丙、] List the guest names who used to book all hotels.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 B-5 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{III-5}{資料處理與計算機架構, 人工智慧}
+\end{examtag}
+\begin{exercise}
+    2024 may be defined as the first year of AI PC. Please provide a basic definition of AI PC, list the capabilities it should have for the three processing units to operate together, and explain the tasks that the three processing units should be responsible for.
+\end{exercise}
+
+% --- 簡答（申論）題 B-6 ---
+\begin{examtag}{114}{成功大學}{ITC}{簡答（申論）題}{III-6}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    At present, artificial intelligence has become the focus of the industry. One of the hot topics is LLM, but SLM has also been raised. Please explain what SLM is. Discuss 2 advantages of SLM compared with LLM from your perspective.
+\end{exercise}

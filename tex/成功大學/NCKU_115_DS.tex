@@ -1,0 +1,383 @@
+% =========================================================================
+% File: NCKU_115_DS.tex
+% Source: pdf/成功大學/NCKU_115_DS.pdf
+% =========================================================================
+\section*{115學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{115學年 成功大學 資管所 資料結構與演算法（DS）}
+
+% --- 選擇題 1 (Part A-1) ---
+% [Audit-OK]
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-1}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In file organization and data storage, a secondary key is primarily used to:
+    \begin{enumerate}[(a)]
+        \item Uniquely identify each record in a data file
+        \item Determine the physical storage location of records
+        \item Support efficient retrieval of records based on non-unique attributes
+        \item Guarantee consistency between different data files
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2 (Part A-1) ---
+% [Audit-OK]
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-2}{資料庫系統, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    An inverted list is best described as a data structure that:
+    \begin{enumerate}[(a)]
+        \item Stores records sequentially according to their primary keys
+        \item Maps each attribute value to a list of records that contain that value
+        \item Maintains a balanced tree structure for fast insertion and deletion
+        \item Organizes records by reversing the order of their fields to enable backward traversal
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 3 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    A reentrant list is commonly used in data structure design to:
+    \begin{enumerate}[(a)]
+        \item Allow multiple threads to safely access a shared list without synchronization
+        \item Enable traversal of a list in both forward and backward directions using a single pointer per node
+        \item Eliminate the need for auxiliary memory by storing list elements in contiguous locations
+        \item Support nested list structures by allowing a node to belong to more than one list simultaneously
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 4 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the DAG shown below, where all edges are directed downward, which of the following is the correct reentrant list representation of the DAG?
+
+    % [TikZ Redraw] Source: NCKU_115_DS.pdf, Page 2, A-1 Q4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        cnode/.style={circle, draw, thick, minimum size=5mm, inner sep=0pt},
+        dedge/.style={thick}
+    ]
+        \node[cnode] (r)  at (3.5, 3.0) {};
+        \node[cnode] (n1) at (0.5, 2.0) {};
+        \node[cnode] (n2) at (2.5, 2.0) {};
+        \node[cnode] (n3) at (4.5, 2.0) {};
+        \node[cnode] (n4) at (6.5, 2.0) {};
+
+        \node[cnode, label=below:$a$] (a) at (1.0, 1.0) {};
+        \node[cnode, label=below:$b$] (b) at (2.2, 1.0) {};
+        \node[cnode, label=below:$c$] (c) at (3.4, 1.0) {};
+        \node[cnode, label=right:L3] (L3) at (4.5, 1.0) {};
+
+        \node[cnode, label=below:$d$] (d) at (3.8, 0.0) {};
+        \node[cnode, label=below:$e$] (e) at (5.2, 0.0) {};
+
+        \draw[dedge] (r) -- (n1);
+        \draw[dedge] (r) -- (n2);
+        \draw[dedge] (r) -- (n3);
+        \draw[dedge] (r) -- (n4);
+
+        \draw[dedge] (n1) -- node[left] {L1} (a);
+        \draw[dedge] (n2) -- (a);
+        \draw[dedge] (n2) -- (b);
+        \draw[dedge] (n2) -- node[above right] {L2} (c);
+        \draw[dedge] (n3) -- (c);
+        \draw[dedge] (n3) -- (L3);
+        \draw[dedge] (n4) -- (L3);
+        \draw[dedge] (L3) -- (d);
+        \draw[dedge] (L3) -- (e);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item $\langle \langle a \rangle, \langle a, b, c \rangle, \langle c, \langle d, e \rangle \rangle, \langle \langle d, e \rangle \rangle \rangle$
+        \item $\langle \langle a \rangle, \langle \langle a \rangle, b, c \rangle, \langle c, d, e \rangle, \langle \langle d, e \rangle \rangle \rangle$
+        \item $\langle a, \langle \langle a \rangle, b, c \rangle, \langle c, \langle d, e \rangle \rangle, \langle d, e \rangle \rangle$
+        \item $\langle a, \langle a, b, c \rangle, \langle c, \langle d, e \rangle \rangle, \langle d, e \rangle \rangle$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 5 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    In a dynamic memory allocator that supports block splitting and immediate coalescing, a doubly linked list is commonly used to manage free memory blocks. Which of the following statements best explains why a doubly linked list is preferred over a singly linked list for managing the free list?
+    \begin{enumerate}[(a)]
+        \item A doubly linked list allows the allocator to locate a free block of suitable size in constant time during allocation.
+        \item A doubly linked list guarantees zero external fragmentation by preserving physical adjacency of memory blocks.
+        \item A doubly linked list makes boundary tags unnecessary for coalescing adjacent free blocks.
+        \item A doubly linked list enables constant-time removal and reinsertion of free blocks during allocation and deallocation without requiring traversal to find the predecessor block.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 6 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-6}{堆積排序與優先佇列, 線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    Suppose you are given $k$ sorted sequences $S_1, S_2, \cdots, S_k$, where the total number of elements across all sequences is $N$. You are required to merge them into a single sorted sequence. Which of the following statements regarding multi-way merging is correct?
+    \begin{enumerate}[(a)]
+        \item A direct extension of two-way merging that repeatedly scans all $k$ sequences at each step yields a total time complexity of $O(N \cdot k)$ , which is asymptotically optimal when $k = \Theta(N)$
+        \item If all sequences are of equal length, a divide-and-conquer multi-way merge can be performed in $O(N)$ time without auxiliary data structures.
+        \item Using a binary min-heap of size $k$ to perform the merge yields a time complexity of $O(N \cdot \log(k))$, which is asymptotically optimal in the comparison model.
+        \item Multi-way merging using a tournament tree achieves $O(k \cdot \log(N))$ preprocessing time and $O(N)$ total merge time
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 7 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-7}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Let $U = \{0, 1, 2, \cdots, n-1\}$ be a fixed universe of elements. A set $S \subseteq U$ is represented using a bit vector $B$ of length $n$, where $B[i] = 1$ if and only if $i \in S$. Which of the following statements is correct?
+    \begin{enumerate}[(a)]
+        \item Bit vectors require $O(|S|)$ space and therefore are inefficient when the universe size $n$ is large.
+        \item Set union and intersection operations can be implemented in $O(n)$ time.
+        \item Membership testing in a bit vector representation requires $O(\log(n))$ time.
+        \item Bit-vector representations are asymptotically inferior to balanced search trees for all set operations when $n$ is large.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 8 (Part A-1) ---
+% [Audit-OK]
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-8}{程式語言與物件導向, 軟體工程, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    The Composite design pattern allows clients to treat individual objects and compositions of objects uniformly by organizing them into a tree structure. Which of the following statements about the Composite design pattern is correct?
+    \begin{enumerate}[(a)]
+        \item In the Composite pattern, leaf objects must implement all child-management operations, even if those operations are meaningless.
+        \item The Composite pattern enables recursive composition of objects while allowing clients to interact with both primitive and composite objects through a common interface.
+        \item The Composite pattern guarantees compile-time type safety by preventing clients from invoking child-related operations on leaf objects.
+        \item The Composite pattern is primarily intended to eliminate inheritance by replacing it with object aggregation.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 9 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-9}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider a large sparse matrix $A$ of size $n \times n$, where most elements are zero. Let $nnz$ denote the number of non-zero elements in $A$. If $A$ is stored Compressed Sparse Row (CSR) format, what is the time complexity of multiplying $A$ with a dense vector of size $n$?
+    \begin{enumerate}[(a)]
+        \item $O(nnz)$
+        \item $O(\log(n))$
+        \item $O(n^2)$
+        \item $O(n \cdot \log(n))$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 10 (Part A-1) ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{I-10}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Consider a dictionary implemented as a hash table. The table has $m$ slots and stores $n$ keys. Collisions are resolved either by separate chaining or open addressing (linear probing). Assume uniform hashing. What is the expected time complexity for a successful search in a hash table using separate chaining?
+    \begin{enumerate}[(a)]
+        \item $O(1)$
+        \item $O(n)$
+        \item $O(\log(n))$
+        \item $O\left(1 + \frac{n}{m}\right)$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-1 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-1}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    You are constructing a Max-Heap using the integers $\{1,2,3,4,5,6,7\}$ stored in an array (index $1$ to $7$). Which of the following array representations represents a valid Max-Heap that contains the minimum possible number of inversions? (An inversion is a pair of indices $(i, j)$ such that $i < j$ and $A[i] > A[j]$)
+    \begin{enumerate}[(A)]
+        \item $[-, 7, 6, 5, 4, 3, 2, 1]$
+        \item $[-, 7, 3, 6, 1, 2, 4, 5]$
+        \item $[-, 7, 5, 6, 4, 2, 1, 3]$
+        \item $[-, 7, 6, 3, 5, 4, 1, 2]$
+        \item $[-, 7, 4, 6, 1, 2, 3, 5]$
+        \item $[-, 7, 6, 5, 1, 2, 3, 4]$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-2 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-2}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    Consider the following algorithm that takes an integer $n$ as input. What is the asymptotic time complexity of Algorithm-X as a function of $n$?
+    \begin{lstlisting}
+Algorithm-X(n)
+    c = 0
+    a = n
+    while a > 1
+        b = 1
+        while b <= a^2
+            c = c + 1
+            b = 2 * b
+        a = a / 2
+    return c
+    \end{lstlisting}
+    \begin{enumerate}[(A)]
+        \item $O(\log n)$
+        \item $O(n)$
+        \item $O(n\log n)$
+        \item $O(\log^2 n)$
+        \item $O(\sqrt{n})$
+        \item $O(n^2)$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-3 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-3}{二元搜尋樹, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    We want to construct a binary search tree (BST) with the keys $\{1,2,3,4,5,6,7\}$. If we insert the keys in the order $4, 2, 6, 1, 3, 5, 7$, we get a perfectly balanced tree of height $2$. How many distinct insertion orders of these $7$ keys result in a BST of height exactly $2$? (Height is defined as the number of edges from the root to the deepest leaf)
+    \begin{enumerate}[(A)]
+        \item $16$
+        \item $48$
+        \item $64$
+        \item $80$
+        \item $24$
+        \item $32$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-4 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-4}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    Consider the graph $G$ with vertices $\{A, B, C, D\}$. Edge weights are: $(A, B) = 1, (B, C) = 2, (C, D) = 3, (D, A) = 3, (A, C) = 4$. If we run Prim's algorithm starting from $A$, and Kruskal's algorithm, which edge is added to the minimum spanning tree by Kruskal's but NOT necessarily by Prim's (depending on tie-breaking)?
+    \begin{enumerate}[(A)]
+        \item $(A, B)$
+        \item $(B, C)$
+        \item $(C, D)$
+        \item $(D, A)$
+        \item $(A, C)$
+        \item None, they always produce the same set of edges for unique weights (or specified tie-breaking).
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-5 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-5}{線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    You have a list of items $[(3, A), (2, B), (3, C), (1, D)]$ where each item is $(Key, Value)$. You sort them based on $Key$. Which of the following result lists indicates that the sorting algorithm used was NOT stable?
+    \begin{enumerate}[(A)]
+        \item $[(1, D), (2, B), (3, A), (3, C)]$
+        \item $[(1, D), (2, B), (3, C), (3, A)]$
+        \item $[(3, A), (3, C), (2, B), (1, D)]$
+        \item $[(3, C), (3, A), (2, B), (1, D)]$
+        \item All of the above are stable.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-6 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-6}{NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    Suppose a problem $Q$ is known to be NP-complete. Which of the following statements must be true? (Assume $P \neq NP$).
+    \begin{enumerate}[(A)]
+        \item There exists a polynomial-time algorithm to solve $Q$.
+        \item $Q$ cannot be verified in polynomial time.
+        \item Any problem in $NP$ can be polynomially reduced to $Q$.
+        \item $Q$ can be polynomially reduced to the shortest path problem.
+        \item $Q$ is not in $NP$.
+        \item Solving $Q$ takes $O(n!)$ time.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-7 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-7}{雜湊表, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which of the following is a strict advantage of a balanced binary search tree (like a red-black tree) over a hash table (with separate chaining)?
+    \begin{enumerate}[(A)]
+        \item Better average-case time complexity for insertion.
+        \item Uses less memory for storing integers.
+        \item Guaranteed constant time for search in the worst case.
+        \item Efficiently supports range queries (e.g., keys between $10$ and $50$) and ordered iterations.
+        \item Easier to implement.
+        \item Better cache locality.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-8 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-8}{單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    Dijkstra's algorithm is run on a graph with start node $S$. The graph contains a directed edge $A \to B$ with weight $-5$. Under what condition will Dijkstra's algorithm definitely fail to find the correct shortest path to some node?
+    \begin{enumerate}[(A)]
+        \item If the shortest path to $B$ goes through $A$.
+        \item If node $B$ is visited (popped from priority queue) before node $A$.
+        \item If the shortest path to $A$ is strictly shorter than the shortest path to $B$.
+        \item If the negative edge is part of a negative cycle reachable from $S$.
+        \item If node $A$ is visited (popped from priority queue) before node $B$, and the edge $A \to B$ offers a shorter path to $B$ than previously known.
+        \item Dijkstra's algorithm never fails on negative edges as long as there are no negative cycles.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-9 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-9}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    We are sorting the array [@, \#, \$, \%, \&, *] using Insertion Sort. At an intermediate step, the array state is [\&, \#, \$, @, \%, *]. Which of the following statements is definitely TRUE based on this state?
+    \begin{enumerate}[(A)]
+        \item \& is the smallest element in the entire array.
+        \item * is the largest element in the entire array.
+        \item \& $<$ \# is true.
+        \item \% $<$ @ is false.
+        \item The element \% is guaranteed to be larger than @.
+        \item Insertion sort has completed exactly $4$ iterations (outer loop).
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-10 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-10}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    We have a binary tree (not necessarily a binary search tree) with distinct values. Surprisingly, its preorder traversal is identical to its postorder traversal. If the tree has height $H$ (single node has height $0$), what can we say about the number of nodes $N$ in this tree?
+    \begin{enumerate}[(A)]
+        \item $N = 1$, regardless of $H$.
+        \item $N = H + 1$.
+        \item $N = 2^{H+1} - 1$.
+        \item $N$ can be any value.
+        \item Such a tree cannot exist.
+        \item $N$ must be even.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-11 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-11}{基本排序與演算法分析入門, 快速排序, 線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements regarding the stability and properties of sorting algorithms is correct?
+    \begin{enumerate}[(A)]
+        \item Quicksort is a stable sorting algorithm when implemented using the Hoare partitioning scheme.
+        \item Heapsort is classified as a stable sorting algorithm.
+        \item Least significant digit (LSD) radix sort requires a stable underlying sub-sorting algorithm (such as counting sort) to function correctly.
+        \item Merge sort fails to achieve $O(N \log N)$ time complexity when implemented on a linked list data structure.
+        \item Insertion sort exhibits maximum efficiency (best-case performance) when the input array is in reverse sorted order.
+        \item The number of swap operations performed by selection sort is $O(N^2)$ in the worst-case scenario.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-12 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-12}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements regarding topological sort in graph theory is correct?
+    \begin{enumerate}[(A)]
+        \item Topological sorting is exclusively applicable to undirected graphs.
+        \item The computation of a topological ordering is impossible if the graph contains a cycle.
+        \item The resulting topological ordering for a given graph is inherently unique.
+        \item When utilizing depth-first search (DFS) for topological sorting, the vertex order is determined by their pre-order traversal indices.
+        \item The computational time complexity of topological sorting is $O(V^2)$ in the worst case.
+        \item Every directed acyclic graph (DAG) possesses exactly one source node and one sink node.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 B-13 ---
+\begin{examtag}{115}{成功大學}{DS}{選擇題}{II-13}{互斥集合, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    Consider the execution of Kruskal's algorithm on a sparse graph containing $V$ vertices and $E$ edges, where the graph density implies $E \approx V$. If the union-find data structure is implemented using weighted quick union (WQU) with path compression (PC) for cycle detection, which of the following components primarily dominates the overall asymptotic time complexity?
+    \begin{enumerate}[(A)]
+        \item The initialization of the union-find data structure.
+        \item The sorting of all edges based on their weights.
+        \item The execution of $E$ find operations.
+        \item The execution of $V$ union operations.
+        \item The construction of the adjacency list representation.
+        \item The random selection of the initial vertex.
+    \end{enumerate}
+\end{exercise}

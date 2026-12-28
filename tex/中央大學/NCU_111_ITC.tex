@@ -1,0 +1,134 @@
+% =========================================================================
+% File: NCU_111_ITC.tex
+% Source: pdf/中央大學/NCU_111_ITC.pdf
+% =========================================================================
+\section*{111學年 中央大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{111學年 中央大學 資管所 計算機概論（ITC）}
+
+% --- 簡答（申論）題 1 ---
+% [Audit-OK]
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-1}{資料抽象與資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    將下列的整數序列 $9, 3, 4, 13, 16, 19, 1, 2, 7, 21, 23, 14, 11, 22$ 依序插入一個空的二元搜尋樹 $T$ 中。
+    \begin{enumerate}[(a)]
+        \item 請畫出插入完此序列後的二元搜尋樹 $T$。
+        \item 假設我們移出了樹 $T$ 的根部節點(root node)後，可以得到一個新的二元搜尋樹 $T'$，請畫出二元搜尋樹 $T'$。
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 2 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    在 Linux 作業系統中，給一檔案資訊如下：
+
+    \medskip
+    \noindent ``\code{-rw-rw-rw-  1  guest1  guest2  79  Jan  4  01:51  guest3}''
+    \begin{enumerate}[(a)]
+        \item 請問此檔案所屬群組為？
+        \item 請問此檔案的型態為？
+        \item 在執行完 \code{chmod 755} 指令於此檔案後，請問該檔案的屬性顯示為何？
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 3 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    假設一系統包含有四種硬體資源 A、B、C、D，現有五個行程 (process) P1、P2、P3、P4、P5 在此系統中，假設系統目前資源分配狀態如下：
+
+    \begin{center}
+    \begin{tabular}{l cccc cccc cccc}
+        \toprule
+        & \multicolumn{4}{c}{Allocation} & \multicolumn{4}{c}{Request} & \multicolumn{4}{c}{Available} \\
+        \cmidrule(lr){2-5} \cmidrule(lr){6-9} \cmidrule(lr){10-13}
+        & A & B & C & D & A & B & C & D & A & B & C & D \\
+        \midrule
+        P1 & 1 & 0 & 0 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 1 \\
+        P2 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 1 & & & & \\
+        P3 & 1 & 1 & 0 & 1 & 1 & 0 & 1 & 0 & & & & \\
+        P4 & 1 & 1 & 0 & 0 & 1 & 1 & 0 & 1 & & & & \\
+        P5 & 1 & 1 & 1 & 1 & 0 & 1 & 1 & 0 & & & & \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item 請問每種硬體資源分別有多少實體(instance)？
+        \item 請解釋此系統目前是否存在死結(deadlock)？如有死結，是哪幾個行程所造成？
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 4 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-4}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    請將二進位小數 $0.10\overline{101}$ 轉換為十進位表示法。
+\end{exercise}
+
+% --- 簡答（申論）題 5 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Discuss the differences between an equi-join, natural join and outer join.
+\end{exercise}
+
+% --- 簡答（申論）題 6 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-6}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In relational model, what is an anomaly and what are the three types of anomalies?
+\end{exercise}
+
+% --- 簡答（申論）題 7 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Discuss the advantages and disadvantages of database partitioning.
+\end{exercise}
+
+% --- 簡答（申論）題 8 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-8}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    TCP 和 UDP 是重要的傳輸層協定，請回答下列兩個問題：
+    \begin{enumerate}[(a)]
+        \item 請說明 TCP 和 UDP 特性上的不同。
+        \item 請先說明 TCP 上滑動視窗（sliding window）的設計目的，然後詳細說明滑動視窗的工作原理。
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 9 ---
+\begin{examtag}{111}{中央大學}{ITC}{簡答（申論）題}{I-9}{電腦網路與網際網路, 資料庫系統}
+\end{examtag}
+\begin{exercise}
+    請詳細說明 SQL Injection 的攻擊原理。
+\end{exercise}
+
+% --- 選擇題 10 ---
+\begin{examtag}{111}{中央大學}{ITC}{選擇題}{I-10}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Choose correct answers regarding interface and abstract class in Java. [single or multiple choices]
+    \begin{enumerate}
+        \item[甲、] They are the same.
+        \item[乙、] Interface cannot define any method implementation, but abstract class can.
+        \item[丙、] Abstract class can have constant as attributes but interface cannot.
+        \item[丁、] To have any instance of their type instantiated, they both need other class(es).
+        \item[戊、] Abstract class is used in Java to realize multiple inheritance.
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 11 ---
+\begin{examtag}{111}{中央大學}{ITC}{程式題}{I-11}{程式語言與物件導向, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    用 Java 或 C++，用物件導向的概念設計程式解下面的問題，而且要用至少兩個 class 來設計你的程式。評分項目為(a)(b)(c)，只寫(c)沒有合理的(a)(b)，則(c)不予計分。寫(b)沒有合理的(a)說明，(b)不予計分。
+    \begin{enumerate}[(a)]
+        \item 文字說明程式核心概念
+        \item 畫出 class diagram 並簡易說明各 class 核心用途
+        \item 程式本身(含合理註解)。
+    \end{enumerate}
+    程式問題：讀取一組時間，然後計算出時針與分針的夾角。時間的格式是 0:00 到 12:00，小時數可能為 1 或 2 位數，分鐘數總是 2 位數，00 到 59 之間。輸出角度為 0 到 180 之間的值，角度的精確度到千分之一。例如 9:00 是 90.000 度，不是-90，也不是 270 度。2:00 則是 60。
+\end{exercise}

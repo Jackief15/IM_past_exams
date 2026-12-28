@@ -76,7 +76,7 @@ Write the following files under `mock_exams/` (naming convention: `<考科>_mock
 1. **`mock_exams/<mock_id>.tex`**:
    - Standalone compilable LaTeX file referencing `.agents/skills/mis-exam-transcriber/resources/` (`preamble.tex`, `exam_style.tex`, `noteblock_no_section.sty`).
    - Clean exam cover/header box showing: **模擬考標題、考科、建議作答時間（100 分鐘）、總分（100 分）、題型與配分總覽**。
-   - **Student-ready layout**: hide unit tags & source provenance from visible printout by default (keep `% [Inspired by: <source_question_id>] (<strategy>) | Units: <單元1, 單元2>` as LaTeX comments above each question!).
+   - **Student-ready layout (1 Question per Page)**: default to **1 question per page** (`\clearpage` after every question) to provide ample hand-written answer space; hide unit tags & source provenance from visible printout by default (keep `% [Inspired by: <source_question_id>] (<strategy>) | Units: <單元1, 單元2>` as LaTeX comments above each question!).
    - Redraw all new trees/graphs/ERDs cleanly in **TikZ**.
 2. **`mock_exams/<mock_id>_blueprint.json`**:
    - Structured JSON recording exam metadata, point breakdown, and for every mock question: `mock_qnum`, `question_type`, `points`, `units`, `source_question_ids`, `modification_strategy`, `difficulty` (`easy`/`medium`/`hard`), and `design_notes`.

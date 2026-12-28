@@ -1,0 +1,175 @@
+"""Regression checks with isolated inputs. No project output is modified."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from scripts import build_exam_db as builder, export_exam as exporter
+
+STAMP = "% Audited: 2026-12-24 | Tester | PDF+TikZ+Compile verified\n"
+OK = "% [Audit-OK]\n"
+
+
+def block(number="I-1", body="Question", count=1, kind="題組", units=None):
+    units = units or ", ".join(list(builder.curriculum_catalog())[:count])
+    return (r"\begin{examtag}{114}{測試}{MIS}" + f"{{{kind}}}{{{number}}}{{{units}}}"
+            + "\\end{examtag}\n\\begin{exercise}\n" + body + "\n\\end{exercise}\n")
+
+
+class PipelineTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name).resolve()
+        for module in (builder, exporter):
+            mock = patch.object(module, "ROOT", self.root)
+            mock.start()
+            self.addCleanup(mock.stop)
+        self.path = self.root / "tex/測試/X_114_MIS.tex"
+        self.path.parent.mkdir(parents=True)
+        self.catalog = builder.curriculum_catalog()
+
+    def parse(self, source):
+        issues = []
+        exam, rows = builder.read_exam(self.path, self.catalog, issues, source=source)
+        return exam, rows, [msg for _, _, level, msg in issues if level == "error"]
+
+    def build(self, source):
+        self.path.write_text(source, encoding="utf-8")
+        exam, rows, errors = self.parse(source)
+        self.assertFalse(errors)
+        builder.build([exam], rows, self.catalog, None)
+
+    def export(self, *flags):
+        out = self.root / "test.tex"
+        argv = ["export_exam.py", *flags, "-o", str(out)]
+        with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+            exporter.main()
+        return out.read_text(encoding="utf-8")
+
+    def test_roman_and_unique_numbers(self):
+        for seq in [("I-1", "I-1"), ("I-1", "III-1"), ("II-1",), ("IIII-1",),
+                    ("I-1", "II-1", "I-2"), ("I-.",)]:
+            with self.subTest(seq=seq):
+                self.assertTrue(self.parse("".join(block(n) for n in seq))[2])
+        self.assertFalse(self.parse(block() + block("II-5") + block("III-a") + block("IV-1"))[2])
+
+    def test_units(self):
+        self.assertTrue(self.parse(OK + block(count=5))[2])
+        for kind in builder.TYPES:
+            self.assertEqual(self.parse(block(count=4, kind=kind))[1][0]["audit_status"], "flagged")
+        for prefix, status in [(STAMP + OK, "verified"), (OK, "unverified"),
+                               (STAMP + OK + "\n", "flagged"), (STAMP + OK + "% other\n", "flagged")]:
+            self.assertEqual(self.parse(prefix + block(count=4))[1][0]["audit_status"], status)
+
+    def test_audit_header(self):
+        for invalid in ["% Audited: pending\n", STAMP.replace("12-24", "02-30"),
+                        STAMP * 2, block() + STAMP, STAMP.replace("Tester", "<Model>")]:
+            self.assertFalse(builder.audited_header(invalid))
+        source = "%" + "X" * 1700 + "\n" + STAMP + block()
+        self.assertTrue(builder.audited_header(source))
+        self.assertEqual(self.parse(source)[1][0]["audit_status"], "verified")
+        self.path.write_text(source)
+        with patch.object(sys, "argv", ["builder", "--list-unaudited"]), \
+                contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(builder.main(), 0)
+        self.assertIn("待稽核：0", output.getvalue())
+
+    def test_todo_text_cannot_be_certified(self):
+        source = STAMP + block(body="% TODO-TEXT: page 3\npartial")
+        self.assertFalse(builder.audited_header(source))
+        self.assertTrue(self.parse(source)[2])
+
+    def test_empty_math_figures_and_code(self):
+        for text in ["% only comment", "$x", "$$x", r"\unclearfig{p}", r"\unclearfig{}{}",
+                     "\\begin{lstlisting}\n\\end{lstlisting}"]:
+            with self.subTest(text=text):
+                self.assertTrue(self.parse(block(body=text))[2])
+        text = r"""$a$ and \$5 % $ \unclearfig{p}{note}
+\begin{lstlisting}
+$ % \unclearfig{p}{code}
+\end{lstlisting}"""
+        _, rows, errors = self.parse(block(body=text))
+        self.assertFalse(errors)
+        self.assertFalse(rows[0]["has_unclear_fig"])
+        self.assertTrue(rows[0]["has_code"])
+        self.assertFalse(self.parse(block(body="\\begin{lstlisting}\nprint(1)\n\\end{lstlisting}"))[2])
+
+    def test_unresolved_items_are_distinct(self):
+        for text, has_fig in [(r"\unclearfig{p}{text {a}}", 1), ("visible\n% TODO-TEXT: p1", 0)]:
+            row = self.parse(OK + block(body=text, count=4))[1][0]
+            self.assertEqual(row["has_unclear_fig"], has_fig)
+            self.assertEqual(row["audit_status"], "flagged")
+
+    def test_source_export_ignores_stale_db_and_preserves_order(self):
+        self.build(block(body="OLD"))
+        source = block(body="NEW", kind="程式題") + block("I-2", "SECOND", kind="選擇題")
+        self.path.write_text(source)
+        result = self.export("--from-tex", str(self.path))
+        self.assertIn(source, result)
+        self.assertNotIn("OLD", result)
+        self.assertEqual(self.path.read_text(), source)
+        self.path.write_text(block(body="$x"))
+        with self.assertRaises(SystemExit):
+            self.export("--from-tex", str(self.path))
+
+    def test_db_exclude_keeps_tex_but_not_database(self):
+        mark = "% [DB-Exclude] 統計題\n"
+        source = STAMP + block(body="FIRST") + mark + OK + block("I-2", "STATS", count=4) + block("I-3", "LAST")
+        self.build(source)
+        data = json.loads((self.root / "db/questions.json").read_text())
+        self.assertEqual([r["question_id"] for r in data["questions"]], ["X_114_MIS__01", "X_114_MIS__03"])
+        self.assertEqual(data["exams"][0]["question_count"], 2)
+        with contextlib.closing(sqlite3.connect(self.root / "db/exams.sqlite")) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM questions").fetchone()[0], 2)
+        self.assertIn("X_114_MIS__02", (self.root / "db/stats_report.md").read_text())
+        self.assertIn("STATS", self.export("--from-tex", str(self.path)))
+        for bad in [mark + "\n" + block(), "% [DB-Exclude]\n" + block(), block() + mark, mark + mark + block()]:
+            with self.subTest(bad=bad):
+                self.assertTrue(self.parse(bad)[2])
+
+    def test_section_scope_and_hidden_units(self):
+        self.build("\\subsection*{Choose one}\n" + block() + block("I-2") + block("II-1"))
+        rows = json.loads((self.root / "db/questions.json").read_text())["questions"]
+        self.assertEqual([r["section_instructions"] for r in rows], ["Choose one", "Choose one", ""])
+        result = self.export("--db", str(self.root / "db/exams.sqlite"), "--units", "MIS-01",
+                             "--hide-units", "--shuffle", "--seed", "91")
+        self.assertEqual(result.count("Choose one"), 2)
+        self.assertNotIn("MIS-01", result)
+        self.assertNotIn(list(self.catalog)[0], result)
+        self.assertNotIn("單元：", result)
+        self.assertNotIn("全部試題", result)
+        self.assertIn("IfFontExistsTF", result)
+
+    def test_per_page_type_in_exam_order(self):
+        self.build("".join(block(f"I-{i}", kind="選擇題") for i in range(1, 4)) + block("II-1"))
+        result = self.export("--db", str(self.root / "db/exams.sqlite"), "--group-by", "exam",
+                             "--per-page-type", "選擇題=2")
+        parts = result.split(r"\end{exercise}")
+        self.assertNotIn(r"\clearpage", parts[1])
+        self.assertIn(r"\clearpage", parts[2])
+        self.assertIn(r"\clearpage", parts[3])
+
+    def test_review_summary(self):
+        self.build(STAMP + OK + block(units="作業系統") + block("I-2", units="人工智慧"))
+        summary = (self.root / "db/stats_report.md").read_text()
+        self.assertIn("跨科單元標註待複核（1 筆）", summary)
+        self.assertIn("跨科單元標註已確認例外（1 筆）", summary)
+        with contextlib.closing(sqlite3.connect(self.root / "db/exams.sqlite")) as con:
+            self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
+
+    def test_help(self):
+        for module in (builder, exporter):
+            with patch.object(sys, "argv", ["script", "--help"]), \
+                    contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                module.main()
+            self.assertEqual(exc.exception.code, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

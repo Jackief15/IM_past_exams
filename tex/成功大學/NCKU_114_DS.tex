@@ -1,0 +1,322 @@
+% =========================================================================
+% File: NCKU_114_DS.tex
+% Source: pdf/成功大學/NCKU_114_DS.pdf
+% =========================================================================
+\section*{114學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{114學年 成功大學 資管所 資料結構與演算法（DS）}
+
+% --- 選擇題 1 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-1}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    If the time complexity of an algorithm is $T(n) = 3T\left(\frac{n}{9}\right) + n^{0.51}$, what is the Big-O complexity?
+    \begin{enumerate}[(a)]
+        \item $O(\log(n^2))$
+        \item $O(\log(n/2))$
+        \item $n\log(n)$
+        \item $O(n^{0.51})$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-2}{NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    Which statement is correct regarding NP-Hard and NP-Complete problems?
+    \begin{enumerate}[(a)]
+        \item All NP-Hard problems are NP-Complete
+        \item NP-Hard problems are a subset of NP-Complete problems
+        \item All NP-Complete problems are NP-Hard
+        \item NP-Hard problems can only be solved using brute force.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 3 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-3}{線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    If the size of the main memory is $M$ and the size of the data is $N$, what is the number of passes approximately required for external merge sort?
+    \begin{enumerate}[(a)]
+        \item $\log_M N$
+        \item $\lceil \log_{M-1}(N/M) \rceil$
+        \item $\lceil \log_M(N/M) \rceil$
+        \item $\log_{M-1} N$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 4 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-4}{基礎資料結構, 攤銷分析}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity of the enqueue and dequeue operations in a queue implemented using two stacks, considering the amortized analysis?
+    \begin{enumerate}[(a)]
+        \item $O(1)$ for enqueue and $O(n)$ for dequeue
+        \item $O(1)$ for both operations
+        \item $O(n)$ for both operations
+        \item $O(n)$ for enqueue and $O(1)$ for dequeue
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 5 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-5}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT true regarding closed hashing?
+    \begin{enumerate}[(a)]
+        \item Collisions are resolved directly within the hash table itself by searching for the next available slot
+        \item Often requires the table to be resized and rehashed when the load factor is too high
+        \item Linear probing and quadratic probing are commonly used for resolving collisions in closed hashing
+        \item Also known as separate chaining, is a method of handling collisions in a hash table
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 6 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-6}{線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    Suppose $n$ is the number of elements to be sorted and $k$ is the number of digits (or characters) in the largest element (or string). What is the time complexity for Radix Sort?
+    \begin{enumerate}[(a)]
+        \item $O(n\log(k))$
+        \item $O(n+k)$
+        \item $O(n \times k)$
+        \item $O(k\log(n))$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 7 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-7}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes the typical use case of orthogonal lists?
+    \begin{enumerate}[(a)]
+        \item Dense matrices with few zero elements
+        \item Network representations with few nodes having directed links
+        \item Small matrices where space complexity is not an issue
+        \item Graph representations with many edges
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 8 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-8}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a common application of priority queues?
+    \begin{enumerate}[(a)]
+        \item Ticket booking management where some users are VIPs
+        \item Task scheduling in operating systems
+        \item Dijkstra's shortest path algorithm
+        \item Huffman coding for data compression
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 9 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-9}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Which of the following is true regarding heap sort?
+    \begin{enumerate}[(a)]
+        \item Building the initial heap takes $O(n\log(n))$ time.
+        \item Heap sort's complexity improves when the input is nearly sorted.
+        \item Heap sort is a divide-and-conquer algorithm
+        \item Heap sort is not a stable sorting algorithm
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 10 (Part A-1) ---
+\begin{examtag}{114}{成功大學}{DS}{選擇題}{I-10}{字串比對與字串結構}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity for searching a string in a Trie with $n$ total strings and $m$ characters in the search string?
+    \begin{enumerate}[(a)]
+        \item $O(n\log(n))$
+        \item $O(\log(n))$
+        \item $O(m)$
+        \item $O(n \cdot m)$
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 A-2 ---
+\begin{examtag}{114}{成功大學}{DS}{簡答（申論）題}{II-1}{NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    You have a set of jobs, each with a specific load (or weight), and you want to partition them into two subsets such that the total load in each subset is as equal as possible. Show that this problem is NP-complete by reducing from the Subset Sum Problem.
+\end{exercise}
+
+% --- 題組 B-1-1--B-1-3 ---
+\begin{examtag}{114}{成功大學}{DS}{題組}{III-1}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Use the following graph for questions B-1-1 through B-1-3.
+
+    % [TikZ Redraw] Source: NCKU_114_DS.pdf, Page 4, B-1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        tnode/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily},
+        tedge/.style={thick}
+    ]
+        \node[tnode] (p) at (2.8, 3.6) {p};
+        \node[tnode] (q) at (1.4, 2.4) {q};
+        \node[tnode] (r) at (4.2, 2.4) {r};
+        \node[tnode] (s) at (0.8, 1.2) {s};
+        \node[tnode] (t) at (2.0, 1.2) {t};
+        \node[tnode] (u) at (3.2, 1.2) {u};
+        \node[tnode] (v) at (4.2, 1.2) {v};
+        \node[tnode] (w) at (5.2, 1.2) {w};
+        \node[tnode] (x) at (0.2, 0.0) {x};
+
+        \draw[tedge] (p) -- (q);
+        \draw[tedge] (p) -- (r);
+        \draw[tedge] (q) -- (s);
+        \draw[tedge] (q) -- (t);
+        \draw[tedge] (s) -- (x);
+        \draw[tedge] (r) -- (u);
+        \draw[tedge] (r) -- (v);
+        \draw[tedge] (r) -- (w);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{B-1-1.}] Which of the following must be done to ensure that this tree is a min-heap?
+        \begin{enumerate}[a)]
+            \item Remove x
+            \item Remove one of u, v, or w
+            \item Correct the heap order property
+            \item None of the above
+        \end{enumerate}
+
+        \item[\textbf{B-1-2.}] Assume that all necessary changes have been made to ensure this tree is a min-heap. After one call to \code{removeMin()}, which node will be at the root?
+        \begin{enumerate}[a)]
+            \item p
+            \item q
+            \item x
+            \item r
+        \end{enumerate}
+
+        \item[\textbf{B-1-3.}] Consider an algorithm that sorts $n$ numbers using a heap. The algorithm begins with an empty heap, sequentially inserts each number into the heap, and then repeatedly removes and outputs the smallest number from the heap until it is empty. What is the Big-O running time of this algorithm?
+        \begin{enumerate}[(a)]
+            \item $O(\log^2 n)$
+            \item $O(n^2)$
+            \item $O(n)$
+            \item $O(n \log n)$
+            \item $O(n^2 \log n)$
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 B-2-1--B-2-3 ---
+\begin{examtag}{114}{成功大學}{DS}{題組}{III-2}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Use the following graph for questions B-2-1 through B-2-4.
+
+    % [TikZ Redraw] Source: NCKU_114_DS.pdf, Page 5, B-2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        gnode/.style={circle, draw, thick, minimum size=8mm, inner sep=1pt, font=\sffamily},
+        gedge/.style={-{Stealth[length=2.5mm]}, thick}
+    ]
+        \node[gnode] (A) at (0, 0) {A};
+        \node[gnode] (B) at (0.5, 2.0) {B};
+        \node[gnode] (C) at (2.4, 2.4) {C};
+        \node[gnode] (D) at (2.1, -0.2) {D};
+        \node[gnode] (E) at (4.4, 0.9) {E};
+
+        \draw[gedge] (A) -- node[left] {1} (B);
+        \draw[gedge] (A) -- node[above] {8} (D);
+        \draw[gedge] (B) -- node[above] {3} (C);
+        \draw[gedge] (D) -- node[left] {3} (C);
+        \draw[gedge] (E) -- node[above right] {5} (C);
+        \draw[gedge] (E) -- node[below] {8} (B);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{B-2-1.}] If possible, provide two (2) valid topological orderings of the nodes in the graph above. If only one valid topological ordering exists, list that single ordering. If no valid topological ordering is possible, explain why.
+        \item[\textbf{B-2-2.}] What is the worst-case Big-O running time of performing a topological sort on a graph represented using an adjacency list? Express your answer in terms of $V$ (the number of nodes) and $E$ (the number of arcs). No explanation is required.
+        \item[\textbf{B-2-3.}] This graph is (Choose all that are true):
+        \begin{enumerate}[a)]
+            \item Directed
+            \item Weakly connected
+            \item Undirected
+            \item Complete
+            \item Acyclic
+            \item Strongly connected
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 B-3-1--B-3-3 ---
+\begin{examtag}{114}{成功大學}{DS}{題組}{III-3}{基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Provide exact answers (not in Big-O notation) to questions B-3-1 through B-3-3 in terms of $V$ (the number of nodes). Do not include $E$ (the number of arcs) in your answers. Explanations are not required.
+    \begin{enumerate}
+        \item[\textbf{B-3-1.}] The maximum number of arcs in a directed graph if self-loops are not allowed.
+        \item[\textbf{B-3-2.}] The minimum number of arcs in a connected undirected graph without self-loops.
+        \item[\textbf{B-3-3.}] The minimum degree of a node in a complete undirected graph with self-loops.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 B-4-1--B-4-2 ---
+\begin{examtag}{114}{成功大學}{DS}{題組}{III-4}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Provide the Big-O running time for each of the following operations.
+    \begin{enumerate}
+        \item[\textbf{B-4-1.}] Inserting an element into a binary search tree.
+        \item[\textbf{B-4-2.}] Performing a pre-order traversal of all elements in a binary search tree.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 B-5 ---
+\begin{examtag}{114}{成功大學}{DS}{簡答（申論）題}{III-5}{基礎資料結構, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    You are given an unknown AVL tree, which is known to be a complete tree. Additionally, the post-order traversal of this tree is provided as: $11, 33, 22, 55, 77, 66, 44$. Construct and draw the tree based on this information.
+\end{exercise}
+
+% --- 簡答（申論）題 B-6 ---
+\begin{examtag}{114}{成功大學}{DS}{簡答（申論）題}{III-6}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Perform the following insertions and deletions sequentially on the binary search tree $T$, ensuring that each operation is completed by adding or removing a leaf while preserving the binary search tree property (swapping keys down into a leaf may be necessary). Do not use rotations to balance the tree. Draw the resulting tree after completing all operations.
+
+    % [TikZ Redraw] Source: NCKU_114_DS.pdf, Page 6, B-6 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        tnode/.style={circle, draw, thick, minimum size=7.5mm, inner sep=1pt, font=\sffamily\small},
+        tedge/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[tnode] (n47) at (3.6, 4.4) {47};
+        \node[tnode] (n16) at (1.8, 3.3) {16};
+        \node[tnode] (n84) at (5.4, 3.3) {84};
+        \node[tnode] (n3)  at (0.7, 2.2) {3};
+        \node[tnode] (n37) at (2.7, 2.2) {37};
+        \node[tnode] (n64) at (4.5, 2.2) {64};
+        \node[tnode] (n86) at (6.3, 2.2) {86};
+        \node[tnode] (n35) at (1.8, 1.1) {35};
+        \node[tnode] (n49) at (3.7, 1.1) {49};
+        \node[tnode] (n88) at (7.1, 1.1) {88};
+        \node[tnode] (n28) at (0.9, 0.0) {28};
+
+        \draw[tedge] (n47) -- (n16);
+        \draw[tedge] (n47) -- (n84);
+        \draw[tedge] (n16) -- (n3);
+        \draw[tedge] (n16) -- (n37);
+        \draw[tedge] (n37) -- (n35);
+        \draw[tedge] (n35) -- (n28);
+        \draw[tedge] (n84) -- (n64);
+        \draw[tedge] (n84) -- (n86);
+        \draw[tedge] (n64) -- (n49);
+        \draw[tedge] (n86) -- (n88);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[1.]
+        \item $T.\mathrm{insert}(2)$
+        \item $T.\mathrm{delete}(49)$
+        \item $T.\mathrm{delete}(35)$
+        \item $T.\mathrm{insert}(85)$
+        \item $T.\mathrm{delete}(84)$
+    \end{enumerate}
+\end{exercise}

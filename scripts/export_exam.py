@@ -33,8 +33,13 @@ SUBJECT_ZH = {
     "ITC": "計算機概論",
     "DS": "資料結構與演算法",
 }
+SUBJECT_SHORT_ZH = {
+    "MIS": "管理資訊系統",
+    "ITC": "計算機概論",
+    "DS": "資料結構",
+}
 QUESTION_TYPES = ("選擇題", "簡答（申論）題", "程式題", "題組")
-DEFAULT_PER_PAGE_BY_TYPE = {"簡答（申論）題": 1, "程式題": 1, "題組": 1}
+DEFAULT_PER_PAGE_BY_TYPE: dict[str, int] = {}
 ZH_NUMS = ("一", "二", "三", "四", "五", "六", "七", "八", "九", "十")
 
 
@@ -263,17 +268,23 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
             params.extend(resolved_units_flat)
 
     order_map = {
-        "year_desc": "e.year DESC, e.school ASC, e.subject ASC, q.seq_in_exam ASC",
-        "year_asc": "e.year ASC, e.school ASC, e.subject ASC, q.seq_in_exam ASC",
-        "school": "e.school ASC, e.year DESC, e.subject ASC, q.seq_in_exam ASC",
+        "year_desc": "e.year DESC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
+        "year_asc": "e.year ASC, e.school ASC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
+        "school": "e.school ASC, e.year DESC, CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, q.seq_in_exam ASC",
         "subject": "CASE e.subject WHEN 'MIS' THEN 1 WHEN 'ITC' THEN 2 ELSE 3 END, e.year DESC, e.school ASC, q.seq_in_exam ASC",
         "exam": "e.exam_id ASC, q.seq_in_exam ASC",
     }
-    order_clause = order_map[args.order]
+    effective_order = args.order or ("school" if args.group_by == "exam" else "year_desc")
+    order_clause = order_map[effective_order]
 
+    # Older standalone databases predate the optional section heading.
+    section_field = ("q.section_instructions" if "section_instructions" in
+                     {r[1] for r in con.execute("PRAGMA table_info(questions)")}
+                     else "'' AS section_instructions")
     sql = f"""
         SELECT
-            q.question_id, q.exam_id, q.seq_in_exam, q.question_type, q.original_qnum,
+            q.question_id, q.exam_id, q.seq_in_exam, q.question_type,
+            q.section_num, {section_field}, q.question_num, q.original_qnum, q.problem_label,
             q.latex_body, q.unit_label_raw, q.has_tikz, q.has_unclear_fig, q.has_table, q.has_code,
             e.year, e.school, e.school_code, e.subject, e.reference_notes,
             s.final_answer_latex, s.key_concepts_json, s.solution_latex, s.common_pitfalls,
@@ -288,22 +299,32 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
     con.row_factory = sqlite3.Row
     rows = [dict(r) for r in con.execute(sql, params)]
 
-    grouped: dict[str, list[dict]] = defaultdict(list)
-    for row in rows:
-        grouped[row["question_type"]].append(row)
-
     rng = random.Random(args.seed) if args.shuffle else None
-
     ordered_rows: list[dict] = []
-    for qt in QUESTION_TYPES:
-        items = grouped.get(qt, [])
-        if not items:
-            continue
-        if rng is not None:
-            rng.shuffle(items)
-        if args.per_type_limit and args.per_type_limit > 0:
-            items = items[: args.per_type_limit]
-        ordered_rows.extend(items)
+
+    if args.group_by == "exam":
+        grouped_exam: dict[str, list[dict]] = {}
+        for row in rows:
+            grouped_exam.setdefault(row["exam_id"], []).append(row)
+        for items in grouped_exam.values():
+            if rng is not None:
+                rng.shuffle(items)
+            if args.per_type_limit and args.per_type_limit > 0:
+                items = items[: args.per_type_limit]
+            ordered_rows.extend(items)
+    else:
+        grouped: dict[str, list[dict]] = defaultdict(list)
+        for row in rows:
+            grouped[row["question_type"]].append(row)
+        for qt in QUESTION_TYPES:
+            items = grouped.get(qt, [])
+            if not items:
+                continue
+            if rng is not None:
+                rng.shuffle(items)
+            if args.per_type_limit and args.per_type_limit > 0:
+                items = items[: args.per_type_limit]
+            ordered_rows.extend(items)
 
     if args.limit and args.limit > 0:
         ordered_rows = ordered_rows[: args.limit]
@@ -320,7 +341,7 @@ def build_filter_summary(args: argparse.Namespace) -> list[tuple[str, str]]:
         summary.append(("學校", "、".join(split_csv_args(args.schools))))
     if args.years:
         summary.append(("年度", "、".join(split_csv_args(args.years))))
-    if args.units:
+    if args.units and not args.hide_units:
         joiner = " 且 " if args.match_all_units else "、"
         display_units = getattr(args, "_resolved_units", None) or split_csv_args(args.units)
         unit_text = joiner.join(display_units)
@@ -337,6 +358,8 @@ def build_filter_summary(args: argparse.Namespace) -> list[tuple[str, str]]:
         summary.append(("圖表過濾", "已排除無法清楚辨識圖表題"))
     if args.with_solutions:
         summary.append(("詳解模式", "附完整詳解"))
+    if not summary and args.hide_units and args.units:
+        summary.append(("篩選條件", "專題選題"))
     return summary
 
 
@@ -349,18 +372,34 @@ def default_title_and_filename(args: argparse.Namespace) -> tuple[str, str]:
         parts.append("、".join(s[:2]) + (f"等{len(s)}校" if len(s) > 2 else ""))
     if args.years:
         parts.append("".join(split_csv_args(args.years)) + "學年")
+    title_parts = parts.copy() if args.hide_units else parts
     if args.units:
         u = split_csv_args(args.units)
         parts.append("、".join(u[:2]) + (f"等{len(u)}單元" if len(u) > 2 else ""))
 
-    suffix = "_含詳解" if args.with_solutions else ""
-    if parts:
-        title = "資管所考古題精選：" + "｜".join(parts) + ("（含詳解）" if args.with_solutions else "")
-        stem = sanitize_filename("_".join(parts) + suffix)
-    else:
-        title = "資管所考古題精選試題卷" + ("（含詳解）" if args.with_solutions else "")
-        stem = "exam_export" + suffix
+    group_suffix = "_依試卷" if getattr(args, "group_by", "type") == "exam" else ""
+    sol_suffix = "_含詳解" if args.with_solutions else ""
+    suffix = group_suffix + sol_suffix
+    title = "資管所考古題精選：" + "｜".join(title_parts) if title_parts else "資管所考古題精選試題卷"
+    if args.with_solutions:
+        title += "（含詳解）"
+    stem = sanitize_filename("_".join(parts) + suffix) if parts else "exam_export" + suffix
     return title, stem
+
+
+def portable_preamble():
+    """Keep the shared packages and supply fallbacks for legacy fixed-font templates."""
+    source = (RESOURCES_DIR / "preamble.tex").read_text(encoding="utf-8")
+    if r"\IfFontExistsTF{LiSongPro}" not in source:
+        source = source.replace(r"\setCJKmainfont{LiSongPro}", r"""\IfFontExistsTF{LiSongPro}{\setCJKmainfont{LiSongPro}}{%
+  \IfFontExistsTF{Songti TC}{\setCJKmainfont{Songti TC}}{%
+    \IfFontExistsTF{Noto Serif CJK TC}{\setCJKmainfont{Noto Serif CJK TC}}{%
+      \setCJKmainfont{FandolSong-Regular.otf}}}}""")
+    if r"\IfFontExistsTF{BiauKaiTC-Regular}" not in source:
+        source = source.replace(r"\setCJKfamilyfont{kai}{BiauKaiTC-Regular}", r"""\IfFontExistsTF{BiauKaiTC-Regular}{\setCJKfamilyfont{kai}{BiauKaiTC-Regular}}{%
+  \IfFontExistsTF{Kaiti TC}{\setCJKfamilyfont{kai}{Kaiti TC}}{%
+    \setCJKfamilyfont{kai}{FandolKai-Regular.otf}}}""")
+    return source
 
 
 def render_latex(
@@ -370,18 +409,39 @@ def render_latex(
     args: argparse.Namespace,
     out_dir: Path | None = None,
 ) -> str:
-    groups: list[tuple[str, list[dict]]] = []
-    by_type: dict[str, list[dict]] = defaultdict(list)
-    for q in questions:
-        by_type[q["question_type"]].append(q)
-    for qt in QUESTION_TYPES:
-        if by_type.get(qt):
-            groups.append((qt, by_type[qt]))
+    group_by = getattr(args, "group_by", "type")
+    # Each group tuple: (exam ID or type, section title, items)
+    groups: list[tuple[str, str, list[dict]]] = []
 
-    overview_items = [
-        f"{ZH_NUMS[idx]}、{qt}（{len(items)} 題）"
-        for idx, (qt, items) in enumerate(groups)
-    ]
+    if group_by == "exam":
+        by_exam: dict[str, list[dict]] = {}
+        for q in questions:
+            by_exam.setdefault(q["exam_id"], []).append(q)
+        for exam_id, items in by_exam.items():
+            q0 = items[0]
+            subj_zh = SUBJECT_SHORT_ZH.get(q0["subject"], q0["subject"])
+            sec_title = f"{q0['school']}-{q0['year']}年-{subj_zh}"
+            groups.append((exam_id, sec_title, items))
+        overview_label = "試卷總覽："
+        overview_items = [
+            f"{escape_latex(sec_title)}（{len(items)} 題）"
+            for _, sec_title, items in groups
+        ]
+    else:
+        by_type: dict[str, list[dict]] = defaultdict(list)
+        for q in questions:
+            by_type[q["question_type"]].append(q)
+        for qt in QUESTION_TYPES:
+            if by_type.get(qt):
+                sec_num = ZH_NUMS[len(groups)] if len(groups) < len(ZH_NUMS) else str(len(groups) + 1)
+                sec_title = f"{sec_num}、{qt}（共 {len(by_type[qt])} 題）"
+                groups.append((qt, sec_title, by_type[qt]))
+        overview_label = "題型總覽："
+        overview_items = [
+            f"{ZH_NUMS[idx]}、{qt}（{len(items)} 題）"
+            for idx, (qt, _, items) in enumerate(groups)
+        ]
+
     overview_line = " \\quad\\textbar\\quad ".join(overview_items)
     overview_line += f" \\quad\\textbar\\quad \\textbf{{共 {len(questions)} 題}}"
 
@@ -418,14 +478,24 @@ def render_latex(
         r"\usepackage{xeCJK}",
         r"\usepackage{noteblock_no_section}",
         r"\usepackage{needspace}",
+        r"\usepackage[titles]{tocloft}",
         r"",
-        r"\input{preamble.tex}",
+        portable_preamble(),
         r"\input{exam_style.tex}",
         r"\pgfplotsset{compat=1.18}",
         r"",
         r"\setlength{\headheight}{15pt}",
         r"\setlength{\parindent}{0pt}",
         r"\renewcommand{\baselinestretch}{1.35}",
+        r"\renewcommand{\contentsname}{Table of Problems}",
+        r"\setcounter{tocdepth}{2}",
+        r"\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}",
+        r"\setlength{\cftbeforesecskip}{6pt}",
+        r"\setlength{\cftbeforesubsecskip}{1.5pt}",
+        r"\setlength{\cftsecindent}{0em}",
+        r"\setlength{\cftsubsecindent}{1.8em}",
+        r"\hypersetup{bookmarks=true, bookmarksopen=true, bookmarksopenlevel=1}",
+        r"\newcommand{\currentproblem}{}",
         r"",
         r"\NewDocumentEnvironment{examtag}{m m m m m m}{%",
         r"    \par\smallskip",
@@ -449,6 +519,13 @@ def render_latex(
         lines.append(r"    \textbf{出處：}#1學年\ #2\ [#3]（原 #4 第#5題）")
     else:
         lines.append(r"    \textbf{出處：}#1學年\ #2\ [#3]（原 #4 第#5題）\quad\textbar\quad \textbf{單元：}#6")
+
+    has_toc = not getattr(args, "no_toc", False)
+    lhead_text = (
+        f"\\hyperlink{{tocpage}}{{{escape_latex(title)}}}"
+        if has_toc
+        else escape_latex(title)
+    )
 
     lines.extend([
         r"    \end{tcolorbox}%",
@@ -478,10 +555,14 @@ def render_latex(
         r"",
         r"\pagestyle{fancy}",
         r"\fancyhead{}",
-        f"\\lhead{{\\small {escape_latex(title)}}}",
-        r"\rhead{\small 第 \thepage\ 頁}",
-        r"\cfoot{}",
+        r"\fancyfoot{}",
+        f"\\lhead{{\\small {lhead_text}}}",
+        r"\rhead{\small \currentproblem}",
+        r"\cfoot{\small 第 \thepage\ 頁}",
         r"",
+        r"% =========================================================================",
+        r"% 第一頁：標題、考科／篩選條件、總覽",
+        r"% =========================================================================",
         r"\begin{tcolorbox}[",
         r"    enhanced,",
         r"    colback=gray!6!white,",
@@ -492,13 +573,26 @@ def render_latex(
         r"]",
         f"    {{\\large\\bfseries {escape_latex(title)}}}\\\\[3pt]",
         f"    {{\\footnotesize\\sffamily {filter_line}}}\\\\[3pt]",
-        f"    {{\\footnotesize\\sffamily \\textbf{{題型總覽：}}{overview_line}}}",
+        f"    {{\\footnotesize\\sffamily \\textbf{{{overview_label}}}{overview_line}}}",
         r"\end{tcolorbox}",
-        r"\vspace{2mm}",
+        r"\clearpage",
     ])
 
-    if args.toc:
-        lines.extend([r"\tableofcontents", r"\clearpage"])
+    if has_toc:
+        lines.extend([
+            r"% =========================================================================",
+            r"% 第二頁起：Table of Problems（題型或試卷為 section、題目小標為 subsection）",
+            r"% =========================================================================",
+            r"\gdef\currentproblem{Table of Problems}",
+            r"\phantomsection",
+            r"\hypertarget{tocpage}{}",
+            r"\pdfbookmark[1]{Table of Problems}{tocpage}",
+            r"\begingroup",
+            r"\renewcommand{\baselinestretch}{1.15}\small",
+            r"\tableofcontents",
+            r"\endgroup",
+            r"\clearpage",
+        ])
 
     default_per_page = max(1, args.per_page)
     per_page_by_type = dict(DEFAULT_PER_PAGE_BY_TYPE)
@@ -511,18 +605,21 @@ def render_latex(
             raise SystemExit(f"錯誤：無效的 --per-page-type 設定：{spec!r}")
         per_page_by_type[k] = int(v)
 
-    for g_idx, (qtype, items) in enumerate(groups):
+    for g_idx, (_, sec_title, items) in enumerate(groups):
         if g_idx > 0:
             lines.append(r"\clearpage")
 
-        per_page = 1 if args.with_solutions else per_page_by_type.get(qtype, default_per_page)
-        sec_num = ZH_NUMS[g_idx] if g_idx < len(ZH_NUMS) else str(g_idx + 1)
-        sec_title = f"{sec_num}、{qtype}（共 {len(items)} 題）"
+        page_count = 0
+        sec_title_tex = escape_latex(sec_title)
 
+        first_q = items[0]
+        first_label = first_q.get("problem_label") or f"{first_q['school']}-{first_q['year']}-{first_q['subject']}-{first_q['original_qnum']}"
         lines.extend([
             "",
-            f"\\section*{{{sec_title}}}",
-            f"\\addcontentsline{{toc}}{{section}}{{{sec_title}}}",
+            f"\\gdef\\currentproblem{{{escape_latex(first_label)}}}",
+            r"\phantomsection",
+            f"\\section*{{{sec_title_tex}}}",
+            f"\\addcontentsline{{toc}}{{section}}{{{sec_title_tex}}}",
             r"\vspace{-2mm}",
         ])
 
@@ -530,13 +627,18 @@ def render_latex(
             lines.append(r"\makeatletter\setcounter{tcb@cnt@myexer}{0}\makeatother")
 
         for i, q in enumerate(items):
-            units_str = escape_latex(q["unit_label_raw"].replace(", ", "、"))
+            units_str = "" if args.hide_units else escape_latex(q["unit_label_raw"])
             qnum_str = escape_latex(str(q["original_qnum"]))
             school_str = escape_latex(q["school"])
             qtype_str = escape_latex(q["question_type"])
+            prob_label = q.get("problem_label") or f"{q['school']}-{q['year']}-{q['subject']}-{q['original_qnum']}"
+            prob_label_tex = escape_latex(prob_label)
 
             lines.append("")
-            lines.append(f"% --- {q['question_id']} ---")
+            lines.append(f"% --- {q['question_id']} ({prob_label}) ---")
+            lines.append(f"\\gdef\\currentproblem{{{prob_label_tex}}}")
+            lines.append(r"\phantomsection")
+            lines.append(f"\\addcontentsline{{toc}}{{subsection}}{{{prob_label_tex}}}")
             if not args.hide_tag:
                 lines.append(
                     f"\\begin{{examtag}}{{{q['year']}}}{{{school_str}}}{{{q['subject']}}}"
@@ -545,6 +647,8 @@ def render_latex(
                 lines.append(r"\end{examtag}")
 
             lines.append(r"\begin{exercise}")
+            if q.get("section_instructions"):
+                lines.append(r"{\small\bfseries " + q["section_instructions"] + r"\par}\smallskip")
             lines.append(q["latex_body"].strip())
             lines.append(r"\end{exercise}")
 
@@ -571,30 +675,28 @@ def render_latex(
                 lines.append(r"\end{solutionbox}")
 
             is_last_in_group = i == len(items) - 1
-            pos_on_page = (i % per_page) + 1
+            page_count += 1
+            per_page = per_page_by_type.get(q["question_type"], default_per_page)
             if not args.with_solutions:
-                if pos_on_page < per_page and not is_last_in_group:
-                    lines.append(r"\vfill")
-                elif pos_on_page == per_page and not is_last_in_group:
-                    lines.append(r"\vfill")
+                lines.append(r"\vfill")
+            if not is_last_in_group:
+                next_limit = per_page_by_type.get(items[i + 1]["question_type"], default_per_page)
+                if args.with_solutions or page_count >= per_page or next_limit != per_page:
                     lines.append(r"\clearpage")
-                else:
-                    lines.append(r"\vfill")
-            else:
-                if not is_last_in_group:
-                    lines.append(r"\medskip")
+                    page_count = 0
 
     lines.extend(["", r"\end{document}", ""])
     return "\n".join(lines)
 
 
-def compile_tex(tex_path: Path, passes: int = 2, keep_aux: bool = False) -> Path:
+def compile_tex(tex_path: Path, passes: int = 3, keep_aux: bool = False) -> Path:
     xelatex = shutil.which("xelatex") or "/Library/TeX/texbin/xelatex"
     if not Path(xelatex).exists():
         raise SystemExit("錯誤：找不到 xelatex，請確認已安裝 TeX Live / MacTeX。")
 
     tex_path = tex_path.resolve()
     out_dir = tex_path.parent
+    toc_file = tex_path.with_suffix(".toc")
     cmd = [
         xelatex,
         "-interaction=nonstopmode",
@@ -603,10 +705,13 @@ def compile_tex(tex_path: Path, passes: int = 2, keep_aux: bool = False) -> Path
         str(tex_path),
     ]
     env = os.environ.copy()
+    # A missing optional font is expected during fallback probing.
+    env.setdefault("MISSFONT_LOG", os.devnull)
     res_dir_str = RESOURCES_DIR.resolve().as_posix()
     existing_texinputs = env.get("TEXINPUTS", "")
     env["TEXINPUTS"] = f"{res_dir_str}:{existing_texinputs}" if existing_texinputs else f"{res_dir_str}:"
-    for p in range(1, passes + 1):
+    prev_toc = None
+    for p in range(1, max(passes, 3) + 1):
         proc = subprocess.run(cmd, cwd=str(out_dir), env=env, capture_output=True, text=True)
         if proc.returncode != 0:
             log_tail = "\n".join(proc.stdout.splitlines()[-35:])
@@ -615,6 +720,10 @@ def compile_tex(tex_path: Path, passes: int = 2, keep_aux: bool = False) -> Path
                 f"請檢查日誌：{tex_path.with_suffix('.log')}\n"
                 f"--- 錯誤尾段 ---\n{log_tail}"
             )
+        cur_toc = toc_file.read_text(encoding="utf-8", errors="ignore") if toc_file.exists() else ""
+        if p >= 2 and cur_toc == prev_toc:
+            break
+        prev_toc = cur_toc
 
     pdf_path = tex_path.with_suffix(".pdf")
     if not keep_aux:
@@ -650,30 +759,81 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--solutions-only", action="store_true", help="僅篩選資料庫中已有詳解的題目")
 
     # Ordering & sampling
-    parser.add_argument("--order", choices=("year_desc", "year_asc", "school", "subject", "exam"), default="year_desc", help="題型內部排序方式（預設：year_desc）")
-    parser.add_argument("--shuffle", action="store_true", help="於各題型內部隨機抽題排序")
+    parser.add_argument(
+        "--group-by",
+        choices=("type", "exam"),
+        default="type",
+        help="分組與目錄 section 方式：type＝依題型分組（預設）、exam＝依學校+年份+考科分組（如 成功大學-115年-資料結構）",
+    )
+    parser.add_argument(
+        "--order",
+        choices=("year_desc", "year_asc", "school", "subject", "exam"),
+        default=None,
+        help="排序方式（--group-by type 預設 year_desc；--group-by exam 預設 school）",
+    )
+    parser.add_argument("--shuffle", action="store_true", help="於各分組內部隨機抽題排序")
     parser.add_argument("--seed", type=int, default=42, help="搭配 --shuffle 使用之隨機種子（預設：42）")
-    parser.add_argument("--per-type-limit", type=int, default=0, help="每種題型最多收錄題數（0 表示不限）")
+    parser.add_argument("--per-type-limit", "--per-group-limit", dest="per_type_limit", type=int, default=0, help="每個分組最多收錄題數（0 表示不限）")
     parser.add_argument("--limit", type=int, default=0, help="整份試卷最多收錄總題數（0 表示不限）")
 
     # Layout & output
-    parser.add_argument("--per-page", type=int, default=2, help="一般題型每頁題數（預設：2；簡答（申論）題、程式題與題組預設為 1）")
-    parser.add_argument("--per-page-type", action="append", help="覆寫特定題型每頁題數（如 選擇題=3,程式題=1）")
+    parser.add_argument("--per-page", type=int, default=1, help="每頁題數（預設：1，所有題型皆為 1 題 1 頁）")
+    parser.add_argument("--per-page-type", action="append", help="覆寫特定題型每頁題數（如 選擇題=2）")
     parser.add_argument("--title", type=str, default="", help="自訂卷頭標題（留空自動生成）")
-    parser.add_argument("--hide-units", action="store_true", help="隱藏 Tag 中的單元標籤（測驗卷用，避免破梗）")
+    parser.add_argument("--hide-units", action="store_true", help="隱藏題目、封面與自動標題的單元，自訂標題照原文顯示")
     parser.add_argument("--hide-tag", action="store_true", help="完全隱藏題目上方 Tag 欄")
-    parser.add_argument("--reset-numbering-per-type", action="store_true", help="切換題型時將題目編號重置為「題目 1」")
-    parser.add_argument("--toc", action="store_true", help="於題型總覽後另起獨立目錄頁")
+    parser.add_argument("--reset-numbering-per-type", "--reset-numbering-per-group", dest="reset_numbering_per_type", action="store_true", help="切換分組時將題目編號重置為「題目 1」")
+    parser.add_argument("--toc", action="store_true", help="（相容參數，預設已於第 2 頁起輸出 Table of Problems）")
+    parser.add_argument("--no-toc", action="store_true", help="略過 Table of Problems 目錄頁")
     parser.add_argument("-o", "--output", type=Path, default=None, help="輸出 .tex 路徑（預設自動命名存於 output/）")
     parser.add_argument("--dry-run", action="store_true", help="僅預覽符合條件的題數與題型分布，不寫入檔案")
     parser.add_argument("--compile", action="store_true", help="匯出 .tex 後自動以 xelatex 編譯成 PDF")
     parser.add_argument("--keep-aux", action="store_true", help="編譯後保留 .aux/.log/.out/.toc 輔助檔")
 
-    return parser.parse_args()
+    parser.add_argument("--from-tex", type=Path, help="直接驗證並原序匯出單份 tex/<學校>/*.tex，略過 SQLite，僅搭配 -o、--compile、--keep-aux")
+    args = parser.parse_args()
+    if args.from_tex:
+        allowed = {"from_tex", "output", "compile", "keep_aux"}
+        used = [key for key, val in vars(args).items()
+                if key not in allowed and val != parser.get_default(key)]
+        if used:
+            parser.error("--from-tex 僅接受 -o、--compile、--keep-aux，不支援資料庫篩選或重新排版")
+    return args
+
+
+def export_source(args):
+    """Compile a snapshot of the actual fragment, including all out-of-block content."""
+    if __package__:
+        from . import build_exam_db as builder
+    else:
+        import build_exam_db as builder
+    path = args.from_tex.resolve()
+    if path.parent.parent != ROOT / "tex" or path.suffix != ".tex" or not path.is_file():
+        raise SystemExit("請指定專案內的 tex/<學校>/<exam_id>.tex")
+    out = (args.output or DEFAULT_OUTPUT_DIR / f"audit_{path.stem}.tex").with_suffix(".tex").resolve()
+    if any(out.is_relative_to(ROOT / name) for name in ("pdf", "tex", "db", ".agents")):
+        raise SystemExit("稽核輸出不可覆蓋原卷、題目、資料庫或模板")
+    source = path.read_text(encoding="utf-8-sig")
+    issues = []
+    _, blocks = builder.read_exam(path, builder.curriculum_catalog(), issues, source=source)
+    for rel, line, kind, msg in issues:
+        print(f"{rel}:{line}: {kind}: {msg}")
+    if any(issue[2] == "error" for issue in issues):
+        raise SystemExit("原始試卷驗證失敗")
+    template = (RESOURCES_DIR / "main_template.tex").read_text(encoding="utf-8")
+    prefix, end = template.rsplit(r"\end{document}", 1)
+    prefix = prefix.replace(r"\input{preamble.tex}", portable_preamble())
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(prefix + "\n" + source + "\n" + r"\end{document}" + end, encoding="utf-8")
+    print(f"已直接匯出 {path.name} 原序 {len(blocks)} 題至 {out}")
+    if args.compile:
+        print(f"編譯成功！已輸出 PDF：{compile_tex(out, keep_aux=args.keep_aux)}")
 
 
 def main() -> None:
     args = parse_args()
+    if args.from_tex:
+        return export_source(args)
     if not args.db.exists():
         raise SystemExit(f"錯誤：找不到資料庫檔案 {args.db}，請先執行 `python3 scripts/build_exam_db.py --build`。")
 
@@ -715,7 +875,7 @@ def main() -> None:
 
     if args.compile:
         print("正在執行 xelatex 編譯 PDF...")
-        pdf_path = compile_tex(out_path, passes=2, keep_aux=args.keep_aux)
+        pdf_path = compile_tex(out_path, passes=3, keep_aux=args.keep_aux)
         print(f"編譯成功！已輸出 PDF：{pdf_path}")
 
 

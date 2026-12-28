@@ -92,16 +92,20 @@ Never rely on text-only extraction (`pdftotext`, `pypdf`, etc.), because scanned
 ## Step 3: Classify Question Type & Multi-Unit Labels (`curriculum_units.md`)
 
 1. **Read [references/curriculum_units.md](./references/curriculum_units.md)** before tagging.
+   - Follow `AGENTS.md`. Retain a section's essential instructions on one line as `\subsection*{original wording}` before the first tag. Keep per-item instructions in `exercise`.
+   - A shared heading alone does not form a group. Multiple separately answered items using one scenario, schema, table, or declaration are `題組`, including a bundled true/false set requiring explanations. Otherwise prioritize selection-only tasks, then programming tasks, then open responses.
 2. **Allowed Question Types (`<題型>`)** — MUST be one of these exact **4 strings**:
-   - `選擇題` — Multiple-choice questions (do NOT distinguish single-choice vs. multiple-select; also include True/False questions if any appear)
-   - `簡答（申論）題` — Short-answer, essay, open-ended discussion, fill-in-the-blank, calculation, tree/graph/ER/UML drawing, complexity analysis, or formal proof
+   - `選擇題` — Multiple-choice questions (do NOT distinguish single-choice vs. multiple-select; include simple True/False without a required explanation)
+   - `簡答（申論）題` — Short-answer, essay, open-ended discussion, fill-in-the-blank, calculation, tree/graph/ER/UML drawing, complexity analysis, a single True/False with required explanation, or formal proof
    - `程式題` — Code tracing / output prediction, algorithm or program implementation (C/C++/Java/Python/pseudocode), SQL query writing, or debugging
    - `題組` — Grouped multi-part questions sharing a common stem, diagram, schema, or passage with distinct sub-question numbers (e.g., `B-1-1`～`B-1-3`, `B-2-1`～`B-2-4`, or multi-part sets mixing question styles)
-3. **Original Question Number (`<原始題號>`)**:
-   - Preserve exact numbering printed on the exam: e.g., `1`, `A1`, `B3`, `II.1`, `B-4`, `B-1-1--B-1-3`.
-   - **CRITICAL for 題組**: Keep the shared stem/figure/schema and ALL its sub-questions in **ONE** `\begin{examtag}` + `\begin{exercise}` block (e.g. `<原始題號>` = `B-1-1--B-1-3`) so the shared context is never separated in the database!
+3. **Unified Section & Question Number (`<大題-題號>`)**:
+   - Standardize EVERY question number into `<羅馬大題>-<題號>` (`I`, `II`, `III`, `IV`, ...):
+     - Flatten all distinct exam sections sequentially into Roman numerals: e.g., 第一大題第 3 題 → `I-3`; 第 B 大題第 2 題 → `II-2`; 第 I 大題第 4 題 → `I-4`; Part A-I / Part A-II / Part B → `I-1..`, `II-1..`, `III-1..`.
+     - If an exam has no separate sections (e.g., straight Q1–Q4), assign section `I` → `I-1`..`I-4`.
+   - **CRITICAL for 題組**: Keep the shared stem/figure/schema and ALL its sub-questions in **ONE** `\begin{examtag}` + `\begin{exercise}` block using that grouped item's unified `<大題>-<題號>` (e.g. `III-1` for B-1 or `I-1` for Q1.1–1.2) so the shared context is never separated in the database!
 4. **Multi-Unit Classification (`<單元1, 單元2>`)**:
-   - **One question may belong to multiple units**: assign **1–3** primary units (up to 4 for large multi-topic `題組` or fill-in bundles like NCKU MIS A4) that the question genuinely tests.
+   - **One question may belong to multiple units**: assign **1–3** primary units (up to 4 for large multi-topic `題組` or combined fill-in or matching bundles, always review all 4-unit and cross-subject cases, reject 5 or more) that the question genuinely tests.
    - **MUST** use exact Traditional Chinese strings from the **64-unit whitelist** in [references/curriculum_units.md](./references/curriculum_units.md) (NO unit codes like `MIS-06` or `DS-14` inside `\begin{examtag}`).
    - Separate multiple units with `, ` (ASCII comma + single space), ordered by **subject (`MIS` → `ITC` → `DS`) then textbook chapter order**.
    - Prioritize units matching the exam's `<考科>`. Use cross-subject units only when a question deeply tests a specific unit absent from the exam's own textbook (follow the Disambiguation Guide in `curriculum_units.md`).
@@ -115,7 +119,7 @@ Each `tex/<學校>/*.tex` file is a **pure content fragment** (NO `\documentclas
 Always place the **6-argument `\begin{examtag}`** immediately before every `\begin{exercise}`:
 
 ```latex
-\begin{examtag}{<年度>}{<學校>}{<考科>}{<題型>}{<原始題號>}{<單元1, 單元2>}
+\begin{examtag}{<年度>}{<學校>}{<考科>}{<題型>}{<大題-題號>}{<單元1, 單元2>}
 \end{examtag}
 \begin{exercise}
     ...
@@ -169,8 +173,8 @@ Always place the **6-argument `\begin{examtag}`** immediately before every `\beg
 ### Example 1: MIS — Multi-Unit Fill-in & Essay (from `NCKU_114_MIS.pdf`)
 
 ```latex
-% --- 簡答（申論）題 A4（填充型簡答，跨多單元範例） ---
-\begin{examtag}{114}{成功大學}{MIS}{簡答（申論）題}{A4}{資訊科技基礎設施與新興科技, 資訊安全與系統控制, 企業應用系統（ERP、SCM、CRM）}
+% --- 簡答（申論）題 I-4（填充型簡答，跨多單元範例） ---
+\begin{examtag}{114}{成功大學}{MIS}{簡答（申論）題}{I-4}{資訊科技基礎設施與新興科技, 資訊安全與系統控制, 企業應用系統（ERP、SCM、CRM）}
 \end{examtag}
 \begin{exercise}
     Please fill in the blanks in the following sentences:
@@ -182,8 +186,8 @@ Always place the **6-argument `\begin{examtag}`** immediately before every `\beg
     \end{enumerate}
 \end{exercise}
 
-% --- 選擇題 B3（AI 資安跨雙單元範例） ---
-\begin{examtag}{114}{成功大學}{MIS}{選擇題}{B3}{資訊安全與系統控制, 知識管理與人工智慧應用}
+% --- 選擇題 II-3（AI 資安跨雙單元範例） ---
+\begin{examtag}{114}{成功大學}{MIS}{選擇題}{II-3}{資訊安全與系統控制, 知識管理與人工智慧應用}
 \end{examtag}
 \begin{exercise}
     What is the primary objective of a \textbf{Prompt Injection}?
@@ -199,8 +203,8 @@ Always place the **6-argument `\begin{examtag}`** immediately before every `\beg
 ### Example 2: ITC — Code Listing & Relational Schema SQL (from `NCKU_114_ITC.pdf`)
 
 ```latex
-% --- 程式題 II.1（程式碼追蹤，跨雙單元） ---
-\begin{examtag}{114}{成功大學}{ITC}{程式題}{II.1}{演算法基礎, 程式語言與物件導向}
+% --- 程式題 II-1（程式碼追蹤，跨雙單元） ---
+\begin{examtag}{114}{成功大學}{ITC}{程式題}{II-1}{演算法基礎, 程式語言與物件導向}
 \end{examtag}
 \begin{exercise}
     Consider the following recursive function.
@@ -216,8 +220,8 @@ int Calculate(int n)
     What is the value returned by the function call \code{Calculate(7)}?
 \end{exercise}
 
-% --- 程式題 B-4（資料庫綱要與 SQL 撰寫） ---
-\begin{examtag}{114}{成功大學}{ITC}{程式題}{B-4}{資料庫系統}
+% --- 題組 III-4（資料庫綱要與 SQL 撰寫） ---
+\begin{examtag}{114}{成功大學}{ITC}{題組}{III-4}{資料庫系統}
 \end{examtag}
 \begin{exercise}
     Describe the definition of superkey, primary key, and foreign key in the database, respectively. If there is a reservation system for a class, please describe the following. Write a \underline{SQL} command for each of the following 3 questions.
@@ -240,8 +244,8 @@ int Calculate(int n)
 ### Example 3: DS — TikZ Directed Weighted Graph & Grouped Question (from `NCKU_114_DS.pdf`)
 
 ```latex
-% --- 題組 B-2-1--B-2-3（TikZ 重繪有向加權圖） ---
-\begin{examtag}{114}{成功大學}{DS}{題組}{B-2-1--B-2-3}{基礎圖形演算法}
+% --- 題組 III-2（TikZ 重繪有向加權圖） ---
+\begin{examtag}{114}{成功大學}{DS}{題組}{III-2}{基礎圖形演算法}
 \end{examtag}
 \begin{exercise}
     Use the following graph for questions B-2-1 through B-2-3.
@@ -283,6 +287,8 @@ int Calculate(int n)
     \end{enumerate}
 \end{exercise}
 ```
+
+Missing text is distinct from an illegible figure. Keep the legible text in `exercise` with `% TODO-TEXT: location and reason` until restored. A comment alone is an error. Do not stamp incomplete transcripts.
 
 ### Example 4: Unclear / Obscured Figure Annotation (`\unclearfig`)
 

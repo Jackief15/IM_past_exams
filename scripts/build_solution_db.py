@@ -186,7 +186,7 @@ def import_solutions(db_path: Path, rows: list[dict], updated: str) -> None:
         exported = []
         for r in con.execute(
             """
-            SELECT s.*, e.school, e.year, e.subject, q.question_type, q.original_qnum, q.unit_label_raw
+            SELECT s.*, e.school, e.year, e.subject, q.question_type, q.section_num, q.question_num, q.original_qnum, q.problem_label, q.unit_label_raw
             FROM solutions s
             JOIN questions q ON s.question_id = q.question_id
             JOIN exams e ON s.exam_id = e.exam_id

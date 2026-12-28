@@ -4,7 +4,7 @@
 import argparse
 from collections import Counter
 from contextlib import closing
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -25,10 +25,60 @@ SUBJECT_ZH = {
     "DS": "資料結構與演算法",
 }
 TYPES = ("選擇題", "簡答（申論）題", "程式題", "題組")
+QNUM_PATTERN = re.compile(r"^([IVXLCDM]+)-((?:[A-Za-z0-9]+(?:\.[A-Za-z0-9]+)*|\([A-Za-z0-9]+\))(?:\([A-Za-z0-9]+\))*(?:--[A-Za-z0-9]+)?)$")
+AUDITED_HEADER_RE = re.compile(
+    r"[ \t]*%[ \t]*Audited:[ \t]*(\d{4}-\d{2}-\d{2})[ \t]*\|"
+    r"[ \t]*([^|<>\r\n]+?)[ \t]*\|[ \t]*PDF\+TikZ\+Compile verified[ \t]*"
+)
+AUDIT_OK_RE = re.compile(r"[ \t]*%[ \t]*\[Audit-OK\][ \t]*")
+DB_EXCLUDE_RE = re.compile(r"[ \t]*%[ \t]*\[DB-Exclude\][ \t]*(\S.*?)[ \t]*")
+SECTION_TITLE = re.compile(r"(?m)^[ \t]*\\subsection\*\{(.+)\}[ \t]*$")
+
+
+def audited_header(source):
+    """Only the leading comment block can certify a file."""
+    if re.search(r"(?m)^[ \t]*%[ \t]*TODO-TEXT:", LSTLISTING.sub("", source)):
+        return False
+    stamps = []
+    for line in source.splitlines():
+        if line.strip() and not line.lstrip().startswith("%"):
+            break
+        if re.match(r"^\s*%\s*Audited:", line):
+            stamps.append(line)
+    match = AUDITED_HEADER_RE.fullmatch(stamps[0]) if len(stamps) == 1 else None
+    if not match or not match[2].strip() or match[2].strip().lower() in {"pending", "todo"}:
+        return False
+    try:
+        date.fromisoformat(match[1])
+    except ValueError:
+        return False
+    return True
+
+
+def db_exclude_reason(source, line_start):
+    """Reason given by a % [DB-Exclude] line in the comment lines directly above a tag."""
+    for line in reversed(source[:line_start].splitlines()):
+        if not line.lstrip().startswith("%"):
+            break
+        match = DB_EXCLUDE_RE.fullmatch(line)
+        if match:
+            return match[1]
+    return ""
+
+
+def roman_section(n):
+    result = ""
+    for value, symbol in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"),
+                          (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+                          (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
+        count, n = divmod(n, value)
+        result += symbol * count
+    return result
+
 
 TOKEN = re.compile(r"\\(begin|end)\s*\{([A-Za-z0-9*]+)\}|\\[A-Za-z@]+|\\[^\n]|[{}]")
 TAG_FIELDS = re.compile(r"\s*" + r"\{([^{}\n]*)\}\s*" * 6)
-LSTLISTING = re.compile(r"\\begin\s*\{lstlisting\}(?:\[[^\]]*\])?.*?\\end\s*\{lstlisting\}", re.S)
+LSTLISTING = re.compile(r"\\begin\s*\{lstlisting\}(?:\[[^\]]*\])?(.*?)\\end\s*\{lstlisting\}", re.S)
 
 LEAK = re.compile(
     r"參考\s*答案|參考\s*簡答|標準解答|完整詳解|答案\s*[卷卡]"
@@ -58,7 +108,7 @@ def curriculum_catalog():
             if name in meta:
                 raise ValueError(f"單元名稱重複：{name}")
             meta[name] = (code, en_title)
-    if len(names) != len(set(names)) or meta.keys() != set(names):
+    if len(names) != 64 or len(set(names)) != 64 or meta.keys() != set(names):
         missing = set(names) - set(meta)
         extra = set(meta) - set(names)
         raise ValueError(f"白名單與單元總表不一致：missing={missing}, extra={extra}")
@@ -77,13 +127,17 @@ def curriculum_catalog():
     return catalog
 
 
-def mask_comments_and_listings(text):
-    """Mask % comments and lstlisting verbatim code bodies while preserving byte offsets."""
-    masked = re.sub(
+def mask_comments(text):
+    return re.sub(
         r"\\[^\n]|%[^\n]*",
         lambda m: " " * len(m[0]) if m[0].startswith("%") else m[0],
         text,
     )
+
+
+def mask_comments_and_listings(text):
+    """Keep character offsets and line numbers intact."""
+    masked = mask_comments(text)
 
     def _blank_listing(match):
         raw = match[0]
@@ -93,17 +147,18 @@ def mask_comments_and_listings(text):
     return LSTLISTING.sub(_blank_listing, masked)
 
 
-def extract_unclear_figs(text):
+def extract_unclear_figs(text, report=None):
     """Extract all \\unclearfig{loc}{desc} occurrences with balanced-brace parsing."""
+    text = mask_comments_and_listings(text)
     results = []
-    pattern = re.compile(r"\\unclearfig\s*\{")
+    pattern = re.compile(r"\\unclearfig\b")
     pos = 0
     while True:
         m = pattern.search(text, pos)
         if not m:
             break
         args = []
-        idx = m.end() - 1
+        idx = m.end()
         ok = True
         for _ in range(2):
             while idx < len(text) and text[idx].isspace():
@@ -130,10 +185,12 @@ def extract_unclear_figs(text):
             else:
                 ok = False
                 break
-        if ok and len(args) == 2:
+        if ok and len(args) == 2 and all(args):
             results.append({"location": args[0], "description": args[1]})
             pos = idx
         else:
+            if report:
+                report(m.start(), "error", r"\unclearfig 須有兩個非空參數（位置、描述）")
             pos = m.end()
     return results
 
@@ -172,14 +229,15 @@ def scan_structure(active, report):
     return markers
 
 
-def read_exam(path, catalog, issues):
+def read_exam(path, catalog, issues, *, source=None):
     relative = path.relative_to(ROOT).as_posix()
 
     def report(offset, kind, message):
         issues.append((relative, source.count("\n", 0, offset) + 1, kind, message))
 
     try:
-        source = path.read_text(encoding="utf-8-sig")
+        if source is None:
+            source = path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as error:
         issues.append((relative, 1, "error", str(error)))
         return None, []
@@ -195,6 +253,13 @@ def read_exam(path, catalog, issues):
 
     active = mask_comments_and_listings(source)
     markers = scan_structure(active, report)
+    is_audited_file = audited_header(source)
+    if not is_audited_file and re.search(r"(?m)^[ \t]*%[ \t]*Audited:", LSTLISTING.sub("", source)):
+        report(0, "error", "文字缺漏未補齊不得簽註。稽核戳記須在檔頭且唯一，格式為 % Audited: YYYY-MM-DD | Agent | PDF+TikZ+Compile verified")
+    seen_numbers = set()
+    section_index = previous_end = 0
+    section_instructions = ""
+    last_section = None
 
     for hit in re.finditer(r"\\(?:documentclass|usepackage)\b|\\begin\s*\{document\}", active):
         report(hit.start(), "error", "試卷片段含有獨立文件的前言命令")
@@ -223,7 +288,7 @@ def read_exam(path, catalog, issues):
 
         fields = TAG_FIELDS.fullmatch(active[tag.end() : tag_end.start()])
         if not fields:
-            report(tag.start(), "error", "examtag 必須有且僅有 6 個參數：{年度}{學校}{考科}{題型}{原始題號}{單元}")
+            report(tag.start(), "error", "examtag 必須有且僅有 6 個參數：{年度}{學校}{考科}{題型}{大題-題號}{單元}")
             continue
         if active[tag_end.end() : exercise.start()].strip():
             report(tag.start(), "error", "examtag 與 exercise 之間含有其他內容")
@@ -233,8 +298,28 @@ def read_exam(path, catalog, issues):
         question_type, original_qnum, raw_units = fields.groups()[3:]
         if question_type not in TYPES:
             report(tag.start(), "error", f"非標準題型 {question_type!r}，允許：{TYPES}")
-        if not original_qnum or original_qnum != original_qnum.strip():
-            report(tag.start(), "error", f"原始題號格式有誤 {original_qnum!r}")
+        qnum_match = QNUM_PATTERN.fullmatch(original_qnum)
+        if not qnum_match:
+            report(tag.start(), "error", f"題號須符合統一格式 <羅馬大題>-<題號>（如 I-3、II-2），收到 {original_qnum!r}")
+            section_num, question_num = "", original_qnum
+        else:
+            section_num, question_num = qnum_match.groups()
+            if original_qnum in seen_numbers:
+                report(tag.start(), "error", f"同卷題號重複：{original_qnum}")
+            seen_numbers.add(original_qnum)
+            if section_num != last_section:
+                section_index += 1
+                expected_section = roman_section(section_index)
+                if section_num != expected_section:
+                    report(tag.start(), "error", f"羅馬大題須從 I 依序排列，預期 {expected_section}，收到 {section_num}")
+                section_instructions = ""
+                last_section = section_num
+
+        # Carry the original heading only within its own Roman section.
+        headings = SECTION_TITLE.findall(active[previous_end:tag.start()])
+        if headings:
+            section_instructions = headings[-1].strip()
+        previous_end = exercise_end.end()
 
         units = raw_units.split(", ")
         unknown = [name for name in units if name not in catalog]
@@ -242,56 +327,98 @@ def read_exam(path, catalog, issues):
             report(tag.start(), "error", f"空白或非白名單單元 {unknown!r}，請用半形逗號加單一空格分隔")
         if len(set(units)) != len(units):
             report(tag.start(), "error", f"單元重複 {raw_units!r}")
+        if len(units) > 4:
+            report(tag.start(), "error", f"單題最多 4 個單元，收到 {len(units)} 個")
         if not unknown:
             sorted_units = sorted(units, key=lambda name: catalog[name]["sort_order"])
             if units != sorted_units:
                 report(tag.start(), "error", f"單元排序須依考科與章節順序調整：{raw_units} → {', '.join(sorted_units)}")
 
         body_raw = source[exercise.end() : exercise_end.start()].strip()
-        active_body = active[exercise.end() : exercise_end.start()].strip()
-        scan_structure(
-            active[exercise.end() : exercise_end.start()],
-            lambda offset, kind, msg: report(exercise.end() + offset, kind, msg),
-        )
-        if not body_raw:
-            report(exercise.start(), "error", "exercise 題幹為空")
+        active_body = active[exercise.end():exercise_end.start()]
 
+        def body_issue(offset, kind, message):
+            report(exercise.end() + offset, kind, message)
+
+        scan_structure(active_body, body_issue)
+        # Preserve code-only questions, but not comments or empty listings.
+        listings = list(LSTLISTING.finditer(mask_comments(body_raw)))
+        if not active_body.strip() and not any(body_raw[m.start(1):m.end(1)].strip() for m in listings):
+            report(exercise.start(), "error", "exercise 題幹為空")
+        opened = None
+        for marker in re.finditer(r"\\[^\n]|\${1,2}", active_body):
+            if not marker[0].startswith("$"):
+                continue
+            if opened is None:
+                opened = marker
+            elif marker[0] == opened[0]:
+                opened = None
+            else:
+                body_issue(marker.start(), "error", "數學模式 $ 與 $$ 不匹配")
+                opened = None
+        if opened is not None:
+            body_issue(opened.start(), "error", f"數學模式 {opened[0]} 未成對")
         seq = len(questions) + 1
         question_id = f"{path.stem}__{seq:02d}"
-        unclear_figs = extract_unclear_figs(body_raw)
-
-        audit_notes = []
-        if len(units) > 3 and question_type != "題組":
-            audit_notes.append(f"共有 {len(units)} 個單元")
+        unclear_figs = extract_unclear_figs(source[exercise.end():exercise_end.start()], body_issue)
+        line_start = source.rfind("\n", 0, tag.start()) + 1
+        prev_line = source[:line_start].splitlines()[-1:] if line_start else []
+        is_audit_ok = bool(prev_line and AUDIT_OK_RE.fullmatch(prev_line[0])
+                           and not source[line_start:tag.start()].strip())
+        exclude_reason = db_exclude_reason(source, line_start)
+        soft_notes = []
+        if len(units) == 4:
+            soft_notes.append(f"共有 {len(units)} 個單元")
         for name in units:
             if name in catalog and catalog[name]["subject"] != subject:
-                audit_notes.append(f"跨科單元 {name} ({catalog[name]['unit_code']})")
+                soft_notes.append(f"跨科單元 {name} ({catalog[name]['unit_code']})")
+
+        hard_flag_notes = []
+        if re.search(r"(?m)^[ \t]*%[ \t]*TODO-TEXT:", LSTLISTING.sub("", body_raw)):
+            hard_flag_notes.append("文字尚未完成轉錄")
         if unclear_figs:
-            audit_notes.append(f"含 {len(unclear_figs)} 處無法清楚辨識圖表")
+            hard_flag_notes.append(f"含 {len(unclear_figs)} 處無法清楚辨識圖表")
+
+        audit_notes = ([] if is_audit_ok else soft_notes) + hard_flag_notes
         for note in audit_notes:
             report(tag.start(), "review", f"{question_id}　{note}")
+
+        if audit_notes:
+            audit_status = "flagged"
+        elif is_audited_file:
+            audit_status = "verified"
+        else:
+            audit_status = "unverified"
 
         questions.append({
             "question_id": question_id,
             "exam_id": path.stem,
             "seq_in_exam": seq,
             "question_type": question_type,
+            "section_num": section_num,
+            "section_instructions": section_instructions,
+            "question_num": question_num,
             "original_qnum": original_qnum,
+            "problem_label": f"{school}-{year}-{subject}-{original_qnum}",
             "latex_body": body_raw,
             "plain_text": plain_text(body_raw),
             "has_tikz": int(bool(re.search(r"\\begin\s*\{tikzpicture\}", active_body))),
             "has_unclear_fig": int(bool(unclear_figs)),
             "unclear_fig_json": json.dumps(unclear_figs, ensure_ascii=False),
             "has_table": int(bool(re.search(r"\\begin\s*\{tabular(?:\*|x)?\}", active_body))),
-            "has_code": int(bool(LSTLISTING.search(body_raw))),
+            "has_code": int(bool(listings)),
             "unit_label_raw": raw_units,
             "source_line": source.count("\n", 0, tag.start()) + 1,
-            "audit_status": "flagged" if audit_notes else "unverified",
+            "audit_status": audit_status,
             "audit_note": "、".join(audit_notes),
+            "db_exclude": exclude_reason,
         })
 
     if not questions:
         report(0, "error", "未找到完整的試題區塊")
+    exclude_marks = len(re.findall(r"(?m)^[ \t]*%[ \t]*\[DB-Exclude\]", LSTLISTING.sub("", source)))
+    if exclude_marks != sum(bool(q["db_exclude"]) for q in questions):
+        report(0, "error", "% [DB-Exclude] 須附原因，且每題一行，寫在該題 examtag 正上方的連續註解內")
 
     header = active[: markers[0].start()] if markers else ""
     header = re.sub(r"(?m)^[ \t]*\\(?:section\*|addcontentsline)[^\n]*$", "", header)
@@ -353,18 +480,27 @@ def make_unclear_figures_report(exams, questions):
     return "\n".join(lines)
 
 
-def make_stats_report(db, dataset, repairs):
+def make_stats_report(db, dataset, repairs, excluded=()):
     exams = dataset["exams"]
     questions = dataset["questions"]
     pdfs = sorted(p for p in (ROOT / "pdf").glob("*/*.pdf") if FILENAME.fullmatch(p.stem))
-    done_ids = {e["exam_id"] for e in exams}
-    matched = [p for p in pdfs if p.stem in done_ids]
+    done_paths = {ROOT / e["pdf_path"] for e in exams}
+    matched = [p for p in pdfs if p in done_paths]
+
+    verified_qs = sum(q["audit_status"] == "verified" for q in questions)
+    flagged_qs = sum(q["audit_status"] == "flagged" for q in questions)
+    audited_exams = sum(
+        audited_header((ROOT / e["tex_path"]).read_text(encoding="utf-8-sig"))
+        for e in exams
+        if (ROOT / e["tex_path"]).is_file()
+    )
 
     lines = [
         "# 資管所考古題資料庫統計報告（MIS / ITC / DS）",
         "",
         f"共 **{len(exams)}** 份已轉錄試卷、**{len(questions)}** 道試題區塊（題組以單一區塊計）。",
-        f"原始 PDF 已轉錄 **{len(matched)} / {len(pdfs)}** 份，整體進度 **{len(matched) / max(1, len(pdfs)):.1%}**。",
+        f"標準路徑與檔名的 PDF 已轉錄 **{len(matched)} / {len(pdfs)}** 份，整體進度 **{len(matched) / max(1, len(pdfs)):.1%}**。",
+        f"轉錄稽核進度（`% Audited:`）：**{audited_exams} / {len(exams)}** 份試卷已稽核；題目狀態 `verified={verified_qs}`、`unverified={len(questions) - verified_qs - flagged_qs}`、`flagged={flagged_qs}`。",
     ]
 
     def table(title, columns, rows):
@@ -420,14 +556,24 @@ def make_stats_report(db, dataset, repairs):
         WHERE qu.unit_subject != e.subject
         ORDER BY q.question_id, qu.unit_rank
     """).fetchall()
-    if cross_rows:
+    notes = {q["question_id"]: q["audit_note"] for q in questions}
+    for pending, label in ((True, "待複核"), (False, "已確認例外")):
+        selected = [r for r in cross_rows if ("跨科單元" in notes[r[0]]) == pending]
         table(
-            f"跨科單元標註待複核（{len(cross_rows)} 筆）",
+            f"跨科單元標註{label}（{len(selected)} 筆）",
             ("題目 ID", "試卷考科", "單元所屬考科", "單元編碼", "單元名稱", "LaTeX 來源"),
-            cross_rows,
+            selected,
         )
-    else:
-        lines.extend(["", "## 跨科單元標註待複核", "", "0 筆。"])
+    for reason in ("共有 4 個單元", "文字尚未完成轉錄"):
+        selected = [q for q in questions if reason in q["audit_note"]]
+        table(f"{reason}（{len(selected)} 題待複核）", ("題目 ID", "原題號", "LaTeX 來源"),
+              ((q["question_id"], q["original_qnum"], f"{q['tex_path']}:{q['source_line']}") for q in selected))
+
+    if excluded:
+        tex_paths = {e["exam_id"]: e["tex_path"] for e in exams}
+        table(f"保留於 tex、未收錄資料庫的題目（{len(excluded)} 題）", ("題目 ID", "原題號", "原因", "LaTeX 來源"),
+              ((q["question_id"], q["original_qnum"], q["db_exclude"], f"{tex_paths[q['exam_id']]}:{q['source_line']}")
+               for q in excluded))
 
     unclear_qs = [q for q in questions if q["has_unclear_fig"]]
     tikz_qs = [q for q in questions if q["has_tikz"]]
@@ -440,7 +586,7 @@ def make_stats_report(db, dataset, repairs):
     ])
     if tikz_qs:
         table(
-            f"TikZ 繪製題目抽檢清單（{len(tikz_qs)} 題）",
+            f"TikZ 繪製題目清單（{len(tikz_qs)} 題）",
             ("題目 ID", "LaTeX 來源", "原題號", "單元"),
             (
                 (q["question_id"], f"{q['tex_path']}:{q['source_line']}", q["original_qnum"], q["unit_label_raw"])
@@ -473,6 +619,14 @@ def preserve_existing_solutions(existing_db_path, valid_qids):
 
 
 def build(exams, questions, catalog, repairs):
+    # Excluded blocks stay in tex/ and are still validated, but never reach the database.
+    all_questions = questions
+    excluded = [q for q in all_questions if q["db_exclude"]]
+    questions = [{k: v for k, v in q.items() if k != "db_exclude"}
+                 for q in all_questions if not q["db_exclude"]]
+    counts = Counter(q["exam_id"] for q in questions)
+    exams = [{**e, "question_count": counts[e["exam_id"]]} for e in exams]
+
     db_dir = ROOT / "db"
     reports_dir = ROOT / "reports"
     db_dir.mkdir(exist_ok=True)
@@ -505,7 +659,11 @@ def build(exams, questions, catalog, repairs):
             "subject": e["subject"],
             "seq_in_exam": q["seq_in_exam"],
             "question_type": q["question_type"],
+            "section_num": q["section_num"],
+            "section_instructions": q["section_instructions"],
+            "question_num": q["question_num"],
             "original_qnum": q["original_qnum"],
+            "problem_label": q["problem_label"],
             "units": units,
             "unit_codes": [catalog[name]["unit_code"] for name in units],
             "has_tikz": bool(q["has_tikz"]),
@@ -542,6 +700,9 @@ def build(exams, questions, catalog, repairs):
             db.execute("PRAGMA foreign_keys = ON")
             with db:
                 db.executescript("BEGIN;\n" + ddl)
+                # Allow builds against the earlier 1.0 DDL as well.
+                if "section_instructions" not in {r[1] for r in db.execute("PRAGMA table_info(questions)")}:
+                    db.execute("ALTER TABLE questions ADD COLUMN section_instructions TEXT NOT NULL DEFAULT ''")
                 for table_name, rows in (
                     ("exams", exams),
                     ("questions", questions),
@@ -575,9 +736,9 @@ def build(exams, questions, catalog, repairs):
                 if db.execute("PRAGMA foreign_key_check").fetchone():
                     raise RuntimeError("SQLite 外鍵驗證失敗")
 
-            stats_md = make_stats_report(db, dataset, repairs)
+            stats_md = make_stats_report(db, dataset, repairs, excluded)
 
-        unclear_md = make_unclear_figures_report(exams, questions)
+        unclear_md = make_unclear_figures_report(exams, all_questions)
         (stage / "questions.json").write_text(
             json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
@@ -593,11 +754,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--build", action="store_true", help="驗證通過後建立／更新 db/ 與 reports/unclear_figures.md")
     parser.add_argument("--sync-unclear-report", action="store_true", help="僅同步更新 reports/unclear_figures.md（不重建 SQLite）")
+    parser.add_argument("--list-unaudited", action="store_true", help="列出尚未加上 `%% Audited:` 有效稽核戳記的 tex/ 檔案清單")
     parser.add_argument("--repair-log", type=Path, help="將修正紀錄 Markdown 附加於 stats_report.md")
     args = parser.parse_args()
 
     catalog = curriculum_catalog()
     paths = sorted((ROOT / "tex").glob("*/*.tex"))
+    if args.list_unaudited:
+        unaudited = []
+        audited = []
+        for p in paths:
+            head = p.read_text(encoding="utf-8-sig")
+            rel = p.relative_to(ROOT).as_posix()
+            if audited_header(head):
+                audited.append(rel)
+            else:
+                unaudited.append(rel)
+        print(f"已稽核：{len(audited)} / {len(paths)} 份；待稽核：{len(unaudited)} 份")
+        for rel in unaudited:
+            print(f"  - {rel}")
+        return 0
     if not paths:
         if args.sync_unclear_report:
             (ROOT / "reports").mkdir(exist_ok=True)
@@ -623,6 +799,12 @@ def main():
         f"驗證 {len(paths)} 份 LaTeX、{len(questions)} 個試題區塊，"
         f"{counts['error']} 筆錯誤，{counts['review']} 筆待複核。"
     )
+    excluded = [q["question_id"] for q in questions if q["db_exclude"]]
+    if excluded:
+        print(f"其中 {len(excluded)} 題標記 % [DB-Exclude]，不收錄資料庫：{'、'.join(excluded)}")
+
+    if counts["error"]:
+        return 1
 
     if args.sync_unclear_report:
         (ROOT / "reports").mkdir(exist_ok=True)
@@ -630,9 +812,6 @@ def main():
             make_unclear_figures_report(exams, questions), encoding="utf-8"
         )
         print("已同步更新 reports/unclear_figures.md。")
-
-    if counts["error"]:
-        return 1
 
     if args.build:
         build(exams, questions, catalog, args.repair_log)

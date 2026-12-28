@@ -1,0 +1,81 @@
+% =========================================================================
+% File: NCKU_105_DS.tex
+% Source: pdf/成功大學/NCKU_105_DS.pdf
+% =========================================================================
+\section*{105學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{105學年 成功大學 資管所 資料結構與演算法（DS）}
+
+% --- 簡答（申論）題 I-1 (Q1) ---
+\begin{examtag}{105}{成功大學}{DS}{簡答（申論）題}{I-1}{NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    Please briefly answer the following questions:
+    \begin{enumerate}[a.]
+        \item What is NP?
+        \item What is NP-hard?
+        \item What is NP-complete?
+        \item Name any NP-complete problem that you know of.
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 I-2 (Q2) ---
+\begin{examtag}{105}{成功大學}{DS}{程式題}{I-2}{漸近符號與時間複雜度, 動態規劃}
+\end{examtag}
+\begin{exercise}
+    $N$ jobs are to be scheduled for processing on one machine. Job $i$, $1 \le i \le N$ needs $t_i$ units of processing time. If job $i$ is finished by time $T$, where $T$ is a given deadline, then a profit $p_i$ is earned; otherwise, a penalty $q_i$ is imposed. (Both $p_i$ and $q_i$ are positive integers.) We want to select a subset $S$ of jobs such that $\sum_{i \in S} t_i \le T$ and $f(S) = \sum_{i \in S} p_i - \sum_{i \notin S} q_i$.
+    \begin{enumerate}[a.]
+        \item Show how to find such a set of jobs using dynamic programming.
+        \item Write pseudo code to solve your proposed dynamic program and analyze its time complexity.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 (Q3) ---
+\begin{examtag}{105}{成功大學}{DS}{簡答（申論）題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Can a queue be implemented using stacks? Explain your answer.
+\end{exercise}
+
+% --- 程式題 I-4 (Q4) ---
+\begin{examtag}{105}{成功大學}{DS}{程式題}{I-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Write a program to detect if a given singly linked list contains a cycle. Note, your program should avoid allocating extra memory space or using other data structures, such as a hash table.
+\end{exercise}
+
+% --- 簡答（申論）題 I-5 (Q5) ---
+\begin{examtag}{105}{成功大學}{DS}{簡答（申論）題}{I-5}{漸近符號與時間複雜度, 基礎資料結構, 互斥集合}
+\end{examtag}
+\begin{exercise}
+    Propose a data structure for representing sets and analyze the time complexity for the following operations: 1) adding a new element to a set; 2) taking the union of two sets; 3) finding the intersection of two sets; 4) finding the difference of two sets.
+\end{exercise}
+
+% --- 題組 I-6 (Q6) ---
+% [Audit-OK]
+\begin{examtag}{105}{成功大學}{DS}{題組}{I-6}{漸近符號與時間複雜度, 堆積排序與優先佇列, 貪婪演算法, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    True or False, and EXPLAIN
+
+    Circle T or F for each of the following statements to indicate whether the statement is true or false, respectively. If the statement is correct, briefly state why. If the statement is wrong, explain why or give a counter example.
+    \begin{enumerate}[(a)]
+        \item ( T , F ) The solution of $T(n) = T(n-1) + n^4$ is $O(n^6)$
+        \item ( T , F ) The algorithm for computing a Huffman code is an example of a greedy algorithm
+        \item ( T , F ) Given an undirected connected simple graph $G=(N,A)$, where $N$ and $A$ represents the set of nodes and undirected arcs, respectively. Let $c_{ij} \ge 0$ represent the length associated with each arc $(i,j)$ in $A$. To detect whether $G$ contains a zero-length cycle, it takes $\Theta(m)$ time. You should explain how your method works so that it takes $\Theta(m)$ time or not.
+        \item ( T , F ) Based on the graph $G=(N,A)$ in (c), suppose we construct a new graph $G'=(N',A')$ isomorphic to the $G$ in previous question (c), except setting new arc length $d_{ij} = c_{ij}^2$ for each arc $(i,j)$. Any shortest path from $u$ to $v$ in $G$ will still be a shortest path from $u$ to $v$ in $G'$.
+        \item ( T , F ) Given a directed graph $G$, consider forming a graph $G'$ as follows. Each vertex $u' \in G'$ represents a strongly connected component (SCC) of $G$. There is an edge $(u', v')$ in $G'$ if there is an edge in $G$ from the SCC corresponding to $u'$ to the SCC corresponding to $v'$. Then $G'$ is a directed acyclic graph.
+        \item ( T , F ) A heap with $n$ elements can be converted into a binary search tree in $O(n)$ time.
+        \item ( T , F ) A complete undirected bipartite graph $K_{p,q}$ (with $p>1$ and $q>1$ nodes on one side) must contain an Euler path that passes through each edge exactly once with different origin and destination.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-7 (Q7) ---
+\begin{examtag}{105}{成功大學}{DS}{題組}{I-7}{漸近符號與時間複雜度, 最小生成樹, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    Possibly caused by the global warming, there are more disasters all over the world recently. In Taiwan there are typhoons or earthquakes which may damage the roads and make some villages in the mountain inaccessible from outside. In order to evacuate the people in the damaged area, we need to send out teams to repair the damaged roads. Suppose we draw a connected undirected network $G=(N,A)$ that contains a set of $|N|=n$ nodes representing $n-1$ remote villages and $1$ base, and a set of $|A|=m$ undirected arcs denoting the roads connecting villages. Assume each arc $(i, j)$ in $A$ is broken and requires time $t_{ij}$ to be repaired by at most one rescue team. If at time $t$, a path has immediately contained repaired arcs (i.e., no more broken) from the base to a node (i.e., village), we say those people on that node are rescued at time $t$. Answer the following questions:
+    \begin{enumerate}[(a)]
+        \item If there is only one rescue team available in the base node, and the objective is to rescue \underline{all the people} in villages so that the waiting time to be rescued for the \underline{last village} can be minimized. How to do it? Give a method, briefly explain its procedures and its complexity.
+        \item Assuming you have $n$ rescue teams of the same capability and efficiency to repair roads, answer the same questions in (a) (i.e., how to assign your teams to rescue all the people so that the last people can be rescued in minimum waiting time)
+    \end{enumerate}
+\end{exercise}

@@ -45,7 +45,7 @@ Each exam has one standalone UTF-8 JSON file mirroring `tex/<學校>/<exam_id>.t
       "question_id": "NCKU_114_DS__01",
       "seq_in_exam": 1,
       "question_type": "選擇題",
-      "original_qnum": "1",
+      "original_qnum": "I-1",
       "final_answer_latex": "(d) $O(n^{0.51})$",
       "key_concepts": ["Master Theorem (主定理)", "遞迴式時間複雜度"],
       "solution_latex": "利用主定理（Master Theorem）分析遞迴式 $T(n) = 3T(n/9) + n^{0.51}$：\n\\begin{enumerate}[1.]\n  \\item 參數為 $a = 3$、$b = 9$、$f(n) = n^{0.51}$。\n  \\item 計算臨界多項式：$n^{\\log_b a} = n^{\\log_9 3} = n^{1/2} = n^{0.5}$。\n  \\item 比較 $f(n)$ 與 $n^{\\log_b a}$：取 $\\varepsilon = 0.01 > 0$，得 $f(n) = n^{0.51} = \\Omega(n^{0.5 + 0.01})$。\n  \\item 驗證正則條件（Regularity Condition）：$a f(n/b) = 3(n/9)^{0.51} = \\dfrac{3}{9^{0.51}} n^{0.51} \\le c f(n)$，其中 $c = 3 / 9^{0.51} \\approx 0.978 < 1$ 成立。\n  \\item 依主定理 Case 3，得 $T(n) = \\Theta(n^{0.51})$，故 Big-O 複雜度為 $O(n^{0.51})$，選 \\textbf{(d)}。\n\\end{enumerate}",

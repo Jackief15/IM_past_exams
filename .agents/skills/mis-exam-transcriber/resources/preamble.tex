@@ -1,7 +1,12 @@
 \usepackage{xeCJK}
-\setCJKmainfont{LiSongPro}
+\IfFontExistsTF{LiSongPro}{\setCJKmainfont{LiSongPro}}{%
+  \IfFontExistsTF{Songti TC}{\setCJKmainfont{Songti TC}}{%
+    \IfFontExistsTF{Noto Serif CJK TC}{\setCJKmainfont{Noto Serif CJK TC}}{%
+      \setCJKmainfont{FandolSong-Regular.otf}}}}
 
-\setCJKfamilyfont{kai}{BiauKaiTC-Regular}
+\IfFontExistsTF{BiauKaiTC-Regular}{\setCJKfamilyfont{kai}{BiauKaiTC-Regular}}{%
+  \IfFontExistsTF{Kaiti TC}{\setCJKfamilyfont{kai}{Kaiti TC}}{%
+    \setCJKfamilyfont{kai}{FandolKai-Regular.otf}}}
 \newcommand{\kai}{\CJKfamily{kai}}
 
 \usepackage{lmodern}

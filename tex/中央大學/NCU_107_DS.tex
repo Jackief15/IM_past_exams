@@ -1,0 +1,116 @@
+% =========================================================================
+% File: NCU_107_DS.tex
+% Source: pdf/中央大學/NCU_107_DS.pdf
+% =========================================================================
+\section*{107學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{107學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{Part I.}
+
+% --- 簡答（申論）題 I-1 ---
+\begin{examtag}{107}{中央大學}{DS}{簡答（申論）題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    1. According to the binary tree shown below, please describe the procedures of pre-order, in-order, and post-order traversals and show the final results of each traversal.
+
+    % [TikZ Redraw] Source: NCU_107_DS.pdf, Page 1, Q1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        tnode/.style={ellipse, draw, thick, minimum width=10mm, minimum height=7mm, font=\sffamily},
+        tedge/.style={thick}
+    ]
+        \node[tnode] (n30) at (0, 3.0) {30};
+        \node[tnode] (n16) at (-1.4, 1.5) {16};
+        \node[tnode] (n50) at (1.4, 1.5) {50};
+        \node[tnode] (n8) at (-2.6, 0) {8};
+        \node[tnode] (n25) at (-0.2, 0) {25};
+
+        \draw[tedge] (n30) -- (n16);
+        \draw[tedge] (n30) -- (n50);
+        \draw[tedge] (n16) -- (n8);
+        \draw[tedge] (n16) -- (n25);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 I-2 ---
+\begin{examtag}{107}{中央大學}{DS}{簡答（申論）題}{I-2}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    2. Based on the following data: 3, 2, 6, 4, 1, 5, please describe the processes and their results by using the Bubble Sort
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{107}{中央大學}{DS}{簡答（申論）題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    3. According the liked list shown below, please describe the steps of .(1) inserting a node after node b and (2) deleting node a.
+
+    % [TikZ Redraw] Source: NCU_107_DS.pdf, Page 1, Q3 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        cell/.style={rectangle, draw, thick, minimum width=1.1cm, minimum height=0.65cm, font=\sffamily},
+        ptr/.style={-{Stealth[length=2.5mm]}, thick}
+    ]
+        \node[cell] (a1) at (0, 0) {10};
+        \node[cell, anchor=west] (a2) at (a1.east) {};
+        \node[above=2mm] at (a2.north west) {\sffamily node a};
+
+        \node[cell] (b1) at (3.6, 0) {20};
+        \node[cell, anchor=west] (b2) at (b1.east) {};
+        \node[above=2mm] at (b2.north west) {\sffamily node b};
+
+        \node[cell] (c1) at (7.2, 0) {30};
+        \node[cell, anchor=west] (c2) at (c1.east) {null};
+        \node[above=2mm] at (c2.north west) {\sffamily node c};
+
+        \fill (a2.center) circle (1.5pt);
+        \draw[ptr] (a2.center) -- (b1.west);
+
+        \fill (b2.center) circle (1.5pt);
+        \draw[ptr] (b2.center) -- (c1.west);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\subsection*{Part II. 為了閱卷品質和您的得分著想，此部份作答時，應注意字跡工整，字跡工整，字跡工整，很重要講三次!! 陪考者不在此限。}
+
+% --- 題組 II-4 ---
+\begin{examtag}{107}{中央大學}{DS}{題組}{II-4}{基礎資料結構, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    4. 【簡答題】
+
+    每個元素有不同的編號，規定必須依由小到大的編號順序進入堆疊(Stack)，離開的順序則不限定，每個元素皆必須進出堆疊一次，且整個過程必須遵守堆疊後進先出的規則，其結果可以產生不同的排列順序(permutation)。
+    \begin{enumerate}[(a)]
+        \item 現有四個元素，編號分別為 1,2,3,4，欲利用上述方法來作排列，請問哪幾種排列順序有可能出現？
+        \item 若題目改為 n 個元素，請問共有幾種可能的排列？
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-5 ---
+\begin{examtag}{107}{中央大學}{DS}{題組}{II-5}{分治法與遞迴式求解, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    5. 【簡答\&證明題】
+
+    河內塔(Hanoi Tower)是知名的益智類數學遊戲，資料結構課程常要求學生寫程式解這個問題。
+    \begin{enumerate}[(a)]
+        \item 請問你會用迴圈還是遞迴的方式去撰寫這個程式？為甚麼？
+        \item 如果要完成 N 個 Disk 的河內塔問題，需要進行幾次的 Disk 搬動？
+        \item 請證明 (b) 的答案。
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-6 ---
+\begin{examtag}{107}{中央大學}{DS}{題組}{II-6}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    6. 【程式設計題，你所寫的程式須注意可讀性，並適當縮排】
+
+    有兩個堆疊(Stack) S1 和 S2 共同使用一個陣列 A[0..m-1]當作儲存空間，A 共可儲存 m 個字元元素。我們利用 A[0]作為 S1 的 bottom，A[m-1]作為 S2 的 bottom。請用 C 語言寫兩個函數 PUSH(i,x)和 POP(i)，$1 \le i \le 2$。其中
+    \begin{enumerate}[(a)]
+        \item PUSH(i,x)把字元 x 加入 Si，程式必須能檢查 StackOverflow 的狀況。
+        \item POP(i)從 Si 移除一個元素，程式必須能檢查 StackUnderflow 的狀況。
+    \end{enumerate}
+\end{exercise}
