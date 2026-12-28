@@ -146,6 +146,28 @@ $ % \unclearfig{p}{code}
         self.assertNotIn("全部試題", result)
         self.assertIn("IfFontExistsTF", result)
 
+    def test_shared_scenario_is_printed_once(self):
+        """第 1–2 題共用的情境要跟著題目匯出，第 3 題不受影響。"""
+        story = "\\subsection*{選擇題}\n\n請閱讀以下陳述，並回答第 1—2 題。\n\nSTORY\n"
+        self.build(story + "".join(block(f"I-{i}", f"Q{i}", kind="選擇題") for i in range(1, 4)) + block("II-1", "Q4"))
+        db = ("--db", str(self.root / "db/exams.sqlite"))
+        for flags in ((), ("--hide-tag",), ("--group-by", "exam"), ("--shuffle", "--seed", "3")):
+            with self.subTest(flags=flags):
+                result = self.export(*db, *flags)
+                body = result[result.index(r"\begin{document}"):]
+                self.assertEqual(body.count("STORY"), 1)
+                self.assertLess(body.index("STORY"), min(body.index("\nQ1\n"), body.index("\nQ2\n")))
+                first = 1 + body[:body.index("STORY")].count(r"\begin{exercise}")
+                self.assertEqual(body.count("情境同第"), 1)
+                self.assertIn(f"情境同第 {first} 題", body)
+        self.assertNotIn("STORY", self.export(*db, "--types", "題組"))
+
+    def test_heading_alone_is_not_a_scenario(self):
+        self.assertIsNone(exporter.shared_scenario("\\subsection*{第 1--20 題為單選題}"))
+        self.assertIsNone(exporter.shared_scenario(None))
+        text, span = exporter.shared_scenario("\\subsection*{單選}\nanswer questions 1 to 25.")
+        self.assertEqual((text, span), ("answer questions 1 to 25.", (1, 25)))
+
     def test_per_page_type_in_exam_order(self):
         self.build("".join(block(f"I-{i}", kind="選擇題") for i in range(1, 4)) + block("II-1"))
         result = self.export("--db", str(self.root / "db/exams.sqlite"), "--group-by", "exam",

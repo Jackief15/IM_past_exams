@@ -17,13 +17,24 @@ for (const q of DATA.questions) {
 const SCHOOLS = Object.keys(SCHOOL_NAME).sort((a, b) => SCHOOL_NAME[a].localeCompare(SCHOOL_NAME[b], 'zh-Hant'));
 const YEARS = [...new Set(DATA.questions.map((q) => q.y))].sort((a, b) => b - a);
 const EXAMS = new Set(DATA.questions.map((q) => q.e));
-const ALL = { e: [...EXAMS], u: DATA.units.map(([code]) => code) };
+// 每種篩選的所有合法值；網址裡不在這份清單的值一律忽略。
+const ALL = { k: SUBJECTS.map(([code]) => code), e: [...EXAMS], t: TYPES, u: DATA.units.map(([code]) => code) };
 
-// 純文字索引：同時收錄出處與單元名稱，讓關鍵字也能搜到單元。
+const label = (q) => `${q.s} ${q.y} 年 ${SUBJECT_NAME[q.k]} ${q.n}`;
+const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
+
+// 純文字索引：題目、單元、出處、原卷說明與共用情境都能用關鍵字找到。
+const normalize = (s) => s.toLowerCase().replace(/台/g, '臺').replace(/\s+/g, ' ');
 const strip = document.createElement('template');
+const plain = (html) => {
+  strip.innerHTML = html;
+  return strip.content.textContent;
+};
+const sharedText = DATA.shared.map(plain);
 for (const q of DATA.questions) {
-  strip.innerHTML = q.h;
-  q.text = `${strip.content.textContent} ${q.u.map((c) => UNIT_NAME[c]).join(' ')}`.toLowerCase().replace(/\s+/g, ' ');
+  const own = `${plain(q.h)} ${unitText(q)}`.replace(/\s+/g, ' ');
+  q.fits = own.length < 900; // 只看題目本身的長度，決定列印時能否整題不跨頁
+  q.text = normalize([own, label(q), q.k, q.i ? plain(q.i) : '', q.c === undefined ? '' : sharedText[q.c]].join(' '));
 }
 
 /* ---------- 狀態：篩選寫進網址，試卷存在瀏覽器 ---------- */
@@ -37,42 +48,56 @@ function readHash() {
   const p = new URLSearchParams(location.hash.slice(1));
   for (const key of KEYS) {
     const value = p.get(key) || '';
-    filters[key] = new Set(ALL[key] && value === 'all' ? ALL[key] : value.split(',').filter(Boolean));
+    let picked = value === 'all' ? ALL[key] : value.split(',');
+    if (key === 'e' && value !== 'all') {
+      // 網址寫成 NTU-114-115，展開成 NTU-114、NTU-115
+      picked = picked.flatMap((part) => {
+        const [school, ...years] = part.split('-');
+        return years.map((y) => `${school}-${y}`);
+      });
+    }
+    filters[key] = new Set(picked.filter((v) => ALL[key].includes(v)));
   }
-  // 網址寫成 NTU-114-115，展開成 NTU-114、NTU-115
-  filters.e = new Set([...filters.e].flatMap((part) => {
-    const [school, ...years] = part.split('-');
-    return years.map((y) => `${school}-${y}`);
-  }).filter((e) => EXAMS.has(e)));
   filters.q = p.get('q') || '';
   filters.v = p.has('v');
   filters.x = p.has('x');
 }
 
-function writeHash() {
+function filterParams() {
   const p = new URLSearchParams();
   for (const key of KEYS) {
     if (!filters[key].size) continue;
-    if (filters[key].size === ALL[key]?.length) p.set(key, 'all');
+    if (filters[key].size === ALL[key].length) p.set(key, 'all');
     else if (key === 'e') p.set(key, pickedYears().map(([school, years]) => [school, ...years].join('-')).join(','));
     else p.set(key, [...filters[key]].join(','));
   }
   if (filters.q.trim()) p.set('q', filters.q.trim());
   if (filters.v) p.set('v', '1');
   if (filters.x) p.set('x', '1');
-  history.replaceState(null, '', p.size ? `#${p}` : location.pathname + location.search);
+  return p.toString();
+}
+
+function writeHash() {
+  const hash = filterParams();
+  try {
+    history.replaceState(null, '', hash ? `#${hash}` : location.pathname + location.search);
+  } catch { /* 瀏覽器會限制更新網址的頻率；網址沒更新不影響篩選結果 */ }
 }
 
 function loadPaper() {
+  let saved;
   try {
-    const saved = JSON.parse(localStorage.getItem('im-exam-paper') || '{}');
-    Object.assign(paper, saved);
-    paper.ids = (saved.ids || []).filter((id) => byId.has(id));
-  } catch { /* 無法使用 localStorage 時，試卷只在本次瀏覽有效 */ }
+    saved = JSON.parse(localStorage.getItem('im-exam-paper'));
+  } catch { /* 無法使用 localStorage 或內容損壞時，從空白試卷開始 */ }
+  if (!saved || typeof saved !== 'object') return;
+  // 逐欄檢查型別，壞掉的欄位維持預設值
+  if (Array.isArray(saved.ids)) paper.ids = [...new Set(saved.ids)].filter((id) => byId.has(id));
+  if (typeof saved.title === 'string') paper.title = saved.title;
+  for (const key of ['source', 'units', 'space']) if (typeof saved[key] === 'boolean') paper[key] = saved[key];
 }
 
 function savePaper() {
-  try { localStorage.setItem('im-exam-paper', JSON.stringify(paper)); } catch { /* 同上 */ }
+  try { localStorage.setItem('im-exam-paper', JSON.stringify(paper)); } catch { /* 無法儲存時，試卷只在本次瀏覽有效 */ }
   $('paper-count').textContent = paper.ids.length;
 }
 
@@ -197,7 +222,7 @@ function toggle(key, value) {
 }
 
 function update() {
-  words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
+  words = normalize(filters.q).split(' ').filter(Boolean);
   matches = DATA.questions.filter((q) => test(q));
   shown = PAGE;
   writeHash();
@@ -256,9 +281,6 @@ function renderMath(root) {
   }
 }
 
-const label = (q) => `${q.s} ${q.y} 年 ${SUBJECT_NAME[q.k]} ${q.n}`;
-const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
-
 function questionCard(q) {
   const el = document.createElement('article');
   el.className = 'q';
@@ -286,7 +308,7 @@ function drawList(append) {
   if (!append) list.replaceChildren();
   $('summary').textContent = matches.length === DATA.questions.length
     ? `全部 ${matches.length.toLocaleString()} 題` : `符合 ${matches.length.toLocaleString()} 題`;
-  $('clear').hidden = matches.length === DATA.questions.length && !location.hash;
+  $('clear').hidden = matches.length === DATA.questions.length && !filterParams();
   $('draw').hidden = !matches.length;
   list.append(...matches.slice(list.children.length, shown).map(questionCard));
   $('more').hidden = shown >= matches.length;
@@ -342,7 +364,7 @@ function drawPaper() {
     const q = byId.get(id);
     const el = document.createElement('section');
     // 短題整題不跨頁；長題允許跨頁，避免留下大片空白。
-    el.className = q.text.length < 900 ? 'pq fit' : 'pq';
+    el.className = q.fits ? 'pq fit' : 'pq';
     const meta = [paper.source && label(q), paper.units && unitText(q)].filter(Boolean).join('｜');
     let scenario = '';
     if (q.c !== undefined) {
@@ -373,44 +395,63 @@ function move(act, i) {
 }
 
 /* ---------- LaTeX 下載 ---------- */
+let texLoading;
 function loadTex() {
-  if (window.EXAM_TEX) return Promise.resolve(window.EXAM_TEX);
-  return new Promise((resolve, reject) => {
+  texLoading ||= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = 'data/tex.js';
-    s.onload = () => resolve(window.EXAM_TEX);
-    s.onerror = reject;
+    const fail = () => {
+      s.remove();
+      texLoading = undefined; // 下次點擊可以重試
+      reject(new Error('tex.js 載入失敗'));
+    };
+    s.onload = () => (window.EXAM_TEX ? resolve(window.EXAM_TEX) : fail());
+    s.onerror = fail;
     document.head.append(s);
   });
+  return texLoading;
 }
 
 const TEX_CHARS = { '\\': '\\textbackslash{}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
 const texEscape = (s) => s.replace(/[\\~^&%$#_{}]/g, (c) => TEX_CHARS[c] || `\\${c}`);
 
-function buildTex(tex, ids, title) {
-  const used = new Set();
+// 內容與「印出內容」的勾選一致，順序比照網頁上的試卷。
+function buildTex(tex, { ids, title, source, units, space }) {
+  const firstUse = {};
   const out = [tex.head, '\\begin{document}', '\\pagestyle{plain}',
     `\\begin{center}{\\Large\\bfseries ${texEscape(title)}}\\\\[4pt]共 ${ids.length} 題\\end{center}`];
-  for (const id of ids) {
+  ids.forEach((id, i) => {
     const q = byId.get(id);
     const [body, instructions] = tex.bodies[id];
-    if (q.c !== undefined && !used.has(q.c)) {
-      used.add(q.c);
-      out.push('\\par\\medskip', tex.shared[q.c], '\\par\\medskip');
+    const names = units ? q.u.map((c) => UNIT_NAME[c]).join(', ') : '';
+    let note = '';
+    if (q.c !== undefined) {
+      if (firstUse[q.c] === undefined) {
+        firstUse[q.c] = i + 1;
+        out.push('\\par\\medskip', tex.shared[q.c], '\\par\\medskip');
+      } else note = `{\\small 情境同第 ${firstUse[q.c]} 題。\\par}\\smallskip`;
     }
-    out.push(`\n% ${id}`,
-      `\\begin{examtag}{${q.y}}{${q.s}}{${q.k}}{${q.t}}{${texEscape(q.n)}}{${q.u.map((c) => UNIT_NAME[c]).join(', ')}}`,
-      '\\end{examtag}', '\\begin{exercise}');
+    out.push(`\n% 第 ${i + 1} 題${source ? `：${id}` : ''}`);
+    if (source) {
+      out.push(`\\begin{examtag}{${q.y}}{${q.s}}{${q.k}}{${q.t}}{${texEscape(q.n)}}{${names}}`, '\\end{examtag}');
+    }
+    out.push('\\begin{exercise}');
+    if (names && !source) out.push(`{\\footnotesize\\sffamily 單元：${names}\\par}\\smallskip`);
+    if (note) out.push(note);
     if (instructions) out.push(`{\\small\\bfseries ${instructions}\\par}\\smallskip`);
     out.push(body, '\\end{exercise}');
-  }
+    if (space && q.t !== '選擇題') out.push('\\vspace{55mm}');
+  });
   out.push('\\end{document}', '');
   return out.join('\n');
 }
 
+let preparing = false;
 async function downloadTex() {
+  if (preparing) return; // 資料還在載入時連點，只下載一次
+  preparing = true;
   try {
-    const text = buildTex(await loadTex(), paper.ids, paper.title);
+    const text = buildTex(await loadTex(), paper);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'application/x-tex' }));
     a.download = `${paper.title.replace(/[\\/:*?"<>|\s]+/g, '_') || '練習卷'}.tex`;
@@ -419,6 +460,8 @@ async function downloadTex() {
     toast('已下載，請用 XeLaTeX 編譯');
   } catch {
     toast('LaTeX 資料載入失敗，請重新整理後再試');
+  } finally {
+    preparing = false;
   }
 }
 

@@ -190,6 +190,22 @@ def resolve_requested_units(con: sqlite3.Connection, requested: list[str]) -> li
     return resolved_groups
 
 
+def shared_scenario(notes: str | None) -> tuple[str, tuple[int, int] | None] | None:
+    """試卷開頭的共用情境 → (內文, 適用題號起迄)；只有大題標題時回傳 None。"""
+    text = re.sub(r"\\subsection\*\{.*?\}[ \t]*$", "", notes or "", flags=re.M).strip()
+    if not text:
+        return None
+    m = re.search(r"(\d+)\s*(?:—|–|--|-|~|to)\s*(\d+)", text)
+    return text, (int(m[1]), int(m[2])) if m else None
+
+
+def uses_scenario(q: dict, span: tuple[int, int] | None) -> bool:
+    """情境只屬於第一大題；沒寫明題號時視為整個大題適用。"""
+    if q["section_num"] != "I":
+        return False
+    return span is None or (q["question_num"].isdigit() and span[0] <= int(q["question_num"]) <= span[1])
+
+
 def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[dict]:
     schools = split_csv_args(args.schools)
     years = parse_int_ranges(args.years)
@@ -371,7 +387,7 @@ def default_title_and_filename(args: argparse.Namespace) -> tuple[str, str]:
         s = split_csv_args(args.schools)
         parts.append("、".join(s[:2]) + (f"等{len(s)}校" if len(s) > 2 else ""))
     if args.years:
-        parts.append("".join(split_csv_args(args.years)) + "學年")
+        parts.append("、".join(split_csv_args(args.years)) + "學年")
     title_parts = parts.copy() if args.hide_units else parts
     if args.units:
         u = split_csv_args(args.units)
@@ -605,6 +621,8 @@ def render_latex(
             raise SystemExit(f"錯誤：無效的 --per-page-type 設定：{spec!r}")
         per_page_by_type[k] = int(v)
 
+    number = 0
+    scenario_at: dict[str, int] = {}  # exam_id → 印出共用情境的題號
     for g_idx, (_, sec_title, items) in enumerate(groups):
         if g_idx > 0:
             lines.append(r"\clearpage")
@@ -625,6 +643,8 @@ def render_latex(
 
         if args.reset_numbering_per_type:
             lines.append(r"\makeatletter\setcounter{tcb@cnt@myexer}{0}\makeatother")
+            number = 0
+            scenario_at.clear()  # 題號重新起算，「情境同第 X 題」不能跨大題
 
         for i, q in enumerate(items):
             units_str = "" if args.hide_units else escape_latex(q["unit_label_raw"])
@@ -639,6 +659,14 @@ def render_latex(
             lines.append(f"\\gdef\\currentproblem{{{prob_label_tex}}}")
             lines.append(r"\phantomsection")
             lines.append(f"\\addcontentsline{{toc}}{{subsection}}{{{prob_label_tex}}}")
+            number += 1
+            same_as = 0
+            scenario = shared_scenario(q.get("reference_notes"))
+            if scenario and uses_scenario(q, scenario[1]):
+                same_as = scenario_at.get(q["exam_id"], 0)
+                if not same_as:
+                    scenario_at[q["exam_id"]] = number
+                    lines.extend([r"\par\medskip", scenario[0], r"\par\medskip"])
             if not args.hide_tag:
                 lines.append(
                     f"\\begin{{examtag}}{{{q['year']}}}{{{school_str}}}{{{q['subject']}}}"
@@ -647,6 +675,8 @@ def render_latex(
                 lines.append(r"\end{examtag}")
 
             lines.append(r"\begin{exercise}")
+            if same_as:
+                lines.append(f"{{\\small 情境同第 {same_as} 題。\\par}}\\smallskip")
             if q.get("section_instructions"):
                 lines.append(r"{\small\bfseries " + q["section_instructions"] + r"\par}\smallskip")
             lines.append(q["latex_body"].strip())
@@ -689,10 +719,16 @@ def render_latex(
     return "\n".join(lines)
 
 
+def tex_tool(name: str) -> str:
+    """TeX 執行檔路徑；從 GUI 或排程啟動時 PATH 常缺少 MacTeX，改用預設位置。"""
+    path = shutil.which(name) or f"/Library/TeX/texbin/{name}"
+    if not Path(path).exists():
+        raise SystemExit(f"錯誤：找不到 {name}，請確認已安裝 TeX Live / MacTeX。")
+    return path
+
+
 def compile_tex(tex_path: Path, passes: int = 3, keep_aux: bool = False) -> Path:
-    xelatex = shutil.which("xelatex") or "/Library/TeX/texbin/xelatex"
-    if not Path(xelatex).exists():
-        raise SystemExit("錯誤：找不到 xelatex，請確認已安裝 TeX Live / MacTeX。")
+    xelatex = tex_tool("xelatex")
 
     tex_path = tex_path.resolve()
     out_dir = tex_path.parent

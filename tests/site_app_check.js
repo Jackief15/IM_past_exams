@@ -1,0 +1,142 @@
+'use strict';
+// 在 node 裡用最小的假 DOM 執行 docs/app.js，由 tests/test_build_site.py 呼叫。
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const docs = path.join(__dirname, '..', 'docs');
+const read = (name) => fs.readFileSync(path.join(docs, name), 'utf8');
+const sources = [read('data/questions.js'), read('app.js')].map((code) => new vm.Script(code));
+const texSource = new vm.Script(read('data/tex.js'));
+
+// 任何屬性、呼叫與迭代都合法的假元素；畫面本身不在這裡測。
+function fake() {
+  const own = {};
+  return new Proxy(function stub() {}, {
+    get(_, key) {
+      if (key === Symbol.iterator) return () => [][Symbol.iterator]();
+      if (key === Symbol.toPrimitive) return () => '';
+      return key in own ? own[key] : (own[key] = fake());
+    },
+    set(_, key, value) { own[key] = value; return true; },
+    has: () => true,
+    apply: () => fake(),
+  });
+}
+
+function open({ hash = '', saved, replaceState } = {}) {
+  const store = new Map(saved === undefined ? [] : [['im-exam-paper', saved]]);
+  const scripts = [];
+  const location = { hash, pathname: '/', search: '' };
+  const context = vm.createContext({
+    URLSearchParams, setTimeout: () => 0, clearTimeout() {}, scrollTo() {}, addEventListener() {},
+    Blob: class { constructor(parts) { this.text = parts.join(''); } },
+    URL: { createObjectURL: (blob) => { context.files.push(blob.text); return ''; }, revokeObjectURL() {} },
+    files: [], scripts, store, location, katex: { render() {} },
+    history: { replaceState: replaceState || ((a, b, url) => { location.hash = url.startsWith('#') ? url : ''; }) },
+    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    document: {
+      getElementById: () => fake(),
+      createElement(tag) {
+        if (tag === 'template') {
+          return { content: {}, set innerHTML(html) { this.content.textContent = html.replace(/<[^>]*>/g, ''); } };
+        }
+        if (tag !== 'script') return fake();
+        const s = { remove() { scripts.splice(scripts.indexOf(s), 1); } };
+        return s;
+      },
+      head: { append: (s) => scripts.push(s) },
+    },
+  });
+  context.window = context;
+  for (const source of sources) source.runInContext(context);
+  context.run = (code) => vm.runInContext(code, context);
+  context.search = (words) => {
+    context.words_ = words;
+    return context.run('filters.q = words_; update(); matches.length');
+  };
+  return context;
+}
+
+const page = open();
+const total = page.run('DATA.questions.length');
+const count = (test) => page.run(`DATA.questions.filter((q) => ${test}).length`);
+assert.equal(page.run('matches.length'), total);
+
+// 關鍵字：出處、原卷說明、共用情境
+assert.equal(page.search('成功大學'), count("q.s === '成功大學'"));
+assert.ok(page.search('臺灣大學 114') >= count("q.s === '臺灣大學' && q.y === 114"));
+assert.equal(page.search('台灣大學'), page.search('臺灣大學'));
+assert.ok(page.search('複選題') >= count("(q.i || '').includes('複選題')"));
+for (const [i, story] of page.run('sharedText').entries()) {
+  const phrase = story.replace(/\s+/g, ' ').trim().slice(0, 24).trim();
+  assert.ok(page.search(phrase) >= count(`q.c === ${i}`), `搜不到共用情境：${phrase}`);
+}
+assert.equal(page.search('絕對不會出現的字串'), 0);
+
+// 網址：無效值忽略，有效值保留並能還原
+const at = (hash) => { const c = open({ hash }); return [c.run('matches.length'), c.location.hash]; };
+for (const bad of ['#k=ds', '#t=abc', '#u=DS-99', '#e=NTU-999', '#k=&u=']) assert.deepEqual(at(bad), [total, ''], bad);
+assert.deepEqual(at('#u=DS-99,DS-20'), at('#u=DS-20'));
+assert.deepEqual(at('#k=DS'), [count("q.k === 'DS'"), '#k=DS']);
+assert.equal(at('#e=NTU-115-114,NCCU-114-113')[0],
+  count("['NTU-115','NTU-114','NCCU-114','NCCU-113'].includes(q.e)"));
+assert.deepEqual(at('#e=all&u=all&k=all'), [total, '#k=all&e=all&u=all']);
+
+// 瀏覽器拒絕更新網址時，篩選照常運作
+const strict = open({ replaceState() { throw new Error('SecurityError'); } });
+assert.equal(strict.run("toggle('k', 'DS'); matches.length"), count("q.k === 'DS'"));
+
+// 試卷存檔：壞掉的欄位用預設值，好的欄位保留
+const [first, second] = page.run('DATA.questions.slice(0, 2).map((q) => q.id)');
+const paperOf = (saved) => JSON.parse(open({ saved }).run('JSON.stringify(paper)'));
+const blank = paperOf(undefined);
+for (const bad of ['{oops', 'null', '5', '[]', '{"ids":"abc"}', '{"ids":5}', '{"ids":{"a":1}}', '{"title":5,"units":"yes"}']) {
+  assert.deepEqual(paperOf(bad), blank, bad);
+}
+assert.deepEqual(paperOf(JSON.stringify({ ids: [first, 'NOPE', null, second, first], title: '卷', units: true, space: 1 })),
+  { ...blank, ids: [first, second], title: '卷', units: true });
+
+// LaTeX 下載：依勾選輸出、情境只印一次
+const story = page.run('DATA.questions.filter((q) => q.c === 0).slice(0, 3).map((q) => q.id)');
+const essay = page.run("DATA.questions.find((q) => q.t === '簡答（申論）題' && q.c === undefined).id");
+const ids = [story[0], essay, story[1], story[2]];
+texSource.runInContext(page);
+const tex = (options) => {
+  page.paper_ = { ids, title: 'a_b', source: false, units: false, space: false, ...options };
+  const text = page.run('buildTex(EXAM_TEX, paper_)');
+  return text.slice(text.lastIndexOf('\\begin{document}'));
+};
+const names = page.run(`byId.get('${essay}').u.map((c) => UNIT_NAME[c]).join(', ')`);
+const plainTex = tex();
+assert.ok(!plainTex.includes('examtag') && !plainTex.includes(names) && !ids.some((id) => plainTex.includes(id)));
+assert.ok(!plainTex.includes('\\vspace{55mm}') && plainTex.includes('a\\_b'));
+assert.equal(plainTex.split(page.EXAM_TEX.shared[0]).length, 2);
+assert.equal(plainTex.split('情境同第 1 題').length, 3);
+assert.equal(plainTex.split('\\begin{exercise}').length, ids.length + 1);
+assert.ok(tex({ source: true }).includes('{}\n\\end{examtag}') && !tex({ source: true }).includes(names));
+assert.ok(tex({ units: true }).includes(`單元：${names}`) && !tex({ units: true }).includes('examtag'));
+assert.ok(tex({ source: true, units: true }).includes(`{${names}}\n\\end{examtag}`));
+assert.equal(tex({ space: true }).split('\\vspace{55mm}').length, 2);
+
+// 載入中連點只載入、下載一次；失敗後可以重試
+let finished = false; // 若有 Promise 永遠不結束，node 會直接退出，不能當成通過
+process.on('exit', (code) => { if (!code && !finished) { console.error('LaTeX 下載測試沒有跑完'); process.exitCode = 1; } });
+(async () => {
+  const c = open({ saved: JSON.stringify({ ids: [first] }) });
+  const failed = [c.run('downloadTex()'), c.run('downloadTex()')];
+  assert.equal(c.scripts.length, 1);
+  c.scripts[0].onerror();
+  await Promise.all(failed);
+  assert.deepEqual([c.scripts.length, c.files.length], [0, 0]);
+  const clicks = [c.run('downloadTex()'), c.run('downloadTex()'), c.run('downloadTex()')];
+  assert.equal(c.scripts.length, 1);
+  texSource.runInContext(c);
+  c.scripts[0].onload();
+  await Promise.all(clicks);
+  assert.equal(c.files.length, 1);
+  await c.run('downloadTex()');
+  assert.deepEqual([c.scripts.length, c.files.length], [1, 2]);
+  finished = true;
+})().catch((error) => { console.error(error); process.exit(1); });
