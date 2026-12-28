@@ -12,9 +12,9 @@ import sqlite3
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILLS = ROOT / ".agents/skills"
-CURRICULUM = SKILLS / "mis-exam-transcriber/references/curriculum_units.md"
-SCHEMA = SKILLS / "mis-exam-db-builder/references/db_schema.md"
+RESOURCES = ROOT / "resources"
+CURRICULUM = RESOURCES / "curriculum_units.md"
+SCHEMA = RESOURCES / "db_schema.md"
 
 FILENAME = re.compile(r"([A-Z0-9]+)_(\d{3})_(MIS|ITC|DS)")
 UNIT_CODE = re.compile(r"(MIS|ITC|DS)-(?:\d{2}|APP)")

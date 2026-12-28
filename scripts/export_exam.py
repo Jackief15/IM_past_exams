@@ -25,7 +25,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "db/exams.sqlite"
 DEFAULT_OUTPUT_DIR = ROOT / "output"
-RESOURCES_DIR = ROOT / ".agents/skills/mis-exam-transcriber/resources"
+RESOURCES_DIR = ROOT / "resources/latex"
 
 SUBJECTS = ("MIS", "ITC", "DS")
 SUBJECT_ZH = {
@@ -478,8 +478,8 @@ def render_latex(
         except ValueError:
             pass
     for fallback in (
-        "../.agents/skills/mis-exam-transcriber/resources/",
-        ".agents/skills/mis-exam-transcriber/resources/",
+        "../resources/latex/",
+        "resources/latex/",
     ):
         if fallback not in input_paths:
             input_paths.append(fallback)
@@ -847,7 +847,7 @@ def export_source(args):
     if path.parent.parent != ROOT / "tex" or path.suffix != ".tex" or not path.is_file():
         raise SystemExit("請指定專案內的 tex/<學校>/<exam_id>.tex")
     out = (args.output or DEFAULT_OUTPUT_DIR / f"audit_{path.stem}.tex").with_suffix(".tex").resolve()
-    if any(out.is_relative_to(ROOT / name) for name in ("pdf", "tex", "db", ".agents")):
+    if any(out.is_relative_to(ROOT / name) for name in ("pdf", "tex", "db", "resources", ".agents")):
         raise SystemExit("稽核輸出不可覆蓋原卷、題目、資料庫或模板")
     source = path.read_text(encoding="utf-8-sig")
     issues = []
