@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T16:35:59Z",
+  "generated_at": "2026-12-28T16:56:15Z",
   "total_exams": 164,
   "total_questions": 2607,
   "exams": [
@@ -15,7 +15,7 @@
       "tex_path": "tex/中央大學/NCU_105_ITC.tex",
       "reference_notes": "",
       "question_count": 11,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_105_MIS",
@@ -28,7 +28,7 @@
       "tex_path": "tex/中央大學/NCU_105_MIS.tex",
       "reference_notes": "\\subsection*{選擇題 50 題}",
       "question_count": 40,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_106_DS",
@@ -41,7 +41,7 @@
       "tex_path": "tex/中央大學/NCU_106_DS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_106_ITC",
@@ -54,7 +54,7 @@
       "tex_path": "tex/中央大學/NCU_106_ITC.tex",
       "reference_notes": "",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_106_MIS",
@@ -67,7 +67,7 @@
       "tex_path": "tex/中央大學/NCU_106_MIS.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_107_DS",
@@ -80,7 +80,7 @@
       "tex_path": "tex/中央大學/NCU_107_DS.tex",
       "reference_notes": "\\subsection*{Part I.}",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_107_ITC",
@@ -93,7 +93,7 @@
       "tex_path": "tex/中央大學/NCU_107_ITC.tex",
       "reference_notes": "\\subsection*{一、試依序以電腦網路術語回答下列問題：}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_107_MIS",
@@ -106,7 +106,7 @@
       "tex_path": "tex/中央大學/NCU_107_MIS.tex",
       "reference_notes": "\\subsection*{選擇題}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_108_DS",
@@ -119,7 +119,7 @@
       "tex_path": "tex/中央大學/NCU_108_DS.tex",
       "reference_notes": "\\subsection*{申論問答題（含簡單計算）}",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_108_ITC",
@@ -132,7 +132,7 @@
       "tex_path": "tex/中央大學/NCU_108_ITC.tex",
       "reference_notes": "",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_108_MIS",
@@ -145,7 +145,7 @@
       "tex_path": "tex/中央大學/NCU_108_MIS.tex",
       "reference_notes": "\\subsection*{選擇題 50 題}",
       "question_count": 48,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_109_DS",
@@ -158,7 +158,7 @@
       "tex_path": "tex/中央大學/NCU_109_DS.tex",
       "reference_notes": "\\subsection*{*計算題需計算過程，無計算過程者不予計分}",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_109_ITC",
@@ -171,7 +171,7 @@
       "tex_path": "tex/中央大學/NCU_109_ITC.tex",
       "reference_notes": "\\subsection*{第一題：解釋名詞}",
       "question_count": 13,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_109_MIS",
@@ -184,7 +184,7 @@
       "tex_path": "tex/中央大學/NCU_109_MIS.tex",
       "reference_notes": "\\subsection*{選擇題}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_110_DS",
@@ -197,7 +197,7 @@
       "tex_path": "tex/中央大學/NCU_110_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：除第2(b)題為證明題外，其餘皆依題意為問答題或程式設計題】}",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_110_ITC",
@@ -210,7 +210,7 @@
       "tex_path": "tex/中央大學/NCU_110_ITC.tex",
       "reference_notes": "\\subsection*{※計算題需計算過程，無計算過程者不予計分}",
       "question_count": 11,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_110_MIS",
@@ -223,7 +223,7 @@
       "tex_path": "tex/中央大學/NCU_110_MIS.tex",
       "reference_notes": "\\subsection*{選擇題}\n\n請閱讀以下陳述，並回答第 1—25 題。\n\n庚子科技是一個台灣電子科技品牌商，以自有品牌消費產品銷售全球。他們自己進行產品研發，並擁有不少主要國家的專利。在生產方面，他們目前在台灣和大陸都設了生產基地（工廠、組裝線）。產品目前都仰賴幾個大型的通路商代理經銷，並不自己進行販售。零組件的採購作業，都集中在台灣，並請供應商把零組件分別運送到不同的生產基地。在生產管理方面，他們採取接單生產的方式，基本上不做產品庫存。他們過去一直採取豐田式生產，需要物料的時候才請供應商送貨到生產基地。這樣子，就能把存貨壓到最低水準。\n\n2020 年開年發生的 Covid-19 大型瘟疫，對他們衝擊很大。三四月起，大陸各省市採取封城的措施。一些他們在大陸的供應商於是無法生產供貨。五六月後，大陸地區開始解封，但是其他一些國家卻陸續封城。海空運運輸在全年都陷入極大的波動：斷航、減班、運費大幅震盪、全球交貨期大混亂等。當中又遇到美國對幾個大型中國企業（如華為、中興、中芯等）的抵制，狀況惡化，如雪上加霜。\n\n庚子的張總經理在 2020 年年中開始，就開始檢討過去的低存貨作法，想要增加物料（零組件）和產品的存貨。",
       "question_count": 46,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_111_DS",
@@ -236,7 +236,7 @@
       "tex_path": "tex/中央大學/NCU_111_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：皆依題意為問答題或程式設計題】}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_111_ITC",
@@ -249,7 +249,7 @@
       "tex_path": "tex/中央大學/NCU_111_ITC.tex",
       "reference_notes": "",
       "question_count": 11,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_111_MIS",
@@ -262,7 +262,7 @@
       "tex_path": "tex/中央大學/NCU_111_MIS.tex",
       "reference_notes": "\\subsection*{單選題（選擇題 50 題）}\n\n\\noindent\\fbox{\\parbox{0.96\\linewidth}{\n    \\textbf{請閱讀以下陳述，並回答 1--21 題。}\n\n    \\medskip\n    松濤電通是一個大型台灣電子商務營運商，尋找有利潤空間的產品，從全球採購，在自建的電商平台販售。主要的營運在台灣市場，去年也開始嘗試在東南亞市場營運。很多產品，包含美日品牌的家電，都仰賴從大陸進口。他們在台灣陸續建立了兩個很大的物流中心。國內外的產品，都進入這兩個物流中心。每天依據訂單，在物流中心檢貨、出貨。跨境交易部分，目前規模不大，也從物流中心透過國際物流小件寄送。\n\n    2020年開年發生的 Covid-19 大型瘟疫，對他們衝擊很大。三四月起，大陸各省市採取封城的措施。一些他們在大陸的供應商於是無法生產供貨。五六月後，大陸地區開始解封，但是其他一些國家卻陸續封城。海空運運輸在全年都陷入極大的波動：斷航、減班、運費大幅震盪、全球交貨期大混亂等。當中又遇到美國對幾個大型中國企業（如華為、中興、中芯等）的抵制，狀況惡化，如雪上加霜。正好疫情發生，實體商店營運萎縮，反而引發電商營運業務成長。他們經常遭遇到缺貨問題。松濤的許總經理在 2020 年年中開始，就開始檢討過去的低存貨作法，想要增加產品的存貨。\n}}",
       "question_count": 46,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_112_DS",
@@ -275,7 +275,7 @@
       "tex_path": "tex/中央大學/NCU_112_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：皆依題意為問答題或程式設計題】}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_112_ITC",
@@ -288,7 +288,7 @@
       "tex_path": "tex/中央大學/NCU_112_ITC.tex",
       "reference_notes": "\\subsection*{計算題應詳列計算過程，無計算過程者不予計分}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_112_MIS",
@@ -301,7 +301,7 @@
       "tex_path": "tex/中央大學/NCU_112_MIS.tex",
       "reference_notes": "\\subsection*{申論題}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_113_DS",
@@ -314,7 +314,7 @@
       "tex_path": "tex/中央大學/NCU_113_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：皆依題意為問答題或程式設計題】}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_113_ITC",
@@ -327,7 +327,7 @@
       "tex_path": "tex/中央大學/NCU_113_ITC.tex",
       "reference_notes": "\\subsection*{申論題及簡答題}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_113_MIS",
@@ -340,7 +340,7 @@
       "tex_path": "tex/中央大學/NCU_113_MIS.tex",
       "reference_notes": "\\subsection*{A. Single-choice Questions}",
       "question_count": 27,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_114_DS",
@@ -353,7 +353,7 @@
       "tex_path": "tex/中央大學/NCU_114_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：皆依題意為問答題或程式設計題】}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_114_ITC",
@@ -366,7 +366,7 @@
       "tex_path": "tex/中央大學/NCU_114_ITC.tex",
       "reference_notes": "\\subsection*{一、單選題}",
       "question_count": 37,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_114_MIS",
@@ -379,7 +379,7 @@
       "tex_path": "tex/中央大學/NCU_114_MIS.tex",
       "reference_notes": "\\subsection*{Single-choice Questions}\n\n\\begin{mdframed}\n\\textbf{Please read the following scenario and answer questions 1 to 25.}\n\nIn 2025, the Russia-Ukraine war has entered its third year, causing profound impacts on global economic and technological development. Country A, which heavily relies on international trade, imports and exports a wide range of products, including energy, high-tech equipment, and agricultural goods. However, due to the instability of international supply chains, extreme fluctuations in energy prices, and increasing cybersecurity threats, the country's economy faces significant challenges. To address these issues, the government of Country A has established the National Digital Emergency Response Center (NDERC) to coordinate crisis response strategies across enterprises and government institutions. NDERC's primary tasks include ensuring supply chain stability, strengthening national cybersecurity, and promoting ESG policies to enhance corporate sustainability. Meanwhile, leading enterprises in Country A are actively adopting hybrid cloud, IoT, big data analytics, and quantum technologies to mitigate operational risks amid such a highly uncertain environment. Currently, NDERC has begun deep cooperation with key enterprises in Country A to integrate smart warehousing, supply chain optimization systems, and quantum security technologies. However, this ambitious initiative faces significant technical challenges, such as how to integrate multi-source data, ensure data security and regulatory compliance, and maintain real-time system responsiveness.\n\\end{mdframed}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_115_DS",
@@ -392,7 +392,7 @@
       "tex_path": "tex/中央大學/NCU_115_DS.tex",
       "reference_notes": "\\subsection*{【題型說明：皆依題意為問答題或程式設計題】}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_115_ITC",
@@ -405,7 +405,7 @@
       "tex_path": "tex/中央大學/NCU_115_ITC.tex",
       "reference_notes": "\\subsection*{一、單選題}",
       "question_count": 33,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCU_115_MIS",
@@ -418,7 +418,7 @@
       "tex_path": "tex/中央大學/NCU_115_MIS.tex",
       "reference_notes": "\\subsection*{單選題 Single-choice Questions}\n\n\\begin{mdframed}\n\\textbf{* Please read the following scenario and answer \\underline{questions 1 to 25}.}\n\n\\textbf{\\underline{Scenario Description}}\n\nIn recent years, tensions between Country A and Country B have escalated due to geopolitical rivalry, energy-security competition, and regional stability concerns. Country B has experienced prolonged economic disruption and weakened governance capacity. Its critical energy and logistics sectors have deteriorated, contributing to inflation, supply shortages, and increasing outward migration.\n\nCountry A alleges that senior officials and affiliated networks in Country B are involved in transnational illicit activity, opaque financial flows, and actions that undermine regional order. In response, Country A, together with selected allied partners, undertakes a series of actions without formal consent from Country B. These actions include cross-border security and enforcement operations, partial restrictions on ports and logistics corridors, and measures that disrupt energy-export channels. Country A also issues frequent real-time intelligence briefings and public alerts, while implementing legal and economic measures targeting Country B's leadership and certain supply-chain nodes.\n\nAs the situation evolves, a large volume of information is produced and disseminated rapidly. Data originate from intelligence agencies, international organizations, media outlets, social platforms, and partner governments. However, these sources are often heterogeneous in format, inconsistent in definitions, time-sensitive, and sometimes biased, incomplete, or contradictory. This creates severe challenges for decision-makers who must separate credible signals from noise under high uncertainty and time pressure.\n\nIn this environment, Management Information Systems (MIS) become central to operational and strategic governance. MIS must integrate multi-source cross-border data, assess information credibility and data quality, and enforce security controls and compliance mechanisms. At the same time, decision-makers must evaluate humanitarian, environmental, and governance externalities (ESG), quantify supply-chain disruption and resilience risks, and rely on explainable AI-enabled analytics to support high-stakes policy deliberation amid cyber threats, information disorder, and rapidly shifting geopolitical constraints.\n\\end{mdframed}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_105_DS",
@@ -431,7 +431,7 @@
       "tex_path": "tex/中山大學/NSYSU_105_DS.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_105_ITC",
@@ -444,7 +444,7 @@
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 24,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_105_MIS",
@@ -457,7 +457,7 @@
       "tex_path": "tex/中山大學/NSYSU_105_MIS.tex",
       "reference_notes": "",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_106_DS",
@@ -470,7 +470,7 @@
       "tex_path": "tex/中山大學/NSYSU_106_DS.tex",
       "reference_notes": "",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_106_ITC",
@@ -483,7 +483,7 @@
       "tex_path": "tex/中山大學/NSYSU_106_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_106_MIS",
@@ -496,7 +496,7 @@
       "tex_path": "tex/中山大學/NSYSU_106_MIS.tex",
       "reference_notes": "",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_107_DS",
@@ -509,7 +509,7 @@
       "tex_path": "tex/中山大學/NSYSU_107_DS.tex",
       "reference_notes": "",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_107_ITC",
@@ -522,7 +522,7 @@
       "tex_path": "tex/中山大學/NSYSU_107_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_107_MIS",
@@ -535,7 +535,7 @@
       "tex_path": "tex/中山大學/NSYSU_107_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_108_DS",
@@ -548,7 +548,7 @@
       "tex_path": "tex/中山大學/NSYSU_108_DS.tex",
       "reference_notes": "",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_108_ITC",
@@ -561,7 +561,7 @@
       "tex_path": "tex/中山大學/NSYSU_108_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 40,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_108_MIS",
@@ -574,7 +574,7 @@
       "tex_path": "tex/中山大學/NSYSU_108_MIS.tex",
       "reference_notes": "",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_109_DS",
@@ -587,7 +587,7 @@
       "tex_path": "tex/中山大學/NSYSU_109_DS.tex",
       "reference_notes": "\\subsection*{共 25 題選擇題，第 1$\\sim$24 題為單選題，第 25 題為複選題}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_109_ITC",
@@ -600,7 +600,7 @@
       "tex_path": "tex/中山大學/NSYSU_109_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 40,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_109_MIS",
@@ -613,7 +613,7 @@
       "tex_path": "tex/中山大學/NSYSU_109_MIS.tex",
       "reference_notes": "",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_110_DS",
@@ -626,7 +626,7 @@
       "tex_path": "tex/中山大學/NSYSU_110_DS.tex",
       "reference_notes": "",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_110_ITC",
@@ -639,7 +639,7 @@
       "tex_path": "tex/中山大學/NSYSU_110_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 40,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_110_MIS",
@@ -652,7 +652,7 @@
       "tex_path": "tex/中山大學/NSYSU_110_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_111_DS",
@@ -665,7 +665,7 @@
       "tex_path": "tex/中山大學/NSYSU_111_DS.tex",
       "reference_notes": "\\subsection*{一、單選題}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_111_ITC",
@@ -678,7 +678,7 @@
       "tex_path": "tex/中山大學/NSYSU_111_ITC.tex",
       "reference_notes": "\\subsection*{第 1\\textasciitilde 20 題為單選題，第 21\\textasciitilde 30 題為複選題（選項全對才給分）。}",
       "question_count": 30,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_111_MIS",
@@ -691,7 +691,7 @@
       "tex_path": "tex/中山大學/NSYSU_111_MIS.tex",
       "reference_notes": "",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_112_DS",
@@ -704,7 +704,7 @@
       "tex_path": "tex/中山大學/NSYSU_112_DS.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 40,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_112_ITC",
@@ -717,7 +717,7 @@
       "tex_path": "tex/中山大學/NSYSU_112_ITC.tex",
       "reference_notes": "\\subsection*{第 1$\\sim$20 題為單選題，第 21$\\sim$30 題為複選題（選項全對才給分）。}",
       "question_count": 30,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_112_MIS",
@@ -730,7 +730,7 @@
       "tex_path": "tex/中山大學/NSYSU_112_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_113_DS",
@@ -743,7 +743,7 @@
       "tex_path": "tex/中山大學/NSYSU_113_DS.tex",
       "reference_notes": "\\subsection*{第 1$\\sim$17 題為單選題，第 18$\\sim$25 題為複選題（選項全對才給分）。}",
       "question_count": 25,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_113_ITC",
@@ -756,7 +756,7 @@
       "tex_path": "tex/中山大學/NSYSU_113_ITC.tex",
       "reference_notes": "\\subsection*{第 1$\\sim$10 題為單選題。}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_113_MIS",
@@ -769,7 +769,7 @@
       "tex_path": "tex/中山大學/NSYSU_113_MIS.tex",
       "reference_notes": "\\subsection*{一、選擇題(為單選題或複選題，每題選項全對才給分，答錯不倒扣)}",
       "question_count": 14,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_114_DS",
@@ -782,7 +782,7 @@
       "tex_path": "tex/中山大學/NSYSU_114_DS.tex",
       "reference_notes": "\\subsection*{Multiple Choice Questions}",
       "question_count": 28,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_114_ITC",
@@ -795,7 +795,7 @@
       "tex_path": "tex/中山大學/NSYSU_114_ITC.tex",
       "reference_notes": "\\subsection*{單選或複選題，選項全對才給分。}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_114_MIS",
@@ -808,7 +808,7 @@
       "tex_path": "tex/中山大學/NSYSU_114_MIS.tex",
       "reference_notes": "\\subsection*{一、選擇題 (1-7 為單選題，8-10 為多選題；答錯不倒扣，完全答對才予計分)}",
       "question_count": 14,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_115_DS",
@@ -821,7 +821,7 @@
       "tex_path": "tex/中山大學/NSYSU_115_DS.tex",
       "reference_notes": "\\subsection*{Multiple Choice Questions}",
       "question_count": 28,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_115_ITC",
@@ -834,7 +834,7 @@
       "tex_path": "tex/中山大學/NSYSU_115_ITC.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 13,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NSYSU_115_MIS",
@@ -847,7 +847,7 @@
       "tex_path": "tex/中山大學/NSYSU_115_MIS.tex",
       "reference_notes": "\\subsection*{單選題}",
       "question_count": 50,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_105_DS",
@@ -860,7 +860,7 @@
       "tex_path": "tex/成功大學/NCKU_105_DS.tex",
       "reference_notes": "",
       "question_count": 7,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_105_ITC",
@@ -873,7 +873,7 @@
       "tex_path": "tex/成功大學/NCKU_105_ITC.tex",
       "reference_notes": "\\subsection*{A1. Multiple-choice questions}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_105_MIS",
@@ -886,7 +886,7 @@
       "tex_path": "tex/成功大學/NCKU_105_MIS.tex",
       "reference_notes": "\\subsection*{1. Short questions}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_106_DS",
@@ -899,7 +899,7 @@
       "tex_path": "tex/成功大學/NCKU_106_DS.tex",
       "reference_notes": "\\subsection*{一、Fill in the blank}",
       "question_count": 12,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_106_ITC",
@@ -912,7 +912,7 @@
       "tex_path": "tex/成功大學/NCKU_106_ITC.tex",
       "reference_notes": "\\subsection*{A-1 Multiple Choice Questions}",
       "question_count": 21,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_106_MIS",
@@ -925,7 +925,7 @@
       "tex_path": "tex/成功大學/NCKU_106_MIS.tex",
       "reference_notes": "\\subsection*{A1. Multiple select questions. Please select all the correct answers from the following questions.}",
       "question_count": 26,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_107_DS",
@@ -938,7 +938,7 @@
       "tex_path": "tex/成功大學/NCKU_107_DS.tex",
       "reference_notes": "",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_107_ITC",
@@ -951,7 +951,7 @@
       "tex_path": "tex/成功大學/NCKU_107_ITC.tex",
       "reference_notes": "",
       "question_count": 7,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_107_MIS",
@@ -964,7 +964,7 @@
       "tex_path": "tex/成功大學/NCKU_107_MIS.tex",
       "reference_notes": "\\subsection*{A. Short questions:}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_108_DS",
@@ -977,7 +977,7 @@
       "tex_path": "tex/成功大學/NCKU_108_DS.tex",
       "reference_notes": "",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_108_ITC",
@@ -990,7 +990,7 @@
       "tex_path": "tex/成功大學/NCKU_108_ITC.tex",
       "reference_notes": "\\subsection*{A-1. Multiple choice questions: (choose only ONE answer for a question)}",
       "question_count": 15,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_108_MIS",
@@ -1003,7 +1003,7 @@
       "tex_path": "tex/成功大學/NCKU_108_MIS.tex",
       "reference_notes": "\\subsection*{Part A. A1. Multiple choice questions. Choose the alternative that best completes the statement or answers the question.}",
       "question_count": 15,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_109_DS",
@@ -1016,7 +1016,7 @@
       "tex_path": "tex/成功大學/NCKU_109_DS.tex",
       "reference_notes": "\\subsection*{1. In each of the following question, please specify if the statement is true or false.}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_109_ITC",
@@ -1029,7 +1029,7 @@
       "tex_path": "tex/成功大學/NCKU_109_ITC.tex",
       "reference_notes": "\\subsection*{Part A. 1. Multiple choice questions. Choose the alternative that best completes the statement or answers the question}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_109_MIS",
@@ -1042,7 +1042,7 @@
       "tex_path": "tex/成功大學/NCKU_109_MIS.tex",
       "reference_notes": "\\subsection*{A. Short questions:}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_110_DS",
@@ -1055,7 +1055,7 @@
       "tex_path": "tex/成功大學/NCKU_110_DS.tex",
       "reference_notes": "",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_110_ITC",
@@ -1068,7 +1068,7 @@
       "tex_path": "tex/成功大學/NCKU_110_ITC.tex",
       "reference_notes": "\\subsection*{A-1 Multiple Choice Questions: (Choose only ONE answer for a question)}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_110_MIS",
@@ -1081,7 +1081,7 @@
       "tex_path": "tex/成功大學/NCKU_110_MIS.tex",
       "reference_notes": "\\subsection*{Part A. A1. Multiple choice questions. Choose the one alternative that best completes the statement or answers the question.}",
       "question_count": 16,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_111_DS",
@@ -1094,7 +1094,7 @@
       "tex_path": "tex/成功大學/NCKU_111_DS.tex",
       "reference_notes": "",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_111_ITC",
@@ -1107,7 +1107,7 @@
       "tex_path": "tex/成功大學/NCKU_111_ITC.tex",
       "reference_notes": "\\subsection*{A-1. Multiple choice questions: (choose only ONE answer for a question)}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_111_MIS",
@@ -1120,7 +1120,7 @@
       "tex_path": "tex/成功大學/NCKU_111_MIS.tex",
       "reference_notes": "\\subsection*{PART A 簡答題：}",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_112_DS",
@@ -1133,7 +1133,7 @@
       "tex_path": "tex/成功大學/NCKU_112_DS.tex",
       "reference_notes": "\\subsection*{Choose the alternative that best completes the statement or answers the question.}",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_112_ITC",
@@ -1146,7 +1146,7 @@
       "tex_path": "tex/成功大學/NCKU_112_ITC.tex",
       "reference_notes": "\\subsection*{True or False: Are each of the following True or False?}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_112_MIS",
@@ -1159,7 +1159,7 @@
       "tex_path": "tex/成功大學/NCKU_112_MIS.tex",
       "reference_notes": "",
       "question_count": 11,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_113_DS",
@@ -1172,7 +1172,7 @@
       "tex_path": "tex/成功大學/NCKU_113_DS.tex",
       "reference_notes": "",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_113_ITC",
@@ -1185,7 +1185,7 @@
       "tex_path": "tex/成功大學/NCKU_113_ITC.tex",
       "reference_notes": "\\subsection*{A-1 Multiple choice questions: (choose only ONE answer for a question)}",
       "question_count": 20,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_113_MIS",
@@ -1198,7 +1198,7 @@
       "tex_path": "tex/成功大學/NCKU_113_MIS.tex",
       "reference_notes": "\\subsection*{Part A. 1. Multiple choice questions. Choose the one alternative that best completes the statement or answers the question.}",
       "question_count": 16,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_114_DS",
@@ -1211,7 +1211,7 @@
       "tex_path": "tex/成功大學/NCKU_114_DS.tex",
       "reference_notes": "",
       "question_count": 17,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_114_ITC",
@@ -1224,7 +1224,7 @@
       "tex_path": "tex/成功大學/NCKU_114_ITC.tex",
       "reference_notes": "\\subsection*{Part A. I. Multiple choice questions. Choose the alternative that \\underline{best} completes the statement or answers the question.}",
       "question_count": 20,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_114_MIS",
@@ -1237,7 +1237,7 @@
       "tex_path": "tex/成功大學/NCKU_114_MIS.tex",
       "reference_notes": "",
       "question_count": 10,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_115_DS",
@@ -1250,7 +1250,7 @@
       "tex_path": "tex/成功大學/NCKU_115_DS.tex",
       "reference_notes": "",
       "question_count": 23,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_115_ITC",
@@ -1263,7 +1263,7 @@
       "tex_path": "tex/成功大學/NCKU_115_ITC.tex",
       "reference_notes": "\\subsection*{Part A: A-1. Multiple Choice (choose only ONE answer for each question)}",
       "question_count": 19,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCKU_115_MIS",
@@ -1276,7 +1276,7 @@
       "tex_path": "tex/成功大學/NCKU_115_MIS.tex",
       "reference_notes": "",
       "question_count": 9,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_105_DS",
@@ -1289,7 +1289,7 @@
       "tex_path": "tex/政治大學/NCCU_105_DS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_105_ITC_IM",
@@ -1302,7 +1302,7 @@
       "tex_path": "tex/政治大學/NCCU_105_ITC_IM.tex",
       "reference_notes": "\\subsection*{一、單選題}",
       "question_count": 14,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_105_ITC_TECH",
@@ -1315,7 +1315,7 @@
       "tex_path": "tex/政治大學/NCCU_105_ITC_TECH.tex",
       "reference_notes": "",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_105_MIS",
@@ -1328,7 +1328,7 @@
       "tex_path": "tex/政治大學/NCCU_105_MIS.tex",
       "reference_notes": "\\subsection*{一、請回答下列問題，並盡可能舉例說明：}",
       "question_count": 16,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_106_DS",
@@ -1341,7 +1341,7 @@
       "tex_path": "tex/政治大學/NCCU_106_DS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_106_ITC_IM",
@@ -1354,7 +1354,7 @@
       "tex_path": "tex/政治大學/NCCU_106_ITC_IM.tex",
       "reference_notes": "\\subsection*{一、填空題}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_106_ITC_TECH",
@@ -1367,7 +1367,7 @@
       "tex_path": "tex/政治大學/NCCU_106_ITC_TECH.tex",
       "reference_notes": "",
       "question_count": 3,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_106_MIS",
@@ -1380,7 +1380,7 @@
       "tex_path": "tex/政治大學/NCCU_106_MIS.tex",
       "reference_notes": "",
       "question_count": 7,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_107_DS",
@@ -1393,7 +1393,7 @@
       "tex_path": "tex/政治大學/NCCU_107_DS.tex",
       "reference_notes": "\\subsection*{I. Answer Yes (O)/No (X) for the following descriptions:}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_107_ITC_IM",
@@ -1406,7 +1406,7 @@
       "tex_path": "tex/政治大學/NCCU_107_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choices}",
       "question_count": 21,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_107_ITC_TECH",
@@ -1419,7 +1419,7 @@
       "tex_path": "tex/政治大學/NCCU_107_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、選擇題（答錯不倒扣）}",
       "question_count": 27,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_107_MIS",
@@ -1432,7 +1432,7 @@
       "tex_path": "tex/政治大學/NCCU_107_MIS.tex",
       "reference_notes": "\\subsection*{I. True/False: Write True or False to answer each question. Note: T, t, F, f are not acceptable answers.}",
       "question_count": 12,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_108_DS",
@@ -1445,7 +1445,7 @@
       "tex_path": "tex/政治大學/NCCU_108_DS.tex",
       "reference_notes": "\\subsection*{I. Answer Yes(O)/No(X) for the following statements:}",
       "question_count": 23,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_108_ITC_IM",
@@ -1458,7 +1458,7 @@
       "tex_path": "tex/政治大學/NCCU_108_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice}",
       "question_count": 20,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_108_ITC_TECH",
@@ -1471,7 +1471,7 @@
       "tex_path": "tex/政治大學/NCCU_108_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、是非題（\\underline{請使用 Y 或 O 表示正確；N 或 X 表示錯誤}。）}",
       "question_count": 24,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_108_MIS",
@@ -1484,7 +1484,7 @@
       "tex_path": "tex/政治大學/NCCU_108_MIS.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice: Write the Capital letter ONLY that represents the \\underline{best answer} to the questions below.}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_109_DS",
@@ -1497,7 +1497,7 @@
       "tex_path": "tex/政治大學/NCCU_109_DS.tex",
       "reference_notes": "\\subsection*{Answer the following questions:}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_109_ITC_IM",
@@ -1510,7 +1510,7 @@
       "tex_path": "tex/政治大學/NCCU_109_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_109_ITC_TECH",
@@ -1523,7 +1523,7 @@
       "tex_path": "tex/政治大學/NCCU_109_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、是非題（\\underline{請使用 Y 或 O 表示正確；N 或 X 表示錯誤}。）}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_109_MIS",
@@ -1536,7 +1536,7 @@
       "tex_path": "tex/政治大學/NCCU_109_MIS.tex",
       "reference_notes": "\\subsection*{Short Essay Questions:}",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_110_DS",
@@ -1549,7 +1549,7 @@
       "tex_path": "tex/政治大學/NCCU_110_DS.tex",
       "reference_notes": "",
       "question_count": 3,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_110_ITC_IM",
@@ -1562,7 +1562,7 @@
       "tex_path": "tex/政治大學/NCCU_110_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice}",
       "question_count": 15,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_110_ITC_TECH",
@@ -1575,7 +1575,7 @@
       "tex_path": "tex/政治大學/NCCU_110_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、是非題（\\underline{請使用 O 表示正確；X 表示錯誤}。）}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_110_MIS",
@@ -1588,7 +1588,7 @@
       "tex_path": "tex/政治大學/NCCU_110_MIS.tex",
       "reference_notes": "\\subsection*{Short Essay Questions}",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_111_DS",
@@ -1601,7 +1601,7 @@
       "tex_path": "tex/政治大學/NCCU_111_DS.tex",
       "reference_notes": "\\subsection*{I. Heap-Sort:}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_111_ITC_IM",
@@ -1614,7 +1614,7 @@
       "tex_path": "tex/政治大學/NCCU_111_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice}",
       "question_count": 16,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_111_ITC_TECH",
@@ -1627,7 +1627,7 @@
       "tex_path": "tex/政治大學/NCCU_111_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、是非題（\\underline{請使用 T 表示正確；F 表示錯誤}。）}",
       "question_count": 20,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_111_MIS",
@@ -1640,7 +1640,7 @@
       "tex_path": "tex/政治大學/NCCU_111_MIS.tex",
       "reference_notes": "\\subsection*{Essay Questions (You may answer the questions in either Traditional Chinese or English.)}",
       "question_count": 3,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_112_DS",
@@ -1653,7 +1653,7 @@
       "tex_path": "tex/政治大學/NCCU_112_DS.tex",
       "reference_notes": "\\subsection*{I. Dynamic Programming:}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_112_ITC_IM",
@@ -1666,7 +1666,7 @@
       "tex_path": "tex/政治大學/NCCU_112_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple Choice}",
       "question_count": 11,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_112_ITC_TECH",
@@ -1679,7 +1679,7 @@
       "tex_path": "tex/政治大學/NCCU_112_ITC_TECH.tex",
       "reference_notes": "\\subsection*{一、選擇題，選出最為正確的選項}",
       "question_count": 18,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_112_MIS",
@@ -1692,7 +1692,7 @@
       "tex_path": "tex/政治大學/NCCU_112_MIS.tex",
       "reference_notes": "\\subsection*{Essay Questions (You may answer the questions in either Traditional Chinese or English.)}",
       "question_count": 3,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_113_DS",
@@ -1705,7 +1705,7 @@
       "tex_path": "tex/政治大學/NCCU_113_DS.tex",
       "reference_notes": "\\subsection*{Sorting with a Heap}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_113_ITC_IM",
@@ -1718,7 +1718,7 @@
       "tex_path": "tex/政治大學/NCCU_113_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Multiple choice questions}",
       "question_count": 17,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_113_ITC_TECH",
@@ -1731,7 +1731,7 @@
       "tex_path": "tex/政治大學/NCCU_113_ITC_TECH.tex",
       "reference_notes": "\\subsection*{I. Multiple choice questions}",
       "question_count": 17,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_113_MIS",
@@ -1744,7 +1744,7 @@
       "tex_path": "tex/政治大學/NCCU_113_MIS.tex",
       "reference_notes": "\\subsection*{Essay Questions (You may answer the questions in either Traditional Chinese or English)}",
       "question_count": 5,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_114_DS",
@@ -1757,7 +1757,7 @@
       "tex_path": "tex/政治大學/NCCU_114_DS.tex",
       "reference_notes": "\\subsection*{一、Sorting with a Priority Queue}",
       "question_count": 7,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_114_ITC_IM",
@@ -1770,7 +1770,7 @@
       "tex_path": "tex/政治大學/NCCU_114_ITC_IM.tex",
       "reference_notes": "\\subsection*{I. Short-Answer Questions}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_114_ITC_TECH",
@@ -1783,7 +1783,7 @@
       "tex_path": "tex/政治大學/NCCU_114_ITC_TECH.tex",
       "reference_notes": "\\subsection*{Short-Answer Questions}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_114_MIS",
@@ -1796,7 +1796,7 @@
       "tex_path": "tex/政治大學/NCCU_114_MIS.tex",
       "reference_notes": "\\subsection*{Essay Questions}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_115_DS",
@@ -1809,7 +1809,7 @@
       "tex_path": "tex/政治大學/NCCU_115_DS.tex",
       "reference_notes": "\\subsection*{Tree Traversal and Heap Construction}",
       "question_count": 6,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_115_ITC_IM",
@@ -1822,7 +1822,7 @@
       "tex_path": "tex/政治大學/NCCU_115_ITC_IM.tex",
       "reference_notes": "\\subsection*{Short-Answer Questions}",
       "question_count": 7,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_115_ITC_TECH",
@@ -1835,7 +1835,7 @@
       "tex_path": "tex/政治大學/NCCU_115_ITC_TECH.tex",
       "reference_notes": "\\subsection*{Short-Answer Questions}",
       "question_count": 8,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NCCU_115_MIS",
@@ -1848,7 +1848,7 @@
       "tex_path": "tex/政治大學/NCCU_115_MIS.tex",
       "reference_notes": "\\subsection*{Questions:}",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_105_ITC",
@@ -1861,7 +1861,7 @@
       "tex_path": "tex/臺灣大學/NTU_105_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選）35 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 37,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_105_MIS",
@@ -1874,7 +1874,7 @@
       "tex_path": "tex/臺灣大學/NTU_105_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_106_ITC",
@@ -1887,7 +1887,7 @@
       "tex_path": "tex/臺灣大學/NTU_106_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}",
       "question_count": 25,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_106_MIS",
@@ -1900,7 +1900,7 @@
       "tex_path": "tex/臺灣大學/NTU_106_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_107_ITC",
@@ -1913,7 +1913,7 @@
       "tex_path": "tex/臺灣大學/NTU_107_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}",
       "question_count": 25,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_107_MIS",
@@ -1926,7 +1926,7 @@
       "tex_path": "tex/臺灣大學/NTU_107_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_108_ITC",
@@ -1939,7 +1939,7 @@
       "tex_path": "tex/臺灣大學/NTU_108_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選）20 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_108_MIS",
@@ -1952,7 +1952,7 @@
       "tex_path": "tex/臺灣大學/NTU_108_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_109_ITC",
@@ -1965,7 +1965,7 @@
       "tex_path": "tex/臺灣大學/NTU_109_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}",
       "question_count": 22,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_109_MIS",
@@ -1978,7 +1978,7 @@
       "tex_path": "tex/臺灣大學/NTU_109_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_110_ITC",
@@ -1991,7 +1991,7 @@
       "tex_path": "tex/臺灣大學/NTU_110_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}",
       "question_count": 28,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_110_MIS",
@@ -2004,7 +2004,7 @@
       "tex_path": "tex/臺灣大學/NTU_110_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_111_ITC",
@@ -2017,7 +2017,7 @@
       "tex_path": "tex/臺灣大學/NTU_111_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選）24 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 25,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_111_MIS",
@@ -2030,7 +2030,7 @@
       "tex_path": "tex/臺灣大學/NTU_111_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_112_ITC",
@@ -2043,7 +2043,7 @@
       "tex_path": "tex/臺灣大學/NTU_112_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}",
       "question_count": 29,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_112_MIS",
@@ -2056,7 +2056,7 @@
       "tex_path": "tex/臺灣大學/NTU_112_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_113_ITC",
@@ -2069,7 +2069,7 @@
       "tex_path": "tex/臺灣大學/NTU_113_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選）24 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 25,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_113_MIS",
@@ -2082,7 +2082,7 @@
       "tex_path": "tex/臺灣大學/NTU_113_MIS.tex",
       "reference_notes": "",
       "question_count": 4,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_114_ITC",
@@ -2095,7 +2095,7 @@
       "tex_path": "tex/臺灣大學/NTU_114_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題（單選）24 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 24,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_114_MIS",
@@ -2108,7 +2108,7 @@
       "tex_path": "tex/臺灣大學/NTU_114_MIS.tex",
       "reference_notes": "",
       "question_count": 3,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_115_ITC",
@@ -2121,7 +2121,7 @@
       "tex_path": "tex/臺灣大學/NTU_115_ITC.tex",
       "reference_notes": "\\subsection*{一、選擇題 (單選) 30 題，請在每題的選項內選擇最適當的答案。}",
       "question_count": 31,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     },
     {
       "exam_id": "NTU_115_MIS",
@@ -2134,7 +2134,7 @@
       "tex_path": "tex/臺灣大學/NTU_115_MIS.tex",
       "reference_notes": "",
       "question_count": 2,
-      "updated_at": "2026-12-28T16:35:59Z"
+      "updated_at": "2026-12-28T16:56:15Z"
     }
   ],
   "questions": [
@@ -27006,9 +27006,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 10,
+      "source_line": 11,
       "unit_label_raw": "資料庫系統",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following is a collection of data items organized as a set of formally-described tables from which data can be accessed or reassembled in many different ways without having to reorganize the database tables?\n    \\begin{enumerate}[A.]\n        \\item Relational database\n        \\item Array\n        \\item File allocation table\n        \\item Splay tree\n        \\item Venn diagram\n    \\end{enumerate}"
     },
@@ -27040,9 +27040,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 23,
+      "source_line": 24,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "The term \\blank\\ is used to describe a packet, frame, cell or other transmission unit that is too large in the networks.\n    \\begin{enumerate}[A.]\n        \\item Very large database\n        \\item Holographic storage\n        \\item Cold fusion\n        \\item Giant\n        \\item Electronic data interchange\n    \\end{enumerate}"
     },
@@ -27074,9 +27074,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 36,
+      "source_line": 37,
       "unit_label_raw": "作業系統",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which is the capability of control the access of multiple threads to any shared resource?\n    \\begin{enumerate}[A.]\n        \\item Serialization\n        \\item Synchronization\n        \\item Internationalization\n        \\item None of the above\n    \\end{enumerate}"
     },
@@ -27108,9 +27108,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 48,
+      "source_line": 49,
       "unit_label_raw": "作業系統",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which is the layer of a computer system between the hardware and the user program?\n    \\begin{enumerate}[A.]\n        \\item Operating environment\n        \\item Operating system\n        \\item System environment\n        \\item Database system\n    \\end{enumerate}"
     },
@@ -27142,9 +27142,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 60,
+      "source_line": 61,
       "unit_label_raw": "資料庫系統",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "What is a standard interactive and programming language for getting information from and updating a database?\n    \\begin{enumerate}[A.]\n        \\item Dynamic data exchange\n        \\item Structured Query Language\n        \\item ASCII\n        \\item Erlang programming language\n        \\item WebLogic\n    \\end{enumerate}"
     },
@@ -27176,9 +27176,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 73,
+      "source_line": 74,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which is an implementation of the path vector protocol?\n    \\begin{enumerate}[A.]\n        \\item Border Gateway Protocol (BGP)\n        \\item Routing Information Protocol (RIP)\n        \\item Open Shortest Path First (OSPF)\n        \\item None of these\n    \\end{enumerate}"
     },
@@ -27210,9 +27210,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 85,
+      "source_line": 86,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which is a connectionless, unreliable datagram protocol that is primarily responsible for addressing and routing packets between hosts?\n    \\begin{enumerate}[A.]\n        \\item IPv6\n        \\item IPv4\n        \\item Both IPv6 \\& IPv4\n        \\item None of the above\n    \\end{enumerate}"
     },
@@ -27244,9 +27244,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 97,
+      "source_line": 98,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which frames are used to transport user data and control information relating to user data (piggybacking)?\n    \\begin{enumerate}[A.]\n        \\item I-frames\n        \\item S-frames\n        \\item V-frames\n        \\item None of the above\n    \\end{enumerate}"
     },
@@ -27278,9 +27278,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 109,
+      "source_line": 110,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which protocol is used for transmitting multiple streams of data at the same time between two ends points that have established a connection in a network?\n    \\begin{enumerate}[A.]\n        \\item UDP\n        \\item SCTP\n        \\item TCP\n        \\item RIP\n    \\end{enumerate}"
     },
@@ -27312,9 +27312,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 121,
+      "source_line": 122,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which domain is used to map an address to a name?\n    \\begin{enumerate}[A.]\n        \\item Generic domains\n        \\item Country domains\n        \\item Inverse domain\n        \\item None of the above\n    \\end{enumerate}"
     },
@@ -27346,9 +27346,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 133,
+      "source_line": 134,
       "unit_label_raw": "資料儲存與數位表示",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following best describes the NOR operation?\n    \\begin{enumerate}[A.]\n        \\item An XOR followed by a NOT\n        \\item An OR followed by a NOT\n        \\item A NOT followed by an OR\n        \\item An AND followed by a NOT\n    \\end{enumerate}"
     },
@@ -27380,9 +27380,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 145,
+      "source_line": 146,
       "unit_label_raw": "資料儲存與數位表示",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following provides a compressed representation of an image by limiting the number of different pixel colors to 256, thereby enabling each pixel in an image to be represented by a single byte whose value indicates which of a palette of entries represents the pixel's color?\n    \\begin{enumerate}[A.]\n        \\item ASCII\n        \\item MPEG\n        \\item JPEG\n        \\item GIF\n    \\end{enumerate}"
     },
@@ -27414,9 +27414,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 157,
+      "source_line": 158,
       "unit_label_raw": "資料處理與計算機架構",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "An ARM based processor is an example of what kind of computer architecture?\n    \\begin{enumerate}[A.]\n        \\item x86\n        \\item CISC\n        \\item RISC\n        \\item Pentium\n    \\end{enumerate}"
     },
@@ -27448,9 +27448,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 169,
+      "source_line": 170,
       "unit_label_raw": "作業系統",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following is a task that is not performed by the kernel of an operating system?\n    \\begin{enumerate}[A.]\n        \\item Communicate with the user\n        \\item Schedule processes\n        \\item Allocate resources\n        \\item Avoid deadlock\n    \\end{enumerate}"
     },
@@ -27482,9 +27482,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 181,
+      "source_line": 182,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following connects existing networks to form an internet?\n    \\begin{enumerate}[A.]\n        \\item Bridge\n        \\item Router\n        \\item Switch\n        \\item Repeater\n    \\end{enumerate}"
     },
@@ -27516,9 +27516,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 193,
+      "source_line": 194,
       "unit_label_raw": "電腦網路與網際網路",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following identifies the application to which a message arriving from the Internet should be given?\n    \\begin{enumerate}[A.]\n        \\item Protocol\n        \\item Port number\n        \\item Domain\n        \\item Hop count\n    \\end{enumerate}"
     },
@@ -27550,9 +27550,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 205,
+      "source_line": 206,
       "unit_label_raw": "演算法基礎",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "The binary search algorithm is an example of an algorithm in which of the following classes?\n    \\begin{enumerate}[A.]\n        \\item $\\Theta(\\log_2 n)$\n        \\item $\\Theta(n)$\n        \\item $\\Theta(n \\log_2 n)$\n        \\item $\\Theta(n^2)$\n    \\end{enumerate}"
     },
@@ -27584,9 +27584,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 217,
+      "source_line": 218,
       "unit_label_raw": "程式語言與物件導向",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following is not a step in the process of compiling a program?\n    \\begin{enumerate}[A.]\n        \\item Executing the program\n        \\item Parsing the program\n        \\item Lexical analysis\n        \\item Code generation\n    \\end{enumerate}"
     },
@@ -27618,9 +27618,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 229,
+      "source_line": 230,
       "unit_label_raw": "程式語言與物件導向",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Which of the following is not associated with object-oriented programming?\n    \\begin{enumerate}[A.]\n        \\item Inheritance\n        \\item Resolution\n        \\item Encapsulation\n        \\item Polymorphism\n    \\end{enumerate}"
     },
@@ -27654,9 +27654,9 @@
       "has_code": true,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 241,
+      "source_line": 242,
       "unit_label_raw": "演算法基礎, 資料抽象與資料結構",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "The nodes in which of the trees below will be printed in alphabetical order by the following recursive procedure?\n\\begin{lstlisting}\nfunction printTree (Tree)\n    if (Tree is not None)\n        printTree(Tree.Left)\n        printTree (Tree.Right)\n          print(Tree.Value)\n\\end{lstlisting}\n    % [TikZ Redraw] Source: NSYSU_105_ITC.pdf, Page 3, Q20 (verify visual accuracy)\n    \\begin{enumerate}[A.]\n        \\item \\begin{tikzpicture}[baseline=(r.base), every node/.style={inner sep=2pt, font=\\sffamily}]\n                \\node (r) at (0, 0) {A};\n                \\node (a) at (-0.6, -0.9) {B};\n                \\node (b) at (0.6, -0.9) {C};\n                \\draw (r) -- (a);\n                \\draw (r) -- (b);\n            \\end{tikzpicture}\n        \\item \\begin{tikzpicture}[baseline=(r.base), every node/.style={inner sep=2pt, font=\\sffamily}]\n                \\node (r) at (0, 0) {C};\n                \\node (a) at (-0.6, -0.9) {A};\n                \\node (b) at (0.6, -0.9) {B};\n                \\draw (r) -- (a);\n                \\draw (r) -- (b);\n            \\end{tikzpicture}\n        \\item \\begin{tikzpicture}[baseline=(r.base), every node/.style={inner sep=2pt, font=\\sffamily}]\n                \\node (r) at (0, 0) {A};\n                \\node (a) at (-0.6, -0.9) {C};\n                \\node (b) at (0.6, -0.9) {B};\n                \\draw (r) -- (a);\n                \\draw (r) -- (b);\n            \\end{tikzpicture}\n    \\end{enumerate}"
     },
@@ -27688,9 +27688,9 @@
       "has_code": true,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 280,
+      "source_line": 281,
       "unit_label_raw": "程式語言與物件導向",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Consider the following JAVA code:\n\\begin{lstlisting}[language=Java]\npublic interface Moveable{ void move();}\n\npublic abstract class Animal implements Moveable{\n  private String name;\n  public abstract void eat();\n  public void move(){System.out.println(\"animal moves\");}\n  public void sleep(){..}\n}\n\npublic class Mammal extends Animal{\n  public void eat(){System.out.println(\"gimme meat!\");}\n  public void regulateTemperature(){..}\n}\n\npublic class Human extends Mammal{\n  public void think(){..}\n  public void move(){System.out.println(\"human walks\");}\n}\n\\end{lstlisting}\n    \\begin{enumerate}[A.]\n        \\item What is the result of executing the following code? (which eat() method will invoke or compiler error)\n\\begin{lstlisting}[language=Java]\nMovable m = new Mammal();\nm.eat();\n\\end{lstlisting}\n        \\item What is the result of executing the following code? (which move() method will invoke or compiler error)\n\\begin{lstlisting}[language=Java]\nAnimal a = new Human();\nMovable m = a;\nm.move();\n\\end{lstlisting}\n    \\end{enumerate}"
     },
@@ -27722,9 +27722,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 319,
+      "source_line": 320,
       "unit_label_raw": "演算法基礎",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "Write the script to solve the Towers of Hanoi problem for 4 disks.\\\\\n    There are 3 pegs. There are 4 disks stacked on the first peg. (The disks has a hole in the center). Please move the 4 disks from peg1 to peg3 and must obey a set of rules:\n    \\begin{enumerate}[a)]\n        \\item You can only move one disk at a time (from any peg to any other peg), and\n        \\item You can not stack a smaller disk on top of a larger disk\n    \\end{enumerate}\n\n    % [TikZ Redraw] Source: NSYSU_105_ITC.pdf, Page 4, Q2 (verify visual accuracy)\n    \\begin{center}\n    \\begin{tikzpicture}[disk/.style={draw, thick, fill=white, minimum height=4mm, inner sep=0pt}]\n        \\foreach \\x/\\n in {0/1, 4/2, 8/3} {\n            \\fill (\\x-0.08, 0) rectangle (\\x+0.08, 3.4);\n            \\node[font=\\large\\bfseries] at (\\x, 3.8) {Peg \\n};\n        }\n        \\node[disk, minimum width=14mm] at (0, 1.85) {};\n        \\node[disk, minimum width=19mm] at (0, 1.35) {};\n        \\node[disk, minimum width=25mm] at (0, 0.85) {};\n        \\node[disk, minimum width=31mm] at (0, 0.35) {};\n    \\end{tikzpicture}\n    \\end{center}"
     },
@@ -27756,11 +27756,11 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 345,
+      "source_line": 347,
       "unit_label_raw": "離散數學與基礎數學工具",
-      "audit_status": "flagged",
-      "audit_note": "文字尚未完成轉錄",
-      "latex_body": "% TODO-TEXT: NSYSU_105_ITC.pdf, Page 4, Q3 | 掃描遺失水平筆畫：加號僅存直劃，x_5 與 40 之間的關係符號完全不可見；依僅含水平筆畫推定為「=」，待清晰原卷確認\n    Determine the number of non-negative integer solutions for $x_1 + x_2 + x_3 + x_4 + x_5 = 40$."
+      "audit_status": "verified",
+      "audit_note": "",
+      "latex_body": "Determine the number of non-negative integer solutions for $x_1 + x_2 + x_3 + x_4 + x_5 = 40$."
     },
     {
       "question_id": "NSYSU_105_ITC__24",
@@ -27790,9 +27790,9 @@
       "has_code": false,
       "pdf_path": "pdf/中山大學/NSYSU_105_ITC.pdf",
       "tex_path": "tex/中山大學/NSYSU_105_ITC.tex",
-      "source_line": 352,
+      "source_line": 353,
       "unit_label_raw": "計算理論與密碼學",
-      "audit_status": "unverified",
+      "audit_status": "verified",
       "audit_note": "",
       "latex_body": "If we were using RSA encryption with the public keys $n = 91$ and $e = 5$, what would be the encrypted version of the message whose bit pattern is 11?"
     },

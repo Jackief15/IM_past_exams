@@ -2,7 +2,7 @@
 
 共 **164** 份已轉錄試卷、**2607** 道試題區塊（題組以單一區塊計）。
 標準路徑與檔名的 PDF 已轉錄 **164 / 164** 份，整體進度 **100.0%**。
-轉錄稽核進度（`% Audited:`）：**163 / 164** 份試卷已稽核；題目狀態 `verified=2583`、`unverified=23`、`flagged=1`。
+轉錄稽核進度（`% Audited:`）：**164 / 164** 份試卷已稽核；題目狀態 `verified=2607`、`unverified=0`、`flagged=0`。
 
 ## 各校轉錄進度
 
@@ -173,7 +173,7 @@
 | NCU_111_ITC__01 | ITC | DS | DS-12 | 二元搜尋樹 | tex/中央大學/NCU_111_ITC.tex:11 |
 | NCU_112_DS__06 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_112_DS.tex:73 |
 | NCU_115_DS__08 | DS | ITC | ITC-06 | 程式語言與物件導向 | tex/中央大學/NCU_115_DS.tex:136 |
-| NSYSU_105_ITC__23 | ITC | DS | DS-APP | 離散數學與基礎數學工具 | tex/中山大學/NSYSU_105_ITC.tex:345 |
+| NSYSU_105_ITC__23 | ITC | DS | DS-APP | 離散數學與基礎數學工具 | tex/中山大學/NSYSU_105_ITC.tex:347 |
 | NSYSU_107_ITC__16 | ITC | DS | DS-APP | 離散數學與基礎數學工具 | tex/中山大學/NSYSU_107_ITC.tex:236 |
 | NSYSU_108_ITC__11 | ITC | DS | DS-APP | 離散數學與基礎數學工具 | tex/中山大學/NSYSU_108_ITC.tex:132 |
 | NSYSU_108_ITC__12 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_108_ITC.tex:145 |
@@ -216,11 +216,10 @@
 | 題目 ID | 原題號 | LaTeX 來源 |
 | --- | --- | --- |
 
-## 文字尚未完成轉錄（1 題待複核）
+## 文字尚未完成轉錄（0 題待複核）
 
 | 題目 ID | 原題號 | LaTeX 來源 |
 | --- | --- | --- |
-| NSYSU_105_ITC__23 | II-3 | tex/中山大學/NSYSU_105_ITC.tex:345 |
 
 ## 保留於 tex、未收錄資料庫的題目（5 題）
 
@@ -256,8 +255,8 @@
 | NCU_114_DS__09 | tex/中央大學/NCU_114_DS.tex:165 | I-9 | B 樹與多路搜尋樹 |
 | NCU_115_DS__02 | tex/中央大學/NCU_115_DS.tex:24 | I-2 | 基礎資料結構, 二元搜尋樹 |
 | NSYSU_105_DS__06 | tex/中山大學/NSYSU_105_DS.tex:81 | II-7 | 基礎資料結構, 基礎圖形演算法 |
-| NSYSU_105_ITC__20 | tex/中山大學/NSYSU_105_ITC.tex:241 | I-20 | 演算法基礎, 資料抽象與資料結構 |
-| NSYSU_105_ITC__22 | tex/中山大學/NSYSU_105_ITC.tex:319 | II-2 | 演算法基礎 |
+| NSYSU_105_ITC__20 | tex/中山大學/NSYSU_105_ITC.tex:242 | I-20 | 演算法基礎, 資料抽象與資料結構 |
+| NSYSU_105_ITC__22 | tex/中山大學/NSYSU_105_ITC.tex:320 | II-2 | 演算法基礎 |
 | NSYSU_106_ITC__19 | tex/中山大學/NSYSU_106_ITC.tex:243 | II-3 | 資料抽象與資料結構 |
 | NSYSU_107_DS__02 | tex/中山大學/NSYSU_107_DS.tex:15 | I-2 | 基礎資料結構 |
 | NSYSU_107_DS__07 | tex/中山大學/NSYSU_107_DS.tex:90 | I-7 | 基礎圖形演算法, 最小生成樹 |
