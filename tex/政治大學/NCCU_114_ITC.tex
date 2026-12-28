@@ -1,9 +1,12 @@
 % =========================================================================
 % File: NCCU_114_ITC.tex
 % Source: pdf/政治大學/NCCU_114_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{114學年 政治大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{114學年 政治大學 資管所 計算機概論（ITC）}
+
+\subsection*{I. Short-Answer Questions}
 
 % --- 題組 1.1--1.2 ---
 \begin{examtag}{114}{政治大學}{ITC}{題組}{I-1}{資料庫系統}
@@ -42,7 +45,7 @@
     Answer the following questions about linear models.
     \begin{enumerate}
         \item[\textbf{4.1.}] Briefly explain linear regression and logistic regression. Highlight their major differences.
-        \item[\textbf{4.2.}] Consider the following method to learn a binary classifier. First, label the two classes as $0$ and $1$. Second, learn a linear regression $y = f(\vec{x})$ using usual supervised learning. Third, decide a threshold $t$ such that $f(\vec{x}) \ge t$ gives classification outcome $1$, and $f(\vec{x}) < t$ gives classification outcome $0$. Does this method make sense? Please detail your reasons.
+        \item[\textbf{4.2.}] Consider the following method to learn a binary classifier. First, label the two classes as $0$ and $1$. Second, learn a linear regression $y = f(\overline{x})$ using usual supervised learning. Third, decide a threshold $t$ such that $f(\overline{x}) \ge t$ gives classification outcome $1$, and $f(\overline{x}) < t$ gives classification outcome $0$. Does this method make sense? Please detail your reasons.
     \end{enumerate}
 \end{exercise}
 
@@ -80,9 +83,9 @@
     In the following function, $a$, $b$, $n$ are nonnegative integers. Explain what \code{f(a,b,n)} computes.
     \begin{lstlisting}
 function f(a, b, n) {
-  if (n==0)
+  if(n==0)
     return a;
-  if (n%2==0)
+  if(n%2==0)
     return f(a, b*b, n/2);
   else
     return f(a*b, b, n-1);
@@ -97,11 +100,11 @@ function f(a, b, n) {
 \begin{exercise}
     There are a total of $n$ courses you have to take, labeled from $0$ to $n - 1$. You are given an array of prerequisites $p$, where $\mathrm{len}(p) = n$, and each $p[i]$ is an array $[c_1, \dots, c_k]$ indicating that you must first take courses $c_1, \dots, c_k$ if you want to take course $i$. (You may assume that all course IDs fall between $0$ and $n - 1$.) Write a function that takes in $n$ and $p$, and returns true if you can finish all courses. Otherwise, return false.
 
-    \medskip\noindent\textbf{Example 1} Suppose that $n = 3$ and \code{p = [[1, 2], [], [1]]}. To take course $0$, you should have finished courses $1$ and $2$. To take course $2$, you should have finished course $1$. Since you can finish the courses in the order $1, 2, 0$, your function must return true.
+    \medskip\noindent\underline{Example 1} Suppose that $n = 3$ and \code{p = [[1, 2], [], [1]]}. To take course $0$, you should have finished courses $1$ and $2$. To take course $2$, you should have finished course $1$. Since you can finish the courses in the order $1, 2, 0$, your function must return true.
 
-    \medskip\noindent\textbf{Example 2} Suppose that $n = 2$ and \code{p = [[1], [0]]}. To take course $1$, you should have finished course $0$, and to take course $0$, you should have finished course $1$. This is impossible, so your function must return false.
+    \medskip\noindent\underline{Example 2} Suppose that $n = 2$ and \code{p = [[1], [0]]}. To take course $1$, you should have finished course $0$, and to take course $0$, you should have finished course $1$. This is impossible, so your function must return false.
 
-    \medskip\noindent\textbf{Example 3} Suppose that $n = 2$ and \code{p = [[0], []]}. Since it's impossible to have finished a course before taking it, your function must return false.
+    \medskip\noindent\underline{Example 3} Suppose that $n = 2$ and \code{p = [[0], []]}. Since it's impossible to have finished a course before taking it, your function must return false.
 
     \medskip\noindent To get full points, your algorithm must run in linear time, namely, $O(\mathrm{len}(p[0]) + \dots + \mathrm{len}(p[n-1]))$.
 \end{exercise}

@@ -1,9 +1,12 @@
 % =========================================================================
 % File: NCCU_115_ITC.tex
 % Source: pdf/政治大學/NCCU_115_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{115學年 政治大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{115學年 政治大學 資管所 計算機概論（ITC）}
+
+\subsection*{Short-Answer Questions}
 
 \begin{examtag}{115}{政治大學}{ITC}{題組}{I-1}{電腦網路與網際網路}
 \end{examtag}
@@ -13,7 +16,7 @@
         \item Office AP IP: 34.56.34.11 (Public/WAN facing)
         \item Your AP's WAN IP: 192.168.50.11 (Assigned by the Office AP via DHCP)
     \end{itemize}
-    This setup creates a ``Double NAT'' environment where packets from your private network must traverse two translation layers before reaching the Internet.
+    This setup creates a ``Double NAT'' environment where packets from your private network must traverse two different translation layers before reaching the Internet.
     \begin{enumerate}
         \item[\textbf{1.1.}] A laptop connected to your private AP and was assigned an IP: 10.20.30.50. Suppose it sends a request to a public web server at 1.1.1.1. How are the packet headers translated as they pass through your AP and the Office AP? Please illustrate with a NAT Translation Table.
         \item[\textbf{1.2.}] Several laptops in your private network send requests to the same public web server. How does your private AP ensure that the server's responses are correctly routed back to the senders?

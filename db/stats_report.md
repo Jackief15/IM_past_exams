@@ -2,7 +2,7 @@
 
 共 **114** 份已轉錄試卷、**1889** 道試題區塊（題組以單一區塊計）。
 標準路徑與檔名的 PDF 已轉錄 **114 / 129** 份，整體進度 **88.4%**。
-轉錄稽核進度（`% Audited:`）：**102 / 114** 份試卷已稽核；題目狀態 `verified=1791`、`unverified=97`、`flagged=1`。
+轉錄稽核進度（`% Audited:`）：**114 / 114** 份試卷已稽核；題目狀態 `verified=1889`、`unverified=0`、`flagged=0`。
 
 ## 各校轉錄進度
 
@@ -43,9 +43,9 @@
 | 題型 | 題數 |
 | --- | --- |
 | 選擇題 | 1308 |
-| 簡答（申論）題 | 327 |
+| 簡答（申論）題 | 323 |
 | 程式題 | 63 |
-| 題組 | 191 |
+| 題組 | 195 |
 
 ## 64 個標準單元題數分布（MIS / ITC / DS）
 
@@ -127,9 +127,9 @@
 
 | 題目 ID | 試卷考科 | 單元所屬考科 | 單元編碼 | 單元名稱 | LaTeX 來源 |
 | --- | --- | --- | --- | --- | --- |
-| NCCU_112_ITC__06 | ITC | DS | DS-13 | 紅黑樹與平衡搜尋樹 | tex/政治大學/NCCU_112_ITC.tex:101 |
-| NCCU_113_ITC__07 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/政治大學/NCCU_113_ITC.tex:102 |
-| NCCU_114_ITC__08 | ITC | DS | DS-20 | 基礎圖形演算法 | tex/政治大學/NCCU_114_ITC.tex:95 |
+| NCCU_112_ITC__06 | ITC | DS | DS-13 | 紅黑樹與平衡搜尋樹 | tex/政治大學/NCCU_112_ITC.tex:102 |
+| NCCU_113_ITC__07 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/政治大學/NCCU_113_ITC.tex:103 |
+| NCCU_114_ITC__08 | ITC | DS | DS-20 | 基礎圖形演算法 | tex/政治大學/NCCU_114_ITC.tex:98 |
 | NCKU_105_MIS__06 | MIS | ITC | ITC-05 | 演算法基礎 | tex/成功大學/NCKU_105_MIS.tex:50 |
 | NCKU_105_MIS__06 | MIS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_105_MIS.tex:50 |
 | NCKU_106_MIS__01 | MIS | ITC | ITC-01 | 資料儲存與數位表示 | tex/成功大學/NCKU_106_MIS.tex:13 |
@@ -213,10 +213,10 @@
 
 ## 圖表處理摘要
 
-- **TikZ 重繪題數**：56 題
-- **無法清楚辨識圖表（`\unclearfig`）題數**：1 題（完整清單見 `reports/unclear_figures.md`）
+- **TikZ 重繪題數**：57 題
+- **無法清楚辨識圖表（`\unclearfig`）題數**：0 題（完整清單見 `reports/unclear_figures.md`）
 
-## TikZ 繪製題目清單（56 題）
+## TikZ 繪製題目清單（57 題）
 
 | 題目 ID | LaTeX 來源 | 原題號 | 單元 |
 | --- | --- | --- | --- |
@@ -273,6 +273,7 @@
 | NCKU_114_DS__13 | tex/成功大學/NCKU_114_DS.tex:208 | III-2 | 基礎圖形演算法 |
 | NCKU_114_DS__17 | tex/成功大學/NCKU_114_DS.tex:280 | III-6 | 二元搜尋樹 |
 | NCKU_115_DS__04 | tex/成功大學/NCKU_115_DS.tex:51 | I-4 | 基礎資料結構 |
-| NCCU_110_ITC__14 | tex/政治大學/NCCU_110_ITC.tex:164 | II-4 | 作業系統 |
-| NCCU_112_ITC__05 | tex/政治大學/NCCU_112_ITC.tex:63 | I-5 | 資料抽象與資料結構 |
+| NCCU_110_ITC__14 | tex/政治大學/NCCU_110_ITC.tex:165 | II-4 | 作業系統 |
+| NCCU_110_MIS__01 | tex/政治大學/NCCU_110_MIS.tex:12 | I-1 | 全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 電信、網際網路與無線科技 |
+| NCCU_112_ITC__05 | tex/政治大學/NCCU_112_ITC.tex:64 | I-5 | 資料抽象與資料結構 |
 | NTU_111_MIS__01 | tex/臺灣大學/NTU_111_MIS.tex:10 | I-1 | 資訊系統、組織與競爭策略, 資訊系統專案管理與商業評估 |

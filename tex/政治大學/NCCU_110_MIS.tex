@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCCU_110_MIS.tex
 % Source: pdf/政治大學/NCCU_110_MIS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{110學年 政治大學 資管所 管理資訊系統（MIS）}
 \addcontentsline{toc}{section}{110學年 政治大學 資管所 管理資訊系統（MIS）}
@@ -13,8 +14,62 @@
 \begin{exercise}
     The COVID-19 outbreak has led many countries to issue stay-at-home orders. The Pew Research Center has investigated how Americans are using the Internet to stay connected and track information during the outbreak. The figure below shows part of the survey conducted in March 2020. Please identify and explain the key findings from the information below.
 
-    % TODO-FIG: NCCU_110_MIS.pdf, Page 1, Q1 | 掃描解析度不足且中央遭「政大」校徽浮水印遮蔽，第四欄（Used video calling or online conferencing services to attend a work meeting）多項百分比數值嚴重模糊無法辨識（如 College+、HS or less、Some college、Dem/Lean Dem 等），圖表為 Pew Research Center（2020 年 3 月 19–24 日）調查美國成年人於疫情期間使用網路溝通、搜尋與分享疫情資訊、視訊會議及線上聯繫醫療人員之跨人口統計（性別、年齡、種族、教育程度、城鄉與政黨傾向）百分比長條比較矩陣圖。
-    \unclearfig{NCCU_110_MIS.pdf (Page 1, Q1)}{掃描解析度不足且中央遭「政大」校徽浮水印遮蔽，第四欄（Used video calling or online conferencing services to attend a work meeting）多項百分比數值嚴重模糊無法辨識（如 College+、HS or less、Some college、Dem/Lean Dem 等），圖表為 Pew Research Center（2020 年 3 月 19–24 日）調查美國成年人於疫情期間使用網路溝通、搜尋與分享疫情資訊、視訊會議及線上聯繫醫療人員之跨人口統計（性別、年齡、種族、教育程度、城鄉與政黨傾向）百分比長條比較矩陣圖。}
+    % [TikZ Redraw] Source: NCCU_110_MIS.pdf, Page 1, Q1 (verify visual accuracy)
+    % 第四欄 U.S. adults=25、HS or less=11、Some college=21、College+=46 於掃描檔較模糊，已用長條長度與 Pew Research Center 2020-03-31 公開報告數值交叉核對。
+    \begin{center}
+    \begin{tikzpicture}[
+        x=1cm, y=1cm,
+        lab/.style={anchor=east, font=\sffamily\scriptsize, inner sep=1pt},
+        head/.style={anchor=south west, align=left, font=\sffamily\bfseries\tiny, inner sep=0pt},
+        num/.style={anchor=east, font=\sffamily\scriptsize, inner sep=1.5pt}
+    ]
+        \node[anchor=west, font=\bfseries\itshape\footnotesize, inner sep=0pt] at (0, 2.95)
+            {\% of U.S.\ adults who say that they have \underline{\hspace{0.5cm}} as a result of the coronavirus outbreak};
+        \node[head] at (2.30, 0.30) {Used email or\\messaging\\services to\\communicate\\with others};
+        \node[head] at (4.75, 0.30) {Searched online\\for information\\about the\\coronavirus};
+        \node[head] at (7.05, 0.30) {Used social\\media to share or\\post information\\about the\\coronavirus};
+        \node[head] at (9.25, 0.30) {Used video\\calling or online\\conferencing\\services to\\attend a work\\meeting};
+        \node[head] at (11.45, 0.30) {Used the internet\\or email to connect\\with doctors or\\other medical\\professionals};
+        \foreach \lab/\a/\b/\c/\d/\e/\y in {
+            {U.S. adults}/76/70/37/25/16/0.00,
+            {Men}/75/69/32/26/14/-0.58,
+            {Women}/78/71/43/24/18/-0.96,
+            {Ages 18-29}/80/82/44/32/16/-1.54,
+            {30-49}/80/79/41/33/19/-1.92,
+            {50-64}/71/64/34/22/14/-2.30,
+            {65+}/74/52/28/9/15/-2.68,
+            {White}/78/69/34/24/15/-3.26,
+            {Black}/64/61/37/25/19/-3.64,
+            {Hispanic}/77/76/49/23/18/-4.02,
+            {HS or less}/63/57/36/11/14/-4.60,
+            {Some college}/79/74/39/21/16/-4.98,
+            {College+}/91/83/38/46/19/-5.36,
+            {Rural}/69/62/34/14/13/-5.94,
+            {Suburban}/80/72/36/28/16/-6.32,
+            {Urban}/78/75/42/29/19/-6.70,
+            {Rep/Lean Rep}/75/67/35/20/14/-7.28,
+            {Dem/Lean Dem}/78/74/40/30/18/-7.66
+        } {
+            \node[lab] at (2.20, \y) {\lab};
+            \fill[black!80] (2.30, \y-0.14) rectangle ++(\a*0.0235, 0.28);
+            \node[num, text=white] at (2.30+\a*0.0235, \y) {\a};
+            \fill[black!65] (4.75, \y-0.14) rectangle ++(\b*0.0235, 0.28);
+            \node[num, text=white] at (4.75+\b*0.0235, \y) {\b};
+            \fill[black!50] (7.05, \y-0.14) rectangle ++(\c*0.0235, 0.28);
+            \node[num, text=white] at (7.05+\c*0.0235, \y) {\c};
+            \fill[black!25] (9.25, \y-0.14) rectangle ++(\d*0.0235, 0.28);
+            \node[num, anchor=west] at (9.25+\d*0.0235, \y) {\d};
+            \fill[black!12] (11.45, \y-0.14) rectangle ++(\e*0.0235, 0.28);
+            \node[num, anchor=west] at (11.45+\e*0.0235, \y) {\e};
+        }
+        \foreach \y in {-0.29, -1.25, -2.97, -4.31, -5.65, -6.99}
+            \draw[dotted, gray] (0, \y) -- (13.6, \y);
+        \node[anchor=north west, align=left, font=\sffamily\tiny, inner sep=0pt] at (0, -7.99)
+            {Note: Whites and blacks include only non-Hispanics. Hispanics are of any race. Those who did not give an answer are not shown.\\
+             Source: Survey of U.S.\ adults conducted March 19-24, 2020.};
+        \draw[gray] (-0.15, 3.25) rectangle (13.75, -8.69);
+    \end{tikzpicture}
+    \end{center}
 
     \noindent Source: Pew Research Center
 \end{exercise}
