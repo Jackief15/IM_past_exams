@@ -1,0 +1,507 @@
+'use strict';
+
+const DATA = window.EXAM_DATA;
+const $ = (id) => document.getElementById(id);
+const PAGE = 25;
+const TYPES = ['選擇題', '簡答（申論）題', '程式題', '題組'];
+const SUBJECTS = [['MIS', '管理資訊系統'], ['ITC', '計算機概論'], ['DS', '資料結構']];
+const SUBJECT_NAME = Object.fromEntries(SUBJECTS);
+const UNIT_NAME = Object.fromEntries(DATA.units.map(([code, name]) => [code, name]));
+const byId = new Map(DATA.questions.map((q) => [q.id, q]));
+const SCHOOL_NAME = {};
+for (const q of DATA.questions) {
+  const school = q.id.split('_')[0];
+  SCHOOL_NAME[school] = q.s;
+  q.e = `${school}-${q.y}`; // 某校某年，例如 NTU-114
+}
+const SCHOOLS = Object.keys(SCHOOL_NAME).sort((a, b) => SCHOOL_NAME[a].localeCompare(SCHOOL_NAME[b], 'zh-Hant'));
+const YEARS = [...new Set(DATA.questions.map((q) => q.y))].sort((a, b) => b - a);
+const EXAMS = new Set(DATA.questions.map((q) => q.e));
+const ALL = { e: [...EXAMS], u: DATA.units.map(([code]) => code) };
+
+// 純文字索引：同時收錄出處與單元名稱，讓關鍵字也能搜到單元。
+const strip = document.createElement('template');
+for (const q of DATA.questions) {
+  strip.innerHTML = q.h;
+  q.text = `${strip.content.textContent} ${q.u.map((c) => UNIT_NAME[c]).join(' ')}`.toLowerCase().replace(/\s+/g, ' ');
+}
+
+/* ---------- 狀態：篩選寫進網址，試卷存在瀏覽器 ---------- */
+const KEYS = ['k', 'e', 't', 'u'];
+const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', v: false, x: false };
+const paper = { ids: [], title: '資管所考古題練習卷', source: true, units: false, space: false };
+let matches = [];
+let shown = PAGE;
+
+function readHash() {
+  const p = new URLSearchParams(location.hash.slice(1));
+  for (const key of KEYS) {
+    const value = p.get(key) || '';
+    filters[key] = new Set(ALL[key] && value === 'all' ? ALL[key] : value.split(',').filter(Boolean));
+  }
+  // 網址寫成 NTU-114-115，展開成 NTU-114、NTU-115
+  filters.e = new Set([...filters.e].flatMap((part) => {
+    const [school, ...years] = part.split('-');
+    return years.map((y) => `${school}-${y}`);
+  }).filter((e) => EXAMS.has(e)));
+  filters.q = p.get('q') || '';
+  filters.v = p.has('v');
+  filters.x = p.has('x');
+}
+
+function writeHash() {
+  const p = new URLSearchParams();
+  for (const key of KEYS) {
+    if (!filters[key].size) continue;
+    if (filters[key].size === ALL[key]?.length) p.set(key, 'all');
+    else if (key === 'e') p.set(key, pickedYears().map(([school, years]) => [school, ...years].join('-')).join(','));
+    else p.set(key, [...filters[key]].join(','));
+  }
+  if (filters.q.trim()) p.set('q', filters.q.trim());
+  if (filters.v) p.set('v', '1');
+  if (filters.x) p.set('x', '1');
+  history.replaceState(null, '', p.size ? `#${p}` : location.pathname + location.search);
+}
+
+function loadPaper() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('im-exam-paper') || '{}');
+    Object.assign(paper, saved);
+    paper.ids = (saved.ids || []).filter((id) => byId.has(id));
+  } catch { /* 無法使用 localStorage 時，試卷只在本次瀏覽有效 */ }
+}
+
+function savePaper() {
+  try { localStorage.setItem('im-exam-paper', JSON.stringify(paper)); } catch { /* 同上 */ }
+  $('paper-count').textContent = paper.ids.length;
+}
+
+/* ---------- 篩選 ---------- */
+function test(q, skip) {
+  const f = filters;
+  if (skip !== 'k' && f.k.size && !f.k.has(q.k)) return false;
+  if (skip !== 'e' && f.e.size && !f.e.has(q.e)) return false;
+  if (skip !== 't' && f.t.size && !f.t.has(q.t)) return false;
+  if (skip !== 'u' && f.u.size && !q.u.some((c) => f.u.has(c))) return false;
+  if (f.v && !q.v) return false;
+  if (f.x && q.x) return false;
+  return words.every((w) => q.text.includes(w));
+}
+let words = [];
+
+const facetValues = {
+  k: SUBJECTS.map(([code, name]) => [code, name]),
+  t: TYPES.map((v) => [v, v === '簡答（申論）題' ? '簡答申論' : v]),
+};
+
+function buildFilters() {
+  for (const [key, values] of Object.entries(facetValues)) {
+    for (const [value, label] of values) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bubble';
+      b.dataset.value = value;
+      b.innerHTML = `${label} <small></small>`;
+      b.addEventListener('click', () => toggle(key, value));
+      $(`f-${key}`).append(b);
+    }
+  }
+  buildExamGrid();
+  $('all-e').addEventListener('click', () => toggleAll('e', ALL.e));
+  $('all-u').addEventListener('click', () => toggleAll('u', visibleUnits($('f-u'))));
+  for (const [code, name] of SUBJECTS) {
+    const box = document.createElement('details');
+    box.dataset.subject = code;
+    box.innerHTML = `<summary>${name}</summary><button type="button" class="link"></button>`;
+    box.querySelector('button').addEventListener('click', () => toggleAll('u', visibleUnits(box)));
+    for (const [unit, title, subject] of DATA.units) {
+      if (subject !== code) continue;
+      const row = document.createElement('label');
+      row.className = 'unit';
+      row.dataset.unit = unit;
+      row.innerHTML = `<input type="checkbox"><span>${title}</span><small></small>`;
+      row.firstChild.addEventListener('change', () => toggle('u', unit));
+      box.append(row);
+    }
+    $('f-u').append(box);
+  }
+}
+
+const yearsOf = (school) => YEARS.filter((y) => EXAMS.has(`${school}-${y}`));
+const schoolsIn = (year) => SCHOOLS.filter((s) => EXAMS.has(`${s}-${year}`));
+const visibleUnits = (root) => [...root.querySelectorAll('.unit:not([hidden])')].map((row) => row.dataset.unit);
+const pickedYears = () => SCHOOLS.map((s) => [s, yearsOf(s).filter((y) => filters.e.has(`${s}-${y}`))]).filter(([, years]) => years.length);
+
+function buildExamGrid() {
+  const button = (cls, html, name, values) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = `bare ${cls}`;
+    b.innerHTML = html;
+    b.dataset.name = name;
+    b.values = values;
+    b.addEventListener('click', () => toggleAll('e', values));
+    return b;
+  };
+  const head = $('f-e').createTHead().insertRow();
+  head.insertCell();
+  for (const y of YEARS) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.append(button('year', y, `${y} 年所有學校`, schoolsIn(y).map((s) => `${s}-${y}`)));
+    head.append(th);
+  }
+  const body = $('f-e').createTBody();
+  for (const s of SCHOOLS) {
+    const row = body.insertRow();
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.append(button('school', `${SCHOOL_NAME[s]}<small></small>`, `${SCHOOL_NAME[s]}所有年度`, yearsOf(s).map((y) => `${s}-${y}`)));
+    row.append(th);
+    for (const y of YEARS) {
+      const cell = row.insertCell();
+      if (EXAMS.has(`${s}-${y}`)) cell.append(button('cell', '', `${SCHOOL_NAME[s]} ${y} 年`, [`${s}-${y}`]));
+    }
+  }
+}
+
+// 已全部選取時改為全部取消；單一選項也適用。
+function toggleAll(key, values) {
+  const all = values.every((v) => filters[key].has(v));
+  for (const v of values) if (all) filters[key].delete(v); else filters[key].add(v);
+  update();
+}
+
+const allLabel = (key, values) => (values.length && values.every((v) => filters[key].has(v)) ? '取消全選' : '全選');
+
+function drawExamGrid() {
+  const counts = {};
+  for (const q of DATA.questions) if (test(q, 'e')) counts[q.e] = (counts[q.e] || 0) + 1;
+  for (const b of $('f-e').querySelectorAll('button')) {
+    const n = b.values.reduce((sum, e) => sum + (counts[e] || 0), 0);
+    b.setAttribute('aria-pressed', b.values.every((e) => filters.e.has(e)));
+    b.setAttribute('aria-label', `${b.dataset.name}，${n} 題`);
+    b.title = `${b.dataset.name}：${n} 題`;
+    b.classList.toggle('none', !n);
+    if (b.classList.contains('school')) b.querySelector('small').textContent = `${n} 題`;
+  }
+  $('all-e').textContent = allLabel('e', ALL.e);
+  $('picked-e').textContent = !filters.e.size ? '還沒選，目前包含所有學校與年度。'
+    : filters.e.size === EXAMS.size ? '已選所有學校與年度。'
+      : `已選：${pickedYears().map(([s, years]) => `${SCHOOL_NAME[s]} ${years.length === yearsOf(s).length ? '所有年度' : years.join('、')}`).join('；')}`;
+}
+
+function toggle(key, value) {
+  if (!filters[key].delete(value)) filters[key].add(value);
+  update();
+}
+
+function update() {
+  words = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
+  matches = DATA.questions.filter((q) => test(q));
+  shown = PAGE;
+  writeHash();
+  drawFilters();
+  drawList();
+}
+
+function drawFilters() {
+  for (const key of ['k', 't']) {
+    const counts = {};
+    for (const q of DATA.questions) if (test(q, key)) counts[q[key]] = (counts[q[key]] || 0) + 1;
+    for (const b of $(`f-${key}`).children) {
+      const n = counts[b.dataset.value] || 0;
+      b.setAttribute('aria-pressed', filters[key].has(b.dataset.value));
+      b.classList.toggle('none', !n);
+      b.querySelector('small').textContent = n;
+    }
+  }
+  drawExamGrid();
+  const counts = {};
+  for (const q of DATA.questions) if (test(q, 'u')) for (const c of q.u) counts[c] = (counts[c] || 0) + 1;
+  const find = $('unit-search').value.trim().toLowerCase();
+  for (const box of $('f-u').children) {
+    let visible = 0;
+    let picked = 0;
+    for (const row of box.querySelectorAll('.unit')) {
+      const code = row.dataset.unit;
+      const on = filters.u.has(code);
+      row.firstChild.checked = on;
+      row.lastChild.textContent = counts[code] || 0;
+      row.classList.toggle('none', !counts[code] && !on);
+      row.hidden = Boolean(find) && !UNIT_NAME[code].toLowerCase().includes(find);
+      visible += !row.hidden;
+      picked += on;
+    }
+    box.hidden = !visible;
+    if (find && visible) box.open = true;
+    box.querySelector('summary').textContent = SUBJECT_NAME[box.dataset.subject] + (picked ? `（已選 ${picked}）` : '');
+    box.querySelector('button').textContent = `${allLabel('u', visibleUnits(box))}${find ? '找到的單元' : `${SUBJECT_NAME[box.dataset.subject]}單元`}`;
+  }
+  const units = visibleUnits($('f-u'));
+  $('all-u').hidden = !units.length;
+  $('all-u').textContent = allLabel('u', units) + (find ? '找到的單元' : '');
+  if ($('keyword').value !== filters.q) $('keyword').value = filters.q;
+  $('only-verified').checked = filters.v;
+  $('hide-unclear').checked = filters.x;
+}
+
+/* ---------- 題目 ---------- */
+const MACROS = { '\\pk': '\\underline{\\textbf{#1}}', '\\BigO': '\\mathcal{O}(#1)', '\\floor': '\\left\\lfloor #1\\right\\rfloor', '\\ceil': '\\left\\lceil #1\\right\\rceil' };
+
+function renderMath(root) {
+  for (const el of root.querySelectorAll('.math:not([data-done])')) {
+    katex.render(el.textContent, el, { displayMode: el.classList.contains('display'), throwOnError: false, strict: 'ignore', macros: { ...MACROS } });
+    el.dataset.done = '1';
+  }
+}
+
+const label = (q) => `${q.s} ${q.y} 年 ${SUBJECT_NAME[q.k]} ${q.n}`;
+const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
+
+function questionCard(q) {
+  const el = document.createElement('article');
+  el.className = 'q';
+  el.innerHTML = `<header><div><h3>${label(q)}</h3><p class="meta">${q.t}｜${unitText(q)}｜${q.v ? '已對照原卷核對' : '尚未核對原卷'}</p></div><button type="button"></button></header>
+    <div class="body">${q.c === undefined ? '' : `<details class="scenario"><summary>這題需要先讀共用情境</summary>${DATA.shared[q.c]}</details>`}${q.i ? `<p class="instr"><small>原卷說明</small>${q.i}</p>` : ''}${q.h}</div>`;
+  const b = el.querySelector('header button');
+  const paint = () => {
+    const on = paper.ids.includes(q.id);
+    b.textContent = on ? '從試卷移除' : '加入試卷';
+    b.classList.toggle('in', on);
+  };
+  b.addEventListener('click', () => {
+    const at = paper.ids.indexOf(q.id);
+    if (at < 0) paper.ids.push(q.id); else paper.ids.splice(at, 1);
+    savePaper();
+    paint();
+  });
+  paint();
+  renderMath(el);
+  return el;
+}
+
+function drawList(append) {
+  const list = $('list');
+  if (!append) list.replaceChildren();
+  $('summary').textContent = matches.length === DATA.questions.length
+    ? `全部 ${matches.length.toLocaleString()} 題` : `符合 ${matches.length.toLocaleString()} 題`;
+  $('clear').hidden = matches.length === DATA.questions.length && !location.hash;
+  $('draw').hidden = !matches.length;
+  list.append(...matches.slice(list.children.length, shown).map(questionCard));
+  $('more').hidden = shown >= matches.length;
+  if (!matches.length) {
+    list.innerHTML = '<div class="none-found"><p>沒有符合所有條件的題目。</p><p>試著減少單元或年度的限制。</p></div>';
+  }
+  $('show-results').textContent = `看 ${matches.length.toLocaleString()} 題結果`;
+}
+
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function drawRandom(event) {
+  event.preventDefault();
+  const want = Math.max(1, Math.min(200, Number($('draw-n').value) || 1));
+  const have = new Set(paper.ids);
+  const pool = matches.filter((q) => !have.has(q.id));
+  const picked = shuffle(pool).slice(0, want);
+  paper.ids.push(...picked.map((q) => q.id));
+  savePaper();
+  drawList();
+  toast(!picked.length ? '符合的題目都已經在試卷裡了'
+    : picked.length < want ? `只剩 ${picked.length} 題可抽，已全部加入試卷` : `已加入 ${picked.length} 題`);
+}
+
+/* ---------- 我的試卷 ---------- */
+function drawPaper() {
+  $('title').value = paper.title;
+  $('p-source').checked = paper.source;
+  $('p-units').checked = paper.units;
+  $('p-space').checked = paper.space;
+  const none = !paper.ids.length;
+  for (const id of ['print', 'tex', 'empty', 'sort', 'shuffle']) $(id).disabled = none;
+  const sheet = $('sheet');
+  sheet.replaceChildren();
+  if (none) {
+    sheet.innerHTML = '<div class="none-found" style="border:0"><p>試卷裡還沒有題目。</p><p>到「選題」逐題加入，或設定條件後隨機抽題。</p></div>';
+    return;
+  }
+  const h = document.createElement('h2');
+  h.textContent = paper.title;
+  const count = document.createElement('p');
+  count.className = 'count';
+  count.textContent = `共 ${paper.ids.length} 題`;
+  sheet.append(h, count);
+  const firstUse = {};
+  paper.ids.forEach((id, i) => {
+    const q = byId.get(id);
+    const el = document.createElement('section');
+    // 短題整題不跨頁；長題允許跨頁，避免留下大片空白。
+    el.className = q.text.length < 900 ? 'pq fit' : 'pq';
+    const meta = [paper.source && label(q), paper.units && unitText(q)].filter(Boolean).join('｜');
+    let scenario = '';
+    if (q.c !== undefined) {
+      if (firstUse[q.c] === undefined) {
+        firstUse[q.c] = i + 1;
+        scenario = `<div class="scenario">${DATA.shared[q.c]}</div>`;
+        el.classList.remove('fit');
+      } else scenario = `<p class="instr">情境同第 ${firstUse[q.c]} 題。</p>`;
+    }
+    el.innerHTML = `<div class="no">${i + 1}.</div><div class="body">${meta ? `<p class="meta">${meta}</p>` : ''}${scenario}${q.i ? `<p class="instr"><small>原卷說明</small>${q.i}</p>` : ''}${q.h}
+      <div class="space${paper.space && q.t !== '選擇題' ? ' on' : ''}"></div></div>
+      <div class="tools"><button type="button" class="link" data-act="up"${i ? '' : ' disabled'}>上移</button><button type="button" class="link" data-act="down"${i < paper.ids.length - 1 ? '' : ' disabled'}>下移</button><button type="button" class="link" data-act="remove">移除</button></div>`;
+    el.querySelector('.tools').addEventListener('click', (e) => move(e.target.dataset.act, i));
+    for (const img of el.querySelectorAll('img')) img.loading = 'eager'; // 列印時圖要先載入
+    sheet.append(el);
+  });
+  renderMath(sheet);
+}
+
+function move(act, i) {
+  const ids = paper.ids;
+  if (act === 'remove') ids.splice(i, 1);
+  else if (act === 'up' && i) [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]];
+  else if (act === 'down' && i < ids.length - 1) [ids[i + 1], ids[i]] = [ids[i], ids[i + 1]];
+  else return;
+  savePaper();
+  drawPaper();
+}
+
+/* ---------- LaTeX 下載 ---------- */
+function loadTex() {
+  if (window.EXAM_TEX) return Promise.resolve(window.EXAM_TEX);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = 'data/tex.js';
+    s.onload = () => resolve(window.EXAM_TEX);
+    s.onerror = reject;
+    document.head.append(s);
+  });
+}
+
+const TEX_CHARS = { '\\': '\\textbackslash{}', '~': '\\textasciitilde{}', '^': '\\textasciicircum{}' };
+const texEscape = (s) => s.replace(/[\\~^&%$#_{}]/g, (c) => TEX_CHARS[c] || `\\${c}`);
+
+function buildTex(tex, ids, title) {
+  const used = new Set();
+  const out = [tex.head, '\\begin{document}', '\\pagestyle{plain}',
+    `\\begin{center}{\\Large\\bfseries ${texEscape(title)}}\\\\[4pt]共 ${ids.length} 題\\end{center}`];
+  for (const id of ids) {
+    const q = byId.get(id);
+    const [body, instructions] = tex.bodies[id];
+    if (q.c !== undefined && !used.has(q.c)) {
+      used.add(q.c);
+      out.push('\\par\\medskip', tex.shared[q.c], '\\par\\medskip');
+    }
+    out.push(`\n% ${id}`,
+      `\\begin{examtag}{${q.y}}{${q.s}}{${q.k}}{${q.t}}{${texEscape(q.n)}}{${q.u.map((c) => UNIT_NAME[c]).join(', ')}}`,
+      '\\end{examtag}', '\\begin{exercise}');
+    if (instructions) out.push(`{\\small\\bfseries ${instructions}\\par}\\smallskip`);
+    out.push(body, '\\end{exercise}');
+  }
+  out.push('\\end{document}', '');
+  return out.join('\n');
+}
+
+async function downloadTex() {
+  try {
+    const text = buildTex(await loadTex(), paper.ids, paper.title);
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'application/x-tex' }));
+    a.download = `${paper.title.replace(/[\\/:*?"<>|\s]+/g, '_') || '練習卷'}.tex`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+    toast('已下載，請用 XeLaTeX 編譯');
+  } catch {
+    toast('LaTeX 資料載入失敗，請重新整理後再試');
+  }
+}
+
+/* ---------- 介面 ---------- */
+let toastTimer;
+function toast(message) {
+  $('toast').textContent = message;
+  $('toast').classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('toast').classList.remove('on'), 2600);
+}
+
+function show(page) {
+  $('browse').hidden = page !== 'browse';
+  $('paper').hidden = page !== 'paper';
+  for (const name of ['browse', 'paper']) {
+    if (name === page) $(`tab-${name}`).setAttribute('aria-current', 'page');
+    else $(`tab-${name}`).removeAttribute('aria-current');
+  }
+  if (page === 'paper') drawPaper(); else drawList();
+  scrollTo(0, 0);
+}
+
+function openFilters(open) {
+  $('filters').classList.toggle('open', open);
+  $('open-filters').setAttribute('aria-expanded', open);
+  $('open-filters').textContent = open ? '收起篩選條件' : '篩選條件';
+}
+
+let typing;
+$('keyword').addEventListener('input', (e) => {
+  clearTimeout(typing);
+  typing = setTimeout(() => { filters.q = e.target.value; update(); }, 180);
+});
+$('unit-search').addEventListener('input', drawFilters);
+$('only-verified').addEventListener('change', (e) => { filters.v = e.target.checked; update(); });
+$('hide-unclear').addEventListener('change', (e) => { filters.x = e.target.checked; update(); });
+$('filters').addEventListener('submit', (e) => e.preventDefault());
+$('clear').addEventListener('click', () => {
+  for (const key of KEYS) filters[key].clear();
+  Object.assign(filters, { q: '', v: false, x: false });
+  $('unit-search').value = '';
+  update();
+});
+$('more').addEventListener('click', () => { shown += PAGE; drawList(true); });
+$('draw').addEventListener('submit', drawRandom);
+$('open-filters').addEventListener('click', () => openFilters(!$('filters').classList.contains('open')));
+$('show-results').addEventListener('click', () => { openFilters(false); scrollTo(0, 0); });
+$('tab-browse').addEventListener('click', () => show('browse'));
+$('tab-paper').addEventListener('click', () => show('paper'));
+$('title').addEventListener('input', (e) => {
+  paper.title = e.target.value;
+  savePaper();
+  const h = $('sheet').querySelector('h2');
+  if (h) h.textContent = paper.title;
+});
+for (const [id, key] of [['p-source', 'source'], ['p-units', 'units'], ['p-space', 'space']]) {
+  $(id).addEventListener('change', (e) => { paper[key] = e.target.checked; savePaper(); drawPaper(); });
+}
+$('sort').addEventListener('click', () => {
+  const order = new Map(DATA.questions.map((q, i) => [q.id, TYPES.indexOf(q.t) * 1e5 + i]));
+  paper.ids.sort((a, b) => order.get(a) - order.get(b));
+  savePaper();
+  drawPaper();
+});
+$('shuffle').addEventListener('click', () => { shuffle(paper.ids); savePaper(); drawPaper(); });
+$('empty').addEventListener('click', () => {
+  if (!confirm(`要移除試卷裡的 ${paper.ids.length} 題嗎？`)) return;
+  paper.ids = [];
+  savePaper();
+  drawPaper();
+});
+$('print').addEventListener('click', () => {
+  const old = document.title;
+  document.title = paper.title || old; // 存成 PDF 時的預設檔名
+  print();
+  document.title = old;
+});
+$('tex').addEventListener('click', downloadTex);
+addEventListener('hashchange', () => { readHash(); update(); });
+
+buildFilters();
+loadPaper();
+savePaper();
+readHash();
+update();
