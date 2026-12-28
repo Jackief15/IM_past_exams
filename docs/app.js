@@ -31,6 +31,31 @@ const ALL = { k: SUBJECTS.map(([code]) => code), e: [...EXAMS], t: TYPES, u: DAT
 const label = (q) => `${q.s} ${q.y} 年 ${SUBJECT_NAME[q.k]} ${q.n}`;
 const compactOrigin = (q) => `${q.s} ${q.y} · ${q.n}`;
 const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
+const SITE_URL = 'https://jackief15.github.io/IM_past_exams/';
+const REPORT_FORM = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSf2beI4EeaL7_qUcoLqyS-k07Yti64sd5WxDXKQzzF3j534Nw/viewform',
+  id: 'entry.1397457955',
+  source: 'entry.1944797252',
+  link: 'entry.1251740312',
+};
+const texPath = (q) => `tex/${q.s}/${q.id.split('__')[0]}.tex`;
+
+function questionUrl(q) {
+  const base = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
+    ? `${location.origin}${location.pathname}`
+    : SITE_URL;
+  return `${base}#id=${encodeURIComponent(q.id)}`;
+}
+
+function reportUrl(q) {
+  const p = new URLSearchParams({
+    usp: 'pp_url',
+    [REPORT_FORM.id]: q.id,
+    [REPORT_FORM.source]: `${label(q)}｜${texPath(q)}`,
+    [REPORT_FORM.link]: questionUrl(q),
+  });
+  return `${REPORT_FORM.url}?${p}`;
+}
 
 // 純文字索引：題目、單元、出處（含簡稱與校碼）、原卷說明與共用情境都能用關鍵字找到。
 const normalize = (s) => s
@@ -69,7 +94,7 @@ for (const q of DATA.questions) {
 
 /* ---------- 狀態：篩選寫進網址，試卷存在瀏覽器 ---------- */
 const KEYS = ['k', 'e', 't', 'u'];
-const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', v: false, x: false };
+const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', id: '', v: false, x: false };
 const paper = { ids: [], title: '資管所考古題練習卷', source: true, units: false, space: false };
 let matches = [];
 let viewMode = 'full'; // 'full' | 'compact'
@@ -90,6 +115,8 @@ function readHash() {
     }
     filters[key] = new Set(picked.filter((v) => ALL[key].includes(v)));
   }
+  const id = p.get('id') || '';
+  filters.id = byId.has(id) ? id : '';
   filters.q = p.get('q') || '';
   filters.v = p.has('v');
   filters.x = p.has('x');
@@ -103,6 +130,7 @@ function filterParams() {
     else if (key === 'e') p.set(key, pickedYears().map(([school, years]) => [school, ...years].join('-')).join(','));
     else p.set(key, [...filters[key]].join(','));
   }
+  if (filters.id) p.set('id', filters.id);
   if (filters.q.trim()) p.set('q', filters.q.trim());
   if (filters.v) p.set('v', '1');
   if (filters.x) p.set('x', '1');
@@ -136,6 +164,7 @@ function savePaper() {
 /* ---------- 篩選 ---------- */
 function test(q, skip) {
   const f = filters;
+  if (f.id && q.id !== f.id) return false;
   if (skip !== 'k' && f.k.size && !f.k.has(q.k)) return false;
   if (skip !== 'e' && f.e.size && !f.e.has(q.e)) return false;
   if (skip !== 't' && f.t.size && !f.t.has(q.t)) return false;
@@ -229,6 +258,7 @@ function buildExamGrid() {
 
 // 已全部選取時改為全部取消；單一選項也適用。
 function toggleAll(key, values) {
+  filters.id = '';
   const all = values.every((v) => filters[key].has(v));
   for (const v of values) if (all) filters[key].delete(v); else filters[key].add(v);
   update();
@@ -271,6 +301,10 @@ function drawActiveChips() {
     span.append(btn);
     root.append(span);
   };
+  if (filters.id) {
+    const q = byId.get(filters.id);
+    if (q) addChip(`指定單題：${label(q)}`, () => { filters.id = ''; update(); });
+  }
   if (filters.e.size && filters.e.size < EXAMS.size) {
     for (const [s, years] of pickedYears()) {
       const full = years.length === yearsOf(s).length;
@@ -290,6 +324,7 @@ function drawActiveChips() {
 }
 
 function toggle(key, value) {
+  filters.id = '';
   if (!filters[key].delete(value)) filters[key].add(value);
   update();
 }
@@ -398,10 +433,12 @@ function wireAddButton(btn, q) {
   paint();
 }
 
+const reportLinkHtml = (q) => `<a class="q-report" href="${reportUrl(q)}" target="_blank" rel="noopener noreferrer" title="回報本題錯字、排版、附圖或分類問題">回報問題</a>`;
+
 function questionCard(q) {
   const el = document.createElement('article');
   el.className = 'q';
-  if (viewMode === 'compact') {
+  if (viewMode === 'compact' && !filters.id) {
     el.innerHTML = `<div class="q-compact-row">
       <span class="q-compact-origin">${compactOrigin(q)}</span>
       <span class="subj-tag subj-${q.k}">${q.k}</span>
@@ -420,7 +457,7 @@ function questionCard(q) {
     toggleBtn.addEventListener('click', () => {
       const open = detail.hidden;
       if (open && !detail.dataset.filled) {
-        detail.innerHTML = `<p class="q-compact-meta">${label(q)} ｜ ${q.t} ｜ ${unitText(q)} ｜ ${q.v ? '✓ 已核對原卷' : '未核對原卷'}</p><div class="body">${bodyHtml(q)}</div>`;
+        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)} ｜ ${q.v ? '✓ 已核對原卷' : '未核對原卷'}</span>${reportLinkHtml(q)}</div><div class="body">${bodyHtml(q)}</div>`;
         renderMath(detail);
         detail.dataset.filled = '1';
       }
@@ -440,7 +477,10 @@ function questionCard(q) {
         </div>
         <p class="meta">${unitText(q)}</p>
       </div>
-      <button type="button" class="q-add"></button>
+      <div class="q-actions">
+        ${reportLinkHtml(q)}
+        <button type="button" class="q-add"></button>
+      </div>
     </header>
     <div class="body">${bodyHtml(q)}</div>`;
   wireAddButton(el.querySelector('.q-add'), q);
@@ -658,11 +698,11 @@ function setViewMode(mode) {
 let typing;
 $('keyword').addEventListener('input', (e) => {
   clearTimeout(typing);
-  typing = setTimeout(() => { filters.q = e.target.value; update(); }, 180);
+  typing = setTimeout(() => { filters.id = ''; filters.q = e.target.value; update(); }, 180);
 });
 $('unit-search').addEventListener('input', drawFilters);
-$('only-verified').addEventListener('change', (e) => { filters.v = e.target.checked; update(); });
-$('hide-unclear').addEventListener('change', (e) => { filters.x = e.target.checked; update(); });
+$('only-verified').addEventListener('change', (e) => { filters.id = ''; filters.v = e.target.checked; update(); });
+$('hide-unclear').addEventListener('change', (e) => { filters.id = ''; filters.x = e.target.checked; update(); });
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('toggle-exams').addEventListener('click', () => toggleDrawer('exams'));
 $('toggle-units').addEventListener('click', () => toggleDrawer('units'));
@@ -670,7 +710,7 @@ $('view-full').addEventListener('click', () => setViewMode('full'));
 $('view-compact').addEventListener('click', () => setViewMode('compact'));
 $('clear').addEventListener('click', () => {
   for (const key of KEYS) filters[key].clear();
-  Object.assign(filters, { q: '', v: false, x: false });
+  Object.assign(filters, { q: '', id: '', v: false, x: false });
   $('unit-search').value = '';
   update();
 });

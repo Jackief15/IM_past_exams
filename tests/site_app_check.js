@@ -80,14 +80,27 @@ for (const [i, story] of page.run('sharedText').entries()) {
 }
 assert.equal(page.search('絕對不會出現的字串'), 0);
 
-// 網址：無效值忽略，有效值保留並能還原
+// 網址：無效值忽略，有效值保留並能還原（含 #id 單題直連）
 const at = (hash) => { const c = open({ hash }); return [c.run('matches.length'), c.location.hash]; };
-for (const bad of ['#k=ds', '#t=abc', '#u=DS-99', '#e=NTU-999', '#k=&u=']) assert.deepEqual(at(bad), [total, ''], bad);
+for (const bad of ['#k=ds', '#t=abc', '#u=DS-99', '#e=NTU-999', '#id=NOPE_999__01', '#k=&u=']) assert.deepEqual(at(bad), [total, ''], bad);
 assert.deepEqual(at('#u=DS-99,DS-20'), at('#u=DS-20'));
 assert.deepEqual(at('#k=DS'), [count("q.k === 'DS'"), '#k=DS']);
 assert.equal(at('#e=NTU-115-114,NCCU-114-113')[0],
   count("['NTU-115','NTU-114','NCCU-114','NCCU-113'].includes(q.e)"));
 assert.deepEqual(at('#e=all&u=all&k=all'), [total, '#k=all&e=all&u=all']);
+
+// 單題直連與 Google Form 回報預填網址
+const sampleId = page.run('DATA.questions[0].id');
+assert.deepEqual(at(`#id=${sampleId}`), [1, `#id=${sampleId}`]);
+const direct = open({ hash: `#id=${sampleId}` });
+assert.equal(direct.run("toggle('k', 'DS'); filters.id"), '');
+const repUrl = new URL(page.run(`reportUrl(byId.get('${sampleId}'))`));
+assert.equal(repUrl.origin + repUrl.pathname,
+  'https://docs.google.com/forms/d/e/1FAIpQLSf2beI4EeaL7_qUcoLqyS-k07Yti64sd5WxDXKQzzF3j534Nw/viewform');
+assert.equal(repUrl.searchParams.get('usp'), 'pp_url');
+assert.equal(repUrl.searchParams.get('entry.1397457955'), sampleId);
+assert.ok(repUrl.searchParams.get('entry.1944797252').includes(`tex/${page.run(`byId.get('${sampleId}').s`)}/${sampleId.split('__')[0]}.tex`));
+assert.equal(repUrl.searchParams.get('entry.1251740312'), `https://jackief15.github.io/IM_past_exams/#id=${sampleId}`);
 
 // 瀏覽器拒絕更新網址時，篩選照常運作
 const strict = open({ replaceState() { throw new Error('SecurityError'); } });
