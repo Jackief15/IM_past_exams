@@ -13,6 +13,14 @@ const texSource = new vm.Script(read('data/tex.js'));
 // 任何屬性、呼叫與迭代都合法的假元素；畫面本身不在這裡測。
 function fake() {
   const own = {};
+  const listeners = new Map();
+  own.addEventListener = (type, fn) => {
+    if (!listeners.has(type)) listeners.set(type, []);
+    listeners.get(type).push(fn);
+  };
+  own.dispatch = (type, evt = {}) => {
+    for (const fn of listeners.get(type) || []) fn(evt);
+  };
   return new Proxy(function stub() {}, {
     get(_, key) {
       if (key === Symbol.iterator) return () => [][Symbol.iterator]();
@@ -25,23 +33,32 @@ function fake() {
   });
 }
 
-function open({ hash = '', saved, replaceState } = {}) {
-  const store = new Map(saved === undefined ? [] : [['im-exam-paper', saved]]);
+function open({ hash = '', saved, store: sharedStore, setItem, replaceState } = {}) {
+  const store = sharedStore || new Map(saved === undefined ? [] : [['im-exam-paper', saved]]);
   const scripts = [];
+  const els = new Map();
+  const winListeners = new Map();
   const location = { hash, pathname: '/', search: '' };
   const context = vm.createContext({
-    URLSearchParams, setTimeout: () => 0, clearTimeout() {}, scrollTo() {}, addEventListener() {},
+    URLSearchParams, setTimeout: () => 0, clearTimeout() {}, scrollTo() {},
+    addEventListener(type, fn) {
+      if (!winListeners.has(type)) winListeners.set(type, []);
+      winListeners.get(type).push(fn);
+    },
     Blob: class { constructor(parts) { this.text = parts.join(''); } },
     URL: { createObjectURL: (blob) => { context.files.push(blob.text); return ''; }, revokeObjectURL() {} },
     files: [], scripts, store, location, katex: { render() {} },
     history: { replaceState: replaceState || ((a, b, url) => { location.hash = url.startsWith('#') ? url : ''; }) },
     localStorage: {
       getItem: (k) => store.get(k) ?? null,
-      setItem: (k, v) => store.set(k, v),
+      setItem: (k, v) => (setItem ? setItem(k, v, store) : store.set(k, v)),
       removeItem: (k) => store.delete(k),
     },
     document: {
-      getElementById: () => fake(),
+      getElementById: (id) => {
+        if (!els.has(id)) els.set(id, fake());
+        return els.get(id);
+      },
       createElement(tag) {
         if (tag === 'template') {
           return { content: {}, set innerHTML(html) { this.content.textContent = html.replace(/<[^>]*>/g, ''); } };
@@ -56,6 +73,10 @@ function open({ hash = '', saved, replaceState } = {}) {
   context.window = context;
   for (const source of sources) source.runInContext(context);
   context.run = (code) => vm.runInContext(code, context);
+  context.el = (id) => els.get(id);
+  context.emit = (type, evt = {}) => {
+    for (const fn of winListeners.get(type) || []) fn(evt);
+  };
   context.search = (words) => {
     context.words_ = words;
     return context.run('filters.q = words_; update(); matches.length');
@@ -117,10 +138,69 @@ assert.equal(repUrl.searchParams.get('entry.1251740312'), `https://jackief15.git
 const legacySaved = open({ saved: JSON.stringify({ ids: ['NCCU_114_ITC__05', 'NCCU_115_ITC__01', 'UNKNOWN_999__01'], title: '王小明 114001' }) });
 assert.deepEqual([...legacySaved.run('paper.ids')], ['NCCU_114_ITC_IM__05', 'NCCU_115_ITC_IM__01']);
 assert.ok(legacySaved.store.has('im-exam-paper-backup'));
+assert.ok(legacySaved.el('toast').textContent.includes('原資料已另存備份'));
 legacySaved.run('resetLocalPaper()');
 assert.equal(legacySaved.run('paper.title'), '資管所考古題練習卷');
 assert.equal(legacySaved.store.has('im-exam-paper'), false);
 assert.equal(legacySaved.store.has('im-exam-paper-backup'), false);
+
+// 多分頁清除保護：分頁 A 清除後，分頁 B（含休眠分頁無 storage 事件與即時分頁）皆不得把舊資料寫回
+{
+  const shared = new Map([['im-exam-paper', JSON.stringify({ ids: ['NCCU_114_ITC_IM__05', 'NCCU_115_ITC_IM__01'], title: '王小明 114001' })]]);
+  const tabA = open({ store: shared });
+  const tabSleepingSort = open({ store: shared });
+  const tabSleepingTitle = open({ store: shared });
+  const tabLive = open({ store: shared });
+  tabA.run('resetLocalPaper()');
+  assert.equal(shared.has('im-exam-paper'), false);
+
+  // 未收到 storage 事件的分頁按排序或改標題，應清掉記憶體且不寫回舊資料
+  tabSleepingSort.run("sortPaper('year-desc')");
+  assert.deepEqual([...tabSleepingSort.run('paper.ids')], []);
+  assert.equal(tabSleepingSort.run('paper.title'), '資管所考古題練習卷');
+  assert.equal(shared.has('im-exam-paper'), false);
+
+  tabSleepingTitle.el('title').dispatch('input', { target: { value: '王小明新標題' } });
+  assert.deepEqual([...tabSleepingTitle.run('paper.ids')], []);
+  assert.equal(tabSleepingTitle.run('paper.title'), '資管所考古題練習卷');
+  assert.equal(shared.has('im-exam-paper'), false);
+
+  // 收到 storage 刪除事件的分頁立即清空記憶體
+  tabLive.emit('storage', { key: 'im-exam-paper', newValue: null });
+  assert.deepEqual([...tabLive.run('paper.ids')], []);
+  assert.equal(tabLive.run('paper.title'), '資管所考古題練習卷');
+  assert.equal(shared.has('im-exam-paper'), false);
+}
+
+// 備份失敗與損壞存檔保護：不得誤報備份成功，也不得覆寫原存檔
+{
+  const rawCorrupt = '{oops';
+  const corrupt = open({ saved: rawCorrupt });
+  assert.equal(corrupt.store.get('im-exam-paper'), rawCorrupt);
+  assert.ok(corrupt.el('toast').textContent.includes('未自動覆寫'));
+
+  const rawUnknown = JSON.stringify({ ids: ['NCCU_114_ITC_IM__05', 'UNKNOWN_999__01'], title: '舊試卷' });
+  let failBackup = true;
+  const quotaTab = open({
+    saved: rawUnknown,
+    setItem(k, v, st) {
+      if (failBackup && k === 'im-exam-paper-backup') throw new Error('QuotaExceededError');
+      st.set(k, v);
+    },
+  });
+  assert.equal(quotaTab.store.get('im-exam-paper'), rawUnknown);
+  assert.equal(quotaTab.store.has('im-exam-paper-backup'), false);
+  assert.ok(!quotaTab.el('toast').textContent.includes('原資料已另存備份'));
+  assert.ok(quotaTab.el('toast').textContent.includes('備份失敗'));
+  // 儲存空間仍滿時操作排序，仍不得覆寫唯一原存檔
+  quotaTab.run("sortPaper('year-desc')");
+  assert.equal(quotaTab.store.get('im-exam-paper'), rawUnknown);
+  // 空間釋放後重試，先成功備份再安全更新主存檔
+  failBackup = false;
+  quotaTab.run('savePaper()');
+  assert.equal(quotaTab.store.get('im-exam-paper-backup'), rawUnknown);
+  assert.notEqual(quotaTab.store.get('im-exam-paper'), rawUnknown);
+}
 
 // 瀏覽器拒絕更新網址時，篩選照常運作
 const strict = open({ replaceState() { throw new Error('SecurityError'); } });
@@ -227,5 +307,24 @@ process.on('exit', (code) => { if (!code && !finished) { console.error('LaTeX �
   assert.equal(c.files.length, 1);
   await c.run('downloadTex()');
   assert.deepEqual([c.scripts.length, c.files.length], [1, 2]);
+
+  // 版本不一致時禁止下載舊版 TeX，待載入相符版本後可正常恢復
+  const v = open({ saved: JSON.stringify({ ids: [first] }) });
+  const staleDownload = v.run('downloadTex()');
+  assert.equal(v.scripts.length, 1);
+  v.EXAM_TEX = { version: 'old0000000', head: '', shared: [], bodies: { [first]: ['OLD_STALE', ''] } };
+  v.scripts[0].onload();
+  await staleDownload;
+  assert.deepEqual([v.scripts.length, v.files.length], [0, 0]);
+  assert.equal(v.EXAM_TEX, undefined);
+  assert.ok(v.el('toast').textContent.includes('版本不一致'));
+  assert.throws(() => v.run(`buildTex({ version: 'old0000000', head: '', shared: [], bodies: {} }, paper)`), /version-mismatch/);
+
+  const goodDownload = v.run('downloadTex()');
+  assert.equal(v.scripts.length, 1);
+  texSource.runInContext(v);
+  v.scripts[0].onload();
+  await goodDownload;
+  assert.equal(v.files.length, 1);
   finished = true;
 })().catch((error) => { console.error(error); process.exit(1); });

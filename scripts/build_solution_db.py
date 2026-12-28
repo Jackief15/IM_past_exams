@@ -3,16 +3,37 @@
 
 import argparse
 from collections import Counter
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
 import sqlite3
+import tempfile
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX fallback
+    fcntl = None
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "db/exams.sqlite"
 SOLUTIONS_DIR = ROOT / "solutions"
+
+
+@contextmanager
+def db_write_lock(db_dir: Path):
+    """Share the same cross-process lock file as build_exam_db.py."""
+    db_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = db_dir / ".db.lock"
+    with open(lock_path, "a+", encoding="utf-8") as lock_file:
+        if fcntl is not None:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            if fcntl is not None:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
 
 TOKEN = re.compile(r"\\(begin|end)\s*\{([A-Za-z0-9*]+)\}|\\[A-Za-z@]+|\\[^\n]|[{}]")
 LSTLISTING = re.compile(r"\\begin\s*\{lstlisting\}(?:\[[^\]]*\])?.*?\\end\s*\{lstlisting\}", re.S)
@@ -155,75 +176,80 @@ def load_and_validate(db_path: Path):
 
 
 def import_solutions(db_path: Path, rows: list[dict], updated: str) -> None:
-    with closing(sqlite3.connect(db_path)) as con:
-        con.execute("PRAGMA foreign_keys = ON")
-        with con:
-            con.executemany(
-                """
-                INSERT INTO solutions (
-                    question_id, exam_id, final_answer_latex, key_concepts_json,
-                    solution_latex, common_pitfalls, verification_status, notes, updated_at
-                ) VALUES (
-                    :question_id, :exam_id, :final_answer_latex, :key_concepts_json,
-                    :solution_latex, :common_pitfalls, :verification_status, :notes, :updated_at
+    db_dir = db_path.parent
+    with db_write_lock(db_dir):
+        with closing(sqlite3.connect(db_path, timeout=5.0)) as con:
+            con.execute("PRAGMA foreign_keys = ON")
+            with con:
+                con.executemany(
+                    """
+                    INSERT INTO solutions (
+                        question_id, exam_id, final_answer_latex, key_concepts_json,
+                        solution_latex, common_pitfalls, verification_status, notes, updated_at
+                    ) VALUES (
+                        :question_id, :exam_id, :final_answer_latex, :key_concepts_json,
+                        :solution_latex, :common_pitfalls, :verification_status, :notes, :updated_at
+                    )
+                    ON CONFLICT(question_id) DO UPDATE SET
+                        exam_id = excluded.exam_id,
+                        final_answer_latex = excluded.final_answer_latex,
+                        key_concepts_json = excluded.key_concepts_json,
+                        solution_latex = excluded.solution_latex,
+                        common_pitfalls = excluded.common_pitfalls,
+                        verification_status = excluded.verification_status,
+                        notes = excluded.notes,
+                        updated_at = excluded.updated_at
+                    """,
+                    rows,
                 )
-                ON CONFLICT(question_id) DO UPDATE SET
-                    exam_id = excluded.exam_id,
-                    final_answer_latex = excluded.final_answer_latex,
-                    key_concepts_json = excluded.key_concepts_json,
-                    solution_latex = excluded.solution_latex,
-                    common_pitfalls = excluded.common_pitfalls,
-                    verification_status = excluded.verification_status,
-                    notes = excluded.notes,
-                    updated_at = excluded.updated_at
-                """,
-                rows,
+                if con.execute("PRAGMA foreign_key_check").fetchone():
+                    raise RuntimeError("SQLite 外鍵驗證失敗")
+
+            con.row_factory = sqlite3.Row
+            exported = []
+            for r in con.execute(
+                """
+                SELECT s.*, e.school, e.year, e.subject, q.question_type, q.section_num, q.question_num, q.original_qnum, q.problem_label, q.unit_label_raw
+                FROM solutions s
+                JOIN questions q ON s.question_id = q.question_id
+                JOIN exams e ON s.exam_id = e.exam_id
+                ORDER BY e.subject, e.year DESC, e.school, q.seq_in_exam
+                """
+            ):
+                item = dict(r)
+                item["key_concepts"] = json.loads(item.pop("key_concepts_json"))
+                exported.append(item)
+
+            coverage = con.execute(
+                """
+                SELECT e.exam_id, e.subject, COUNT(q.question_id) AS total, COUNT(s.question_id) AS solved
+                FROM exams e
+                JOIN questions q ON e.exam_id = q.exam_id
+                LEFT JOIN solutions s ON q.question_id = s.question_id
+                GROUP BY e.exam_id
+                HAVING solved > 0
+                ORDER BY e.subject, e.year DESC, e.school
+                """
+            ).fetchall()
+
+        out_json = db_dir / "solutions.json"
+        with tempfile.TemporaryDirectory(prefix=".sol-build-", dir=db_dir) as tmp:
+            stage_json = Path(tmp) / "solutions.json"
+            stage_json.write_text(
+                json.dumps(
+                    {
+                        "schema_version": "1.0",
+                        "generated_at": updated,
+                        "total_solutions": len(exported),
+                        "solutions": exported,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+                + "\n",
+                encoding="utf-8",
             )
-            if con.execute("PRAGMA foreign_key_check").fetchone():
-                raise RuntimeError("SQLite 外鍵驗證失敗")
-
-        con.row_factory = sqlite3.Row
-        exported = []
-        for r in con.execute(
-            """
-            SELECT s.*, e.school, e.year, e.subject, q.question_type, q.section_num, q.question_num, q.original_qnum, q.problem_label, q.unit_label_raw
-            FROM solutions s
-            JOIN questions q ON s.question_id = q.question_id
-            JOIN exams e ON s.exam_id = e.exam_id
-            ORDER BY e.subject, e.year DESC, e.school, q.seq_in_exam
-            """
-        ):
-            item = dict(r)
-            item["key_concepts"] = json.loads(item.pop("key_concepts_json"))
-            exported.append(item)
-
-        coverage = con.execute(
-            """
-            SELECT e.exam_id, e.subject, COUNT(q.question_id) AS total, COUNT(s.question_id) AS solved
-            FROM exams e
-            JOIN questions q ON e.exam_id = q.exam_id
-            LEFT JOIN solutions s ON q.question_id = s.question_id
-            GROUP BY e.exam_id
-            HAVING solved > 0
-            ORDER BY e.subject, e.year DESC, e.school
-            """
-        ).fetchall()
-
-    out_json = ROOT / "db/solutions.json"
-    out_json.write_text(
-        json.dumps(
-            {
-                "schema_version": "1.0",
-                "generated_at": updated,
-                "total_solutions": len(exported),
-                "solutions": exported,
-            },
-            ensure_ascii=False,
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+            stage_json.replace(out_json)
     print(f"已匯入 {len(rows)} 筆詳解至 {db_path}，並輸出 {out_json}。")
     print("\n【已建立詳解之試卷覆蓋率】")
     for eid, subj, total, solved in coverage:

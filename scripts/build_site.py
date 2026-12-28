@@ -740,15 +740,16 @@ def main():
     rows, shared, shared_tex, bodies, _ = convert_all(data, build_figures(list(wanted)))
 
     units = [[u["unit_code"], u["unit_name"], u["subject"]] for u in builder.curriculum_catalog().values()]
+    head = tex_template()
     version = hashlib.sha256(
-        json.dumps([rows, bodies], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        json.dumps([units, shared, rows, head, shared_tex, bodies], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     ).hexdigest()[:10]
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     write_js(SITE / "data/questions.js", "EXAM_DATA", {
         "version": version, "updated": data["generated_at"][:10], "exams": len(data["exams"]),
         "units": units, "shared": shared, "questions": rows})
     write_js(SITE / "data/tex.js", "EXAM_TEX", {
-        "version": version, "head": tex_template(), "shared": shared_tex, "bodies": bodies})
+        "version": version, "head": head, "shared": shared_tex, "bodies": bodies})
     size = (SITE / "data/questions.js").stat().st_size
     print(f"已輸出 {len(rows)} 題、{len(data['exams'])} 份試卷、{len(shared)} 篇共用情境至 docs/（題庫 {size / 1e6:.1f} MB）")
 

@@ -117,6 +117,9 @@ const PAPER_KEY = 'im-exam-paper';
 const PAPER_BACKUP_KEY = 'im-exam-paper-backup';
 const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', id: '', v: false, x: false };
 const paper = { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false };
+let syncedWithStorage = false;
+let lastSavedRaw = null;
+let storageWriteBlocked = false;
 let matches = [];
 let viewMode = 'full'; // 'full' | 'compact'
 let shown = PAGE;
@@ -164,15 +167,50 @@ function writeHash() {
   } catch { /* 瀏覽器會限制更新網址的頻率；網址沒更新不影響篩選結果 */ }
 }
 
-function loadPaper() {
-  let raw;
-  let saved;
+function resetPaperState() {
+  Object.assign(paper, { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false });
+  $('paper-count').textContent = 0;
+}
+
+function refreshPaperView() {
+  $('paper-count').textContent = paper.ids.length;
+  if (!$('paper').hidden) drawPaper();
+  else drawList();
+}
+
+function loadPaper({ silent = false } = {}) {
+  resetPaperState();
+  syncedWithStorage = false;
+  lastSavedRaw = null;
+  storageWriteBlocked = false;
+  let raw = null;
   try {
     raw = localStorage.getItem(PAPER_KEY);
+  } catch {
+    return false;
+  }
+  if (raw === null) return false;
+  let saved;
+  try {
     saved = JSON.parse(raw);
-  } catch { /* 無法使用 localStorage 或內容損壞時，從空白試卷開始 */ }
-  if (!saved || typeof saved !== 'object') return;
-  // 逐欄檢查型別，壞掉的欄位維持預設值；舊題號自動轉對應新 ID，未知字串保留備份並提示。
+  } catch {
+    syncedWithStorage = true;
+    lastSavedRaw = raw;
+    storageWriteBlocked = true;
+    if (!silent) toast('本機試卷存檔無法解析，已保留原資料未自動覆寫');
+    return false;
+  }
+  if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+    syncedWithStorage = true;
+    lastSavedRaw = raw;
+    storageWriteBlocked = true;
+    if (!silent) toast('本機試卷存檔格式異常，已保留原資料未自動覆寫');
+    return false;
+  }
+  syncedWithStorage = true;
+  lastSavedRaw = raw;
+  let migrated = false;
+  // 逐欄檢查型別，壞掉的欄位維持預設值；舊題號自動轉對應新 ID，未知字串先備份成功才提示與覆寫。
   if (Array.isArray(saved.ids)) {
     const kept = [];
     const seen = new Set();
@@ -180,6 +218,7 @@ function loadPaper() {
     for (const item of saved.ids) {
       const resolved = resolveQuestionId(item);
       if (resolved) {
+        if (resolved !== item) migrated = true;
         if (!seen.has(resolved)) { seen.add(resolved); kept.push(resolved); }
       } else if (typeof item === 'string' && item) {
         unknown.push(item);
@@ -187,22 +226,79 @@ function loadPaper() {
     }
     paper.ids = kept;
     if (unknown.length) {
-      try { localStorage.setItem(PAPER_BACKUP_KEY, raw); } catch { /* 忽略 */ }
-      toast(`舊試卷有 ${unknown.length} 題已不在題庫中，原資料已另存備份`);
+      let backedUp = false;
+      try {
+        localStorage.setItem(PAPER_BACKUP_KEY, raw);
+        backedUp = true;
+      } catch {
+        backedUp = false;
+      }
+      if (backedUp) {
+        if (!silent) toast(`舊試卷有 ${unknown.length} 題已不在題庫中，原資料已另存備份`);
+        migrated = true;
+      } else {
+        storageWriteBlocked = true;
+        if (!silent) toast(`舊試卷有 ${unknown.length} 題已不在題庫中，備份失敗；已保留原存檔未自動覆寫`);
+      }
     }
   }
   if (typeof saved.title === 'string') paper.title = saved.title;
   for (const key of ['source', 'units', 'space']) if (typeof saved[key] === 'boolean') paper[key] = saved[key];
+  $('paper-count').textContent = paper.ids.length;
+  return migrated && !storageWriteBlocked;
+}
+
+function syncFromStorageIfChanged() {
+  if (!syncedWithStorage) return false;
+  let current;
+  try {
+    current = localStorage.getItem(PAPER_KEY);
+  } catch {
+    return false;
+  }
+  if (current === lastSavedRaw) return false;
+  if (current === null) {
+    syncedWithStorage = false;
+    lastSavedRaw = null;
+    storageWriteBlocked = false;
+    resetPaperState();
+    refreshPaperView();
+    toast('本機試卷資料已在其他分頁清除');
+    return true;
+  }
+  loadPaper({ silent: true });
+  refreshPaperView();
+  toast('本機試卷已在其他分頁更新，已同步最新內容');
+  return true;
 }
 
 function savePaper() {
-  try { localStorage.setItem(PAPER_KEY, JSON.stringify(paper)); } catch { /* 無法儲存時，試卷只在本次瀏覽有效 */ }
+  if (syncFromStorageIfChanged()) return false;
+  if (storageWriteBlocked && lastSavedRaw !== null) {
+    try {
+      localStorage.setItem(PAPER_BACKUP_KEY, lastSavedRaw);
+      storageWriteBlocked = false;
+    } catch {
+      $('paper-count').textContent = paper.ids.length;
+      toast('原存檔備份仍失敗，已暫停覆寫本機存檔（本次修改僅保留於目前頁面）');
+      return false;
+    }
+  }
+  const nextRaw = JSON.stringify(paper);
+  try {
+    localStorage.setItem(PAPER_KEY, nextRaw);
+    syncedWithStorage = true;
+    lastSavedRaw = nextRaw;
+  } catch { /* 無法儲存時，試卷只在本次瀏覽有效 */ }
   $('paper-count').textContent = paper.ids.length;
+  return true;
 }
 
 function resetLocalPaper() {
-  Object.assign(paper, { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false });
-  $('paper-count').textContent = 0;
+  syncedWithStorage = false;
+  lastSavedRaw = null;
+  storageWriteBlocked = false;
+  resetPaperState();
   let cleared = true;
   try {
     localStorage.removeItem(PAPER_KEY);
@@ -478,6 +574,7 @@ function wireAddButton(btn, q) {
     btn.classList.toggle('in', on);
   };
   btn.addEventListener('click', () => {
+    if (syncFromStorageIfChanged()) return;
     const at = paper.ids.indexOf(q.id);
     if (at < 0) paper.ids.push(q.id); else paper.ids.splice(at, 1);
     savePaper();
@@ -575,6 +672,7 @@ function shuffle(items) {
 
 function drawRandom(event) {
   event.preventDefault();
+  if (syncFromStorageIfChanged()) return;
   const want = Math.max(1, Math.min(200, Number($('draw-n').value) || 1));
   const have = new Set(paper.ids);
   const pool = matches.filter((q) => !have.has(q.id));
@@ -632,6 +730,7 @@ function drawPaper() {
 }
 
 function move(act, i) {
+  if (syncFromStorageIfChanged()) return;
   const ids = paper.ids;
   if (act === 'remove') ids.splice(i, 1);
   else if (act === 'up' && i) [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]];
@@ -989,6 +1088,7 @@ async function copyText(text, successMsg) {
 }
 
 function downloadMd() {
+  if (syncFromStorageIfChanged() || !paper.ids.length) return;
   const text = buildMd(paper);
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'text/markdown;charset=utf-8' }));
@@ -1000,17 +1100,34 @@ function downloadMd() {
 
 /* ---------- LaTeX 下載 ---------- */
 let texLoading;
+function texVersionMatches(tex) {
+  if (!tex || typeof tex !== 'object' || !tex.bodies || typeof tex.bodies !== 'object') return false;
+  if (DATA.version && tex.version !== DATA.version) return false;
+  return true;
+}
+
 function loadTex() {
+  if (window.EXAM_TEX && !texVersionMatches(window.EXAM_TEX)) {
+    window.EXAM_TEX = undefined;
+    texLoading = undefined;
+  }
   texLoading ||= new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = DATA.version ? `data/tex.js?v=${encodeURIComponent(DATA.version)}` : 'data/tex.js';
-    const fail = () => {
+    const fail = (err) => {
       s.remove();
       texLoading = undefined; // 下次點擊可以重試
-      reject(new Error('tex.js 載入失敗'));
+      reject(err || new Error('tex.js 載入失敗'));
     };
-    s.onload = () => (window.EXAM_TEX ? resolve(window.EXAM_TEX) : fail());
-    s.onerror = fail;
+    s.onload = () => {
+      if (texVersionMatches(window.EXAM_TEX)) {
+        resolve(window.EXAM_TEX);
+      } else {
+        window.EXAM_TEX = undefined;
+        fail(new Error('version-mismatch'));
+      }
+    };
+    s.onerror = () => fail(new Error('tex.js 載入失敗'));
     document.head.append(s);
   });
   return texLoading;
@@ -1021,15 +1138,19 @@ const texEscape = (s) => s.replace(/[\\~^&%$#_{}]/g, (c) => TEX_CHARS[c] || `\\$
 
 // 內容與「輸出項目」的勾選一致，順序比照網頁上的試卷。
 function buildTex(tex, { ids, title, source, units, space }) {
+  if (!texVersionMatches(tex)) throw new Error('version-mismatch');
   const firstUse = {};
   const out = [tex.head, '\\begin{document}', '\\pagestyle{plain}',
     `\\begin{center}{\\Large\\bfseries ${texEscape(title)}}\\\\[4pt]共 ${ids.length} 題\\end{center}`];
   ids.forEach((id, i) => {
     const q = byId.get(id);
-    const [body, instructions] = tex.bodies[id];
+    const entry = tex.bodies[id];
+    if (!q || !entry) throw new Error('version-mismatch');
+    const [body, instructions] = entry;
     const names = units ? q.u.map((c) => UNIT_NAME[c]).join(', ') : '';
     let note = '';
     if (q.c !== undefined) {
+      if (!tex.shared || tex.shared[q.c] === undefined) throw new Error('version-mismatch');
       if (firstUse[q.c] === undefined) {
         firstUse[q.c] = i + 1;
         out.push('\\par\\medskip', tex.shared[q.c], '\\par\\medskip');
@@ -1054,6 +1175,7 @@ function buildTex(tex, { ids, title, source, units, space }) {
 let preparing = false;
 async function downloadTex() {
   if (preparing) return; // 資料還在載入時連點，只下載一次
+  if (syncFromStorageIfChanged() || !paper.ids.length) return;
   preparing = true;
   try {
     const text = buildTex(await loadTex(), paper);
@@ -1063,8 +1185,10 @@ async function downloadTex() {
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 10000);
     toast('已下載 .tex，請以 XeLaTeX 編譯');
-  } catch {
-    toast('LaTeX 資料載入失敗，請重新整理後再試');
+  } catch (err) {
+    toast(err && err.message === 'version-mismatch'
+      ? '題庫與 LaTeX 資料版本不一致，請重新整理頁面後再試'
+      : 'LaTeX 資料載入失敗，請重新整理後再試');
   } finally {
     preparing = false;
   }
@@ -1086,6 +1210,7 @@ function show(page) {
     if (name === page) $(`tab-${name}`).setAttribute('aria-current', 'page');
     else $(`tab-${name}`).removeAttribute('aria-current');
   }
+  syncFromStorageIfChanged();
   if (page === 'paper') drawPaper(); else drawList();
   scrollTo(0, 0);
 }
@@ -1140,16 +1265,23 @@ $('show-results').addEventListener('click', () => { openFilters(false); scrollTo
 $('tab-browse').addEventListener('click', () => show('browse'));
 $('tab-paper').addEventListener('click', () => show('paper'));
 $('title').addEventListener('input', (e) => {
+  if (syncFromStorageIfChanged()) return;
   paper.title = e.target.value;
   savePaper();
   const h = $('sheet').querySelector('h2');
   if (h) h.textContent = paper.title;
 });
 for (const [id, key] of [['p-source', 'source'], ['p-units', 'units'], ['p-space', 'space']]) {
-  $(id).addEventListener('change', (e) => { paper[key] = e.target.checked; savePaper(); drawPaper(); });
+  $(id).addEventListener('change', (e) => {
+    if (syncFromStorageIfChanged()) return;
+    paper[key] = e.target.checked;
+    savePaper();
+    drawPaper();
+  });
 }
 const DATA_INDEX = new Map(DATA.questions.map((q, i) => [q.id, i]));
 function sortPaper(mode) {
+  if (syncFromStorageIfChanged()) return;
   paper.ids.sort((a, b) => {
     const qa = byId.get(a);
     const qb = byId.get(b);
@@ -1163,8 +1295,14 @@ function sortPaper(mode) {
 $('sort').addEventListener('click', () => sortPaper('type'));
 $('sort-year-desc').addEventListener('click', () => sortPaper('year-desc'));
 $('sort-year-asc').addEventListener('click', () => sortPaper('year-asc'));
-$('shuffle').addEventListener('click', () => { shuffle(paper.ids); savePaper(); drawPaper(); });
+$('shuffle').addEventListener('click', () => {
+  if (syncFromStorageIfChanged()) return;
+  shuffle(paper.ids);
+  savePaper();
+  drawPaper();
+});
 $('empty').addEventListener('click', () => {
+  if (syncFromStorageIfChanged()) return;
   if (!confirm(`要移除試卷裡的 ${paper.ids.length} 題嗎？（標題與輸出設定將保留）`)) return;
   paper.ids = [];
   savePaper();
@@ -1175,18 +1313,36 @@ $('reset-local').addEventListener('click', () => {
   resetLocalPaper();
 });
 $('print').addEventListener('click', () => {
+  if (syncFromStorageIfChanged() || !paper.ids.length) return;
   const old = document.title;
   document.title = paper.title || old; // 存成 PDF 時的預設檔名
   print();
   document.title = old;
 });
-$('md-copy').addEventListener('click', () => copyText(buildMd(paper), `已複製整份試卷 Markdown（共 ${paper.ids.length} 題）`));
+$('md-copy').addEventListener('click', () => {
+  if (syncFromStorageIfChanged() || !paper.ids.length) return;
+  copyText(buildMd(paper), `已複製整份試卷 Markdown（共 ${paper.ids.length} 題）`);
+});
 $('md-dl').addEventListener('click', downloadMd);
 $('tex').addEventListener('click', downloadTex);
 addEventListener('hashchange', () => { readHash(); update(); });
+addEventListener('focus', () => { syncFromStorageIfChanged(); });
+addEventListener('storage', (e) => {
+  if (e.key !== null && e.key !== PAPER_KEY) return;
+  if (e.newValue === null) {
+    syncedWithStorage = false;
+    lastSavedRaw = null;
+    storageWriteBlocked = false;
+    resetPaperState();
+    refreshPaperView();
+    toast('本機試卷資料已在其他分頁清除');
+  } else if (e.newValue !== lastSavedRaw) {
+    loadPaper({ silent: true });
+    refreshPaperView();
+  }
+});
 
 buildFilters();
-loadPaper();
-savePaper();
+if (loadPaper()) savePaper();
 readHash();
 update();

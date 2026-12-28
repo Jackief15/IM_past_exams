@@ -3,13 +3,18 @@
 
 import argparse
 from collections import Counter
-from contextlib import closing
+from contextlib import closing, contextmanager
 from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import re
 import sqlite3
 import tempfile
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover - non-POSIX fallback
+    fcntl = None
 
 ROOT = Path(__file__).resolve().parents[1]
 RESOURCES = ROOT / "resources"
@@ -612,6 +617,21 @@ def make_stats_report(db, dataset, repairs, excluded=()):
     return "\n".join(lines) + "\n"
 
 
+@contextmanager
+def db_write_lock(db_dir: Path):
+    """Serialize concurrent writers (build_exam_db.py and build_solution_db.py) via flock."""
+    db_dir.mkdir(parents=True, exist_ok=True)
+    lock_path = db_dir / ".db.lock"
+    with open(lock_path, "a+", encoding="utf-8") as lock_file:
+        if fcntl is not None:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            if fcntl is not None:
+                fcntl.flock(lock_file.fileno(), fcntl.LOCK_UN)
+
+
 def preserve_existing_solutions(existing_db_path, valid_qids, *, timeout=5.0):
     """Carry over previously imported Stage 3 solutions when rebuilding db/exams.sqlite.
 
@@ -709,67 +729,68 @@ def build(exams, questions, catalog, repairs):
         "questions": exported_qs,
     }
 
-    preserved_solutions = preserve_existing_solutions(
-        db_dir / "exams.sqlite", {q["question_id"] for q in questions}
-    )
-
-    with tempfile.TemporaryDirectory(prefix=".exam-build-", dir=db_dir) as temporary:
-        stage = Path(temporary)
-        sqlite_path = stage / "exams.sqlite.tmp"
-        with closing(sqlite3.connect(sqlite_path)) as db:
-            db.execute("PRAGMA foreign_keys = ON")
-            with db:
-                db.executescript("BEGIN;\n" + ddl)
-                # Allow builds against the earlier 1.0 DDL as well.
-                if "exam_group" not in {r[1] for r in db.execute("PRAGMA table_info(exams)")}:
-                    db.execute("ALTER TABLE exams ADD COLUMN exam_group TEXT NOT NULL DEFAULT ''")
-                if "section_instructions" not in {r[1] for r in db.execute("PRAGMA table_info(questions)")}:
-                    db.execute("ALTER TABLE questions ADD COLUMN section_instructions TEXT NOT NULL DEFAULT ''")
-                for table_name, rows in (
-                    ("exams", exams),
-                    ("questions", questions),
-                    ("units", list(catalog.values())),
-                ):
-                    if not rows:
-                        continue
-                    cols = ", ".join(rows[0].keys())
-                    placeholders = ", ".join(":" + c for c in rows[0].keys())
-                    db.executemany(
-                        f"INSERT INTO {table_name} ({cols}) VALUES ({placeholders})", rows
-                    )
-                if unit_links:
-                    db.executemany(
-                        "INSERT INTO question_units (question_id, unit_name, unit_code, unit_subject, unit_rank) "
-                        "VALUES (?, ?, ?, ?, ?)",
-                        unit_links,
-                    )
-                if preserved_solutions:
-                    cols = ", ".join(preserved_solutions[0].keys())
-                    placeholders = ", ".join(":" + c for c in preserved_solutions[0].keys())
-                    db.executemany(
-                        f"INSERT INTO solutions ({cols}) VALUES ({placeholders})",
-                        preserved_solutions,
-                    )
-                db.execute(
-                    "INSERT INTO questions_fts (question_id, plain_text, unit_label_raw) "
-                    "SELECT question_id, plain_text, unit_label_raw FROM questions"
-                )
-                db.execute("INSERT INTO questions_fts (questions_fts) VALUES ('integrity-check')")
-                if db.execute("PRAGMA foreign_key_check").fetchone():
-                    raise RuntimeError("SQLite 外鍵驗證失敗")
-
-            stats_md = make_stats_report(db, dataset, repairs, excluded)
-
-        unclear_md = make_unclear_figures_report(exams, all_questions)
-        (stage / "questions.json").write_text(
-            json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    with db_write_lock(db_dir):
+        preserved_solutions = preserve_existing_solutions(
+            db_dir / "exams.sqlite", {q["question_id"] for q in questions}
         )
-        (stage / "stats_report.md").write_text(stats_md, encoding="utf-8")
 
-        sqlite_path.replace(db_dir / "exams.sqlite")
-        (stage / "questions.json").replace(db_dir / "questions.json")
-        (stage / "stats_report.md").replace(db_dir / "stats_report.md")
-        (reports_dir / "unclear_figures.md").write_text(unclear_md, encoding="utf-8")
+        with tempfile.TemporaryDirectory(prefix=".exam-build-", dir=db_dir) as temporary:
+            stage = Path(temporary)
+            sqlite_path = stage / "exams.sqlite.tmp"
+            with closing(sqlite3.connect(sqlite_path)) as db:
+                db.execute("PRAGMA foreign_keys = ON")
+                with db:
+                    db.executescript("BEGIN;\n" + ddl)
+                    # Allow builds against the earlier 1.0 DDL as well.
+                    if "exam_group" not in {r[1] for r in db.execute("PRAGMA table_info(exams)")}:
+                        db.execute("ALTER TABLE exams ADD COLUMN exam_group TEXT NOT NULL DEFAULT ''")
+                    if "section_instructions" not in {r[1] for r in db.execute("PRAGMA table_info(questions)")}:
+                        db.execute("ALTER TABLE questions ADD COLUMN section_instructions TEXT NOT NULL DEFAULT ''")
+                    for table_name, rows in (
+                        ("exams", exams),
+                        ("questions", questions),
+                        ("units", list(catalog.values())),
+                    ):
+                        if not rows:
+                            continue
+                        cols = ", ".join(rows[0].keys())
+                        placeholders = ", ".join(":" + c for c in rows[0].keys())
+                        db.executemany(
+                            f"INSERT INTO {table_name} ({cols}) VALUES ({placeholders})", rows
+                        )
+                    if unit_links:
+                        db.executemany(
+                            "INSERT INTO question_units (question_id, unit_name, unit_code, unit_subject, unit_rank) "
+                            "VALUES (?, ?, ?, ?, ?)",
+                            unit_links,
+                        )
+                    if preserved_solutions:
+                        cols = ", ".join(preserved_solutions[0].keys())
+                        placeholders = ", ".join(":" + c for c in preserved_solutions[0].keys())
+                        db.executemany(
+                            f"INSERT INTO solutions ({cols}) VALUES ({placeholders})",
+                            preserved_solutions,
+                        )
+                    db.execute(
+                        "INSERT INTO questions_fts (question_id, plain_text, unit_label_raw) "
+                        "SELECT question_id, plain_text, unit_label_raw FROM questions"
+                    )
+                    db.execute("INSERT INTO questions_fts (questions_fts) VALUES ('integrity-check')")
+                    if db.execute("PRAGMA foreign_key_check").fetchone():
+                        raise RuntimeError("SQLite 外鍵驗證失敗")
+
+                stats_md = make_stats_report(db, dataset, repairs, excluded)
+
+            unclear_md = make_unclear_figures_report(exams, all_questions)
+            (stage / "questions.json").write_text(
+                json.dumps(dataset, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            (stage / "stats_report.md").write_text(stats_md, encoding="utf-8")
+
+            sqlite_path.replace(db_dir / "exams.sqlite")
+            (stage / "questions.json").replace(db_dir / "questions.json")
+            (stage / "stats_report.md").replace(db_dir / "stats_report.md")
+            (reports_dir / "unclear_figures.md").write_text(unclear_md, encoding="utf-8")
 
 
 def main():

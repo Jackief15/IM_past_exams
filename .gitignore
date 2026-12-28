@@ -26,9 +26,11 @@ __pycache__/
 *.fdb_latexmk
 *.synctex.gz
 
-# Temporary database staging files & conflict copies
+# Temporary database staging files, lock files & conflict copies
 db/*.tmp
+db/.db.lock
 db/.exam-build-*/
+db/.sol-build-*/
 db/* [0-9]*.sqlite
 
 # Local AI agent workflows, prompts, skills & internal reports

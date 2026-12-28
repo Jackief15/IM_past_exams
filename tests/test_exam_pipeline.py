@@ -6,10 +6,12 @@ from pathlib import Path
 import sqlite3
 import sys
 import tempfile
+import threading
+import time
 import unittest
 from unittest.mock import patch
 
-from scripts import build_exam_db as builder, export_exam as exporter
+from scripts import build_exam_db as builder, build_solution_db as sol_builder, export_exam as exporter
 
 STAMP = "% Audited: 2026-12-24 | Tester | PDF+TikZ+Compile verified\n"
 OK = "% [Audit-OK]\n"
@@ -26,7 +28,7 @@ class PipelineTests(unittest.TestCase):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name).resolve()
-        for module in (builder, exporter):
+        for module in (builder, exporter, sol_builder):
             mock = patch.object(module, "ROOT", self.root)
             mock.start()
             self.addCleanup(mock.stop)
@@ -231,18 +233,115 @@ $ % \unclearfig{p}{code}
     def test_export_refuses_protected_output_paths(self):
         original = block("I-1", "KEEP_ME")
         self.build(original)
+        pdf_orig = self.root / "pdf/測試/X_114_MIS.pdf"
+        pdf_orig.parent.mkdir(parents=True, exist_ok=True)
+        pdf_bytes = b"%PDF-1.4 ORIGINAL%"
+        pdf_orig.write_bytes(pdf_bytes)
+
+        out_dir = self.root / "output"
+        out_dir.mkdir(parents=True, exist_ok=True)
+        pdf_link = out_dir / "trick.pdf"
+        pdf_link.symlink_to(pdf_orig)
+        tex_link = out_dir / "link.tex"
+        tex_link.symlink_to(self.path)
+        dir_link = out_dir / "link_dir"
+        dir_link.symlink_to(self.path.parent)
+
         db = ("--db", str(self.root / "db/exams.sqlite"))
         for bad_target in (
             self.path,
+            self.root / "TeX/測試/X_114_MIS.tex",
+            self.root / "DB/exams.tex",
+            self.root / "PDF/fake.pdf",
             self.root / "db/exams.tex",
             self.root / "resources/latex/preamble.tex",
             self.root / "docs/index.tex",
+            out_dir / "trick.tex",
+            tex_link,
+            dir_link / "new.tex",
         ):
             with self.subTest(bad_target=bad_target), self.assertRaises(SystemExit):
                 argv = ["export_exam.py", *db, "-o", str(bad_target)]
                 with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
                     exporter.main()
+        with self.assertRaises(SystemExit):
+            exporter.validate_output_path(out_dir / "trick.tex", will_compile=True)
         self.assertEqual(self.path.read_text(encoding="utf-8"), original)
+        self.assertEqual(pdf_orig.read_bytes(), pdf_bytes)
+
+    def test_concurrent_build_and_solution_import_serialized(self):
+        source = block("I-1", "Q1") + block("I-2", "Q2")
+        self.build(source)
+        db_path = self.root / "db/exams.sqlite"
+        updated = "2026-12-29T00:00:00Z"
+        row1 = {
+            "question_id": "X_114_MIS__01",
+            "exam_id": "X_114_MIS",
+            "final_answer_latex": "A",
+            "key_concepts_json": "[]",
+            "solution_latex": "Sol 1",
+            "common_pitfalls": "",
+            "verification_status": "verified",
+            "notes": "",
+            "updated_at": updated,
+        }
+        row2 = {
+            "question_id": "X_114_MIS__02",
+            "exam_id": "X_114_MIS",
+            "final_answer_latex": "B",
+            "key_concepts_json": "[]",
+            "solution_latex": "Sol 2",
+            "common_pitfalls": "",
+            "verification_status": "verified",
+            "notes": "",
+            "updated_at": updated,
+        }
+        with contextlib.redirect_stdout(io.StringIO()):
+            sol_builder.import_solutions(db_path, [row1], updated)
+
+        exam, rows, errors = self.parse(source)
+        self.assertFalse(errors)
+
+        read_done = threading.Event()
+        orig_preserve = builder.preserve_existing_solutions
+
+        def slow_preserve(path, qids, *, timeout=5.0):
+            res = orig_preserve(path, qids, timeout=timeout)
+            read_done.set()
+            time.sleep(0.15)
+            return res
+
+        thread_errors = []
+
+        def run_build():
+            try:
+                builder.build([exam], rows, self.catalog, None)
+            except BaseException as exc:  # pragma: no cover
+                thread_errors.append(exc)
+
+        def run_import():
+            try:
+                self.assertTrue(read_done.wait(timeout=3.0))
+                with contextlib.redirect_stdout(io.StringIO()):
+                    sol_builder.import_solutions(db_path, [row1, row2], updated)
+            except BaseException as exc:  # pragma: no cover
+                thread_errors.append(exc)
+
+        with patch.object(builder, "preserve_existing_solutions", slow_preserve):
+            t_build = threading.Thread(target=run_build)
+            t_import = threading.Thread(target=run_import)
+            t_build.start()
+            t_import.start()
+            t_build.join(timeout=10.0)
+            t_import.join(timeout=10.0)
+
+        self.assertFalse(thread_errors, f"Concurrent error: {thread_errors}")
+        with contextlib.closing(sqlite3.connect(db_path)) as con:
+            sql_rows = dict(con.execute("SELECT question_id, solution_latex FROM solutions").fetchall())
+        json_data = json.loads((self.root / "db/solutions.json").read_text(encoding="utf-8"))
+        json_rows = {s["question_id"]: s["solution_latex"] for s in json_data["solutions"]}
+        self.assertEqual(sql_rows, {"X_114_MIS__01": "Sol 1", "X_114_MIS__02": "Sol 2"})
+        self.assertEqual(json_rows, sql_rows)
 
     def test_build_aborts_when_existing_db_locked(self):
         self.build(block("I-1", "Q1"))

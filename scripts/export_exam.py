@@ -21,6 +21,7 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = ROOT / "db/exams.sqlite"
@@ -97,23 +98,57 @@ PROTECTED_FILES = ("README.md", ".gitignore", "AGENTS.md", "CLAUDE.md")
 VERBATIM_BLOCK_RE = re.compile(r"\\begin\{(lstlisting|verbatim)\}.*?\\end\{\1\}", re.S)
 
 
+def _is_protected_path(candidate: Path, root_resolved: Path) -> str | None:
+    """Return protected target label if candidate overlaps a protected project path."""
+    cand_resolved = candidate.resolve()
+    cand_parts_cf = tuple(p.casefold() for p in cand_resolved.parts)
+    root_parts_cf = tuple(p.casefold() for p in root_resolved.parts)
+
+    if cand_parts_cf[: len(root_parts_cf)] == root_parts_cf:
+        rel_cf = cand_parts_cf[len(root_parts_cf) :]
+        if rel_cf and rel_cf[0] in {d.casefold() for d in PROTECTED_DIRS}:
+            return f"{rel_cf[0]}/"
+        if len(rel_cf) == 1 and rel_cf[0] in {f.casefold() for f in PROTECTED_FILES}:
+            return rel_cf[0]
+
+    # Also verify via os.path.samefile() across existing ancestors (handles symlinks, firmlinks, case-insensitive FS).
+    protected_targets = [
+        (f"{d}/", root_resolved / d) for d in PROTECTED_DIRS
+    ] + [
+        (f, root_resolved / f) for f in PROTECTED_FILES
+    ]
+    existing_targets = [(lbl, p) for lbl, p in protected_targets if p.exists()]
+    for probe in (candidate, cand_resolved):
+        for anc in (probe, *probe.parents):
+            if not anc.exists():
+                continue
+            for lbl, target in existing_targets:
+                try:
+                    if os.path.samefile(anc, target):
+                        return lbl
+                except OSError:
+                    continue
+    return None
+
+
 def validate_output_path(out_path: Path, *, will_compile: bool = False) -> Path:
     """Resolve output .tex path and refuse overwriting project sources, DB, templates, or site."""
-    resolved = out_path.with_suffix(".tex").resolve()
+    base_tex = out_path.with_suffix(".tex")
     root_resolved = ROOT.resolve()
-    candidates = [resolved]
-    if will_compile:
-        candidates.extend(resolved.with_suffix(ext) for ext in (".pdf", ".aux", ".log", ".out", ".toc"))
-    for cand in candidates:
-        for dirname in PROTECTED_DIRS:
-            if cand.is_relative_to(root_resolved / dirname):
-                raise SystemExit(
-                    f"錯誤：輸出路徑 {cand} 位於受保護目錄 {dirname}/ 內，禁止覆蓋原始試卷、題目、資料庫、程式或網站檔案。"
-                )
-        for fname in PROTECTED_FILES:
-            if cand == (root_resolved / fname).resolve():
-                raise SystemExit(f"錯誤：輸出路徑 {cand} 不可覆蓋專案檔案 {fname}。")
-    return resolved
+    # Always inspect the raw requested path, .tex, and .pdf (even before --compile),
+    # plus auxiliary TeX outputs when compiling, resolving every path individually so
+    # pre-existing symlinks or case-insensitive variants cannot bypass protection.
+    exts = (".tex", ".pdf", ".aux", ".log", ".out", ".toc") if will_compile else (".tex", ".pdf")
+    candidates = [out_path, *(base_tex.with_suffix(ext) for ext in exts)]
+    for raw_cand in candidates:
+        hit = _is_protected_path(raw_cand, root_resolved)
+        if hit:
+            raise SystemExit(
+                f"錯誤：輸出路徑 {raw_cand.resolve()} 位於或指向受保護路徑 {hit}，禁止覆蓋原始試卷、題目、資料庫、程式或網站檔案。"
+            )
+    if base_tex.exists() and base_tex.is_dir():
+        raise SystemExit(f"錯誤：輸出路徑 {base_tex.resolve()} 為既有目錄，請指定 .tex 檔案路徑。")
+    return base_tex.resolve()
 
 
 def strip_leading_qnum(latex_body: str, question_num: str) -> str:
@@ -835,46 +870,69 @@ def tex_tool(name: str) -> str:
     return path
 
 
+def _safe_replace_file(src: Path, dst: Path) -> None:
+    """Copy src into dst.parent and atomically replace dst without following a symlink at dst."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=dst.parent, prefix=f".{dst.name}.", delete=False) as tmp:
+        tmp_path = Path(tmp.name)
+    try:
+        shutil.copyfile(src, tmp_path)
+        tmp_path.replace(dst)
+    except BaseException:
+        tmp_path.unlink(missing_ok=True)
+        raise
+
+
 def compile_tex(tex_path: Path, passes: int = 3, keep_aux: bool = False) -> Path:
     xelatex = tex_tool("xelatex")
 
-    tex_path = tex_path.resolve()
+    tex_path = validate_output_path(tex_path, will_compile=True)
     out_dir = tex_path.parent
-    toc_file = tex_path.with_suffix(".toc")
-    cmd = [
-        xelatex,
-        "-interaction=nonstopmode",
-        "-halt-on-error",
-        f"-output-directory={out_dir}",
-        str(tex_path),
-    ]
     env = os.environ.copy()
     # A missing optional font is expected during fallback probing.
     env.setdefault("MISSFONT_LOG", os.devnull)
     res_dir_str = RESOURCES_DIR.resolve().as_posix()
     existing_texinputs = env.get("TEXINPUTS", "")
     env["TEXINPUTS"] = f"{res_dir_str}:{existing_texinputs}" if existing_texinputs else f"{res_dir_str}:"
-    prev_toc = None
-    for p in range(1, max(passes, 3) + 1):
-        proc = subprocess.run(cmd, cwd=str(out_dir), env=env, capture_output=True, text=True)
-        if proc.returncode != 0:
-            log_tail = "\n".join(proc.stdout.splitlines()[-35:])
-            raise SystemExit(
-                f"xelatex 第 {p} 次編譯失敗（exit {proc.returncode}）。\n"
-                f"請檢查日誌：{tex_path.with_suffix('.log')}\n"
-                f"--- 錯誤尾段 ---\n{log_tail}"
-            )
-        cur_toc = toc_file.read_text(encoding="utf-8", errors="ignore") if toc_file.exists() else ""
-        if p >= 2 and cur_toc == prev_toc:
-            break
-        prev_toc = cur_toc
 
-    pdf_path = tex_path.with_suffix(".pdf")
-    if not keep_aux:
-        for ext in (".aux", ".log", ".out", ".toc"):
-            aux_file = tex_path.with_suffix(ext)
-            if aux_file.exists():
-                aux_file.unlink()
+    with tempfile.TemporaryDirectory(prefix="mis-export-compile-") as work_dir_str:
+        work_dir = Path(work_dir_str)
+        toc_file = work_dir / f"{tex_path.stem}.toc"
+        cmd = [
+            xelatex,
+            "-interaction=nonstopmode",
+            "-halt-on-error",
+            f"-output-directory={work_dir}",
+            str(tex_path),
+        ]
+        prev_toc = None
+        for p in range(1, max(passes, 3) + 1):
+            proc = subprocess.run(cmd, cwd=str(out_dir), env=env, capture_output=True, text=True)
+            if proc.returncode != 0:
+                tmp_log = work_dir / f"{tex_path.stem}.log"
+                log_dst = tex_path.with_suffix(".log")
+                if tmp_log.exists():
+                    _safe_replace_file(tmp_log, log_dst)
+                log_tail = "\n".join(proc.stdout.splitlines()[-35:])
+                raise SystemExit(
+                    f"xelatex 第 {p} 次編譯失敗（exit {proc.returncode}）。\n"
+                    f"請檢查日誌：{log_dst}\n"
+                    f"--- 錯誤尾段 ---\n{log_tail}"
+                )
+            cur_toc = toc_file.read_text(encoding="utf-8", errors="ignore") if toc_file.exists() else ""
+            if p >= 2 and cur_toc == prev_toc:
+                break
+            prev_toc = cur_toc
+
+        # Re-verify destination paths right before moving artifacts out of the temporary directory.
+        tex_path = validate_output_path(tex_path, will_compile=True)
+        pdf_path = tex_path.with_suffix(".pdf")
+        _safe_replace_file(work_dir / f"{tex_path.stem}.pdf", pdf_path)
+        if keep_aux:
+            for ext in (".aux", ".log", ".out", ".toc"):
+                aux_src = work_dir / f"{tex_path.stem}{ext}"
+                if aux_src.exists():
+                    _safe_replace_file(aux_src, tex_path.with_suffix(ext))
     return pdf_path
 
 
