@@ -1,0 +1,732 @@
+% =========================================================================
+% File: NSYSU_114_DS.tex
+% Source: pdf/中山大學/NSYSU_114_DS.pdf
+% =========================================================================
+\section*{114學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{114學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{Multiple Choice Questions}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    If a list of items B, C, A, D, E are enqueued into a queue in this order, what is the item that will be extracted when dequeuing from the queue the 2nd time?
+    \begin{enumerate}[A.]
+        \item B
+        \item C
+        \item A
+        \item E
+        \item D
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-2}{線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    Which sorting algorithm takes the most space?
+    \begin{enumerate}[A.]
+        \item Quicksort
+        \item Selection Sort
+        \item Insertion Sort
+        \item Heapsort
+        \item Mergesort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-3}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    What is the in-order traversal of the following binary search tree?
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 2, Q3 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily\small}, >={Stealth[length=2mm]}, thick]
+        \node[n] (v50) at (5.08, -0.43) {50};
+        \node[n] (v30) at (2.67, -1.78) {30};
+        \node[n] (v60) at (7.43, -1.78) {60};
+        \node[n] (v20) at (1.52, -3.13) {20};
+        \node[n] (v39) at (3.47, -3.00) {39};
+        \node[n] (v51) at (6.73, -3.10) {51};
+        \node[n] (v65) at (8.35, -2.95) {65};
+        \node[n] (v3) at (0.78, -4.55) {3};
+        \node[n] (v25) at (2.05, -4.52) {25};
+        \node[n] (v31) at (3.07, -4.43) {31};
+        \draw[->] (v50) -- (v30);
+        \draw[->] (v50) -- (v60);
+        \draw[->] (v30) -- (v20);
+        \draw[->] (v30) -- (v39);
+        \draw[->] (v60) -- (v51);
+        \draw[->] (v60) -- (v65);
+        \draw[->] (v20) -- (v3);
+        \draw[->] (v20) -- (v25);
+        \draw[->] (v39) -- (v31);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item 3 20 25 30 31 39 50 51 60 65
+        \item 50 30 20 3 25 39 31 60 51 65
+        \item 3 25 20 31 39 30 51 65 60 50
+        \item 3 25 20 31 39 30 50 51 65 60
+        \item 65 60 51 50 39 31 30 25 20 3
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-4}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity of the following code?
+    \begin{lstlisting}[language=C++]
+int aggregate = 0;
+for (int i = 1; i <= N; i = i * 2){
+    for (int j = N; j > 0; j--){
+        aggregate += i+j;
+    }
+}
+    \end{lstlisting}
+    \begin{enumerate}[A.]
+        \item $O(1)$
+        \item $O(N)$
+        \item $O(\log N)$
+        \item $O(N^2)$
+        \item $O(N \log N)$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-5}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which node is in the largest strongly connected component of the following directed graph represented in an adjacency list?
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 3, Q5 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[b/.style={draw, minimum size=5.5mm, inner sep=1pt, font=\sffamily\small}, >={Stealth[length=2mm]}, thick]
+        \node[b] (r0) at (0, -0.00) {A};
+        \node[b] (r0n0) at (1.2, -0.00) {C};
+        \draw[->] (r0) -- (r0n0);
+        \node[b] (r0n1) at (2.4, -0.00) {H};
+        \draw[->] (r0n0) -- (r0n1);
+        \node[b] (r1) at (0, -0.55) {B};
+        \node[b] (r1n0) at (1.2, -0.55) {A};
+        \draw[->] (r1) -- (r1n0);
+        \node[b] (r2) at (0, -1.10) {C};
+        \node[b] (r2n0) at (1.2, -1.10) {B};
+        \draw[->] (r2) -- (r2n0);
+        \node[b] (r2n1) at (2.4, -1.10) {D};
+        \draw[->] (r2n0) -- (r2n1);
+        \node[b] (r3) at (0, -1.65) {D};
+        \node[b] (r3n0) at (1.2, -1.65) {C};
+        \draw[->] (r3) -- (r3n0);
+        \node[b] (r3n1) at (2.4, -1.65) {A};
+        \draw[->] (r3n0) -- (r3n1);
+        \node[b] (r4) at (0, -2.20) {E};
+        \node[b] (r4n0) at (1.2, -2.20) {F};
+        \draw[->] (r4) -- (r4n0);
+        \node[b] (r5) at (0, -2.75) {F};
+        \node[b] (r5n0) at (1.2, -2.75) {E};
+        \draw[->] (r5) -- (r5n0);
+        \node[b] (r6) at (0, -3.30) {G};
+        \node[b] (r6n0) at (1.2, -3.30) {D};
+        \draw[->] (r6) -- (r6n0);
+        \node[b] (r6n1) at (2.4, -3.30) {I};
+        \draw[->] (r6n0) -- (r6n1);
+        \node[b] (r7) at (0, -3.85) {H};
+        \node[b] (r7n0) at (1.2, -3.85) {I};
+        \draw[->] (r7) -- (r7n0);
+        \node[b] (r8) at (0, -4.40) {I};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item B
+        \item H
+        \item I
+        \item F
+        \item G
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-6}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which item is the root of a red-black tree when constructed with the items 5, 7, 20, 31, 6, 2, 8, 1, 3, 26 inserted in this order?
+    \begin{enumerate}[A.]
+        \item 5
+        \item 6
+        \item 7
+        \item 8
+        \item 20
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-7}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    For a binary search tree whose pre-order traversal is 10 5 3 2 1 7 6 8 20 15 12 16 and in-order traversal is 1 2 3 5 6 7 8 10 12 15 16 20, what would be the 5\textsuperscript{th} item in its post-order traversal?
+    \begin{enumerate}[A.]
+        \item 8
+        \item 15
+        \item 5
+        \item 6
+        \item 7
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-8}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the postfix expression of the following infix expression?
+
+    5+(7-2)*2+5/2
+    \begin{enumerate}[A.]
+        \item +*-+5722/52
+        \item ++5*-722/52
+        \item 57+2-2*52/+
+        \item 572-2*+52/+
+        \item 57+22*-52/+
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-9}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    What is the weight of the minimal spanning tree of the following graph?
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 4, Q9 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily\small}, thick]
+        \node[n] (A) at (0.88, -3.66) {A};
+        \node[n] (I) at (2.52, -3.65) {I};
+        \node[n] (M) at (1.80, -1.55) {M};
+        \node[n] (G) at (3.28, -1.89) {G};
+        \node[n] (B) at (4.38, -0.83) {B};
+        \node[n] (F) at (5.80, -1.22) {F};
+        \node[n] (E) at (8.26, -0.69) {E};
+        \node[n] (N) at (7.23, -1.69) {N};
+        \node[n] (H) at (4.42, -3.22) {H};
+        \node[n] (L) at (7.03, -2.86) {L};
+        \node[n] (C) at (8.71, -2.78) {C};
+        \node[n] (K) at (5.95, -4.09) {K};
+        \node[n] (D) at (9.72, -3.97) {D};
+        \node[n] (J) at (4.20, -5.22) {J};
+        \draw (A) -- node[above left] {5} (G);
+        \draw (A) -- node[above] {2} (I);
+        \draw (A) -- node[below] {5} (J);
+        \draw (I) -- node[above right] {4} (J);
+        \draw (I) -- node[above] {3} (H);
+        \draw (M) -- node[above] {2} (G);
+        \draw (G) -- node[above left] {2} (B);
+        \draw (G) -- node[right] {2} (H);
+        \draw (B) -- node[above] {1} (F);
+        \draw (H) -- node[left] {4} (F);
+        \draw (H) -- node[above] {3} (K);
+        \draw (F) -- node[above] {4} (E);
+        \draw (F) -- node[right] {4} (L);
+        \draw (F) -- node[right] {5} (K);
+        \draw (E) -- node[right] {1} (N);
+        \draw (E) -- node[right] {6} (D);
+        \draw (C) -- node[left] {1} (D);
+        \draw (K) -- node[above] {6} (D);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item 33
+        \item 34
+        \item 35
+        \item 36
+        \item 37
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-10}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Which node among the nodes in the options is the last reached in a breadth-first search of the following graph when starting at the node A?
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 4, Q10 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily\small}, thick]
+        \node[n] (A) at (0.98, -3.65) {A};
+        \node[n] (I) at (2.51, -3.62) {I};
+        \node[n] (B) at (4.23, -0.57) {B};
+        \node[n] (E) at (7.85, -0.57) {E};
+        \node[n] (F) at (5.57, -1.38) {F};
+        \node[n] (N) at (6.55, -1.38) {N};
+        \node[n] (G) at (3.55, -2.23) {G};
+        \node[n] (C) at (7.78, -1.95) {C};
+        \node[n] (H) at (4.28, -3.25) {H};
+        \node[n] (K) at (5.71, -4.03) {K};
+        \node[n] (L) at (6.52, -3.60) {L};
+        \node[n] (D) at (9.17, -3.92) {D};
+        \node[n] (J) at (4.08, -5.08) {J};
+        \node[n] (M) at (7.00, -5.23) {M};
+        \draw (A) -- (C);
+        \draw (A) -- (I);
+        \draw (A) -- (J);
+        \draw (I) -- (J);
+        \draw (I) -- (M);
+        \draw (I) -- (G);
+        \draw (G) -- (B);
+        \draw (G) -- (F);
+        \draw (B) -- (E);
+        \draw (E) -- (D);
+        \draw (C) -- (D);
+        \draw (L) -- (D);
+        \draw (N) -- (L);
+        \draw (F) -- (K);
+        \draw (H) -- (K);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item D
+        \item C
+        \item M
+        \item B
+        \item K
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-11}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    How many compares are needed to find 26 in a binary search tree with the following items inserted into the tree initially in this order?
+
+    10, 22, 18, 1, 5, 20, 7, 70, 12, 3, 15, 55, 43, 61, 11, 26, 22, 67
+    \begin{enumerate}[A.]
+        \item 2
+        \item 3
+        \item 4
+        \item 5
+        \item 6
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-12}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    The first step of heapsort is to build a max heap from an input array. What will the last item of the input array [8,11,2,6,10,7,3,1,15] become after running heapify to generate and store a max heap?
+    \begin{enumerate}[A.]
+        \item 1
+        \item 2
+        \item 3
+        \item 6
+        \item 7
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-13}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    What is the number of connected components in the graph represented by the adjacency matrix below?
+
+    \begin{center}
+    \begin{tabular}{c|c|c|c|c|c|c|c|c|c|c|}
+        \toprule
+         & \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} & \textbf{E} & \textbf{F} & \textbf{G} & \textbf{H} & \textbf{I} & \textbf{J} \\
+        \midrule
+        \textbf{A} & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 & 1 \\
+        \midrule
+        \textbf{B} & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 1 & 0 \\
+        \midrule
+        \textbf{C} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        \midrule
+        \textbf{D} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        \midrule
+        \textbf{E} & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        \midrule
+        \textbf{F} & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 \\
+        \midrule
+        \textbf{G} & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 \\
+        \midrule
+        \textbf{H} & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 & 0 \\
+        \midrule
+        \textbf{I} & 0 & 1 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+        \midrule
+        \textbf{J} & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 1
+        \item 2
+        \item 3
+        \item 4
+        \item 5
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-14}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    In a height-balanced binary search tree, the heights of the left and right descendants of any node differ by at most 1. Which of the following are true of such a tree?
+    \begin{enumerate}[I.]
+        \item Worst-case search time is logarithmic in the number of nodes.
+        \item Average-case search time is logarithmic in the number of nodes.
+        \item Best-case search time is proportional to the height of the tree.
+        \item The height of the tree is logarithmic in the number of nodes.
+    \end{enumerate}
+    \begin{enumerate}[A.]
+        \item I and III only
+        \item II and III only
+        \item II and IV only
+        \item I, II, and IV
+        \item I, III, and IV
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-15}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Which of the following choices gives the best bound for the value of $f(N)$ where $f$ is a solution to the recurrence:
+
+    $f(2N+1) = f(2N) = f(N) + \log N$ for $N \geqq 1$ with $f(1) = 0$?
+    \begin{enumerate}[A.]
+        \item $O(\log N)$
+        \item $O(N \log N)$
+        \item $O(\log N) + O(1)$
+        \item $O((\log N)^2)$
+        \item $O(N)$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-16}{矩陣運算演算法}
+\end{examtag}
+\begin{exercise}
+    The following pseudo code solves a set of equations $Lx = b$, where $L$ is a unit lower-triangular matrix (ones on the diagonal and zeros above the diagonal)
+    \begin{lstlisting}
+for i := 1 to n do
+  x[i] := b[i];
+for i := 2 to n do
+  for j := 1 to i-1 do
+    <statement>
+    \end{lstlisting}
+    The missing $<$statement$>$ in the code is:
+    \begin{enumerate}[A.]
+        \item $x[i] := x[i] - L[i,j]*x[j]$
+        \item $x[j] := x[j] - L[i,j]*x[i]$
+        \item $x[j] := x[j] - L[i,j]*x[j]$
+        \item $x[i] := b[j] - L[i,j]*x[i]$
+        \item $x[i] := x[i] - L[i,j]*x[i]$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-17}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following equations concerning a stack that has the operations \textit{Push}, \textit{Pop}, \textit{Top}, and \textit{IsEmpty}. Which of the equations does not represent the conventional semantics of a stack?
+    \begin{enumerate}[A.]
+        \item \textit{IsEmpty(Push(Stack, Elem))} = \textit{true}
+        \item \textit{Pop(Push(Stack, Elem))} = \textit{Stack}
+        \item \textit{Top(Push(Stack, Elem))} = \textit{Elem}
+        \item \textit{IsEmpty(Push(Push(Stack, Elem1), Elem2))} = \textit{false}
+        \item \textit{Top(Pop(Push(Push(Stack, Elem1), Elem2)))} = \textit{Elem1}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-18}{漸近符號與時間複雜度, 分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    In the following pseudo code of binary search one can determine whether an integer $x$ is present in the sorted (in ascending order) array $a[L..R]$.
+    \begin{lstlisting}
+Let M = (L + R) div 2.
+If x = a[M], then terminate (success).
+If x < a[M] and M > L, use the same algorithm on a[L..M - 1].
+If x > a[M] and M < R, use the same algorithm on a[M + 1..R].
+Otherwise terminate (failure).
+    \end{lstlisting}
+    Which of the following statements is (are) true about binary search in $a[1..N]$, where $N$ is a positive integer.
+    \begin{enumerate}[I.]
+        \item If $x$ is present in $a[1..N]$, then $x$ is always found within $O(\log N)$ comparisons.
+        \item If $x$ is not present in $a[1..N]$, then failure is always reached within $O(\log N)$ comparisons.
+        \item Searching for two different values of $x$, neither of which is present in $a[1..N]$, always takes the same number of steps to determine failure.
+    \end{enumerate}
+    \begin{enumerate}[A.]
+        \item I only
+        \item II only
+        \item III only
+        \item I and II
+        \item II and III
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-19}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    A data structure is comprised of nodes each of which has exactly two pointers to other nodes, with no null pointers. The following pseudo code is to be used to count the number of nodes accessible from a given node. It uses a mark field, assumed to be initially zero for all nodes. There is a statement missing from this code.
+    \begin{lstlisting}[language=C++]
+struct test {int info, mark; struct test *p, *q; }
+int nodecount(struct test *a)
+{
+  if (a->mark) return 0 ;
+  return nodecount(a->p) + nodecount(a->q) + 1 ;
+}
+    \end{lstlisting}
+    Which change should be made to make the code work properly?
+    \begin{enumerate}[A.]
+        \item Add ``\textit{a->mark}=1;'' as the first statement.
+        \item Add ``\textit{a->mark}=1;'' after the ``if'' statement.
+        \item Add ``\textit{a->mark}=1;'' as the last statement.
+        \item Add ``\textit{a->mark}=0'' after the ``if'' statement.
+        \item Add ``\textit{a->mark}=0'' as the last statement.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-20}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    For \textit{Tree1} and \textit{Tree2} indicated below, which traversals of \textit{Tree1} and \textit{Tree2}, respectively, will produce the same sequence of node names?
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 7, Q20 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=6mm, inner sep=1pt, font=\small}, >={Stealth[length=2mm]}, thick]
+        \node[n] (pA) at (2.50, -0.23) {A};
+        \node[n] (pB) at (1.67, -1.09) {B};
+        \node[n] (pC) at (3.40, -1.09) {C};
+        \node[n] (pD) at (2.54, -1.97) {D};
+        \node[n] (pE) at (1.69, -2.87) {E};
+        \node[n] (pF) at (3.39, -2.87) {F};
+        \node[n] (pG) at (0.84, -3.74) {G};
+        \node[n] (pH) at (2.54, -3.73) {H};
+        \node[n] (pI) at (3.44, -4.54) {I};
+        \node[n] (pJ) at (4.30, -5.40) {J};
+        \draw[->] (pA) -- (pB);
+        \draw[->] (pA) -- (pC);
+        \draw[->] (pB) -- (pD);
+        \draw[->] (pD) -- (pE);
+        \draw[->] (pD) -- (pF);
+        \draw[->] (pE) -- (pG);
+        \draw[->] (pE) -- (pH);
+        \draw[->] (pH) -- (pI);
+        \draw[->] (pI) -- (pJ);
+        \node[n] (qG) at (6.87, -0.11) {G};
+        \node[n] (qF) at (7.70, -0.99) {F};
+        \node[n] (qE) at (6.89, -1.84) {E};
+        \node[n] (qC) at (8.59, -1.81) {C};
+        \node[n] (qI) at (6.09, -2.67) {I};
+        \node[n] (qD) at (7.80, -2.67) {D};
+        \node[n] (qA) at (9.47, -2.64) {A};
+        \node[n] (qJ) at (5.26, -3.53) {J};
+        \node[n] (qH) at (6.93, -3.51) {H};
+        \node[n] (qB) at (8.67, -3.50) {B};
+        \draw[->] (qG) -- (qF);
+        \draw[->] (qF) -- (qE);
+        \draw[->] (qF) -- (qC);
+        \draw[->] (qE) -- (qI);
+        \draw[->] (qC) -- (qD);
+        \draw[->] (qC) -- (qA);
+        \draw[->] (qI) -- (qJ);
+        \draw[->] (qI) -- (qH);
+        \draw[->] (qD) -- (qB);
+        \node at (2.00, -6.10) {\textit{Tree1}};
+        \node at (7.70, -4.30) {\textit{Tree2}};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item Preorder, postorder
+        \item Postorder, inorder
+        \item Postorder, postorder
+        \item Postorder, preorder
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-21}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Consider the following sorting algorithms, which has a running time that is least dependent on the initial ordering of the input?
+    \begin{enumerate}[A.]
+        \item Insertion sort
+        \item Selection sort
+        \item Quicksort
+        \item Merge sort
+        \item Shellsort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-22}{基礎圖形演算法, NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    Consider a given undirected graph $G$, which of the following problems is currently known to be solvable in polynomial time?
+    \begin{enumerate}[A.]
+        \item Finding a shortest cycle in $G$
+        \item Finding a longest simple cycle in $G$
+        \item Finding all spanning trees of $G$
+        \item Finding a largest clique in $G$
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-23}{堆積排序與優先佇列, 基礎資料結構, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Consider the following data structures for a set of $n$ distinct integers.
+    \begin{enumerate}[I.]
+        \item A min-heap
+        \item An array of length $n$ sorted in increasing order
+        \item A balanced binary search tree.
+    \end{enumerate}
+    For which of the above data structures is the number of steps needed to find and remove the 7-th largest element $O(\log n)$ in the worst case?
+    \begin{enumerate}[A.]
+        \item I only
+        \item II only
+        \item I and II
+        \item I and III
+        \item II and III
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-24}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    A doubly linked list is declared as
+    \begin{lstlisting}[mathescape=true]
+Element = record
+            Value    : integer;
+            Fwd, Bwd : $\uparrow$Element
+          end;
+    \end{lstlisting}
+    Where \textit{Fwd} and \textit{Bwd} represent forward and backward links to adjacent elements of the list.
+
+    Which of the following codes deletes the element pointed to by $X$ from the doubly linked list, if it is assumed that $X$ points to neither the first nor the last element of the list?
+    \begin{enumerate}[(A)]
+        \item \textit{X}$\uparrow$\textit{.Bwd}$\uparrow$\textit{.Fwd := X}$\uparrow$\textit{.Fwd ;} \newline \textit{X}$\uparrow$\textit{.Fwd}$\uparrow$\textit{.Bwd := X}$\uparrow$\textit{.Bwd}
+        \item \textit{X}$\uparrow$\textit{.Bwd}$\uparrow$\textit{.Fwd := X}$\uparrow$\textit{.Bwd ;} \newline \textit{X}$\uparrow$\textit{.Fwd}$\uparrow$\textit{.Bwd := X}$\uparrow$\textit{.Fwd}
+        \item \textit{X}$\uparrow$\textit{.Bwd}$\uparrow$\textit{.Bwd := X}$\uparrow$\textit{.Fwd ;} \newline \textit{X}$\uparrow$\textit{.Fwd}$\uparrow$\textit{.Fwd := X}$\uparrow$\textit{.Bwd}
+        \item \textit{X}$\uparrow$\textit{.Bwd}$\uparrow$\textit{.Bwd := X}$\uparrow$\textit{.Bwd ;} \newline \textit{X}$\uparrow$\textit{.Fwd}$\uparrow$\textit{.Fwd := X}$\uparrow$\textit{.Fwd}
+        \item \textit{X}$\uparrow$\textit{.Bwd := X}$\uparrow$\textit{.Fwd ;} \newline \textit{X}$\uparrow$\textit{.Fwd := X}$\uparrow$\textit{.Bwd}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-25}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    In the tree below, some nodes $n$ have an attribute \textit{Color}($n$). To determine a color for a given node $n$, the following pseudo code is executed.
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 9, Q25 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=5mm, inner sep=0pt}, thick]
+        \node[n] (r) at (6.27, -1.15) {};
+        \node[n] (a) at (4.11, -2.25) {};
+        \node[n] (b) at (8.47, -2.25) {};
+        \node[n] (aa) at (3.02, -3.35) {};
+        \node[n] (ab) at (5.20, -3.35) {};
+        \node[n] (ba) at (7.36, -3.35) {};
+        \node[n] (bb) at (9.53, -3.35) {};
+        \node[n] (aaa) at (2.20, -4.44) {};
+        \node[n] (aab) at (3.84, -4.44) {};
+        \node[n] (bba) at (8.73, -4.44) {};
+        \node[n] (bbb) at (10.36, -4.44) {};
+        \draw (r) -- (a);
+        \draw (r) -- (b);
+        \draw (a) -- (aa);
+        \draw (a) -- (ab);
+        \draw (b) -- (ba);
+        \draw (b) -- (bb);
+        \draw (aa) -- (aaa);
+        \draw (aa) -- (aab);
+        \draw (bb) -- (bba);
+        \draw (bb) -- (bbb);
+        \node[font=\small] at (6.27, -0.55) {\textit{Color} = \textit{Blue}};
+        \node[font=\small] at (3.45, -1.73) {\textit{Color} = \textit{Red}};
+        \node[font=\small] at (6.02, -2.84) {\textit{Color} = \textit{Blue}};
+        \node[font=\small] at (7.24, -3.85) {\textit{Color} = \textit{Blue}};
+        \node[font=\small] at (10.31, -2.84) {\textit{Color} = \textit{Red}};
+        \node[font=\small] at (2.20, -4.95) {\textit{Color} = \textit{Green}};
+    \end{tikzpicture}
+    \end{center}
+    \begin{lstlisting}
+function FindColor(n) : Color;
+begin
+  if n has attribute Color then
+    FindColor := Color(n)
+  else
+    FindColor := FindColor(Parent(n))
+end;
+    \end{lstlisting}
+    If \textit{FindColor}($n$) is evaluated for each node $n$, how many evaluations of \textit{FindColor}($n$) will result in \textit{Red}?
+    \begin{enumerate}[A.]
+        \item 2
+        \item 3
+        \item 4
+        \item 5
+        \item 6
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-26}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    An independent set $I$ of nodes of a graph $G$ is a collection of nodes of $G$ such that no two nodes of $I$ are adjacent in $G$. A maximal independent set $M$ of a graph $G$ is an independent set such that if $x$ is any node of $G$ not included in $M$, then $M \cup \{x\}$ is not an independent set. Which of the following is a maximal independent set of the graph in the figure.
+
+    % [TikZ Redraw] Source: NSYSU_114_DS.pdf, Page 10, Q26 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[n/.style={circle, draw, thick, minimum size=7mm, inner sep=1pt, font=\sffamily\small}, thick]
+        \node[n] (a) at (1.58, -2.83) {$a$};
+        \node[n] (b) at (3.12, -1.95) {$b$};
+        \node[n] (c) at (4.70, -1.08) {$c$};
+        \node[n] (d) at (3.12, -3.73) {$d$};
+        \node[n] (e) at (4.67, -2.83) {$e$};
+        \node[n] (f) at (4.65, -4.63) {$f$};
+        \node[n] (g) at (6.45, -2.87) {$g$};
+        \draw (a) -- (b);
+        \draw (b) -- (c);
+        \draw (a) -- (e);
+        \draw (a) -- (d);
+        \draw (c) -- (e);
+        \draw (c) -- (g);
+        \draw (d) -- (f);
+        \draw (e) -- (f);
+        \draw (f) -- (g);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[A.]
+        \item $\{a, e\}$
+        \item $\{a, g\}$
+        \item $\{b, e, d\}$
+        \item $\{b, e, g\}$
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-27}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Let $T$ denote a nonempty binary tree in which every node either is a leaf or has two children. Then
+
+    $n(T)$ denotes the number of non-leaf nodes of $T$ (where $n(T) = 0$ if $T$ is a leaf),\\
+    $h(T)$ denotes the height of $T$ (where $h(T) = 0$ if $T$ is a leaf),\\
+    $T_L$ denotes the left subtree of $T$, and $T_R$ denotes the right subtree of $T$.
+
+    If $F$ is a function defined as follows:
+    \[
+        F(T) = \begin{cases}
+            0 & \text{if $T$ is a leaf} \\
+            F(T_L) + F(T_R) + \mathit{min}(h(T_L), h(T_R)) & \text{otherwise}
+        \end{cases}
+    \]
+    Then $F(T) =$
+    \begin{enumerate}[A.]
+        \item $n(T) + h(T) - 1$
+        \item $n(T) + h(T)$
+        \item $n(T) + h(T) + 1$
+        \item $n(T) - h(T)$
+        \item $n(T) - h(T) - 1$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{114}{中山大學}{DS}{選擇題}{I-28}{基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Consider the collection of all undirected graphs with 10 nodes and 6 edges. Let $M$ and $m$, respectively, be the maximum and minimum number of connected components in any graph in the collection. If a graph has no self-loops and there is at most one edge between any pair of nodes, which of the following is true?
+    \begin{enumerate}[A.]
+        \item $M = 10$, $m = 10$
+        \item $M = 10$, $m = 1$
+        \item $M = 7$, $m = 4$
+        \item $M = 6$, $m = 4$
+        \item $M = 6$, $m = 3$
+    \end{enumerate}
+\end{exercise}

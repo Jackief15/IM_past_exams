@@ -1,0 +1,319 @@
+% =========================================================================
+% File: NSYSU_115_ITC.tex
+% Source: pdf/中山大學/NSYSU_115_ITC.pdf
+% =========================================================================
+\section*{115學年 中山大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{115學年 中山大學 資管所 計算機概論（ITC）}
+
+\subsection*{單選題}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes the characteristics of packet switching?
+    \begin{enumerate}[A.]
+        \item A dedicated connection must be established before data transmission
+        \item All packets follow the same transmission path
+        \item Each packet can be routed independently
+        \item No routers are required in the network
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following protocols is NOT an application-layer protocol?
+    \begin{enumerate}[A.]
+        \item HTTP
+        \item ARP
+        \item SMTP
+        \item DNS
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    During the TCP three-way handshake, which of the following statements is correct?
+    \begin{enumerate}[A.]
+        \item The second packet has both the SYN and ACK flags set
+        \item The client acknowledges the server's sequence number in the first packet
+        \item The primary purpose of the three-way handshake is flow control
+        \item UDP uses the same handshake procedure
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a necessary condition for a deadlock to occur?
+    \begin{enumerate}[A.]
+        \item Mutual exclusion
+        \item Hold and wait
+        \item With preemption
+        \item Circular wait
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-5}{作業系統}
+\end{examtag}
+\begin{exercise}
+    In a virtual memory system, when a page fault occurs, which of the following actions is NOT necessarily performed?
+    \begin{enumerate}[A.]
+        \item Loading the page into main memory
+        \item Updating the page table
+        \item Triggering an operating system interrupt
+        \item Performing page replacement
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-6}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes pass-by-reference?
+    \begin{enumerate}[A.]
+        \item Passing the value of a variable
+        \item Passing the address of a variable
+        \item Passing the data type of a variable
+        \item Passing a copy of a variable
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following systems is most suitable for using a NoSQL database rather than a relational database?
+    \begin{enumerate}[A.]
+        \item Core banking transaction systems
+        \item Social media user activity data
+        \item Payroll management systems
+        \item Accounting general ledger systems
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-8}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following scenarios is most suitable for using multithreading rather than multiprocessing?
+    \begin{enumerate}[A.]
+        \item Tasks that frequently share data and require fast context switching
+        \item Tasks that require strong isolation and high security
+        \item Tasks that require parallel computation across multiple machines
+        \item Systems that must avoid any synchronization mechanisms
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-9}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements most accurately describes Big-O notation in time complexity analysis?
+    \begin{enumerate}[A.]
+        \item Big-O describes the average-case running time for all inputs
+        \item Big-O provides the exact upper bound of actual execution time
+        \item Big-O applies only to recursive algorithms
+        \item Big-O ignores constants and lower-order terms to describe the asymptotic upper bound
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{中山大學}{ITC}{選擇題}{I-10}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    In object-oriented programming, which of the following statements about polymorphism is most accurate?
+    \begin{enumerate}[A.]
+        \item Polymorphism occurs only at compile time and is unrelated to runtime behavior
+        \item Polymorphism allows the actual method to be determined at runtime
+        \item Polymorphism is equivalent to method overloading
+        \item The purpose of polymorphism is to improve program execution performance
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{單選題}
+
+\begin{examtag}{115}{中山大學}{ITC}{題組}{II-1}{程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following C program fragment, and answer question 11 to 13. Some parts are intentionally omitted.
+    \begin{lstlisting}[language=C]
+int* process(int n) {
+        int *arr = (int*) malloc(n * sizeof(int));
+        if (arr == NULL) return NULL;
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = i * 2;
+        }
+
+        // Missing statement A: ensure arr can store one extra int
+
+        arr[n] = -1;
+        return arr;
+}
+int main() {
+        int *p = process(5);
+
+        // Missing statement B
+
+        printf("%d\n", *p);
+        free(p);
+        return 0;
+}
+    \end{lstlisting}
+    \begin{enumerate}
+        \item[11.] Which option is the best completion for \textbf{statement A} to ensure correctness and avoid unnecessary overhead?
+        \begin{enumerate}[A.]
+            \item \mbox{}
+            \begin{lstlisting}[language=C]
+int *tmp = (int*)realloc(arr, (n + 1) * sizeof(int));
+if (tmp == NULL) { free(arr); return NULL; }
+arr = tmp;
+            \end{lstlisting}
+            \item \mbox{}
+            \begin{lstlisting}[language=C]
+arr = (int*)realloc(arr, (n + 1) * sizeof(int));
+            \end{lstlisting}
+            \item \mbox{}
+            \begin{lstlisting}[language=C]
+int *tmp = (int*)malloc((n + 1) * sizeof(int));
+for (int i = 0; i < n; i++) tmp[i] = arr[i];
+arr = tmp;
+            \end{lstlisting}
+            \item \mbox{}
+            \begin{lstlisting}[language=C]
+arr = (int*)realloc(arr, (n + 1) * sizeof(int*));
+            \end{lstlisting}
+        \end{enumerate}
+        \item[12.] Assume the programmer chose the best answer for statement A. Which memory-related issue can still occur in the full program?
+        \begin{enumerate}[A.]
+            \item The program has a use-after-free because \texttt{free(p)} is executed before \texttt{printf}
+            \item The program will always double-free because \texttt{process()} frees \texttt{arr} and \texttt{main()} frees it again
+            \item If memory allocation fails, \texttt{main()} may dereference a \texttt{NULL} pointer in \texttt{printf("\%d\textbackslash n", *p);}
+            \item The statement \texttt{arr[n] = -1;} always causes a buffer overflow because \texttt{arr} has length n
+        \end{enumerate}
+        \item[13.] Suppose Missing \textbf{statement B} is completed as below, what value will be printed?
+        \begin{lstlisting}[language=C]
+p = p + 1;
+*p = *(p + 3);
+        \end{lstlisting}
+        \begin{enumerate}[A.]
+            \item 0
+            \item 2
+            \item 8
+            \item -1
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{單選題}
+
+\begin{examtag}{115}{中山大學}{ITC}{題組}{III-1}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Consider the following diagram shows an Agentic Large Language Model (LLM) System, and answer question 14 to 17.
+
+    % [TikZ Redraw] Source: NSYSU_115_ITC.pdf, Page 5, Q14-17 (icons inside boxes omitted)
+    \begin{center}
+    \begin{tikzpicture}[
+        x=0.0108cm, y=-0.0108cm,
+        box/.style={draw, very thick, rounded corners=3pt, font=\sffamily\small, align=center, inner sep=0pt},
+        line/.style={thick, rounded corners=9pt},
+        arr/.style={line, -{Stealth[length=2.4mm]}},
+        num/.style={circle, draw, thick, fill=white, inner sep=1pt, minimum size=5mm, font=\sffamily\small},
+        lab/.style={font=\sffamily\scriptsize, align=center}
+    ]
+        \draw[dashed, thick] (40,32) rectangle (732,722);
+        \node[fill=white, font=\sffamily, inner sep=4pt] at (532,722) {Agentic LLM System};
+
+        \node[box, minimum width=1.56cm, minimum height=1.80cm] (llm) at (238,303) {LLM};
+        \node[box, minimum width=1.54cm, minimum height=1.82cm] (tools) at (597,307) {Tools};
+        \node[box, minimum width=1.70cm, minimum height=1.80cm] (mem) at (232,600) {Memory};
+        \node[box, fill=gray!30, minimum width=2.32cm, minimum height=1.50cm] (env) at (1040,310) {External\\Environment};
+
+        % 1: Plan / Reason / Evaluate
+        \draw[arr] (310,254) -- (365,254) -- (365,137) -- (103,137) -- (103,252) -- (166,252);
+        \node[num] at (235,133) {1};
+        \node[lab] at (236,85) {Plan / Reason / Evaluate};
+        % 2: Use Tools
+        \draw[line] (310,286) -- (415,286) -- (415,174) -- (599,174) -- (599,223);
+        \node[num] at (504,174) {2};
+        \node[lab] at (505,129) {Use Tools};
+        \draw[arr] (595,391) -- (595,453) -- (415,453) -- (415,304) -- (310,304);
+        % 3: Execute Action / Results
+        \draw[arr] (668,282) -- (933,282);
+        \node[num] at (817,282) {3};
+        \node[lab] at (828,238) {Execute Action};
+        \draw[arr] (933,337) -- (668,337);
+        \node[lab] at (815,361) {Results};
+        % 4: Update Memory
+        \draw[line] (310,358) -- (356,358) -- (356,600) -- (310,600);
+        \node[num] at (356,468) {4};
+        \node[lab] at (281,468) {Update\\Memory};
+        \draw[arr] (154,600) -- (99,600) -- (99,366) -- (166,366);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[14.] Which neural network architecture is most commonly used for text generation in modern LLMs?
+        \begin{enumerate}[A.]
+            \item Generative Adversarial Network
+            \item Long Short-Term Memory Recurrent Neural Network
+            \item Variational Autoencoder
+            \item Decoder-only Transformer
+        \end{enumerate}
+        \item[15.] A user asks an agentic LLM: \textit{"Find the current stock price of TSMC and calculate how much 100 shares would cost in USD and TWD."} Assume the system has access to a stock API and a currency conversion API. Which behavior correctly follows the agentic workflow?
+        \begin{enumerate}[A.]
+            \item Call stock API $\to$ Call currency API $\to$ Calculate both values in parallel $\to$ Return results
+            \item Identify two sub-tasks $\to$ Call stock API $\to$ Evaluate result $\to$ Plan currency conversion $\to$ Call currency API $\to$ Calculate $\to$ Verify $\to$ Return results
+            \item Call stock API and currency API simultaneously $\to$ Combine results $\to$ Return answer
+            \item Retrieve stock price and exchange rate from memory $\to$ Calculate $\to$ Verify with tools $\to$ Return resultss
+        \end{enumerate}
+        \item[16.] Which of the following techniques is generally NOT intended to reduce hallucination in an agentic AI system?
+        \begin{enumerate}[A.]
+            \item Increasing sampling temperature
+            \item Retrieval-Augmented Generation (RAG)
+            \item Tool-based verification
+            \item Self-reflection or consistency checking
+        \end{enumerate}
+        \item[17.] Which of the following is NOT commonly encountered as an attack in an agentic LLM system?
+        \begin{enumerate}[A.]
+            \item Prompt injection
+            \item Model inversion
+            \item Membership inference
+            \item Least-privilege tool access control
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{單選題}
+
+\begin{examtag}{115}{中山大學}{ITC}{題組}{IV-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Consider the output of a student's \texttt{ipconfig} command below, and answer question 18 to 20.
+    \begin{lstlisting}
+IPv4 Address . . . . . . . . . . : 192.168.1.23
+Subnet Mask  . . . . . . . . . . : [hidden]
+Default Gateway . . . . . . . .  : 192.168.1.1
+    \end{lstlisting}
+    \begin{enumerate}
+        \item[18.] Which operating system is \textbf{most likely} being used?
+        \begin{enumerate}[A.]
+            \item FreeBSD
+            \item Windows (PowerShell/Command Prompt)
+            \item Ubuntu
+            \item macOS
+        \end{enumerate}
+        \item[19.] Assuming a typical home or campus LAN configuration, what is the most likely subnet mask?
+        \begin{enumerate}[A.]
+            \item 255.0.0.0
+            \item 255.255.0.0
+            \item 255.255.255.0
+            \item 255.255.255.255
+        \end{enumerate}
+        \item[20.] Which device is responsible for assigning the IP address shown above?
+        \begin{enumerate}[A.]
+            \item Internet Service Provider (ISP)
+            \item DNS Server
+            \item DHCP Server
+            \item Network Interface Card (NIC)
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}

@@ -1,0 +1,65 @@
+% =========================================================================
+% File: NCU_106_DS.tex
+% Source: pdf/中央大學/NCU_106_DS.pdf
+% =========================================================================
+\section*{106學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{106學年 中央大學 資管所 資料結構與演算法（DS）}
+
+% --- 簡答（申論）題 I-1 ---
+\begin{examtag}{106}{中央大學}{DS}{簡答（申論）題}{I-1}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    1. Please describe the concept of binary tree sort in data structure. Then, please use the following data $\{23, 68, 1, 38, 10, 45, 25, 89\}$ to build a binary search tree and its sorting result.
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{106}{中央大學}{DS}{題組}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    2. Given the postfix representation of an expression: \code{abcd-*+ef/g*+}
+    \begin{enumerate}[(a)]
+        \item Construct the expression tree for the given postfix by using the concept of stack. To get more credits, you are supposed to show the construction step by step including the content of the theoretical stack.
+        \item Find the equivalent prefix expression by using the result of (a).
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{106}{中央大學}{DS}{題組}{I-3}{中位數與順序統計量}
+\end{examtag}
+\begin{exercise}
+    3. There are $N$ random numbers in an array. All of the numbers are unique.
+    \begin{enumerate}[(a)]
+        \item Is it necessary to sort the array for finding the $k$-th small element where $1 \leqq k \leqq N$
+        \item Suppose you have an array $A[9] = \{3, 1, 7, 6, 4, 8, 5, 2, 9\}$. Prove your answer for (a) by showing how to find the 6th small element in array $A$.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{106}{中央大學}{DS}{題組}{I-4}{漸近符號與時間複雜度, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    4. You are given pseudo codes for a computer program named `ABC' and a function named `A', as shown in Figures 1 and 2, respectively.
+    \begin{enumerate}[(a)]
+        \item Calculate the exact number of times the function \code{A()} will be executed. Explain your answer.
+        \item Calculate the time complexity of `ABC'. Explain your answer.
+    \end{enumerate}
+
+    \begin{lstlisting}[mathescape=true]
+for k $\leftarrow$ 1 to n
+    for i $\leftarrow$ 0 to k-1
+        for j $\leftarrow$ 1 to k
+            if i $\neq$ j then A();
+        end
+    end
+end
+    \end{lstlisting}
+    \noindent\underline{Figure 1.}
+
+    \begin{lstlisting}[mathescape=true]
+function A()
+    for ii $\leftarrow$ 1 to s
+    end
+return
+    \end{lstlisting}
+    \noindent\underline{Figure 2.}
+\end{exercise}

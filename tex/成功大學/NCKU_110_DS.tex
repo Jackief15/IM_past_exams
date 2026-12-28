@@ -1,0 +1,86 @@
+% =========================================================================
+% File: NCKU_110_DS.tex
+% Source: pdf/成功大學/NCKU_110_DS.pdf
+% =========================================================================
+\section*{110學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{110學年 成功大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{110}{成功大學}{DS}{程式題}{I-1}{漸近符號與時間複雜度, 數論演算法}
+\end{examtag}
+\begin{exercise}
+    The Euclidean algorithm is a method for computing the greatest common divisor of two positive integers. This algorithm works by continually computing remainders until $0$ is reached.
+    \begin{enumerate}[(a)]
+        \item Argue why this algorithm can be used to compute the greatest common divisor of two integers.
+        \item Write a program for the Euclidean algorithm.
+        \item Analyze the time complexity of the Euclidean algorithm.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{成功大學}{DS}{簡答（申論）題}{I-2}{堆積排序與優先佇列, 線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    The heapsort algorithm has two main steps: \texttt{build\_heap} and \texttt{delete-heap}.
+    \begin{enumerate}[(a)]
+        \item Show the results of \texttt{build\_heap} and \texttt{delete\_heap} by using only an array to sort $\{22, 45, 8, 19, 6, 39, 51\}$.
+        \item Show that the time complexity of the heapsort algorithm is $O(n \log n)$.
+        \item Argue whether the heapsort algorithm has the fastest running time among all sorting algorithms.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{成功大學}{DS}{程式題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Set difference $A - B$ finds the elements in $A$ but not in $B$. For example, if $A = \{1, 2, 4\}$ and $B = \{3, 4, 5\}$, then $A - B = \{1, 2\}$. Given two sorted linked lists $L_1$ and $L_2$, write a procedure to compute $L_1 - L_2$ using only the basic operations for the linked list, and justify your answer.
+\end{exercise}
+
+\begin{examtag}{110}{成功大學}{DS}{題組}{I-4}{基礎圖形演算法, 最小生成樹, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    \textbf{True or False, and EXPLAIN}
+
+    Circle \textbf{T}(true) or \textbf{F}(false). If the statement is correct, \textit{briefly state why}. If the statement is wrong, \textit{explain why or give a counterexample}.
+    \begin{enumerate}[(a)]
+        \item The adjacency matrix representation is usually preferred over adjacency lists, especially for storing sparse graphs compactly.
+        \item Given the \underline{data structures} (i.e., the nodes connectable from the source) produced by depth-first search (DFS), one can check whether a given vertex is connected to the source in constant time.
+        \item For a digraph containing negative arc weight but no negative cycle, if we modify the arc weight $c_{ij}$ by $c_{ij} + \max_{(i,j)\in A} \{|c_{ij}|\}$ for each arc $(i, j)$, we can apply the Dijkstra's algorithm using this modified arc weight to obtain the same shortest path that uses the original weight.
+    \end{enumerate}
+
+    Let $G$ be any simple graph (no self-loops or parallel edges) with positive and distinct edge weights.
+    \begin{enumerate}[(a)]
+        \setcounter{enumi}{3}
+        \item If the weights of all edges in $G$ are increased by $7$, then any MST in $G$ is an MST in the modified edge-weighted graph. Also, such an MST must be unique.
+        \item If the weights of all edges outgoing from the source node $s$ are increased by $7$, then any shortest path originated from $s$ is still a shortest path in the modified edge-weighted graph from $s$.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{成功大學}{DS}{簡答（申論）題}{I-5}{堆積排序與優先佇列, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    If we have $n = 2^{h+1} - 1$ integers with value $2^i$ for $i = 1, 2, \dots, n$. Answer the following quesionts:
+    \begin{enumerate}[(a)]
+        \item Draw a complete BST of height $h = 3$ that stores these $n = 15$ integers.
+        \item Can we store these $n$ integers by a complete BST of height $h$ in $O(n)$ time? If yes, briefly explain how to do it and why it is $O(n)$ time; Otherwise, explain why not and estimate a lower bound $\omega(n)$ time.
+        \item Draw a max heap of height $h = 3$ that stores these $n = 15$ integers.
+        \item Can we store these $n$ integers as a max heap in $O(n)$ time? Why or why not?
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{成功大學}{DS}{簡答（申論）題}{I-6}{漸近符號與時間複雜度, 二元搜尋樹, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Answer the following questions:
+    \begin{enumerate}[(a)]
+        \item List the following functions by \textbf{increasing} asymptotic growth rate. \underline{Circle those functions of the same} asymptotic growth rate:
+        \[
+            \lg n \qquad 1.00001^n \qquad 9999n\log n \qquad n(\lg n)^2 \qquad 0.001\lg(n^n) \qquad 2^{9999} \qquad n^{34}
+        \]
+        \item Given a BST, and we want to search for the number $45$. Which (possibly multiple) of the following sequences could be the sequence of nodes examined? Explain your answer.
+        \begin{enumerate}[(b1)]
+            \item $1, 2, 3, 7, 15, 11$
+            \item $9, 7, 6, 10, 20, 45$
+            \item $50, 25, 27, 40, 44, 42, 46$
+            \item $60, 21, 40, 44$
+        \end{enumerate}
+        \item Please draw the red-black tree constructed by adding the following numbers in the sequence: $50, 10, 25, 75, 100, 0, 5$ (please use a Square to represent a black node, and a circle for a red node).
+    \end{enumerate}
+\end{exercise}

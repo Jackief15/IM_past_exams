@@ -1,0 +1,284 @@
+% =========================================================================
+% File: NCKU_112_ITC.tex
+% Source: pdf/成功大學/NCKU_112_ITC.pdf
+% =========================================================================
+\section*{112學年 成功大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{112學年 成功大學 資管所 計算機概論（ITC）}
+
+% --- 選擇題 1.1 ---
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{I-1}{演算法基礎, 動態規劃}
+\end{examtag}
+\begin{exercise}
+    True or False: Dynamic programming provides an $O(n)$ solution to the $0/1$ knapsack problem, where $n$ is the number of items to be considered.
+\end{exercise}
+
+% --- 選擇題 1.2 ---
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{I-2}{人工智慧, 機器學習演算法}
+\end{examtag}
+\begin{exercise}
+    True or False: K-means clustering is more computationally efficient than hierarchical clustering.
+\end{exercise}
+
+% --- 選擇題 1.3 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{I-3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    True or False: The depth of a decision tree is related to the number of independent decisions it records.
+\end{exercise}
+
+% --- 選擇題 1.4 ---
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{I-4}{人工智慧, 機器學習演算法}
+\end{examtag}
+\begin{exercise}
+    True or False: Hierarchical clustering is deterministic, but k-means clustering is not.
+\end{exercise}
+
+% --- 選擇題 1.5 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{I-5}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    True or False: When used to find a root of a polynomial, Newton's method converges in $O(\log(n))$ iterations, where $n$ is the degree of the polynomial.
+\end{exercise}
+
+\subsection*{Multiple choice question: (choose only ONE answer for each question)}
+
+% --- 選擇題 2.1 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{II-1}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a universal property of reader-writer locks?
+    \begin{enumerate}[(a)]
+        \item Readers can only look at a shared item; writers can also modify it.
+        \item If a writer has access to the item, then no other thread also has access.
+        \item Any number of readers can read the item at the same time.
+        \item A writer waiting for an RW lock will get preference over subsequent read requests.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2.2 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{II-2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Starvation (in relation to threads) refers to:
+    \begin{enumerate}[(a)]
+        \item A thread waiting for a lock indefinitely.
+        \item A semaphore that gets locked but the thread never unlocks it after use.
+        \item A thread is spawned but never joins the main thread when finished.
+        \item A process fails to spawn a new thread because it's hit the maximum number of threads allowed.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2.3 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{II-3}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    How does x86 assembly store the return value when a function is finished?
+    \begin{enumerate}[(a)]
+        \item The \code{ret} instruction stores it in a special retval register.
+        \item By convention, it is always in \texttt{\%eax}.
+        \item It is stored on the stack just above the (\texttt{\%ebp}) of the callee.
+        \item It is stored on the stack just above all the arguments to the function.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2.4 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{II-4}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    In IEEE floating point, what would be an effect of allocating more bits to the exponent part by taking them from the fraction part?
+    \begin{enumerate}[(a)]
+        \item You could represent fewer numbers, but they could be much larger.
+        \item You could represent the same numbers, but with more decimal places.
+        \item You could represent both larger and smaller numbers, but with less precision.
+        \item Some previously representable numbers would now round to infinity
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 2.5 ---
+\begin{examtag}{112}{成功大學}{ITC}{選擇題}{II-5}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following two blocks of code, found in separate files:
+    \begin{lstlisting}[language=C]
+/* main.c */
+int i=0;
+int main()
+{
+    foo();
+    return 0;
+}
+    \end{lstlisting}
+    \begin{lstlisting}[language=C]
+/* foo.c */
+int i=1;
+void foo()
+{
+    printf("%d", i);
+}
+    \end{lstlisting}
+    What will happen when you attempt to compile, link, and run this code?
+    \begin{enumerate}[(a)]
+        \item It will fail to compile.
+        \item It will fail to link.
+        \item It will raise a segmentation fault.
+        \item It will print ``0''.
+        \item It will print ``1''.
+        \item It will sometimes print ``0'' and sometimes print ``1''
+    \end{enumerate}
+\end{exercise}
+
+
+% --- 題組 3 ---
+\begin{examtag}{112}{成功大學}{ITC}{題組}{III-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    In this problem we consider properties of floating point operations. For each property state whether it is true or false. If false, give a counterexample as a (possibly negative) power of 2 within the range of precision for the variables. We assume that the variables on an x86\_64 architecture are declared as follows
+    \begin{lstlisting}[language=C]
+float x,y,z;
+double d,e;
+    \end{lstlisting}
+    and initialized to some unknown value \textbf{different from NaN, $+1$, and $-1$}. We have given the first answer as an example.
+
+    \begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabularx}{\linewidth}{@{}X p{1.4cm} p{5cm}@{}}
+        \toprule
+        $(x+y)+z == x+(y+z)$ & \textbf{false} & $x=1,\, y=2^{127},\, z=-2^{127}$ \\
+        \midrule
+        If $x>0$ then $x/2>0$ & & \\
+        $(x+y)*z == x*z+y*z$ & & \\
+        If $x \mathrel{>\!=} y$ and $z \mathrel{<\!=} 0$ then $x*z \mathrel{<\!=} y*z$ & & \\
+        If $x>y$ then (double) $x>$ (double) $y$ & & \\
+        If $d>e$ then (float) $d>$ (float) $e$ & & \\
+        $x+1>x$ & & \\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 4.a ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-a}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Suppose we have the following array:
+    \begin{center}
+        \texttt{8\quad 15\quad 3\quad 1\quad 14\quad 23\quad 6\quad 10}
+    \end{center}
+    We run a sorting algorithm on it, and the algorithm prints the updated array after each change. If at some point it prints the following, which algorithm is it?
+    \begin{center}
+        \texttt{1\quad 3\quad 8\quad 15\quad 6\quad 10\quad 14\quad 23}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 4.b ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-b}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Suppose we have a general tree and we want to print it layer by layer. That is, print the root node at first, follow by all nodes at depth 1, then all nodes at depth 2. What strategy should we use?
+\end{exercise}
+
+% --- 簡答（申論）題 4.c ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-c}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Suppose a CPU uses 8 bytes for its memory addresses. How many bytes of memory can it address?
+\end{exercise}
+
+% --- 簡答（申論）題 4.d ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-d}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Suppose you are asked to develop a text editor and you want to implement an ``undo'' feature. What data structure should you use in this case?
+\end{exercise}
+
+% --- 簡答（申論）題 4.e ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-e}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Write the 1-byte hex number \code{A7} in binary, in unsigned decimal number, and in signed decimal number.
+\end{exercise}
+
+% --- 簡答（申論）題 4.f ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{IV-f}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Suppose we have an array that is mostly sorted. Would insertion sort or selection sort be better, or would they have the same performance to obtain a totally sorted array? Why?
+\end{exercise}
+
+% --- 簡答（申論）題 5 ---
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{V-1}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    For the following algorithms, express the running time using big-O notation and briefly explain your answer.
+    \begin{enumerate}[a)]
+        \item Algorithm $A1(n)$
+        \begin{lstlisting}
+i <- 1
+while i < n
+    for j = i to n do
+        print(j)
+    i <- i + 2
+        \end{lstlisting}
+        \item Algorithm $A2(n)$
+        \begin{lstlisting}
+i <- 1
+while i < n
+    print(i)
+    i <- i + 5
+while i > 1
+    print(i)
+    i <- i / 2
+        \end{lstlisting}
+        \item Algorithm $A3(n)$
+        \begin{lstlisting}
+i <- 1
+while i < n
+    for j = 1 to i do
+        print(j)
+    i <- i * 2
+        \end{lstlisting}
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 6 ---
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{ITC}{簡答（申論）題}{VI-1}{演算法基礎, 程式語言與物件導向, 資料抽象與資料結構, 人工智慧}
+\end{examtag}
+\begin{exercise}
+    Write exactly one letter that best matches each item in the table below. No letter should be used more than once.
+
+    \begin{center}
+    \small
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        Feature vector & Hierarchical clustering & Depth first search & Greedy algorithm & Data abstraction \\
+        \hline
+        (a) & (b) & (c) & (d) & (e) \\
+        \hline
+        Big-O notation & Polymorphism & Recursion & Hashing & Merge sort \\
+        \hline
+        (f) & (g) & (h) & (i) & (j) \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \small
+    \begin{tabular}{|l|l|l|l|}
+        \hline
+        A. Optimization & B. Undirected graph & C. Expected running time & D. Mutability \\
+        \hline
+        E. $O(1)$ & F. Local optima & G. Induction & H. Upper bound \\
+        \hline
+        I. Specification & J. $O(\log n)$ & K. Inheritance & L. Unit testing \\
+        \hline
+        M. Normalization & N. Lower bound & O. Linkage criterion & P. $O(n)$ \\
+        \hline
+        Q. Backtracking & R. Standard deviation & S. Divide and conquer & T. Approximation \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{exercise}

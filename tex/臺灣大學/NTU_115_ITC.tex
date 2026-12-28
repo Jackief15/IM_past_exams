@@ -1,0 +1,439 @@
+% =========================================================================
+% File: NTU_115_ITC.tex
+% Source: pdf/臺灣大學/NTU_115_ITC.pdf
+% Audited: 2026-12-25 | Claude Code (Opus 5.6) | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{115學年 臺灣大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{115學年 臺灣大學 資管所 計算機概論（ITC）}
+
+\subsection*{一、選擇題 (單選) 30 題，請在每題的選項內選擇最適當的答案。}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-1}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following data structures provides $O(1)$ average-time complexity for insertion, deletion, and search?
+    \begin{enumerate}[(A)]
+        \item Binary search tree
+        \item Balanced binary search tree
+        \item Hash table
+        \item Sorted array
+        \item Heap.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-2}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes the worst-case time complexity of QuickSort?
+    \begin{enumerate}[(A)]
+        \item $O(n)$
+        \item $O(n \log n)$
+        \item $O(\log n)$
+        \item $O(n^2)$
+        \item $O(n^3)$.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-3}{資料抽象與資料結構, 堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    What is the time complexity of inserting an element into a binary heap?
+    \begin{enumerate}[(A)]
+        \item $O(1)$
+        \item $O(n)$
+        \item $O(\log n)$
+        \item $O(n \log n)$
+        \item $O(n^2)$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-4}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which data structure is most appropriate for checking if an expression has balanced parentheses (e.g., \texttt{((a+b)*c)})?
+    \begin{enumerate}[(A)]
+        \item Queue
+        \item Stack
+        \item Binary Search Tree
+        \item Hash Table
+        \item Graph.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-5}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following sorting algorithms is not stable? (Meaning relative order of equal elements is not guaranteed to be preserved).
+    \begin{enumerate}[(A)]
+        \item Insertion Sort
+        \item Merge Sort
+        \item Bubble Sort
+        \item QuickSort
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-6}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the prerequisite for performing a Topological Sort on a graph?
+    \begin{enumerate}[(A)]
+        \item The graph must be undirected.
+        \item The graph must be a tree.
+        \item The graph must be a Directed Acyclic Graph (DAG).
+        \item The graph must be fully connected.
+        \item The graph must have non-negative edge weights.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-7}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes the role of a cache memory in a computer system?
+    \begin{enumerate}[(A)]
+        \item To permanently store program instructions
+        \item To reduce average memory access time
+        \item To manage virtual memory
+        \item To schedule CPU processes
+        \item To translate virtual addresses to physical addresses.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-8}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following CPU scheduling algorithms may cause starvation?
+    \begin{enumerate}[(A)]
+        \item Round Robin
+        \item First-Come, First-Served
+        \item Multilevel feedback queue (with aging)
+        \item Priority scheduling without aging
+        \item Shortest remaining time first.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-9}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes a context switch?
+    \begin{enumerate}[(A)]
+        \item Switching between CPU cores
+        \item Changing page tables
+        \item Reloading cache blocks
+        \item Switching from kernel mode to user mode
+        \item Saving and restoring process execution state
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-10}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    In a pipelined processor, which situation most directly leads to a pipeline stall?
+    \begin{enumerate}[(A)]
+        \item Instruction prefetching
+        \item Data hazard due to operand dependency
+        \item Branch prediction hit
+        \item Cache hit
+        \item Register renaming
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-11}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which CPU scheduling algorithm has the smallest average waiting time for a given set of processes?
+    \begin{enumerate}[(A)]
+        \item First-Come, First-Served (FCFS)
+        \item Shortest Job First (SJF)
+        \item Round Robin (RR)
+        \item Multilevel Queue
+        \item Priority Scheduling.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-12}{作業系統}
+\end{examtag}
+\begin{exercise}
+    What is the phenomenon called ``Thrashing'' in a virtual memory system?
+    \begin{enumerate}[(A)]
+        \item The system spends more time paging (swapping pages in and out) than executing processes.
+        \item The hard disk fails due to excessive read/write operations.
+        \item A process enters an infinite loop.
+        \item Multiple processes are deadlocked waiting for resources.
+        \item The CPU pipeline is constantly flushed due to branch mispredictions.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-13}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    What is the primary function of the Time to Live (TTL) field in an IPv4 header?
+    \begin{enumerate}[(A)]
+        \item To determine the timestamp of when the packet was created.
+        \item To prioritize the packet for Quality of Service (QoS).
+        \item To ensure the packet is reassembled in the correct order.
+        \item To prevent packets from circulating indefinitely in a routing loop.
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-14}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following is a characteristic of UDP (User Datagram Protocol) compared to TCP?
+    \begin{enumerate}[(A)]
+        \item It guarantees delivery of data.
+        \item It provides flow control and congestion control mechanisms.
+        \item It is connectionless and has a smaller header overhead.
+        \item It sequences packets to ensure they arrive in order.
+        \item It performs a three-way handshake before sending data.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-15}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In TCP congestion control, what is the main purpose of the slow start phase?
+    \begin{enumerate}[(A)]
+        \item To avoid retransmissions entirely
+        \item To probe available network capacity exponentially
+        \item To maintain a constant congestion window
+        \item To prioritize latency-sensitive flows
+        \item To prevent receiver buffer overflow.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-16}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which index structure is most used in relational databases to support range queries efficiently?
+    \begin{enumerate}[(A)]
+        \item Hash index
+        \item Bitmap index
+        \item B+ tree
+        \item Inverted index
+        \item Heap file.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-17}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following concurrency control techniques may result in deadlocks?
+    \begin{enumerate}[(A)]
+        \item Timestamp ordering
+        \item Two-phase locking (2PL)
+        \item Optimistic concurrency control
+        \item Multiversion concurrency control (MVCC)
+        \item Snapshot isolation.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-18}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following best explains why hash-based indexing is generally unsuitable for range queries?
+    \begin{enumerate}[(A)]
+        \item Hash functions destroy ordering information
+        \item Hash indexes require more storage
+        \item Hash collisions slow down inserts
+        \item Hash indexes cannot support equality queries
+        \item Hashing increases I/O operations.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-19}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In write-ahead logging (WAL), which rule must be satisfied to ensure database recovery correctness?
+    \begin{enumerate}[(A)]
+        \item Data pages must be written before log records
+        \item Log records are optional for read-only transactions
+        \item Checkpoints eliminate the need for redo
+        \item Log records must be written to stable storage before data pages
+        \item Logs are only needed for undo operations.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-20}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which statement best captures a fundamental trade-off in database system design?
+    \begin{enumerate}[(A)]
+        \item Strong consistency always improves performance
+        \item Indexing eliminates the need for query optimization
+        \item Higher isolation levels can reduce concurrency
+        \item Normalization always improves query speed
+        \item Replication removes the need for recovery mechanisms.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-21}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In the context of Distributed Database Systems, the CAP Theorem states that a distributed system can only simultaneously provide two out of which three guarantees?
+    \begin{enumerate}[(A)]
+        \item Concurrency, Availability, Performance
+        \item Consistency, Atomicity, Partition Tolerance
+        \item Consistency, Authenticity, Persistence
+        \item Consistency, Availability, Partition Tolerance
+        \item Concurrency, Accuracy, Performance.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-22}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    A relation $R$ is in Boyce-Codd Normal Form (BCNF) if and only if:
+    \begin{enumerate}[(A)]
+        \item For every functional dependency $X \rightarrow Y$, $X$ is a superkey.
+        \item It is in 3NF and has no multivalued dependencies.
+        \item It is in 3NF and preserves all functional dependencies.
+        \item It contains atomic values only.
+        \item There are no partial dependencies.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-23}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is a key advantage of containerization (e.g., Docker) compared to virtual machines?
+    \begin{enumerate}[(A)]
+        \item Lower overhead due to sharing the host OS kernel
+        \item Stronger hardware-level isolation
+        \item No dependency on the host operating system
+        \item Elimination of resource contention
+        \item Guaranteed real-time performance.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-24}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following best describes the role of edge computing?
+    \begin{enumerate}[(A)]
+        \item Centralizing all computation in large data centers
+        \item Replacing cloud computing entirely
+        \item Increasing storage capacity
+        \item Processing data closer to data sources to reduce latency
+        \item Encrypting data before transmission.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-25}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Which technology enables immutable and verifiable transaction records without relying on a central authority?
+    \begin{enumerate}[(A)]
+        \item Distributed databases
+        \item Blockchain
+        \item Content delivery networks
+        \item Peer-to-peer file sharing
+        \item Federated learning.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-26}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Why are NoSQL databases often preferred in large-scale distributed applications?
+    \begin{enumerate}[(A)]
+        \item They provide flexible schemas and horizontal scalability
+        \item They strictly enforce ACID properties
+        \item They eliminate network partitions
+        \item They guarantee strong consistency
+        \item They require less storage than relational databases.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-27}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    In the context of Large Language Models (LLMs) like GPT, what is the primary function of the ``Self-Attention'' mechanism in the Transformer architecture?
+    \begin{enumerate}[(A)]
+        \item To compress the input data into a smaller vector.
+        \item To allow the model to weigh the importance of different words in a sequence relative to each other, regardless of their distance.
+        \item To generate random variations of the output to increase creativity.
+        \item To convert text into speech.
+        \item To store long-term memory of previous conversations on a hard drive.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-28}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    What is the core principle of the ``Zero Trust'' security architecture?
+    \begin{enumerate}[(A)]
+        \item ``Never trust, always verify''---no user or device is trusted by default, even if inside the corporate network.
+        \item All internal traffic is trusted, but external traffic is blocked.
+        \item Using only biometric authentication for all access.
+        \item Isolating the network from the internet completely.
+        \item Relying solely on firewalls to protect the network perimeter.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-29}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    What is the defining characteristic of ``Serverless Computing'' (e.g., AWS Lambda)?
+    \begin{enumerate}[(A)]
+        \item There are physically no servers involved in the process.
+        \item The developer must manually patch and manage the operating system of the server.
+        \item The cloud provider dynamically manages the allocation of machine resources, and pricing is based on the actual amount of resources consumed by an application execution, not pre-purchased capacity.
+        \item It is a peer-to-peer network where every client is also a server.
+        \item Use commodity-grade PCs to replace high-cost servers.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{選擇題}{I-30}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    In the field of Generative AI, what does ``RAG'' (Retrieval-Augmented Generation) refer to?
+    \begin{enumerate}[(A)]
+        \item A method to generate random answers to prevent overfitting.
+        \item A technique to reduce the size of the model by removing unused neurons.
+        \item A training process that relies solely on reinforcement learning from human feedback.
+        \item A technique that optimizes the output of an LLM by referencing an authoritative knowledge base outside its training data before generating a response.
+        \item An AI agent learns to make decisions by interacting with an environment, taking actions, and receiving rewards or penalties.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{二、問答題。}
+
+\begin{examtag}{115}{臺灣大學}{ITC}{題組}{II-1}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    The following shows an \underline{\textbf{array-based implementation}} of ADT Stack that stores \textbf{non-duplicated} integers. NOTE: The \texttt{Stack} class has \textbf{NO member function of data swapping!! All item switching or swapping operations must be implemented by yourself!!}
+\begin{lstlisting}[language=C++]
+const int MAXSIZE = 20; // the maximal stack size
+
+class Stack
+{
+public:
+
+   // insert an integer into the stack
+   int push(int data);
+
+   // reverse the order of the integers in the stack
+   void reverse();
+
+   // rank the integers in the stack in ascending order
+   void rank();
+
+   ...
+private:
+ int items[MAXSIZE];  // the array of the stacked integers
+ int top; // the index of the top item, the initial is -1
+
+};
+\end{lstlisting}
+    % 原卷註解中 "the initial is -1" 有粗體底線
+    \begin{enumerate}[(a)]
+        \item Write the \texttt{Stack::push()} function that inserts an integer into the stack. Note that the function returns $-1$ if either \underline{the stack is full} or \underline{the input integer has already existed in the stack}; \underline{otherwise, it returns 0}.
+        \item Write the \texttt{Stack::reverse()} function that reverses the sequence of the stacked integers.
+        \item Write the \texttt{Stack::rank()} function that ranks the stacked integers in ascending order. In other words, the top is the smallest integer. You \textbf{MUST} employ \textbf{the \underline{bubble sort} algorithm} to rank the data!!
+    \end{enumerate}
+\end{exercise}

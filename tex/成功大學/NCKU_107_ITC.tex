@@ -1,0 +1,122 @@
+% =========================================================================
+% File: NCKU_107_ITC.tex
+% Source: pdf/成功大學/NCKU_107_ITC.pdf
+% =========================================================================
+\section*{107學年 成功大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{107學年 成功大學 資管所 計算機概論（ITC）}
+
+% --- 題組 A-1 ---
+\begin{examtag}{107}{成功大學}{ITC}{題組}{I-1}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which descriptions about ``statements'' are accurate? Select all that apply, and then correct the wrong ones for obtaining the full points.
+    \begin{enumerate}[label={[\arabic*]}]
+        \item A block is a compound statement.
+        \item Most calculations are performed in assignment statements.
+        \item In a control statement, having a loop within a loop is known as recursion.
+        \item If the condition is false, the statement in the body of the \code{if} statement is executed.
+        \item A \code{for} statement can always be used to replace a \code{while} statement, and vice versa.
+        \item A \code{switch} statement can be used as a double-selection structure.
+        \item In a \code{do...while} statement, the body of the loop will execute at least once.
+        \item \code{break} and \code{continue} statements alter the flow of control.
+        \item \code{continue} statements exit from the loop in which they're embedded.
+        \item In a valid \code{enum} statement, the constants are variables.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 A-2 ---
+\begin{examtag}{107}{成功大學}{ITC}{題組}{I-2}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which descriptions about ``deep learning'' are accurate? Select all that apply, and then correct the wrong ones for obtaining the full points.
+    \begin{enumerate}[label={[\arabic*]}]
+        \item A type of algorithms.
+        \item Requires being hard coded.
+        \item Used in machine learning.
+        \item A subset of representation learning.
+        \item Multi-layer patterns learned by computers.
+        \item Having flexible and scalable frameworks.
+        \item Training neural networks takes time and money.
+        \item Not as managers expected when making decisions.
+        \item Compared to human experts, it has not produced superior results.
+        \item Advancing the field of artificial intelligence is questionable.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 A-3 ---
+\begin{examtag}{107}{成功大學}{ITC}{簡答（申論）題}{I-3}{資料處理與計算機架構, 人工智慧}
+\end{examtag}
+\begin{exercise}
+    How distributing computing can be applied in artificial intelligence?
+\end{exercise}
+
+% --- 題組 B1 ---
+% [Audit-OK]
+\begin{examtag}{107}{成功大學}{ITC}{題組}{II-1}{電腦網路與網際網路, 演算法基礎, 程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    \textbf{True or False, and EXPLAIN}
+
+    Circle T or F for each of the following statements to indicate whether the statement is true or false, respectively. If the statement is correct, briefly state why. If the statement is wrong, \underline{explain why or give a counter example}.
+    \begin{enumerate}[(a)]
+        \item ( T , F ) Given $n$ integers with values in the range $[-10^{20}, 10^{20}n]$, sorting them in nondecreasing order can be done in $\Theta(n)$ time.
+        \item ( T , F ) If your computer has the IP address 128.96.10.123, and the subnet mask is set to 255.255.0.0, your computer will connect directly to all computers whose IP address starts with 128.96.10.
+        \item ( T , F ) When we input \code{d=50}, then this expression \code{d > 100 && d < 100 || d != 50} should give the same result as \code{d != 50 && d > 100 || d < 100}
+        \item ( T , F ) Given the following code:
+        \begin{lstlisting}[language=Java]
+public int F(int a, int b)
+{ if ((a%b)==0) then return b;
+  else return F(b, a%b); }
+        \end{lstlisting}
+        Then, \code{F(17,3)} returns 1, and \code{F(3,9)} returns 9.
+        % Note: Original PDF mislabels the fifth sub-item as (d) instead of (e).
+        \item[(d)] ( T , F ) If we use an $n \times n$ adjacency matrix to store an undirected simple graph $G=(N,A)$ of $n$ nodes and $m < n^2$ arcs, to find the longest length takes $\Omega(n^2)$ time.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 B2 ---
+% [Audit-OK]
+\begin{examtag}{107}{成功大學}{ITC}{題組}{II-2}{演算法基礎, 資料抽象與資料結構, 最小生成樹, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    Given a directed connected graph $G=(N,A)$ with $n=|N|$ nodes and $m=|A|$ arcs, where each arc $(i,j) \in A$ has a positive length $c_{ij}$ and $C = \max_{(i,j)\in A}\{c_{ij}\}$. Suppose we use two adjacency list $AO(i)$ and $AI(i)$ to store all the outgoing arcs $(i,j) \in A$ and incoming arcs $(j,i) \in A$ associated with node $i \in N$. Answer the following questions:
+    \begin{enumerate}[(a)]
+        \item Suppose calculating a 1-ALL shortest path (i.e., a shortest path spanning tree rooted at a node) takes $S(n,m,C)$ time. Explain how to calculate a \underline{shortest cycle} (i.e., a cycle whose length is the shortest) that passes through a node $i \in N$ in $S(n,m,C)$ time.
+        \item Explain how to identify a maximum spanning tree in $O(m \log n)$ time.
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 B3 ---
+\begin{examtag}{107}{成功大學}{ITC}{程式題}{II-3}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    The following program finds the common elements in two different integer arrays (\code{fibArray} and \code{primeArray}) and stores them in another array called \code{commonArray}. At the end of the program, it prints out how many common elements there are. There are \textbf{five} bugs in the code. Identify them and then fix them.
+
+    \begin{lstlisting}[language=C, numbers=left]
+int main() {
+    int fibArray[] = { 1, 2, 3, 5, 8, 13, 21, 34, 55, 89 };
+    int primeArray[] = { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 };
+    int commonArray[];
+    int i, j;
+    for ( i = 0; i < 10; ++i ) {
+        for ( j = 0; j < 10; ++j ) {
+            if (fibArray[i] = primeArray[j]) {
+                commonArray[j] = primeArray[j];
+                ++n;}
+        }
+    }
+    printf("The total number of common elements is %n\n", n);
+    return 0;}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 B4 ---
+% [Audit-OK]
+\begin{examtag}{107}{成功大學}{ITC}{簡答（申論）題}{II-4}{演算法基礎, 分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Solve the following recurrence relation with full history:
+    \[
+        T(n) = n + \sum_{i=1}^{n-1} T(i),\; T(1) = 1
+    \]
+\end{exercise}

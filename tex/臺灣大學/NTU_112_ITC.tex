@@ -1,0 +1,431 @@
+% =========================================================================
+% File: NTU_112_ITC.tex
+% Source: pdf/臺灣大學/NTU_112_ITC.pdf
+% Audited: 2026-12-25 | Claude Code (Opus 5.6) | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{112學年 臺灣大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{112學年 臺灣大學 資管所 計算機概論（ITC）}
+
+\subsection*{一、選擇題（單選），請在每題的選項內選擇最適當的答案。}
+
+% 原文如此：arithmetic/login unit
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-1}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about Von Neumann architecture?
+    \begin{enumerate}[(A)]
+        \item it has four main units: CPU, memory, input, and output
+        \item memory is simply a linear array of storage locations
+        \item data and instructions are separated into different memory
+        \item a central processing unit has a control unit and an arithmetic/login unit
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+% 原文如此：process architecture
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-2}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about process architecture?
+    \begin{enumerate}[(A)]
+        \item in general, program compiled in CISC architecture has fewer instructions than that compiled in RISC architecture
+        \item the CISC approach tries to make each instruction more powerful
+        \item in general, instructions in a CISC approach will need more clock cycles to execute than in a RISC approach
+        \item in general, the instruction set in a CISC approach is typically smaller than the instruction set in a RISC approach
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-3}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about computer architecture?
+    \begin{enumerate}[(A)]
+        \item A processor with 32-bit address buses can access at most $2^{32}$ bytes of memory
+        \item in memory-mapped I/O, I/O devices use the same address space as memory devices
+        \item in memory-mapped I/O, the same instructions are used to access I/O devices and memory devices
+        \item the internal data storage of a processor is known as its registers
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-4}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about Input/Output in a computer system?
+    \begin{enumerate}[(A)]
+        \item in interrupt-driven I/O, an external device interrupts the processor to execute an interrupt service routine
+        \item an external device interrupts the processor by triggering an interrupt signal to the processor
+        \item Direct Memory Access (DMA) allows data to be transferred from I/O devices to memory directly without the continuous involvement of the processor
+        \item a hardware device is needed to allow I/O devices to directly access memory with less participation of the processor
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-5}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about CPU cache?
+    \begin{enumerate}[(A)]
+        \item register in CPU is usually faster than L1 cache
+        \item number of registers in CPU is smaller than the size of L1 cache
+        \item the size of L1 cache in current CPUs typically ranges in dozens to hundreds bytes
+        \item the size of L2 cache is typically much bigger than L1 cache
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-6}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is not a major functionality of operating systems?
+    \begin{enumerate}[(A)]
+        \item Resource Management
+        \item Process Management
+        \item Memory Management
+        \item Security Management
+        \item all the above are major functionalities.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-7}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Operating systems divide virtual and physical memory into fixed-sized chunks called pages. Which of the following page size is currently most common than the others?
+    \begin{enumerate}[(A)]
+        \item 128 bytes
+        \item 512 bytes
+        \item 4KB
+        \item 128KB
+        \item 512KB.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-8}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong for applications running in an operating system?
+    \begin{enumerate}[(A)]
+        \item user applications usually run in user-mode
+        \item applications running in user-mode shares a virtual address space
+        \item a process running in user mode can't access virtual addresses that are reserved for the operating system
+        \item core operating system components run in kernel mode
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-9}{資料處理與計算機架構, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about computer clusters?
+    \begin{enumerate}[(A)]
+        \item nodes in a cluster are typically independent and connected by a high-speed LAN
+        \item clustering computers can increase computing power
+        \item clustering computers can prevent security attacks
+        \item clustering computers can improve fault tolerance
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-10}{作業系統}
+\end{examtag}
+\begin{exercise}
+    With regard to process management, which of the following is generally not the responsibility of operating systems (OS)?
+    \begin{enumerate}[(A)]
+        \item creating and deleting user processes
+        \item suspending and resuming processes
+        \item process synchronization
+        \item deadlock handling
+        \item all the above are OS's responsibility.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-11}{作業系統}
+\end{examtag}
+\begin{exercise}
+    With regard to storage management, which of the following is generally not the responsibility of operating systems?
+    \begin{enumerate}[(A)]
+        \item creating and deleting files
+        \item file integrity check
+        \item disk scheduling
+        \item backing up files onto stable permanent storage media
+        \item supporting primitives for manipulating files and directories.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-12}{作業系統}
+\end{examtag}
+\begin{exercise}
+    A uniprocessor system achieves multiprogramming by \blank\ in CPU scheduling.
+    \begin{enumerate}[(A)]
+        \item dynamic allocation
+        \item process rotating
+        \item pipelining
+        \item time slicing
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-13}{作業系統}
+\end{examtag}
+\begin{exercise}
+    When a process is running in Unix-like systems, which of the following is wrong about its memory layout?
+    \begin{enumerate}[(A)]
+        \item the code section starts at location 0
+        \item the data section starts immediately above code section
+        \item the stack section starts immediately above the data section
+        \item the stack section can grow and shrink dynamically during process life cycle
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-14}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In Ethernet, which of the following algorithm is used to resolve collision?
+    \begin{enumerate}[(A)]
+        \item Carrier Sense
+        \item Exponential Backoff
+        \item Collision Avoidance
+        \item Request to Send/Clear to Send (RTS/CTS)
+        \item Round Robin.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-15}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    We can apply tags to network frames and handling these tags in a local area network to create the appearance and functionality of network traffic that is physically on a single network but acts as if it is split between separate networks. This effectively creates \blank
+    \begin{enumerate}[(A)]
+        \item virtual LANs
+        \item VPN
+        \item domains
+        \item subdomains
+        \item private LANs.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-16}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In router-table construction, which of the following algorithms let routers build up their routing tables by periodically exchanging information with their immediately neighboring?
+    \begin{enumerate}[(A)]
+        \item adaptive
+        \item link-state
+        \item distance-vector
+        \item incremental update
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-17}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about TCP?
+    \begin{enumerate}[(A)]
+        \item it uses 2-way handshake to establish a connection
+        \item TCP is stream-oriented
+        \item TCP uses sliding window for flow control
+        \item TCP uses sequence numbers to ensure the correct order of delivery
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-18}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about security attacks?
+    \begin{enumerate}[(A)]
+        \item In \textit{Man-in-the-Middle} attack, an attacker intercepts messages between two parties, and then steals and manipulates data between them
+        \item In \textit{buffer overflow} attack, the attacker crafts an oversized input string which, when read by the server and stored in memory, overflows the buffer and overwrites subsequent portions of memory, typically containing the stack-frame pointers.
+        \item In \textit{SQL Injections}, an attacker inserts malicious code into a server using server query language, forcing the server to deliver protected information
+        \item In \textit{First-day} attack, an attacker exploits a network vulnerability before a patch is released and/or implemented.
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-19}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about program compilation?
+    \begin{enumerate}[(A)]
+        \item assembler takes as input the assembly code and translates it into relocatable machine code
+        \item it is the linker's job to make sure all cross-file dependencies are resolved properly
+        \item programs can be linked either statically or dynamically
+        \item lexical and syntax analysis is done at compiling stage
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+% 原文如此：data mode
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-20}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about NoSQL databases?
+    \begin{enumerate}[(A)]
+        \item in \textit{column-oriented} structure, data is stored in cells grouped in a pre-defined number of columns
+        \item \textit{key-value stores} use an associative array as their data mode
+        \item \textit{document stores} use documents (e.g., XML, YAML, JSON) to hold and encode data in standard formats
+        \item \textit{graph databases} represent data on a graph that shows how different sets of data relate to each other
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-21}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about relational databases?
+    \begin{enumerate}[(A)]
+        \item data are organized into tables of columns and rows
+        \item a unique key is used to identify each row
+        \item each row represents a data record
+        \item columns correspond to attributes of records
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-22}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about relational databases?
+    \begin{enumerate}[(A)]
+        \item a primary key is used to ensure data in the specific column is unique
+        \item a foreign key refers to the field in a table which is the primary key of another table
+        \item foreign key does not allow NULL value
+        \item more than one foreign key are allowed in a table
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-23}{計算機科學導論}
+\end{examtag}
+\begin{exercise}
+    The term \blank\ has been coined to represent a digital counterpart of a real-world object for use such as simulation, integration, testing, monitoring, and maintenance.
+    \begin{enumerate}[(A)]
+        \item avatar
+        \item digital twin
+        \item virtual reality
+        \item cloud object
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-24}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    In blockchain technology like that used in Bitcoin, the process ``mining'' is designed mainly to
+    \begin{enumerate}[(A)]
+        \item enforce concurrency control of transactions
+        \item ensure atomicity
+        \item distribute transaction
+        \item validate transaction
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-25}{資料抽象與資料結構, B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about B-tree?
+    \begin{enumerate}[(A)]
+        \item B-tree is self-balancing
+        \item A non-leaf node with $k$ children contains $k$ keys
+        \item a B-tree of order $m$ has at most $m$ children
+        \item every internal node has at least $\lceil m/2 \rceil$ children
+        \item all leaves appear on the same level.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-26}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following is wrong about spanning trees?
+    \begin{enumerate}[(A)]
+        \item if all of the edges of a graph G are also edges of a spanning tree T of G, then G is a tree
+        \item if all of the edges of a graph G are also edges of a spanning tree T of G, then G is identical to T
+        \item if T is a spanning tree of G, and $e$ is an edge of G that is not in T, then adding $e$ to T will create a cycle
+        \item a graph may have more than one spanning trees
+        \item all the above are correct (choose this one only if none of the above can be chosen).
+    \end{enumerate}
+\end{exercise}
+
+% 原文如此：min heap 定義寫作 greater than or equal
+% [Audit-OK]
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-27}{資料抽象與資料結構, 堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Recall that a \textit{min heap} is a complete binary tree such that the key stored in each node is greater than or equal to the keys in the node's children. Then, the time complexity for inserting a key into a min heap of $n$ nodes can be done in
+    \begin{enumerate}[(A)]
+        \item $O(1)$
+        \item $O(\log n)$
+        \item $O(n)$
+        \item $O(n \log n)$
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{112}{臺灣大學}{ITC}{選擇題}{I-28}{資料抽象與資料結構, 堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    The time complexity for finding an arbitrary element in a min heap of $n$ nodes can be done in
+    \begin{enumerate}[(A)]
+        \item $O(1)$
+        \item $O(\log n)$
+        \item $O(n)$
+        \item $O(n \log n)$
+        \item none of the above.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{二、問答題}
+
+% [Audit-OK]
+\begin{examtag}{112}{臺灣大學}{ITC}{題組}{II-1}{演算法基礎, 字串比對與字串結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following C++ code.
+    \begin{lstlisting}[language=C++]
+#include <bits/stdc++.h>
+using namespace std;
+# define NO_OF_CHARS 256
+
+void PREPROCESS(string str, int size, int badchar[NO_OF_CHARS])
+{
+  int i;
+     for (i = 0; i < NO_OF_CHARS; i++)
+     badchar[i] = -1;
+  for (i = 0; i < size; i++)
+     badchar[(int) str[i]] = i;
+}
+
+void search(string txt, string pat)
+{
+  int m = pat.size();
+  int n = txt.size();
+  int badchar[NO_OF_CHARS];
+
+  PREPROCESS(pat, m, badchar);
+  int s = 0;
+  while(s <= (n - m))
+  {
+     int j = m - 1;
+     while(j >= 0 && pat[j] == txt[s + j])
+        j--;
+     if (j < 0)
+     {
+        cout << "pattern occurs at " << s << endl;
+        s += (s + m < n)? m-badchar[txt[s + m]] : 1;
+     }
+     else
+        s += max(1, j - badchar[txt[s + j]]);
+  }
+}
+    \end{lstlisting}
+    \begin{enumerate}[(a)]
+        \item When given the two strings \texttt{txt = "ABAAABCDABC"} and \texttt{pat = "ABC"}, what is the output of \texttt{search(txt, pat)} ?
+        \item If the lengths of \texttt{txt} and \texttt{pat} are $n$ and $m$ respectively, what is the worst case time complexity of \texttt{search(txt, pat)}? Briefly explain your answer.
+        \item Continue from above. What is the best case time complexity of \texttt{search(txt, pat)}? Briefly explain your answer.
+    \end{enumerate}
+\end{exercise}

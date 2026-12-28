@@ -1,0 +1,97 @@
+% =========================================================================
+% File: NSYSU_110_DS.tex
+% Source: pdf/中山大學/NSYSU_110_DS.pdf
+% =========================================================================
+\section*{110學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{110學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{110}{中山大學}{DS}{題組}{I-1}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    AVL tree operations.
+    \begin{enumerate}[(A)]
+        \item Please draw the result of inserting the keys 6,5,3,9,10 into an empty AVL tree.
+        \item Please draw the result after inserting the keys 7,8,11 into the AVL tree from (A).
+        \item Please draw the result after removing the key 6 from the AVL tree from (B).
+        \item Please draw the result after removing the key 11 from the AVL tree from (C).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{中山大學}{DS}{題組}{I-2}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(A)]
+        \item What is the minimum number of nodes in an AVL tree to achieve the height = 9?
+        \item What is the maximum number of nodes in an AVL tree with height = 8?
+    \end{enumerate}
+    Note that the height is 1 for a tree with only one node.
+\end{exercise}
+
+\begin{examtag}{110}{中山大學}{DS}{題組}{I-3}{單源最短路徑, 全點對最短路徑}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(A)]
+        \item Dijkstra's algorithm will fail in what kind of situation?
+        \item Floyd-Warshall algorithm will fail in what kind of situation?
+        \item Complete the following pseudo code of Floyd-Warshall algorithm.
+    \end{enumerate}
+\begin{lstlisting}[mathescape=true]
+let dist be a $|\mathrm{V}| \times |\mathrm{V}|$ array of minimum distances initialized to $\infty$
+for each vertex v
+    dist[v][v] $\leftarrow$ 0
+for each edge (u, v)
+    dist[u][v] $\leftarrow$ weight(u, v)
+for k from 1 to |V|
+    for i from 1 to |V|
+        for j from 1 to |V|
+            if dist[i][j] > dist[i][k] + dist[k][j]
+                $\underline{\hspace{4cm}}$
+\end{lstlisting}
+\end{exercise}
+
+\begin{examtag}{110}{中山大學}{DS}{簡答（申論）題}{I-4}{貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    Given the frequencies of characters shown in the following table, please encode these characters to binary codes using Huffman coding.
+    \begin{center}
+    \begin{tabular}{|c|r|}
+        \toprule
+        A & 45 \\
+        \midrule
+        B & 13 \\
+        \midrule
+        C & 12 \\
+        \midrule
+        D & 16 \\
+        \midrule
+        E & 9 \\
+        \midrule
+        F & 5 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{110}{中山大學}{DS}{題組}{I-5}{漸近符號與時間複雜度, 分治法與遞迴式求解, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(A)]
+        \item Write a procedure to reverse an array of integers.
+        \item Analyze the time complexity (runtime formula) of your answer in (A)?
+        \item Write a procedure to calculate $n!$ for a given integer $n$ and analyze the time complexity of your procedure?
+        \item How many disk moves are needed in the recursive procedure for solving the $n$-disk Hanoi tower problem? Prove your answer.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{110}{中山大學}{DS}{題組}{I-6}{基礎圖形演算法, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    For a graph G = (V, E), V = \{1, 2, 3, 4, 5, 6, 7\}, E = \{(1, 2), (2, 3), (3, 4), (1, 5), (2, 5), (1, 6), (1, 7), (5, 4), (6, 7)\}, and the cost for above edges are \{11, 5, 12, 18, 20, 6, 11, 14, 23\}, respectively.
+    \begin{enumerate}[(A)]
+        \item Use Prim's algorithm to find the minimum spanning tree of G and give the cost.
+        \item How to detect a cycle in the above algorithm?
+        \item Starting from node 1, use Depth First Search (DFS) and Breadth First Search (BFS) to determine the minimum spanning tree of graph G.
+        \item Can DFS or BFS guarantee to find the optimal solution? Why?
+        \item Write a procedure to find (list) all connected components of a graph.
+    \end{enumerate}
+\end{exercise}

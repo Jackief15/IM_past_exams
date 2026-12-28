@@ -1,0 +1,83 @@
+% =========================================================================
+% File: NTU_115_MIS.tex
+% Source: pdf/臺灣大學/NTU_115_MIS.pdf
+% Audited: 2026-12-25 | Claude Code (Opus 5.6) | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{115學年 臺灣大學 資管所 管理資訊系統（MIS）}
+\addcontentsline{toc}{section}{115學年 臺灣大學 資管所 管理資訊系統（MIS）}
+
+\begin{examtag}{115}{臺灣大學}{MIS}{簡答（申論）題}{I-1}{知識管理與人工智慧應用, 資訊系統專案管理與商業評估}
+\end{examtag}
+\begin{exercise}
+    According to recent research from organizations such as the RAND Corporation and IBM, the failure rate for AI projects within organizations is as high as 70\% to 80\%. Taking into account the perspective of ``Fear of Missing Out'' (FOMO), please list and explain three key reasons why AI projects fail, and propose a specific improvement strategy for one of those reasons.
+\end{exercise}
+
+\begin{examtag}{115}{臺灣大學}{MIS}{題組}{I-2}{資訊系統、組織與競爭策略, 資訊系統的倫理與社會議題, 知識管理與人工智慧應用}
+\end{examtag}
+\begin{exercise}
+    Apple has officially announced a multi-year partnership to integrate Google's Gemini AI model into its Siri voice assistant. According to a joint statement, Apple concluded that Google's technology offers the most robust foundation for its ``Apple Foundation Models,'' enabling a new generation of generative AI experiences for users. The partnership is intended to accelerate Apple's AI roadmap, which encountered setbacks and delays following its initial teaser at the 2024 Worldwide Developers Conference (WWDC). Analysts note that while reliance on an external partner underscores Apple's difficulties in developing a competitive in-house model, the agreement represents a strategic necessity. By leveraging Google's cloud computing and AI infrastructure, Apple aims to alleviate investor concerns about its perceived lag in the AI arms race and to stimulate iPhone demand through enhanced device capabilities.
+
+    Based on the case study, please address the following questions:
+    \begin{enumerate}[(A).]
+        \item Apple's traditional sources of competitive advantage reside in ecosystem lock-in and superior user experience. Analyze how Apple's decision to adopt an external AI model (Google Gemini), rather than relying exclusively on in-house development, may help preserve or even strengthen its competitive position in the mobile device market.
+        \item Google functions simultaneously as a critical technology partner within Apple's iOS ecosystem and as the leader of the rival Android platform. Discuss the strategic risks (e.g., technological dependency) and potential benefits (e.g., reduced development time) associated with this co-opetitive relationship.
+        \item Apple has historically positioned user privacy as a core source of sustained competitive advantage. Given Google's data-driven business model, analyze how Apple should design its product architecture and/or communication strategy to ensure that its competitive advantage based on user trust is not undermined by this partnership.
+    \end{enumerate}
+\end{exercise}
+
+% [DB-Exclude] 統計題
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{MIS}{題組}{I-3}{離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Let $X_1$ and $X_2$ have the joint probability mass function
+    \[
+        f(X_1, X_2) =
+        \begin{cases}
+            \dfrac{(|X_1| + |X_2| + |X_1 + X_2|)}{c}, & X_1 \in \{-1,0,1\}; X_2 \in \{0,1\} \\
+            0, & otherwise
+        \end{cases}
+    \]
+    \begin{enumerate}[(A).]
+        \item Determine the normalizing constant $c$.
+        \item Find the joint probability mass function of $Y_1 = X_1 + X_2$ and $Y_2 = X_1 - X_2$.
+        \item Find the marginal probability mass function of $Y_1$.
+    \end{enumerate}
+\end{exercise}
+
+% [DB-Exclude] 統計題
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{MIS}{題組}{I-4}{離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Let $Y_1$, $Y_2$, and $Y_3$ be an independent and identically distributed random sample from a distribution with mean $\mu$ and variance $\sigma^2 < \infty$. Consider the following estimators for $\mu$:
+
+    $m_1 = Y_1$, $m_2 = \dfrac{Y_1 + \alpha Y_2}{1 + \alpha}$, $m_3 = \dfrac{Y_1 + 2Y_2 + \beta Y_3}{3 + \beta}$, where $\alpha > 0 \; and \; \beta > 0$.
+    \begin{enumerate}[(A).]
+        \item Determine which of the estimators $m_1$, $m_2$, and $m_3$ are unbiased for $\mu$?
+        \item Find the value of $\alpha$ that minimize $Var(m_2)$.
+        \item Find the value of $\beta$ that minimize $Var(m_3)$.
+    \end{enumerate}
+\end{exercise}
+
+% [DB-Exclude] 統計題
+% [Audit-OK]
+\begin{examtag}{115}{臺灣大學}{MIS}{簡答（申論）題}{I-5}{決策支援與商業分析, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    The mobile game \textit{AngryRabbit} team examines users' premium treasure purchase behavior related to cumulative effective playtime. Premium treasures offer certain advantages in the game and are valuable to users. Moreover, users are classified as new, intermediate, or experienced based on their cumulative effective playtime. The following data shows the number of users by premium status and experience level.
+    \begin{center}
+    \begin{tabular}{lcccc}
+        \toprule
+         & Level: New & Level: Intermediate & Level: Experienced & Total \\
+        \midrule
+        Treasure purchased & 45 & 50 & 65 & 160 \\
+        Treasure not purchased & 5 & 20 & 15 & 40 \\
+        \midrule
+        Total & 50 & 70 & 80 & 200 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+    Use a 5\% level of significance and test whether the probability of premium treasure purchasing is independent of the user's cumulative effective playtime.\\
+    ($\chi^2_{0.05,2} = 5.99$, $\chi^2_{0.025,2} = 7.38$, $\chi^2_{0.05,6} = 12.59$, $\chi^2_{0.025,6} = 14.45$)
+\end{exercise}

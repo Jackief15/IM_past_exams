@@ -1,0 +1,118 @@
+% =========================================================================
+% File: NCU_110_ITC.tex
+% Source: pdf/中央大學/NCU_110_ITC.pdf
+% =========================================================================
+\section*{110學年 中央大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{110學年 中央大學 資管所 計算機概論（ITC）}
+
+\subsection*{※計算題需計算過程，無計算過程者不予計分}
+
+% --- 簡答（申論）題 I-1 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    一、網路流量一時過大會造成封包延遲或封包丟失等問題，面對此情況，網路管理者通常有下列三種策略：(1)Overprovisioning，(2)Priority，(3) Quality of Service Guarantees，請詳細說明此三種策略的意義及各自的優缺點。
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{110}{中央大學}{ITC}{題組}{I-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    二、IPsec (Internet Protocol Security)協定組是實現 VPN(Virtual Private Network)的重要技術，請回答下列問題：
+    \begin{enumerate}[1.]
+        \item IPsec 中的 AH(Authentication Header)協定和 ESP(Encapsulating Security Payload)協定的作用有何不同？
+        \item IPsec 中的 Transport mode 和 Tunnel mode 兩種操作方式及優缺點為何？
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-3}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    三、在資料庫寫入或更新的過程中，為確保交易(transaction)可以正確執行，須確保滿足 ACID (Atomicity, Consistency, Isolation, Durability) property。請詳細說明此四個特性。
+\end{exercise}
+
+% --- 簡答（申論）題 I-4 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-4}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    四、請詳細說明 homogeneous distributed database 與 heterogeneous distributed database 兩者之差異。
+\end{exercise}
+
+% --- 簡答（申論）題 I-5 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    五、何謂 NoSQL 資料庫？請詳細說明 NoSQL 資料庫所具有之特性。
+\end{exercise}
+
+% --- 程式題 I-6 ---
+\begin{examtag}{110}{中央大學}{ITC}{程式題}{I-6}{作業系統}
+\end{examtag}
+\begin{exercise}
+    六、To use Peterson's solution to solve the critical-section problem between two processes $P_i$ and $P_j$, please fill the blank (a), (b), (c), (d) and (e) in structure of $P_i$ in Program 1.
+    \begin{lstlisting}[language=C]
+do {
+    flag[i] = ___(a)___;
+    turn = ___(b)___;
+    while ( ___(c)___ && ___(d)___ );
+        critical section
+    flag[i] = ___(e)___;
+        remainder section
+} while (true);
+    \end{lstlisting}
+    \begin{center}
+        Program 1
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 I-7 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-7}{作業系統}
+\end{examtag}
+\begin{exercise}
+    七、Please describe two strategies commonly being used in OS to allocate the kernel memory for structures of varying sizes.
+\end{exercise}
+
+% --- 簡答（申論）題 I-8 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-8}{作業系統}
+\end{examtag}
+\begin{exercise}
+    八、Given a computer memory system with the page size 16KB, if the system guarantees that the TLB (Translation Look-ahead Buffer) reach is at least 32MB, how many TLB entries should this system have?
+\end{exercise}
+
+% --- 簡答（申論）題 I-9 ---
+\begin{examtag}{110}{中央大學}{ITC}{簡答（申論）題}{I-9}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    九、Suppose we a function $P(x) = a + bx^5 + cx^{10} + dx^{15}$. Given a $x$ value, when deriving $P(x)$ value, what is the minimum number of ``add'' operation? what is the minimum number of ``multiply'' operation?
+\end{exercise}
+
+% --- 程式題 I-10 ---
+\begin{examtag}{110}{中央大學}{ITC}{程式題}{I-10}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    十、What is runtime polymorphism or dynamic method dispatch in Java? Provide example Java codes to explain this concept
+\end{exercise}
+
+% --- 題組 I-11 ---
+\begin{examtag}{110}{中央大學}{ITC}{題組}{I-11}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    十一、The following programming method was written to determine whether its String parameter reads identically left-to-right and right-to-left (the so called palindrome 回文).
+    \begin{lstlisting}[language=Java]
+boolean isAPalindrome(String s) {
+    int i = 0, j = s.length() - 1;
+    while (i != j && s.charAt(i) == s.charAt(j)) {
+        i++;
+        j--;
+    }
+    return (i == j);
+}
+    \end{lstlisting}
+    This method compiles fine; however, it contains a logic error, which may result in a run-time error, or wrong output.
+    \begin{enumerate}[1.]
+        \item Find the error and explain what problem it will cause
+        \item Fix the error (write the correct statements)
+        \item Write an alternative, recursive implementation
+    \end{enumerate}
+\end{exercise}

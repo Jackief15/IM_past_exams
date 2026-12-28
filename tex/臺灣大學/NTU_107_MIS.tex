@@ -1,0 +1,55 @@
+% =========================================================================
+% File: NTU_107_MIS.tex
+% Source: pdf/臺灣大學/NTU_107_MIS.pdf
+% Audited: 2026-12-25 | Claude Code (Opus 5.6) | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{107學年 臺灣大學 資管所 管理資訊系統（MIS）}
+\addcontentsline{toc}{section}{107學年 臺灣大學 資管所 管理資訊系統（MIS）}
+
+\begin{examtag}{107}{臺灣大學}{MIS}{簡答（申論）題}{I-1}{知識管理與人工智慧應用}
+\end{examtag}
+\begin{exercise}
+    % 原文如此：identity
+    Codification and connectivity (i.e., personalization) represent two major knowledge management strategies commonly adopted by firms. Specifically, the codification strategy for knowledge management aims to acquire/extract domain experts' knowledge and store the acquired knowledge in knowledge repositories so that other users can access. In contrast, the connectivity strategy for knowledge management aims to record and make available who in the organization knows what by building knowledge directories (i.e., expert networks). Please identity the types of firms that should consider the codification strategy and the types of firms that should consider the connectivity strategy for their knowledge management initiatives. Please provide detailed explanations to justify your answer.
+\end{exercise}
+
+\begin{examtag}{107}{臺灣大學}{MIS}{題組}{I-2}{資訊系統、組織與競爭策略}
+\end{examtag}
+\begin{exercise}
+    Environmental uncertainty of a firm refers to the degree of uncertainty of the firm's business (external) environment. In the literature, environmental uncertainty can be classified into two major dimensions: \textit{environmental munificence} (環境豐裕性) and \textit{environmental dynamism} (環境動態性). Environmental munificence refers to the degree to which a business environment provides firms with critical resources for their operations. For example, in a highly munificent environment, abundant resources and greater growth opportunities are available to firms. On the other hand, environmental dynamism denotes the extent to which firms face the unpredictability and volatility of changes in their business environments. For instance, a dynamic environment is characterized by fluctuations in product demand or changes in customer preferences.
+    \begin{enumerate}[(1)]
+        \item For firms that operate in a highly munificent environment, what recommendations will you suggest to the firms about their IT (information technology) strategy?
+        \item For firms that operate in a highly dynamic environment, what recommendations will you suggest to the firms about their IT (information technology) strategy?
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{107}{臺灣大學}{MIS}{簡答（申論）題}{I-3}{資訊系統建置與開發}
+\end{examtag}
+\begin{exercise}
+    There are many options available when an institution needs to acquire a software system. List the potential sources of software systems for an institution. For each source, briefly explain the internal staffing requirements and conditions that may favor its selection.
+\end{exercise}
+
+\begin{examtag}{107}{臺灣大學}{MIS}{題組}{I-4}{資料庫與商業智慧基礎}
+\end{examtag}
+\begin{exercise}
+    A private library in Taipei maintains a relational database that keeps the basic information of books. We are going to focus on the following tables: Book, Book\_Author, Book\_Copy, Library\_Branch, Publisher. Below is a list of the columns in these tables. Underscored columns are the primary key of a table.
+    \begin{itemize}
+        \item Book (\pk{BookId}, Title, PublisherId)
+        \item Book\_Copy (\pk{BookId}, \pk{CopyId}, BranchId)
+        \item Library\_Branch (\pk{BranchId}, Name, Address)
+        \item Publisher (\pk{PublisherId}, Name, Address, Phone)
+    \end{itemize}
+    These tables have the following foreign key relations:
+    % 原文如此：Library\_Bramch、PublishersId
+    \begin{itemize}
+        \item BookId in Book\_Copy references BookId in Book.
+        \item BranchId in Book\_Copy references BranchId in Library\_Bramch.
+        \item PublisherId in Book references PublishersId in Publisher.
+    \end{itemize}
+    Please answer the following questions:
+    \begin{enumerate}[(1)]
+        \item Write down the SQL command that lists the Book Title, Branch Name, and Branch Address that owns books with the title ``Twilight.''
+        \item Write down the SQL command that lists the BranchId, Branch Name, and the count of copies for books with the title ``Fire and Fury.'' The output should be ordered so that branches with the most copies are listed first.
+        \item Write down the SQL command that lists the BranchId and Branch Name of Library Branches that owns at least two copies for books with the title ``Only the Rain.'' The output should be ordered so that branches with the most copies are listed first.
+    \end{enumerate}
+\end{exercise}

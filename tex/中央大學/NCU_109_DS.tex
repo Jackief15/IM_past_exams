@@ -1,0 +1,116 @@
+% =========================================================================
+% File: NCU_109_DS.tex
+% Source: pdf/中央大學/NCU_109_DS.pdf
+% =========================================================================
+\section*{109學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{109學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{*計算題需計算過程，無計算過程者不予計分}
+
+% --- 簡答（申論）題 I-1 ---
+\begin{examtag}{109}{中央大學}{DS}{簡答（申論）題}{I-1}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    1. Please show the results of using the Bubble Sort and Selection Sort for the following data: 3, 2, 6, 4, 1, 5.
+\end{exercise}
+
+% --- 簡答（申論）題 I-2 ---
+\begin{examtag}{109}{中央大學}{DS}{簡答（申論）題}{I-2}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    2. Please construct a binary tree based on the following data: 35, 47, 21, 5, 30. According to the binary tree, please illustrate the ``PreOrder'', ``InOrder'', and ``PostOrder'' tree traversal of the constructed binary tree.
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{109}{中央大學}{DS}{簡答（申論）題}{I-3}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    3. According to the graph shown below, please describe the results by depth-first search (DFS) and the DFS spanning tree and the results by breadth-first search (BFS) and the BFS spanning tree.
+
+    % [TikZ Redraw] Source: NCU_109_DS.pdf, Page 1, Q3 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        vnode/.style={ellipse, draw, thick, minimum width=9mm, minimum height=5.5mm, inner sep=1pt, font=\sffamily},
+        vedge/.style={thick}
+    ]
+        \node[vnode] (v1) at (0, 3.0) {1};
+        \node[vnode] (v2) at (-1.5, 2.0) {2};
+        \node[vnode] (v3) at (1.5, 2.0) {3};
+        \node[vnode] (v4) at (-2.4, 1.0) {4};
+        \node[vnode] (v5) at (-0.8, 1.0) {5};
+        \node[vnode] (v6) at (0.8, 1.0) {6};
+        \node[vnode] (v7) at (2.4, 1.0) {7};
+        \node[vnode] (v8) at (0, 0) {8};
+
+        \draw[vedge] (v1) -- (v2);
+        \draw[vedge] (v1) -- (v3);
+        \draw[vedge] (v2) -- (v4);
+        \draw[vedge] (v2) -- (v5);
+        \draw[vedge] (v3) -- (v6);
+        \draw[vedge] (v3) -- (v7);
+        \draw[vedge] (v4) -- (v8);
+        \draw[vedge] (v5) -- (v8);
+        \draw[vedge] (v6) -- (v8);
+        \draw[vedge] (v7) -- (v8);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{109}{中央大學}{DS}{題組}{I-4}{基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    4. For each of the following requirement, please give a proper representation of graph $G=(V, E)$ in Fig 1.
+    \begin{enumerate}[(a)]
+        \item Find all vertices that are adjacent to a specified vertex $V_i$ in time proportional to the number of vertices reported.
+        \item Determine whether two specified vertices $V_i$ and $V_j$ are adjacent in constant time.
+        \item How many paths whose length is 8 from node $V_1$ to node $V_5$ exists in the graph?
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NCU_109_DS.pdf, Page 1, Q4 Fig. 1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        vnode/.style={circle, draw, thick, minimum size=8mm, inner sep=1pt, font=\sffamily},
+        vedge/.style={thick}
+    ]
+        \node[vnode] (V1) at (-1.2, 2.4) {$V_1$};
+        \node[vnode] (V2) at (1.2, 2.4) {$V_2$};
+        \node[vnode] (V3) at (-2.8, 1.2) {$V_3$};
+        \node[vnode] (V4) at (2.8, 1.2) {$V_4$};
+        \node[vnode] (V5) at (-1.2, 0) {$V_5$};
+        \node[vnode] (V6) at (1.2, 0) {$V_6$};
+
+        \draw[vedge] (V1) -- (V2);
+        \draw[vedge] (V1) -- (V3);
+        \draw[vedge] (V1) -- (V4);
+        \draw[vedge] (V1) -- (V5);
+        \draw[vedge] (V1) -- (V6);
+        \draw[vedge] (V2) -- (V4);
+        \draw[vedge] (V2) -- (V5);
+        \draw[vedge] (V3) -- (V5);
+        \draw[vedge] (V4) -- (V6);
+        \draw[vedge] (V5) -- (V6);
+
+        \node at (0, -0.8) {Fig. 1. Graph G};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 I-5 ---
+\begin{examtag}{109}{中央大學}{DS}{簡答（申論）題}{I-5}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    5. What kind of data structure is most suitable for the symbol table of an assembler? Explain your answer briefly.
+\end{exercise}
+
+% --- 題組 I-6 ---
+\begin{examtag}{109}{中央大學}{DS}{題組}{I-6}{分治法與遞迴式求解, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    6. Tower of Hanoi is a well-known mathematical puzzle.
+    \begin{enumerate}[(a)]
+        \item Please design a recursive function to solve the Tower of Hanoi puzzle \textbf{in C language}
+        \item How many times of disk moving are necessary to solve the puzzle with $n$ disks?
+        \item Prove your answer in (b).
+    \end{enumerate}
+\end{exercise}

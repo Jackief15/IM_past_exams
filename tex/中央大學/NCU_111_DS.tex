@@ -1,0 +1,104 @@
+% =========================================================================
+% File: NCU_111_DS.tex
+% Source: pdf/中央大學/NCU_111_DS.pdf
+% =========================================================================
+\section*{111學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{111學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{【題型說明：皆依題意為問答題或程式設計題】}
+
+% --- 簡答（申論）題 1 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Please describe the operations of ``single linked list'' and ``doubly linked list.''
+    Please explain the pros and cons of the two data structures.
+\end{exercise}
+
+% --- 簡答（申論）題 2 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Assume that the root of a tree structure is in Level 1. The level of a binary tree is 11.
+    \begin{enumerate}[a)]
+        \item How many nodes in total can be stored in the binary tree?
+        \item How many nodes can be stored in level 8?
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 3 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-3}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Given the following traversal of a binary search tree:
+
+    \medskip
+    \noindent Preorder: 15, 7, 2, 4, 9, 8, 30, 22, 17, 28, 45, 40, 37, 44\\
+    Inorder: 2, 4, 7, 8, 9, 15, 17, 22, 28, 30, 37, 40, 44, 45
+    \begin{enumerate}[a)]
+        \item Please give the results of postorder traversal.
+        \item Please illustrate the corresponding binary tree.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 4 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-4}{快速排序}
+\end{examtag}
+\begin{exercise}
+    Give the data as: 15, 7, 22, 9, 63, 45, 17, 12
+
+    After the first pass (round) of quicksort, please give the order of the data.
+\end{exercise}
+
+% --- 簡答（申論）題 5 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    $A[5, 2]$ address $= 57$, $A[8, 3]$ address $= 93$, element size $= 1$ byte, what is the address of $A[7, 7]$?
+\end{exercise}
+
+% --- 簡答（申論）題 6 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-6}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Please use Prefix and Postfix to express following mathematical expression:
+    $$12 \times 37 - 51 \div 17 + 21 \div 3$$
+\end{exercise}
+
+% --- 簡答（申論）題 7 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-7}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    We try to use an adjacency matrix $M$ to describe the needed cost units of international trade between seven countries. Each country is represented by a vertex, which are $V_1, V_2, V_3, V_4, V_5, V_6, V_7$. Please use Kruskal's algorithm to draw the minimum cost spanning tree.
+    $$M = \begin{bmatrix}
+    0 & \infty & 11 & 1 & 3 & 4 & \infty \\
+    \infty & 0 & 3 & 11 & 7 & 20 & \infty \\
+    11 & 3 & 0 & \infty & 15 & 7 & \infty \\
+    1 & 11 & \infty & 0 & 3 & 2 & 9 \\
+    3 & 7 & 15 & 3 & 0 & 8 & 6 \\
+    4 & 20 & 7 & 2 & 8 & 0 & 1 \\
+    \infty & \infty & \infty & 9 & 6 & 1 & 0
+    \end{bmatrix}$$
+\end{exercise}
+
+% --- 程式題 8 ---
+\begin{examtag}{111}{中央大學}{DS}{程式題}{I-8}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Please use the data $\{40, 28, 56, 15, 63, 74, 98, 80\}$ to describe sorting process (in ascending order) with round results by using insertion sort. Please also use C code (ANSI C) to implement an insertion sort function with binary search.
+\end{exercise}
+
+% --- 簡答（申論）題 9 ---
+% [Audit-OK]
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-9}{計算理論與密碼學, 雜湊表}
+\end{examtag}
+\begin{exercise}
+    Please draw a figure to explain key(s), hash function, bucket(s) when using hash table and illustrate the relationship. Furthermore, please explain the difference between MD5 and SHA-1 hash function outputs.
+\end{exercise}
+
+% --- 簡答（申論）題 10 ---
+\begin{examtag}{111}{中央大學}{DS}{簡答（申論）題}{I-10}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Please briefly explain the average and worst case time complexity (in big O notation) of hash table data structure when processing search action.
+\end{exercise}

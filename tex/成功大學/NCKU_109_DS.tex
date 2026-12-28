@@ -1,0 +1,89 @@
+% =========================================================================
+% File: NCKU_109_DS.tex
+% Source: pdf/成功大學/NCKU_109_DS.pdf
+% =========================================================================
+\section*{109學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{109學年 成功大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{1. In each of the following question, please specify if the statement is true or false.}
+
+\begin{examtag}{109}{成功大學}{DS}{選擇題}{I-1.a}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    $n^{1.5} = O(n \log n)$
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{選擇題}{I-1.b}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    A complete binary tree with a height of $h$ can have more nodes than a full binary tree with a height of $h$.
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{選擇題}{I-1.c}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    When we use a max heap to implement a priority queue, the time complexity of both the add and delete operations are $O(n)$.
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{選擇題}{I-1.d}{漸近符號與時間複雜度, 分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    $T(n) = T(n-1) + n$, $T(1) = 1$. Then $T(n) = O(n^3)$
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{程式題}{II-2}{堆積排序與優先佇列, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    In computer science, a priority queue is an abstract data type which is like a regular queue, but each element has a ``priority'' associated with it. Elements with higher priorities are served before elements with lower priorities.
+    \begin{enumerate}[a.]
+        \item Design a data structure in C++ or Java to represent priority queues where both the data and the priority are integers. Note: 1. Only the class definition is required; 2. The size of the queue should only be constrained by the memory space; 3. Your design should allow efficient enqueue and dequeue operations; 4. The use of STL classes is prohibited.
+        \item Implement the enqueue and dequeue operations/methods.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{簡答（申論）題}{II-3}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Answer the following question regarding Red-Black tree
+    \begin{enumerate}[a.]
+        \item Define red-black tree
+        \item What is the big O performance (in terms of the number of nodes in the tree) for the operations find, insert, and remove for a red-black tree in the best and worst cases?
+        \item Show the tree that results from inserting the values $2, 1, 4, 5, 9, 3, 6, 7$ into an initial empty red-black tree. Show the tree after each insertion.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{程式題}{II-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Given an expression, such as ``$\{[2 \times (a+b)] - c\} \times 3(d+e)$'', implement a function in C++ or Java that checks the proper opening and closing of parenthesis.
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{109}{成功大學}{DS}{題組}{II-5}{漸近符號與時間複雜度, 堆積排序與優先佇列, 基礎資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    \textbf{True or False, and EXPLAIN}
+
+    Choose \textbf{T}(true) or \textbf{F}(false). If the statement is correct, \textit{briefly state why}. If the statement is wrong, \textit{explain why or give a counterexample}.
+    \begin{enumerate}[(a)]
+        \item \textbf{(T, F)} If we want to randomize the ordering of $n$ integers $A[1], \dots, A[n]$, we can generate another $n$ random numbers $B[1], \dots, B[n]$ with values in $[-n^5, n^5]$, and then sort $B[\cdot]$ in ascending order. We can then use this ordering to reorder $A[1], \dots, A[n]$. Therefore, to randomize $n$ integers takes $\Omega(n\log n)$ time.
+        \item \textbf{(T, F)} Let $f(x) = \sum_{i=0}^{n} A[i] x^i$, $g(x) = \sum_{j=0}^{m} B[j] x^j$, $f(x)+g(x) = \sum_{k=0}^{\max\{m,n\}} C[k] x^k$, and $f(x)\cdot g(x) = \sum_{l=0}^{mn} D[l] x^l$. Calculating $C[\,]$ and $D[\,]$ takes $O(\max\{m,n\})$ and $\Theta(mn)$ time, respectively.
+        \item \textbf{(T, F)} Based on (b), if $A[\,]$ and $B[\,]$ store their $p$ and $q$ non-zeros in two ordered doubly linked lists in ascending order. Then, to calculate $C[\,]$ and $D[\,]$ takes $O(p+q)$ and $\Theta(pq)$ time, respectively.
+        \item \textbf{(T, F)} For a binary search tree of $n$ integers, if we insert an integer of new value to the tree, and then delete that integer right away. It is possible the tree structure becomes different from its original form.
+        \item \textbf{(T, F)} Given a complete undirected graph $K_n$ with $n$ nodes, let $c_{ij} > 0$ represent the length of any edge $(i, j)$. We can use Dijkstra's algorithm to find a shortest simple path that has to pass all $n$ nodes.
+        \item \textbf{(T, F)} Given an undirected graph $G = (N, A)$ of $|N| = n$ nodes and $|A| = m$ arcs, let $c_{ij} \ge 0$ represent the length of $(i, j) \in A$. To detect whether there is a zero-length cycle passing node $i$ takes $O(m)$ time.
+        \item \textbf{(T, F)} Given a Taipei city street map composed by street segments with $n$ nodes and $m$ arcs, where an arc is a street segment with two adjacent nodes. The average degree for a node is $\Omega(n)$.
+        \item \textbf{(T, F)} To build a min-heap of $n$ values, it takes $\Omega(n\log n)$ time.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{成功大學}{DS}{題組}{II-6}{基礎圖形演算法, 單源最短路徑, 最大流量問題}
+\end{examtag}
+\begin{exercise}
+    Given a simple directed network $G = (N, A)$ of $n = |N|$ nodes $|A| = m$ arcs, let $c_{ij} \ge 0$, $x_{ij}$ and $u_{ij}$ represent the length, flow, and capacity for $(i, j) \in A$. If $n$ is even and $U = \max_{(i,j)\in A}\{u_{ij}\}$, we want to send a flow of $F_k$ units for $n/2$ pairs $(o_k, d_k) = (k, k+n/2)$, $k = 1, \dots, n/2$. Answer the following questions:
+    \begin{enumerate}[(a)]
+        \item Briefly explain how to determine whether $F_1$ can be successfully sent without violating the arc capacity from the origin node $1$ to the destination node $1+n/2$. What is the complexity of your method?
+        \item Briefly explain how to construct a sub-network $G_k = (N_k, A_k)$ which only contains required nodes and arcs on all possible \underline{\textbf{shortest paths}} (i.e., the minimum number of arcs) connecting from an origin node $o_k$ to a destination node $d_k$. What is the complexity of your method?
+        \item Suppose the complexity of your method in (a) is $S(n,m,U)$ time. To send all the flows of $F_k$ units for each $k = 1, \dots, n/2$ \underline{at the same time}, briefly explain how to determine whether this is possible or not (if we cannot send $F_k$ units for some $k$). Is there a method that can do this in $O(S(n,m,U))$ time?
+    \end{enumerate}
+\end{exercise}

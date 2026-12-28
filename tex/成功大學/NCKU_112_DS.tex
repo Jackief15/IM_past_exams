@@ -1,0 +1,118 @@
+% =========================================================================
+% File: NCKU_112_DS.tex
+% Source: pdf/成功大學/NCKU_112_DS.pdf
+% =========================================================================
+\section*{112學年 成功大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{112學年 成功大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{112}{成功大學}{DS}{選擇題}{I-1}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    How many linked lists are used to represent a graph with $8$ nodes and $10$ edges, when using an edge list representation?
+    \begin{enumerate}[(a)]
+        \item $8$
+        \item $10$
+        \item $18$
+        \item $80$
+        \item none of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{選擇題}{I-2}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    What is the range of values computed by the hash function $\texttt{Hash(X) = X mod 1000}$?
+    \begin{enumerate}[(a)]
+        \item $0$ to $1000$
+        \item $1$ to $1000$
+        \item $0$ to $999$
+        \item $1$ to $999$
+        \item none of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{選擇題}{I-3}{基本排序與演算法分析入門, 堆積排序與優先佇列, 快速排序}
+\end{examtag}
+\begin{exercise}
+    Which of the following sorting algorithm has the same average and worst-case time bounds (big-$O$ notation) as heapsort?
+    \begin{enumerate}[(a)]
+        \item insertion sort
+        \item mergesort
+        \item quicksort
+        \item shellsort
+        \item none of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{選擇題}{I-4}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Which of the following does the binary heap implement?
+    \begin{enumerate}[(a)]
+        \item binary search tree
+        \item priority queue
+        \item hash table
+        \item queue
+        \item stack
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{簡答（申論）題}{II-5}{基礎資料結構, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Given a tree, $T$, its height is defined as the length of the longest root-to-leaf path in $T$.
+    \begin{enumerate}[(1)]
+        \item What is the maximum number of nodes in a binary tree of height $8$?
+        \item What is the minimum number of nodes in a binary tree of height $9$?
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{簡答（申論）題}{II-6}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    The following numbers are inserted sequentially into a binary search tree: $5\ 2\ 4\ 3\ 8\ 1\ 7\ 9$. What is the number in the deepest node?
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{DS}{題組}{II-7}{基礎圖形演算法, 最小生成樹, 單源最短路徑, NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    Tom is planning a trip in Europe. He plans to visit $n$ countries. Assuming there exist exactly $K$ multiple direct flights between each country pair $i$ \& $j$, with different costs and flight time. Answer the following questions.
+    \begin{enumerate}[(1)]
+        \item If we use a node to represent a country and a directed arc to represent a direct flight from one country to another (but not to itself). How many arcs will this graph contain?
+        \item Based on (1), please explain \underline{how} (by the Adjacency matrix or the Adjacency list) you may store this graph. Also, explain \underline{why} you choose one but not the other of the $2$ data structures.
+        \item If Tom plans to visit all these $n$ countries at minimum costs. Can this be done by a 1-ALL shortest path problem or by a Minimum-spanning tree? Please explain your answer.
+        \item If Tom plans to visit $L$ other countries starting from France (one of the $n$ countries) and then return to France with total costs no more than $Q$ and total flight time no more than $P$. Can this be done in polynomial time if $L < 7$? Explain how and why.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{112}{成功大學}{DS}{題組}{III-8}{堆積排序與優先佇列, 線性時間排序與排序下界, 紅黑樹與平衡搜尋樹, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    \textbf{True or False, and EXPLAIN}
+
+    Circle \textbf{T}(true) or \textbf{F}(false). If the statement is correct, \textit{briefly state why}. If the statement is wrong, \textit{explain why or give a counterexample}.
+    \begin{enumerate}[(a)]
+        \item If we have stored $n$ random real numbers in a 1-D array. If these numbers are known to be uniformly distributed in $[0, 1000]$. To sort these $n$ numbers in increasing order requires $\Omega(n\log n)$ time.
+        \item If we use a binary search tree (BST) to store $n \ge 3$ distinct integers, printing these $n$ integers out and storing them by a min-heap takes $\omega(n\log n)$ time.
+        \item Given a directed acyclic graph containing negative arc weight, if we multiply each arc weight with ``$-1$'', we can use Dijkstra's algorithm to calculate a longest directed path from node $s$ to node $t$.
+    \end{enumerate}
+
+    Let $G$ be a simple digraph (no self-loops or parallel edges) of $n$ nodes and $m$ edges with positive and distinct edge weights.
+    \begin{enumerate}[(a)]
+        \setcounter{enumi}{3}
+        \item If we want to answer the question of whether $G$ contains a directed cycle that must pass arc $(s, t)$ with length at most $Q$ (a given constant), this cannot be done in polynomial time because there may exist exponentially many such kinds of cycles.
+        \item Suppose Tom stores $n$ unsorted distinct real numbers by a Red-Black Tree, and Mary stores them by an 1-D array. Now Tom and Mary want to print out the median. Both of them would take $O(n)$ time.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{112}{成功大學}{DS}{簡答（申論）題}{IV-9}{漸近符號與時間複雜度, 最小生成樹, NP 完全性與計算複雜度}
+\end{examtag}
+\begin{exercise}
+    John is responsible for designing the layout of his factory, which is a $U \times V$ grid network containing $UV$ squares (each square has a unit side length). In particular, the factory is a rectangle with horizontal length $V$ units and vertical length $U$ units. Now John wants to install $n$ machines inside this factory, where machine $i$ is a rectangle of $v_i$ units horizontally and $u_i$ units vertically (assuming each machine will not be rotated). Let the coordinates of the left-up, right-up, left-down, and right-down corners of this factory to be $(0,0)$, $(0,V)$, $(U,0)$, and $(U,V)$. Suppose the coordinate of the center for machine $i$ is $(x_i, y_i)$, and we need to keep a \textbf{safety distance of $d$ units} both horizontally and vertically between the ``\textbf{boundary}'' of any two machines.
+    \begin{enumerate}[(a)]
+        \item Suppose John already has $(x_i, y_i)$ for each machine $i$. Give a method to help John determine whether the given coordinates satisfy constraints: (i) all machines must be inside the factory, and (ii) all machines must keep a safety distance between each other. For each of the above (i)(ii) checks, you should explain how your methods work and their complexity.
+        \item Suppose John has a feasible center coordinate for each machine $i$, and installing a wire to connect machine $i$ and $j$ costs $c_{ij} = c_{ji}$. He wants to install wires between machines so that all machines are \underline{\textbf{connected with minimum total costs}}. (i) Can this be done in polynomial time? If yes, explain how and why; otherwise, explain why not. (ii) answer the same questions in (i) if the final graph must be a \textbf{cycle}.
+    \end{enumerate}
+\end{exercise}

@@ -1,0 +1,119 @@
+% =========================================================================
+% File: NCU_112_ITC.tex
+% Source: pdf/中央大學/NCU_112_ITC.pdf
+% =========================================================================
+\section*{112學年 中央大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{112學年 中央大學 資管所 計算機概論（ITC）}
+
+\subsection*{計算題應詳列計算過程，無計算過程者不予計分}
+
+% --- 題組 1 ---
+\begin{examtag}{112}{中央大學}{ITC}{題組}{I-1}{作業系統}
+\end{examtag}
+\begin{exercise}
+    小明在使用 Linux 時需要達到以下需求：
+    \begin{enumerate}[(1)]
+        \item 定期備份伺服器，預定在每周六凌晨 2 時以 root 身分執行 \code{bash /backup.sh}，請問他該如何編輯 \code{/etc/crontab} 檔案，以達到他想要的效果？
+        \item 架設網站須每偶數月的 10 號晚上 10 時 30 分以 root 身分輸入 \code{certbot renew} 以更新 https 證書，請問他該如何編輯 \code{/etc/crontab} 檔案，以達到他想要的效果？
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 2 ---
+\begin{examtag}{112}{中央大學}{ITC}{題組}{I-2}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    給定一 10 進位數字為 $237.8125$，
+    \begin{enumerate}[(1)]
+        \item 請問其二進位定點表示法為何？
+        \item IEEE 超 127 (excess-127 system) 單精準度 (32-bits single precision) 浮點表示法為何？
+        \item 機械常數 (machine epsilon) 為多少？
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 3 ---
+\begin{examtag}{112}{中央大學}{ITC}{簡答（申論）題}{I-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    在一 64-bits 的定址匯流排電腦上，給定一個以 byte (B) 為最小單位 (byte-oriented) 的記憶體分頁 (memory paging) 管理系統，每個頁大小 4 MB，假設扣除了作業系統常駐後可用的記憶體空間為 24 GB。若某行程 (process) 有 32-bits 的邏輯位置 (logical address) 空間，請問此行程的分頁表 (page table) 大小為多少 byte (B)？
+\end{exercise}
+
+% --- 簡答（申論）題 4 ---
+\begin{examtag}{112}{中央大學}{ITC}{簡答（申論）題}{I-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    請詳細說明 http cookies 的功用和工作原理。然後畫圖說明 ``First-party cookie'' 和 ``Third-party cookie'' 的意義。
+\end{exercise}
+
+% --- 簡答（申論）題 5 ---
+\begin{examtag}{112}{中央大學}{ITC}{簡答（申論）題}{I-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    網路安全領域中有所謂 ``Kill-chain''，請詳細說明其內容以及其對網路安全防禦的意義。
+\end{exercise}
+
+% --- 簡答（申論）題 6 ---
+\begin{examtag}{112}{中央大學}{ITC}{簡答（申論）題}{I-6}{程式語言與物件導向, 資料庫系統}
+\end{examtag}
+\begin{exercise}
+    What are the common ways to provide persistence to objects using relational databases?
+\end{exercise}
+
+% Note: Original Q7 on page 1 ("7. (7%) What are the common ways to provide persistence to objects using relational databases?") was struck through on the official exam paper (duplicate of Q6). Subsequent questions are numbered sequentially I-7..I-9.
+
+% --- 簡答（申論）題 8 ---
+\begin{examtag}{112}{中央大學}{ITC}{簡答（申論）題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Please explain when to use total specialization and when to use partial specialization.
+\end{exercise}
+
+% --- 程式題 9 ---
+\begin{examtag}{112}{中央大學}{ITC}{程式題}{I-8}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    請寫出下面 java 程式的執行結果
+    \begin{lstlisting}[language=Java]
+public class Count {
+    public static int A(int x) {
+        if (x<30) x=A(x+5)+B(x);
+        return x;
+    }
+    public static int B(int x) {
+        System.out.print("*");
+        return 4*x;
+    }
+    public static int C(int x) {
+        System.out.print("*");
+        return 3*A(x-4);
+    }
+    public static void main(String[] args) {
+        System.out.println(A(4));
+        System.out.println(B(4));
+        System.out.println(C(4));
+    }
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 10 ---
+\begin{examtag}{112}{中央大學}{ITC}{程式題}{I-9}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    請問下面 java 程式是否可以執行，如果你判定可以執行的話，請寫出執行結果。如果你判定無法執行的話，請指出錯誤的地方，並將其改正及寫出你預期的執行結果
+    \begin{lstlisting}[language=Java]
+public class MyParser {
+    public static void parse(String str) {
+        try {
+            float f = Float.parseFloat(str);
+        } catch (NumberFormatException nfe) {
+            f=0;
+        } finally {
+            System.out.println(f);
+        }
+    }
+    public static void main(String[] args) {
+        parse("invalid");
+    }
+}
+    \end{lstlisting}
+\end{exercise}

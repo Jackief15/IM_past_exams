@@ -1,0 +1,358 @@
+% =========================================================================
+% File: NSYSU_113_DS.tex
+% Source: pdf/中山大學/NSYSU_113_DS.pdf
+% =========================================================================
+\section*{113學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{113學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{第 1$\sim$17 題為單選題，第 18$\sim$25 題為複選題（選項全對才給分）。}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-1}{堆積排序與優先佇列, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    (單選) In Prim's algorithm, which of the following is applied to make the search for a minimum spanning tree more efficient?
+    \begin{enumerate}[A.]
+        \item set
+        \item stack
+        \item priority queue
+        \item binary search tree
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-2}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    (單選) Which of the following statements about heaps is TRUE?
+    \begin{enumerate}[A.]
+        \item Heaps are a type of self-balancing binary search tree.
+        \item In a max-heap, the key value in each node is always smaller than the key values of its children.
+        \item Deletion of the maximum element from a $d$-ary max-heap takes $O(d \log_d n)$ time, where $n$ is the number of nodes.
+        \item Creating a heap of $n$ elements using bottom-up heap construction takes $O(n \log n)$ time.
+        \item Binary heaps are full binary trees.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-3}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    (單選) What is the solution to the recurrence relation: $T(n) = T(n/2) + n$, with $T(1) = 1$?
+    \begin{enumerate}[A.]
+        \item $T(n) = O(\log n)$
+        \item $T(n) = O(n)$
+        \item $T(n) = O(n \log n)$
+        \item $T(n) = O(n^2)$
+        \item $T(n) = O(2^n)$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-4}{快速排序}
+\end{examtag}
+\begin{exercise}
+    (單選) An array contains ten integers: 7, 5, 10, 11, 3, 9, 2, 4, 8, 6. What will the resulting array be if we use the Hoare partition scheme with 7 as the pivot to partition the array?
+    \begin{enumerate}[A.]
+        \item 7 5 6 4 3 2 9 11 8 10
+        \item 2 5 6 4 3 7 9 11 8 10
+        \item 5 3 2 4 6 7 10 11 8 9
+        \item 5 3 2 4 6 7 10 11 9 8
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-5}{貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) Which of the following algorithms exhibits a greedy characteristic?
+    \begin{enumerate}[A.]
+        \item Binary search
+        \item Merge sort
+        \item Quicksort
+        \item Floyd-Warshall algorithm
+        \item Prim's algorithm
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-6}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    (單選) Which of the following statements about binary search is TRUE?
+    \begin{enumerate}[A.]
+        \item Binary search has a time complexity of $O(n)$.
+        \item Binary search has a space complexity of $O(n)$.
+        \item Binary search compares elements by traversing the array from left to right.
+        \item Binary search requires the elements to be sorted in order.
+        \item Binary search uses more memory compared to linear search.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-7}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) What data structure is used when performing Breadth First Search on a graph?
+    \begin{enumerate}[A.]
+        \item stack
+        \item queue
+        \item tree
+        \item both stack and queue
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-8}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    (單選) If we sequentially insert the keys 5, 9, 2, 0, 21, 14 into a table of size 7 using the hash function h(k) = k mod 7 and linear probing, what will the final table look like?
+    \begin{enumerate}[A.]
+        \item \begin{tabular}{|c|c|c|c|c|c|c|}\hline 0 & 21 & 9 & 2 & 14 & 5 & \phantom{00} \\ \hline\end{tabular}
+        \item \begin{tabular}{|c|c|c|c|c|c|c|}\hline 0 & 21 & 9 & 2 & 5 & 14 & \phantom{00} \\ \hline\end{tabular}
+        \item \begin{tabular}{|c|c|c|c|c|c|c|}\hline 0 & 21 & 9 & 5 & 2 & 14 & \phantom{00} \\ \hline\end{tabular}
+        \item \begin{tabular}{|c|c|c|c|c|c|c|}\hline 5 & 9 & 2 & 0 & 21 & 14 & \phantom{00} \\ \hline\end{tabular}
+        \item \begin{tabular}{|c|c|c|c|c|c|c|}\hline 5 & 9 & 2 & 0 & \phantom{00} & 14 & 21 \\ \hline\end{tabular}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-9}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    (單選) Which of the following statements about complete binary trees is TRUE?
+    \begin{enumerate}[A.]
+        \item The height of a complete binary tree with $n$ nodes is $(\log n)+1$.
+        \item A complete binary tree can have missing nodes on any level.
+        \item All leaf nodes are at the same level.
+        \item A complete binary tree is also a binary search tree.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-10}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) Given the graph below (Figure1), which edge can be removed to turn it into a bipartite graph?
+
+    % [TikZ Redraw] Source: NSYSU_113_DS.pdf, Page 3, Q10 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[v/.style={circle, draw, thick, minimum size=7mm, font=\sffamily}, x=1cm, y=1cm]
+        \node[v] (A) at (0, 2.0) {A};
+        \node[v] (B) at (1.0, 0.9) {B};
+        \node[v] (C) at (2.1, 2.2) {C};
+        \node[v] (D) at (2.9, 0.9) {D};
+        \node[v] (E) at (3.45, -0.1) {E};
+        \node[v] (F) at (4.45, 1.55) {F};
+        \draw[thick] (A) -- (B) (B) -- (C) (B) -- (D) (B) -- (E) (C) -- (D) (C) -- (F) (E) -- (F);
+        \node[anchor=west] at (4.4, -0.2) {(Figure 1)};
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item C-F
+        \item E-F
+        \item B-C
+        \item B-D
+        \item None of the above.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-11}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    (單選) Let L(X) be the number of leaves in a binary tree with root node T. Assume that Leaf(T) returns 1 if T is a leaf node. Which of the following leads to a recursive implementation?
+    \begin{enumerate}[A.]
+        \item L(T) := L(T.Left)+L(T.Right)+Leaf(T)
+        \item L(T) := L(T.Left)+L(T.Right)+Leaf(T)+1
+        \item L(T) := L(T.Left)+L(T.Right)
+        \item L(T) := L(T.Left)+L(T.Right)+1
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-12}{基本排序與演算法分析入門, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    (單選) Which of the following sorting algorithms can obtain minimum time complexity in sorting a random linked list?
+    \begin{enumerate}[A.]
+        \item Insertion Sort
+        \item Quick Sort
+        \item Heap Sort
+        \item Bubble Sort
+        \item Merge Sort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-13}{全點對最短路徑}
+\end{examtag}
+\begin{exercise}
+    (單選) What is the best time complexity we can achieve to calculate all-pairs shortest paths in a weighted graph?
+    \begin{enumerate}[A.]
+        \item $O(n)$
+        \item $O(n\log n)$
+        \item $O(n^2)$
+        \item $O(n^3)$
+        \item $O(n^4)$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-14}{機率分析與隨機演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) Consider an undirected random graph of eight vertices. For each pair of vertices, the probability of an edge between them is 0.5. What is the expected number of unordered cycles of length three?
+    \begin{enumerate}[A.]
+        \item 1/8
+        \item 1/2
+        \item 1
+        \item 7
+        \item 8
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-15}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    (單選) A priority-queue is implemented as a max-heap. Assume that a priority-queue contains five records and the level-order traversal of the heap is: 10, 8, 5, 3, 2. What is the level-order traversal of the heap, after two new records ''1'' and ''7'' are inserted into the heap in sequence?
+    \begin{enumerate}[A.]
+        \item 10, 8, 7, 5, 3, 2, 1
+        \item 10, 8, 7, 2, 3, 1, 5
+        \item 10, 8, 7, 1, 2, 3, 5
+        \item 10, 8, 5, 3, 2, 1, 7
+        \item 10, 8, 7, 3, 2, 1, 5
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-16}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) What does the following procedure perform on a graph in which ``edges'' is the adjacency list representation of the graph?
+\begin{lstlisting}[language=C++]
+void measure(vector<vector<int>>edges) {
+  int count = 0;
+  for (auto x: edges) {
+    for (auto y: x) {
+      count += 1;
+    }
+  }
+  cout << count/2 << endl;
+}
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item Calculate the number of edges in an undirected graph.
+        \item Calculate the number of nodes on a given graph.
+        \item Calculate the number of connected components on a given graph.
+        \item Calculate the number of degrees of all nodes on a given graph.
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-17}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (單選) Consider an undirected unweighted graph $G$. Starting from a node $r$, a breadth-first traversal of $G$ is performed. Let $d(r, u)$ and $d(r, v)$ denote the lengths of the shortest paths from $r$ to $u$ and $v$ respectively. If $u$ is visited before $v$ during the breadth-first traversal, which of the following statements is correct?
+    \begin{enumerate}[A.]
+        \item $d(r, u) > d(r, v)$
+        \item $d(r, u) < d(r, v)$
+        \item $d(r, u)$ \texttt{>=} $d(r, v)$
+        \item $d(r, u)$ \texttt{<=} $d(r, v)$
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-18}{貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    (複選) Suppose the alphabet of a text message has 5 characters: P, Q, R, S, T with frequencies of 20, 5, 13, 12, 10, respectively. We use Huffman's coding to encode these characters to binary codes. Which of the following statements are TRUE?
+    \begin{enumerate}[A.]
+        \item The binary codes for P and Q have the same length.
+        \item The binary codes for Q and S have the same length.
+        \item The binary codes for S and T have the same length.
+        \item The binary codes for P and R have the same length.
+        \item The binary codes for Q and T have the same length.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-19}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    (複選) Consider an unsorted singly linked list of length $n$, where only the head pointer is available. Which of the following operations can be implemented in $O(n)$ time?
+    \begin{enumerate}[A.]
+        \item Deleting the first node of the linked list.
+        \item Deleting the last node of the linked list.
+        \item Inserting an item at the front of the linked list.
+        \item Finding the minimum item in the linked list.
+        \item Reversing the linked list.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-20}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following statements about merge sort are TRUE?
+    \begin{enumerate}[A.]
+        \item It uses a divide-and-conquer strategy to sort the elements.
+        \item It has a space complexity of $O(1)$.
+        \item It has a best-case time complexity of $O(n)$ for sorting $n$ elements.
+        \item It is an in-place sorting algorithm.
+        \item It is suitable for sorting large datasets.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-21}{基礎資料結構, 二元搜尋樹, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    (複選) Consider a binary tree T whose pre-order is 10 1 7 5 2 19 12 15 20 and in-order is 1 2 5 7 10 12 15 19 20. Which of the following statements are TRUE?
+    \begin{enumerate}[A.]
+        \item The level-order traversal is 10 1 19 7 12 20 5 15 2.
+        \item The post-order traversal is 2 5 7 1 15 12 20 19 10.
+        \item T is also a binary search tree.
+        \item T is also an AVL tree.
+        \item The height of T is 4.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-22}{分治法與遞迴式求解, 動態規劃, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (複選) Which of the following are TRUE?
+    \begin{enumerate}[A.]
+        \item Backtracking invokes recursion.
+        \item Divide and conquer invokes recursion.
+        \item Dynamic programming invokes recursion.
+        \item Topological sort is not solvable in linear time.
+        \item The most efficient algorithm for finding the number of connected components in an undirected graph on n vertices and m edges has time complexity $O(mn)$.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-23}{基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    (複選) In a connected graph with no loops or multiple edges, if this graph has $v$ vertices and $e$ edges, which of the following are correct?
+    \begin{enumerate}[A.]
+        \item $e \le v^2$
+        \item $e \ge v - 1$
+        \item $v \le e^2 + 1$
+        \item $v \ge e/2$
+        \item $e \ge v^2$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-24}{最小生成樹, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    (複選) A directed graph $G = (V, E)$ has vertex set: $V = \{$v0, v1, v2, v3, v4, v5, v6$\}$ and edge set: $E = \{$(v0, v2), (v1, v0), (v1, v3), (v3, v0), (v3, v2), (v3, v5), (v3, v6), (v4, v1), (v4, v3), (v4, v6), (v5, v2), (v6, v5)$\}$, and the weights of the above edges are 4, 2, 3, 1, 2, 8, 4, 10, 2, 7, 2, 1, respectively. Which of the following are TRUE?
+    \begin{enumerate}[A.]
+        \item The shortest weighted path from v4 to v5 has weight 7.
+        \item Starting from v4, then using the standard weighted shortest path algorithm, the last vertex to be reached is v1.
+        \item Starting from v4, then using the acyclic weighted shortest path algorithm, the last vertex to be reached is v2.
+        \item Starting from v4, then using the acyclic weighted shortest path algorithm, the last vertex to be reached is v1.
+        \item If the above graph were undirected, then the cost of the minimum spanning tree is 10.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{中山大學}{DS}{選擇題}{I-25}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    (複選) Assume a binary tree has five nodes and the root node is A. A has left child B and right child C. B has left child D and right child E. Which of the following are TRUE?
+    \begin{enumerate}[A.]
+        \item The level order traversal of the tree is ABCDE
+        \item The inorder traversal of the tree is DBEAC
+        \item The inorder traversal of the tree is ABCDE
+        \item The preorder traversal of the tree is ABCDE
+        \item The height of the tree is 3
+    \end{enumerate}
+\end{exercise}

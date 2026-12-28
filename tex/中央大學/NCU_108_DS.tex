@@ -1,0 +1,95 @@
+% =========================================================================
+% File: NCU_108_DS.tex
+% Source: pdf/中央大學/NCU_108_DS.pdf
+% =========================================================================
+\section*{108學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{108學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{申論問答題（含簡單計算）}
+
+% --- 簡答（申論）題 I-A ---
+\begin{examtag}{108}{中央大學}{DS}{簡答（申論）題}{I-A}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Question 1. (A) Please use the following data $\{33, 78, 11, 48, 20, 55, 33^+, 99\}$ to build a binary search tree. Based on the binary search tree, please describe the procedure of in-order traversal and show the final result.
+\end{exercise}
+
+% --- 簡答（申論）題 I-B ---
+\begin{examtag}{108}{中央大學}{DS}{簡答（申論）題}{I-B}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    (B) Based on the following data: 3, 2, 6, 4, 1, 5, please describe the processes and their results by using the Selection Sort.
+\end{exercise}
+
+% --- 簡答（申論）題 I-C ---
+\begin{examtag}{108}{中央大學}{DS}{簡答（申論）題}{I-C}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    (C) Please describe the Depth-first Search (DFS) and Breadth-first Search (BFS) of Graph Traversal according to the graph shown below and show their final results.
+
+    % [TikZ Redraw] Source: NCU_108_DS.pdf, Page 1, Q1(C) (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        vnode/.style={circle, draw, thick, minimum size=7.5mm, inner sep=1pt, font=\sffamily},
+        uedge/.style={thick}
+    ]
+        \node[vnode] (n1) at (0, 3.0) {1};
+        \node[vnode] (n2) at (-1.5, 2.0) {2};
+        \node[vnode] (n3) at (1.5, 2.0) {3};
+        \node[vnode] (n4) at (-2.4, 1.0) {4};
+        \node[vnode] (n5) at (-0.8, 1.0) {5};
+        \node[vnode] (n6) at (0.8, 1.0) {6};
+        \node[vnode] (n7) at (2.4, 1.0) {7};
+        \node[vnode] (n8) at (0, 0) {8};
+
+        \draw[uedge] (n1) -- (n2);
+        \draw[uedge] (n1) -- (n3);
+        \draw[uedge] (n2) -- (n4);
+        \draw[uedge] (n2) -- (n5);
+        \draw[uedge] (n3) -- (n6);
+        \draw[uedge] (n3) -- (n7);
+        \draw[uedge] (n4) -- (n8);
+        \draw[uedge] (n5) -- (n8);
+        \draw[uedge] (n6) -- (n8);
+        \draw[uedge] (n7) -- (n8);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 題組 II-1 ---
+\begin{examtag}{108}{中央大學}{DS}{題組}{II-1}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Question 2. You are given a matrix
+    $A = \begin{bmatrix}
+        x_{11} & x_{12} & x_{13} & x_{14} \\
+        x_{21} & x_{22} & x_{23} & x_{24} \\
+        x_{31} & x_{32} & x_{33} & x_{34} \\
+        x_{41} & x_{42} & x_{43} & x_{44}
+    \end{bmatrix}$
+    for the following questions.
+    \begin{enumerate}[(A)]
+        \item With $\{x_{11} = 1, x_{12} = 2, x_{21} = 3, x_{22} = 0, x_{24} = 6, x_{33} = 1, x_{32} = 5, x_{44} = 0, x_{43} = 7\}$ and otherwise $x_{ij} = \infty$ (infinity) for $A$, what structure in graph is represented by $A$? Explain your answer in detail.
+        \item With $\{x_{ij} = 0 \text{ if } i = j\}$ and $\{x_{ij} = 1 \text{ if } i \neq j\}$ for $A$, what structure in graph is represented by $A$? Explain your answer in detail.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 III-1 ---
+\begin{examtag}{108}{中央大學}{DS}{題組}{III-1}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Question 3. Let $T$ be a 2-3 tree of height $h$. What is the possible number of leaves?
+    \begin{enumerate}[(A)]
+        \item What is the possible number of leaves?
+        \item Prove your answer to (a).
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 IV-1 ---
+\begin{examtag}{108}{中央大學}{DS}{程式題}{IV-1}{中位數與順序統計量}
+\end{examtag}
+\begin{exercise}
+    Question 4. 【程式設計題，為了閱卷品質和您的得分著想，你所寫的程式須注意可讀性，字跡工整並適當縮排】
+
+    There are $n$ integer elements in an array $A$. Write a \textbf{non-recursive} program in \textbf{C} language to find the $k^{\text{th}}$ small element in the array $A$. You are \textbf{not} allowed to sort the array $A$.
+\end{exercise}

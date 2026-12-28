@@ -1,0 +1,206 @@
+% =========================================================================
+% File: NCU_114_DS.tex
+% Source: pdf/中央大學/NCU_114_DS.pdf
+% =========================================================================
+\section*{114學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{114學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{【題型說明：皆依題意為問答題或程式設計題】}
+
+% --- 程式題 I-1 ---
+\begin{examtag}{114}{中央大學}{DS}{程式題}{I-1}{漸近符號與時間複雜度, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Explain how to detect a cycle in a singly linked list by fast and slow pointers. What is the time and space complexity of your approach? Write a C++ style pseudocode.
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{114}{中央大學}{DS}{題組}{I-2}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Given the following binary search tree (BST):
+
+    % [TikZ Redraw] Source: NCU_114_DS.pdf, Page 1, Q2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        level distance=1.1cm,
+        level 1/.style={sibling distance=2.8cm},
+        level 2/.style={sibling distance=1.4cm},
+        every node/.style={font=\sffamily, inner sep=2pt}
+    ]
+        \node {15}
+            child {node {10}
+                child {node {8}}
+                child {node {12}}
+            }
+            child {node {20}
+                child {node {17}}
+                child {node {25}}
+            };
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item Perform an in-order traversal of the tree and write down the sequence of values.
+        \item If you delete the node with value $15$, explain step by step how the BST is restructured.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{114}{中央大學}{DS}{題組}{I-3}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    You are given the following max-heap:
+
+    % [TikZ Redraw] Source: NCU_114_DS.pdf, Page 1, Q3 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        level distance=1.1cm,
+        level 1/.style={sibling distance=2.6cm},
+        level 2/.style={sibling distance=1.3cm},
+        every node/.style={font=\sffamily, inner sep=2pt}
+    ]
+        \node {50}
+            child {node {30}
+                child {node {10}}
+                child {node {15}}
+            }
+            child {node {20}
+                child {node {5}}
+                child[missing] {}
+            };
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item Perform the insertion of the value $60$ into the heap and explain the steps to maintain the max-heap property.
+        \item After the insertion, remove the maximum element from the heap. Explain the process of restoring the max-heap property after the removal.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{114}{中央大學}{DS}{題組}{I-4}{基礎圖形演算法, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    Consider the following graph.
+    \begin{enumerate}[(a)]
+        \item Without considering the edge weight, please draw DFS and BFS spanning tree (Start from b, and visited in the lexical order).
+        \item Please show the order in which the edges are added to the minimum cost spanning tree using Kruskal's algorithm, and what is the sum of all the edge weights in the computed minimum spanning tree.
+        \item Please show the order in which the edges are added to the minimum cost spanning tree using Prim's algorithm and what is the sum of all the edge weights in the computed minimum spanning tree.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NCU_114_DS.pdf, Page 2, Q4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        vnode/.style={circle, draw, thick, minimum size=7.5mm, font=\sffamily},
+        edge/.style={thick},
+        wlabel/.style={font=\sffamily\small}
+    ]
+        \node[vnode] (a) at (0, 1.3) {a};
+        \node[vnode] (b) at (3.2, 2.7) {b};
+        \node[vnode] (c) at (4.8, 2.8) {c};
+        \node[vnode] (d) at (2.2, 0) {d};
+        \node[vnode] (e) at (4.8, 0) {e};
+        \node[vnode] (h) at (5.6, 1.5) {h};
+        \node[vnode] (g) at (7.3, 1.5) {g};
+
+        \draw[edge] (a) -- node[wlabel, above left] {38} (b);
+        \draw[edge] (a) -- node[wlabel, below left] {13} (d);
+        \draw[edge] (b) -- node[wlabel, left] {20} (d);
+        \draw[edge] (b) -- node[wlabel, below] {8} (c);
+        \draw[edge] (c) -- node[wlabel, above right] {10} (h);
+        \draw[edge] (d) -- node[wlabel, below] {21} (e);
+        \draw[edge] (h) -- node[wlabel, left] {11} (e);
+        \draw[edge] (e) -- node[wlabel, below right] {28} (g);
+        \draw[edge] (b) to[out=45, in=100, looseness=1.1] node[wlabel, above right] {26} (g);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 題組 I-5 ---
+\begin{examtag}{114}{中央大學}{DS}{題組}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Assuming a three-dimensional array \code{C[1:4,1:5,1:6]}, where the first element \code{C[1,1,1]} is located at memory address 1344. Each element occupies 2 bytes. Answer the following questions:
+    \begin{enumerate}[(a)]
+        \item If \textbf{row-major order} is used, what is the address of \code{C[3,4,5]}?
+        \item If \textbf{column-major order} is used, what is the address of \code{C[3,4,5]}?
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-6 ---
+\begin{examtag}{114}{中央大學}{DS}{簡答（申論）題}{I-6}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Given $A=3$, $B=4$, $C=5$, $D=7$, $E=9$, $F=-12$.
+
+    Let the value of the postfix expression: \code{AB+D*EFAD*+/+C+} by $x$. Then, $x \bmod 7=?$
+\end{exercise}
+
+% --- 題組 I-7 ---
+\begin{examtag}{114}{中央大學}{DS}{題組}{I-7}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    File systems often rely on tree-based structures for efficient storage and data retrieval. B-trees and B+ trees are two commonly used data structures in this context.
+    \begin{enumerate}[(a)]
+        \item Describe \underline{two} scenarios where a B-tree might be preferred over a B+ tree in file systems.
+        \item Consider a scenario where a file system needs to handle both frequent point lookups and range queries. Would you recommend a B-tree or a B+ tree? Justify your answer by evaluating the trade-offs between these structures in terms of:
+        \begin{enumerate}[i.]
+            \item Space efficiency.
+            \item Read/write performance.
+            \item Complexity of maintaining the structure during insertions and deletions.
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-8 ---
+\begin{examtag}{114}{中央大學}{DS}{簡答（申論）題}{I-8}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    How does the choice of block size (node size) affect the performance of B-tree and B+ tree in file systems?
+\end{exercise}
+
+% --- 簡答（申論）題 I-9 ---
+\begin{examtag}{114}{中央大學}{DS}{簡答（申論）題}{I-9}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Here is a file index stored in a B-tree structure with a minimum degree of 3. Illustrate the result of each insertion operation for the following keys: 26, 29, 2, 10, 9. Write your answers in the following format:
+
+    \noindent Operation 1: insert 26\\
+    ...\\
+    Operation 2: insert 29\\
+    ...\\
+    ...\\
+    Operation 5: insert 9\\
+    ...
+
+    % [TikZ Redraw] Source: NCU_114_DS.pdf, Page 3, Q9 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        bnode/.style={
+            rectangle split,
+            rectangle split horizontal,
+            rectangle split parts=#1,
+            draw,
+            thick,
+            minimum height=6.5mm,
+            font=\sffamily\small
+        },
+        arr/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[bnode=4] (root) at (0, 2.0) {5\nodepart{two}13\nodepart{three}22\nodepart{four}35};
+
+        \node[bnode=2] (c1) at (-5.4, 0) {1\nodepart{two}4};
+        \node[bnode=4] (c2) at (-2.8, 0) {6\nodepart{two}7\nodepart{three}8\nodepart{four}11};
+        \node[bnode=2] (c3) at (-0.2, 0) {14\nodepart{two}18};
+        \node[bnode=4] (c4) at (2.4, 0) {25\nodepart{two}27\nodepart{three}30\nodepart{four}31};
+        \node[bnode=2] (c5) at (5.2, 0) {50\nodepart{two}60};
+
+        \draw[arr] (root.south west) -- (c1.north);
+        \draw[arr] (root.one split south) -- (c2.north);
+        \draw[arr] (root.two split south) -- (c3.north);
+        \draw[arr] (root.three split south) -- (c4.north);
+        \draw[arr] (root.south east) -- (c5.north);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}

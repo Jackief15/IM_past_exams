@@ -1,0 +1,216 @@
+% =========================================================================
+% File: NCKU_108_ITC.tex
+% Source: pdf/成功大學/NCKU_108_ITC.pdf
+% =========================================================================
+\section*{108學年 成功大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{108學年 成功大學 資管所 計算機概論（ITC）}
+
+\subsection*{A-1. Multiple choice questions: (choose only ONE answer for a question)}
+
+% --- 選擇題 A-1(1) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-1}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Which of the following techniques is NOT used for the purpose of ensuring data confidentiality?
+    \begin{enumerate}[a.]
+        \item Steganography.
+        \item Digital certificate.
+        \item Message digest.
+        \item Digital watermark
+        \item Digital signature.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(2) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Arthur receives an email from his bank asking him to update and verify his credit card details. He replies to the mail with all the requested details. Arthur later learns that the mail was not actually sent by his bank and that the information he had shared has been misused. Arthur is a victim of \blank.
+    \begin{enumerate}[a.]
+        \item sniffing.
+        \item hijacking.
+        \item hacking
+        \item spoofing
+        \item phishing
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(3) ---
+% [Audit-OK]
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-3}{企業應用系統（ERP、SCM、CRM）}
+\end{examtag}
+\begin{exercise}
+    \blank\ is a suite of software applications that integrates existing systems by providing layers of software that connect applications together. Although there is no centralized \blank\ database, \blank\ software keeps files of metadata that describe where data are located.
+    \begin{enumerate}[a.]
+        \item Customer Relationship Management (CRM)
+        \item Enterprise Application Integration (EAI)
+        \item Enterprise Resource Planning (ERP)
+        \item Business Process Management (BPM)
+        \item Decision Support System (DSS)
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(4) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A case of \blank\ occurs when a threat obtains data that is supposed to be protected.
+    \begin{enumerate}[a.]
+        \item Faulty service
+        \item Unauthorized data disclosure
+        \item Incorrect data modification
+        \item Unauthorized data blocking
+        \item Denial of service
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(5) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-5}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Because EDI transactions are business contracts and often involve large amounts of money, the existence of an independent audit log helps establish \blank.
+    \begin{enumerate}[a.]
+        \item nonrepudiation
+        \item secrecy
+        \item privacy
+        \item confidentiality
+        \item integrity
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(6) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-6}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    With https, data are encrypted using a protocol called the \blank.
+    \begin{enumerate}[a.]
+        \item Post Office Protocol (POP)
+        \item Pretty Good Privacy (PGP)
+        \item Transport Layer Security (TLS)
+        \item Data Encryption Algorithm (DEA)
+        \item Secure Shell (SSH)
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(7) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In a table that has columns A, B, and C, there is a \blank\ of column B on column A if each value for column A is associated with a specific collection of values for B and this collection is independent of any values for C.
+    \begin{enumerate}[a.]
+        \item referential dependence
+        \item functional dependence
+        \item multivalued dependence
+        \item determination dependence
+        \item partial dependence
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 A-1(8) ---
+\begin{examtag}{108}{成功大學}{ITC}{選擇題}{I-8}{程式語言與物件導向, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    In an information system for the U.S. National Football League (NFL), the relationship of a football team object instance to a particular player object instance would be called:
+    \begin{enumerate}[a.]
+        \item polymorphism.
+        \item composition.
+        \item generalization/specialization.
+        \item aggregation.
+        \item multiplicity.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{A-2. Modeling and short-answer questions:}
+
+% --- 簡答（申論）題 A-2(1) ---
+\begin{examtag}{108}{成功大學}{ITC}{簡答（申論）題}{II-1}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    Explain what an ``Adapter'' design pattern is and give an example using the format of a class diagram based on the Unified Modeling Language (UML) convention.
+\end{exercise}
+
+% --- 題組 A-2(2) ---
+\begin{examtag}{108}{成功大學}{ITC}{題組}{II-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Briefly explain what the following two SQL statements do.
+    \begin{enumerate}[(a)]
+        \item
+        \begin{lstlisting}[language=SQL]
+SELECT DISTINCT(Client_ID) FROM Order;
+        \end{lstlisting}
+        \item
+        \begin{lstlisting}[language=SQL]
+UPDATE Client SET Lastname = 'Hughs' WHERE Client_ID = '19362010';
+COMMIT;
+        \end{lstlisting}
+        \item
+        \begin{lstlisting}[language=SQL]
+INSERT INTO Small_Client
+    SELECT * FROM Client WHERE credit_limit <= 2000;
+        \end{lstlisting}
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 A-2(3) ---
+\begin{examtag}{108}{成功大學}{ITC}{簡答（申論）題}{II-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In an IPv4 network, please specify the binary values of the network prefix, subnet ID, and host ID of the IP address of 140.210.53.213.
+\end{exercise}
+
+% --- 程式題 B-1 ---
+\begin{examtag}{108}{成功大學}{ITC}{程式題}{III-1}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    A prime number is a positive integer greater than 1 that cannot be formed by multiplying two smaller positive integers. Please develop a C++ function that uses recursion to determine whether an input integer is a prime number or not. Note that this C++ function returns true if the input positive integer is a prime number, and false, otherwise.
+\end{exercise}
+
+% --- 簡答（申論）題 B-2 ---
+\begin{examtag}{108}{成功大學}{ITC}{簡答（申論）題}{III-2}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider operator overloading in C++.
+    \begin{enumerate}[(a)]
+        \item Some operators must be declared as class members. Please name two operators of them, in addition to the assignment operators.
+        \item Name two operators that cannot be overloaded.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 B-3 ---
+\begin{examtag}{108}{成功大學}{ITC}{簡答（申論）題}{III-3}{程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Please explain the following two C++ declarations:
+    \begin{enumerate}[(a)]
+        \item \code{int (*a[3])(int);}
+        \item \code{int (*b)[10];}
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 B-4 ---
+\begin{examtag}{108}{成功大學}{ITC}{題組}{III-4}{程式語言與物件導向, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following C++ program that rolls an eight-sided dice 100 times. Assume that all preprocessor directives and using declarations required for this program have already been given.
+    \begin{lstlisting}[language=C++, numbers=left, numberstyle=\tiny\color{gray}, xleftmargin=18pt]
+int main()
+{
+    int size = 7;
+    int freq[size] = {};
+    srand( time(0));
+
+    for( roll = 1; roll <= 100; roll++)
+        freq[ 1 + rand() % 7];
+
+    cout << "Dice Face" << setw(13) << "Frequency" << endl;
+
+    for( int face = 1; face < size; face++)
+        cout << setw(9) << face << setw(13) << freq[face] << endl;
+}
+    \end{lstlisting}
+    \begin{enumerate}[(a)]
+        \item Some errors exist between Lines 2 and 11 in the above C++ program. Please identify each of them via the line number and make the corresponding correction. (No credit will be given if you modify the structure of the program.)
+        \item You are now asked to roll two eight-sided dice 100 times and store the results in a 2D array with the first dimension indicating the face of the first dice and the second dimension indicating the face of the second dice. Please develop a C++ program based on the above program. (Assume again that all preprocessor directives and using declarations have already been given.)
+    \end{enumerate}
+\end{exercise}
