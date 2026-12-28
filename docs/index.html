@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資管所考古題題庫</title>
+<meta name="description" content="依學校、年度、考科、單元篩選資管所考古題，組成自己的練習卷。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dfeee5'/%3E%3Crect x='4' y='11' width='24' height='10' rx='5' fill='%23262a2c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>資管所考古題題庫</h1>
+  <nav aria-label="主要頁面">
+    <button type="button" id="tab-browse" aria-current="page">選題</button>
+    <button type="button" id="tab-paper">我的試卷 <span id="paper-count">0</span></button>
+  </nav>
+</header>
+
+<main id="browse">
+  <button type="button" id="open-filters" aria-expanded="false" aria-controls="filters">篩選條件</button>
+  <form id="filters" class="card-sheet" aria-label="篩選條件">
+    <label class="search">
+      <span>關鍵字</span>
+      <input type="search" id="keyword" placeholder="例如：正規化、Dijkstra" autocomplete="off">
+    </label>
+    <fieldset><legend>考科</legend><div id="f-k" class="bubbles wide"></div></fieldset>
+    <fieldset>
+      <legend>學校與年度</legend>
+      <button type="button" id="all-e" class="link all">全選</button>
+      <p class="hint">點校名選該校所有年度，點年度選該年所有學校。</p>
+      <table id="f-e"></table>
+      <p id="picked-e" class="hint"></p>
+    </fieldset>
+    <fieldset><legend>題型</legend><div id="f-t" class="bubbles wide"></div></fieldset>
+    <fieldset>
+      <legend>單元</legend>
+      <button type="button" id="all-u" class="link all">全選</button>
+      <input type="search" id="unit-search" placeholder="找單元" aria-label="找單元" autocomplete="off">
+      <div id="f-u"></div>
+    </fieldset>
+    <fieldset>
+      <legend>其他</legend>
+      <label class="check"><input type="checkbox" id="only-verified"> 只看已對照原卷核對的題目</label>
+      <label class="check"><input type="checkbox" id="hide-unclear"> 不要附圖缺漏的題目</label>
+    </fieldset>
+    <button type="button" id="show-results">看結果</button>
+  </form>
+
+  <section id="results" aria-label="題目">
+    <div class="toolbar">
+      <p id="summary" role="status"></p>
+      <button type="button" id="clear" class="link">清除篩選</button>
+      <form id="draw">
+        <label>從結果隨機抽 <input type="number" id="draw-n" min="1" max="200" value="10" inputmode="numeric"> 題</label>
+        <button type="submit">抽題加入試卷</button>
+      </form>
+    </div>
+    <div id="list"></div>
+    <button type="button" id="more">顯示更多題目</button>
+  </section>
+</main>
+
+<main id="paper" hidden>
+  <aside class="card-sheet" aria-label="試卷設定">
+    <label class="search"><span>試卷標題</span><input type="text" id="title" maxlength="60"></label>
+    <fieldset>
+      <legend>排列</legend>
+      <div class="row">
+        <button type="button" id="sort">依題型排列</button>
+        <button type="button" id="shuffle">打亂順序</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>印出內容</legend>
+      <label class="check"><input type="checkbox" id="p-source"> 題目出處</label>
+      <label class="check"><input type="checkbox" id="p-units"> 單元名稱</label>
+      <label class="check"><input type="checkbox" id="p-space"> 非選擇題留作答空間</label>
+    </fieldset>
+    <div class="stack">
+      <button type="button" id="print" class="primary">列印或存成 PDF</button>
+      <button type="button" id="tex">下載 LaTeX 檔</button>
+      <button type="button" id="empty" class="link">清空試卷</button>
+    </div>
+  </aside>
+  <article id="sheet"></article>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>這個網站需要開啟 JavaScript 才能篩選題目。</noscript>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
