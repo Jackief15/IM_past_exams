@@ -9,6 +9,21 @@ const SUBJECTS = [['MIS', '管理資訊系統'], ['ITC', '計算機概論'], ['D
 const SUBJECT_NAME = Object.fromEntries(SUBJECTS);
 const UNIT_NAME = Object.fromEntries(DATA.units.map(([code, name]) => [code, name]));
 const byId = new Map(DATA.questions.map((q) => [q.id, q]));
+// 政大 110–115 計概改以組別區分（_IM / _TECH）前的 74 個舊題目 ID，內容與資管組版完全一致。
+const LEGACY_IM_EXAMS = new Set([
+  'NCCU_110_ITC', 'NCCU_111_ITC', 'NCCU_112_ITC',
+  'NCCU_113_ITC', 'NCCU_114_ITC', 'NCCU_115_ITC',
+]);
+function resolveQuestionId(id) {
+  if (typeof id !== 'string') return '';
+  if (byId.has(id)) return id;
+  const parts = id.split('__');
+  if (parts.length === 2 && LEGACY_IM_EXAMS.has(parts[0])) {
+    const mapped = `${parts[0]}_IM__${parts[1]}`;
+    if (byId.has(mapped)) return mapped;
+  }
+  return '';
+}
 const SCHOOL_NAME = {};
 for (const q of DATA.questions) {
   const school = q.id.split('_')[0];
@@ -41,10 +56,9 @@ const REPORT_FORM = {
 };
 const texPath = (q) => `tex/${q.s}/${q.id.split('__')[0]}.tex`;
 
+// 公開連結與回報網址一律固定使用正式公開站網址，避免帶出內網主機名或本機預覽路徑。
 function siteBaseUrl() {
-  return /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)
-    ? `${location.origin}${location.pathname.replace(/[^/]*$/, '')}`
-    : SITE_URL;
+  return SITE_URL;
 }
 
 function questionUrl(q) {
@@ -98,8 +112,11 @@ for (const q of DATA.questions) {
 
 /* ---------- 狀態：篩選寫進網址，試卷存在瀏覽器 ---------- */
 const KEYS = ['k', 'e', 't', 'u'];
+const DEFAULT_TITLE = '資管所考古題練習卷';
+const PAPER_KEY = 'im-exam-paper';
+const PAPER_BACKUP_KEY = 'im-exam-paper-backup';
 const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', id: '', v: false, x: false };
-const paper = { ids: [], title: '資管所考古題練習卷', source: true, units: false, space: false };
+const paper = { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false };
 let matches = [];
 let viewMode = 'full'; // 'full' | 'compact'
 let shown = PAGE;
@@ -119,8 +136,7 @@ function readHash() {
     }
     filters[key] = new Set(picked.filter((v) => ALL[key].includes(v)));
   }
-  const id = p.get('id') || '';
-  filters.id = byId.has(id) ? id : '';
+  filters.id = resolveQuestionId(p.get('id') || '');
   filters.q = p.get('q') || '';
   filters.v = p.has('v');
   filters.x = p.has('x');
@@ -149,20 +165,53 @@ function writeHash() {
 }
 
 function loadPaper() {
+  let raw;
   let saved;
   try {
-    saved = JSON.parse(localStorage.getItem('im-exam-paper'));
+    raw = localStorage.getItem(PAPER_KEY);
+    saved = JSON.parse(raw);
   } catch { /* 無法使用 localStorage 或內容損壞時，從空白試卷開始 */ }
   if (!saved || typeof saved !== 'object') return;
-  // 逐欄檢查型別，壞掉的欄位維持預設值
-  if (Array.isArray(saved.ids)) paper.ids = [...new Set(saved.ids)].filter((id) => byId.has(id));
+  // 逐欄檢查型別，壞掉的欄位維持預設值；舊題號自動轉對應新 ID，未知字串保留備份並提示。
+  if (Array.isArray(saved.ids)) {
+    const kept = [];
+    const seen = new Set();
+    const unknown = [];
+    for (const item of saved.ids) {
+      const resolved = resolveQuestionId(item);
+      if (resolved) {
+        if (!seen.has(resolved)) { seen.add(resolved); kept.push(resolved); }
+      } else if (typeof item === 'string' && item) {
+        unknown.push(item);
+      }
+    }
+    paper.ids = kept;
+    if (unknown.length) {
+      try { localStorage.setItem(PAPER_BACKUP_KEY, raw); } catch { /* 忽略 */ }
+      toast(`舊試卷有 ${unknown.length} 題已不在題庫中，原資料已另存備份`);
+    }
+  }
   if (typeof saved.title === 'string') paper.title = saved.title;
   for (const key of ['source', 'units', 'space']) if (typeof saved[key] === 'boolean') paper[key] = saved[key];
 }
 
 function savePaper() {
-  try { localStorage.setItem('im-exam-paper', JSON.stringify(paper)); } catch { /* 無法儲存時，試卷只在本次瀏覽有效 */ }
+  try { localStorage.setItem(PAPER_KEY, JSON.stringify(paper)); } catch { /* 無法儲存時，試卷只在本次瀏覽有效 */ }
   $('paper-count').textContent = paper.ids.length;
+}
+
+function resetLocalPaper() {
+  Object.assign(paper, { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false });
+  $('paper-count').textContent = 0;
+  let cleared = true;
+  try {
+    localStorage.removeItem(PAPER_KEY);
+    localStorage.removeItem(PAPER_BACKUP_KEY);
+  } catch {
+    cleared = false;
+  }
+  drawPaper();
+  toast(cleared ? '已清除本機試卷標題、設定與選題資料' : '無法清除瀏覽器儲存區，請手動清除網站資料');
 }
 
 /* ---------- 篩選 ---------- */
@@ -954,7 +1003,7 @@ let texLoading;
 function loadTex() {
   texLoading ||= new Promise((resolve, reject) => {
     const s = document.createElement('script');
-    s.src = 'data/tex.js';
+    s.src = DATA.version ? `data/tex.js?v=${encodeURIComponent(DATA.version)}` : 'data/tex.js';
     const fail = () => {
       s.remove();
       texLoading = undefined; // 下次點擊可以重試
@@ -1116,10 +1165,14 @@ $('sort-year-desc').addEventListener('click', () => sortPaper('year-desc'));
 $('sort-year-asc').addEventListener('click', () => sortPaper('year-asc'));
 $('shuffle').addEventListener('click', () => { shuffle(paper.ids); savePaper(); drawPaper(); });
 $('empty').addEventListener('click', () => {
-  if (!confirm(`要移除試卷裡的 ${paper.ids.length} 題嗎？`)) return;
+  if (!confirm(`要移除試卷裡的 ${paper.ids.length} 題嗎？（標題與輸出設定將保留）`)) return;
   paper.ids = [];
   savePaper();
   drawPaper();
+});
+$('reset-local').addEventListener('click', () => {
+  if (!confirm('要清除本機儲存的試卷題目、自訂標題與所有設定嗎？')) return;
+  resetLocalPaper();
 });
 $('print').addEventListener('click', () => {
   const old = document.title;

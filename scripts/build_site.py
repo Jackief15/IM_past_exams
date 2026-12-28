@@ -703,7 +703,7 @@ def convert_all(data, figures):
 
     def without_number(q):
         """Drop a leading「1.」that merely repeats the question number shown by the page."""
-        return re.sub(rf"^\s*{re.escape(q['question_num'])}\s*[.、．](?!\d)\s*", "", q["latex_body"])
+        return exporter.strip_leading_qnum(q["latex_body"], q["question_num"])
 
     rows, bodies = [], {}
     for q in questions:
@@ -723,7 +723,10 @@ def convert_all(data, figures):
         if q["has_unclear_fig"]:
             row["x"] = 1
         rows.append(row)
-        bodies[q["question_id"]] = [q["latex_body"], q["section_instructions"]]
+        bodies[q["question_id"]] = [
+            exporter.clean_export_body(q["latex_body"], q["question_num"]),
+            q["section_instructions"],
+        ]
     return rows, shared, shared_tex, bodies, errors
 
 
@@ -737,12 +740,15 @@ def main():
     rows, shared, shared_tex, bodies, _ = convert_all(data, build_figures(list(wanted)))
 
     units = [[u["unit_code"], u["unit_name"], u["subject"]] for u in builder.curriculum_catalog().values()]
+    version = hashlib.sha256(
+        json.dumps([rows, bodies], ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:10]
     (SITE / "data").mkdir(parents=True, exist_ok=True)
     write_js(SITE / "data/questions.js", "EXAM_DATA", {
-        "updated": data["generated_at"][:10], "exams": len(data["exams"]),
+        "version": version, "updated": data["generated_at"][:10], "exams": len(data["exams"]),
         "units": units, "shared": shared, "questions": rows})
     write_js(SITE / "data/tex.js", "EXAM_TEX", {
-        "head": tex_template(), "shared": shared_tex, "bodies": bodies})
+        "version": version, "head": tex_template(), "shared": shared_tex, "bodies": bodies})
     size = (SITE / "data/questions.js").stat().st_size
     print(f"已輸出 {len(rows)} 題、{len(data['exams'])} 份試卷、{len(shared)} 篇共用情境至 docs/（題庫 {size / 1e6:.1f} MB）")
 

@@ -228,6 +228,81 @@ $ % \unclearfig{p}{code}
         self.assertIn("TECH_Q1", only_tech)
         self.assertNotIn("IM_Q1", only_tech)
 
+    def test_export_refuses_protected_output_paths(self):
+        original = block("I-1", "KEEP_ME")
+        self.build(original)
+        db = ("--db", str(self.root / "db/exams.sqlite"))
+        for bad_target in (
+            self.path,
+            self.root / "db/exams.tex",
+            self.root / "resources/latex/preamble.tex",
+            self.root / "docs/index.tex",
+        ):
+            with self.subTest(bad_target=bad_target), self.assertRaises(SystemExit):
+                argv = ["export_exam.py", *db, "-o", str(bad_target)]
+                with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()):
+                    exporter.main()
+        self.assertEqual(self.path.read_text(encoding="utf-8"), original)
+
+    def test_build_aborts_when_existing_db_locked(self):
+        self.build(block("I-1", "Q1"))
+        db_path = self.root / "db/exams.sqlite"
+        with contextlib.closing(sqlite3.connect(db_path)) as con:
+            con.execute(
+                "INSERT INTO solutions (question_id, exam_id, final_answer_latex, key_concepts_json, "
+                "solution_latex, common_pitfalls, verification_status, notes, updated_at) "
+                "VALUES ('X_114_MIS__01', 'X_114_MIS', 'A', '[]', 'proof', '', 'verified', '', '2026-12-29T00:00:00Z')"
+            )
+            con.commit()
+            # Acquire an exclusive lock on existing DB to simulate concurrent writer/lock.
+            con.isolation_level = None
+            con.execute("BEGIN EXCLUSIVE")
+            try:
+                exam, rows, errors = self.parse(block("I-1", "Q1"))
+                self.assertFalse(errors)
+                orig = builder.preserve_existing_solutions
+                with patch.object(builder, "preserve_existing_solutions",
+                                  lambda p, qids: orig(p, qids, timeout=0.05)):
+                    with self.assertRaises(RuntimeError):
+                        builder.build([exam], rows, self.catalog, None)
+            finally:
+                con.execute("ROLLBACK")
+        with contextlib.closing(sqlite3.connect(db_path)) as con:
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM solutions").fetchone()[0], 1)
+
+    def test_keyword_escapes_like_wildcards(self):
+        self.build(
+            block("I-1", "Discount is 50\\% off.")
+            + block("I-2", "Variable foo\\_bar value.")
+            + block("I-3", "Plain question without specials.")
+        )
+        db = ("--db", str(self.root / "db/exams.sqlite"))
+        pct = self.export(*db, "--keyword", "%")
+        self.assertIn("Discount", pct)
+        self.assertNotIn("Plain question", pct)
+        und = self.export(*db, "--keyword", "_")
+        self.assertIn("foo\\_bar", und)
+        self.assertNotIn("Plain question", und)
+
+    def test_export_strips_leading_qnum_and_source_comments(self):
+        body = (
+            "4. Consider the code:\n"
+            "% [TikZ Redraw] Source: SECRET_EXAM_114.pdf, Page 1, Q4\n"
+            "\\begin{lstlisting}\n"
+            "% keep code comment\n"
+            "\\end{lstlisting}\n"
+            "Answer with 50\\% precision. % inline note"
+        )
+        self.build(block("I-4", body))
+        db = ("--db", str(self.root / "db/exams.sqlite"))
+        out = self.export(*db, "--hide-tag")
+        self.assertNotIn("SECRET_EXAM_114", out)
+        self.assertNotIn("inline note", out)
+        self.assertNotIn("X_114_MIS__01", out)
+        self.assertIn("% keep code comment", out)
+        self.assertIn("50\\%", out)
+        self.assertIn("\\begin{exercise}\nConsider the code:", out)
+
     def test_help(self):
         for module in (builder, exporter):
             with patch.object(sys, "argv", ["script", "--help"]), \

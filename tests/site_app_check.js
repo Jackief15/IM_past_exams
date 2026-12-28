@@ -35,7 +35,11 @@ function open({ hash = '', saved, replaceState } = {}) {
     URL: { createObjectURL: (blob) => { context.files.push(blob.text); return ''; }, revokeObjectURL() {} },
     files: [], scripts, store, location, katex: { render() {} },
     history: { replaceState: replaceState || ((a, b, url) => { location.hash = url.startsWith('#') ? url : ''; }) },
-    localStorage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v) },
+    localStorage: {
+      getItem: (k) => store.get(k) ?? null,
+      setItem: (k, v) => store.set(k, v),
+      removeItem: (k) => store.delete(k),
+    },
     document: {
       getElementById: () => fake(),
       createElement(tag) {
@@ -90,18 +94,33 @@ assert.equal(at('#e=NTU-115-114,NCCU-114-113')[0],
   count("['NTU-115','NTU-114','NCCU-114','NCCU-113'].includes(q.e)"));
 assert.deepEqual(at('#e=all&u=all&k=all'), [total, '#k=all&e=all&u=all']);
 
-// 單題直連與 Google Form 回報預填網址
+// 單題直連、政大 74 題舊 ID 相容與 Google Form 回報預填網址（固定使用公開 SITE_URL）
 const sampleId = page.run('DATA.questions[0].id');
 assert.deepEqual(at(`#id=${sampleId}`), [1, `#id=${sampleId}`]);
+assert.deepEqual(at('#id=NCCU_114_ITC__05'), [1, '#id=NCCU_114_ITC_IM__05']);
 const direct = open({ hash: `#id=${sampleId}` });
 assert.equal(direct.run("toggle('k', 'DS'); filters.id"), '');
-const repUrl = new URL(page.run(`reportUrl(byId.get('${sampleId}'))`));
+const intranet = open();
+intranet.location.protocol = 'https:';
+intranet.location.hostname = 'internal.corp.example';
+intranet.location.origin = 'https://internal.corp.example';
+intranet.location.pathname = '/secret-preview/';
+const repUrl = new URL(intranet.run(`reportUrl(byId.get('${sampleId}'))`));
 assert.equal(repUrl.origin + repUrl.pathname,
   'https://docs.google.com/forms/d/e/1FAIpQLSf2beI4EeaL7_qUcoLqyS-k07Yti64sd5WxDXKQzzF3j534Nw/viewform');
 assert.equal(repUrl.searchParams.get('usp'), 'pp_url');
 assert.equal(repUrl.searchParams.get('entry.1397457955'), sampleId);
 assert.ok(repUrl.searchParams.get('entry.1944797252').includes(`tex/${page.run(`byId.get('${sampleId}').s`)}/${sampleId.split('__')[0]}.tex`));
 assert.equal(repUrl.searchParams.get('entry.1251740312'), `https://jackief15.github.io/IM_past_exams/#id=${sampleId}`);
+
+// 舊政大試卷存檔自動遷移 + 未知題號備份 + 清除本機試卷資料
+const legacySaved = open({ saved: JSON.stringify({ ids: ['NCCU_114_ITC__05', 'NCCU_115_ITC__01', 'UNKNOWN_999__01'], title: '王小明 114001' }) });
+assert.deepEqual([...legacySaved.run('paper.ids')], ['NCCU_114_ITC_IM__05', 'NCCU_115_ITC_IM__01']);
+assert.ok(legacySaved.store.has('im-exam-paper-backup'));
+legacySaved.run('resetLocalPaper()');
+assert.equal(legacySaved.run('paper.title'), '資管所考古題練習卷');
+assert.equal(legacySaved.store.has('im-exam-paper'), false);
+assert.equal(legacySaved.store.has('im-exam-paper-backup'), false);
 
 // 瀏覽器拒絕更新網址時，篩選照常運作
 const strict = open({ replaceState() { throw new Error('SecurityError'); } });
@@ -178,6 +197,17 @@ assert.ok(page.run(`questionToMd(byId.get('${groupedId}'))`).includes('計算機
 page.paper_ = { ids: [groupedId], title: '組別測試', source: true, units: false, space: false };
 assert.ok(page.run('buildTex(EXAM_TEX, paper_)').includes('{ITC（資管組）}'));
 
+// 確認取消「顯示題目出處」時不含內部來源註解，且移除重複題號前綴
+const tikzId = 'NCU_107_DS__01';
+const numberedId = 'NCU_105_ITC__04';
+page.paper_ = { ids: [tikzId, numberedId], title: 'clean', source: false, units: false, space: false };
+const cleanTex = page.run('buildTex(EXAM_TEX, paper_)');
+assert.ok(!cleanTex.includes('Source:') && !cleanTex.includes('NCU_107_DS'));
+assert.ok(!cleanTex.includes('\\begin{exercise}\n4.'));
+
+// 確認 questions.js 與 tex.js 共用版本號且載入時帶上 ?v=
+assert.ok(page.run('Boolean(DATA.version && EXAM_TEX.version && DATA.version === EXAM_TEX.version)'));
+
 // 載入中連點只載入、下載一次；失敗後可以重試
 let finished = false; // 若有 Promise 永遠不結束，node 會直接退出，不能當成通過
 process.on('exit', (code) => { if (!code && !finished) { console.error('LaTeX 下載測試沒有跑完'); process.exitCode = 1; } });
@@ -185,6 +215,7 @@ process.on('exit', (code) => { if (!code && !finished) { console.error('LaTeX �
   const c = open({ saved: JSON.stringify({ ids: [first] }) });
   const failed = [c.run('downloadTex()'), c.run('downloadTex()')];
   assert.equal(c.scripts.length, 1);
+  assert.ok(c.scripts[0].src.startsWith('data/tex.js?v='));
   c.scripts[0].onerror();
   await Promise.all(failed);
   assert.deepEqual([c.scripts.length, c.files.length], [0, 0]);

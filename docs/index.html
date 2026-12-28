@@ -42,7 +42,7 @@
     <div class="filter-row primary-row">
       <label class="search-wrap">
         <span class="sr-only">關鍵字搜尋</span>
-        <input type="search" id="keyword" placeholder="搜尋關鍵字、單元、出處（例如：正規化、Dijkstra、臺大 114）" autocomplete="off">
+        <input type="search" id="keyword" placeholder="搜尋關鍵字、單元、出處（例如：正規化、Dijkstra、臺大 114）" title="篩選條件與關鍵字會同步寫入網址列，分享網址時會一併帶出" autocomplete="off">
       </label>
       <div id="f-k" class="seg-group" role="group" aria-label="考科"></div>
     </div>
@@ -136,7 +136,10 @@
         <button type="button" id="md-dl">下載 .md</button>
       </div>
       <button type="button" id="tex">下載 LaTeX (.tex)</button>
-      <button type="button" id="empty" class="link danger">清空試卷</button>
+      <div class="row">
+        <button type="button" id="empty" class="link danger">清空題目</button>
+        <button type="button" id="reset-local" class="link danger">清除本機資料</button>
+      </div>
     </div>
   </aside>
   <article id="sheet"></article>

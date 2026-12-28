@@ -612,12 +612,16 @@ def make_stats_report(db, dataset, repairs, excluded=()):
     return "\n".join(lines) + "\n"
 
 
-def preserve_existing_solutions(existing_db_path, valid_qids):
-    """Carry over previously imported Stage 3 solutions when rebuilding db/exams.sqlite."""
+def preserve_existing_solutions(existing_db_path, valid_qids, *, timeout=5.0):
+    """Carry over previously imported Stage 3 solutions when rebuilding db/exams.sqlite.
+
+    Raises RuntimeError if the existing database cannot be read (e.g. locked or corrupted),
+    so callers abort instead of silently wiping imported solutions.
+    """
     if not existing_db_path.is_file():
         return []
     try:
-        with closing(sqlite3.connect(existing_db_path)) as old_db:
+        with closing(sqlite3.connect(existing_db_path, timeout=timeout)) as old_db:
             exists = old_db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='solutions'"
             ).fetchone()
@@ -626,8 +630,11 @@ def preserve_existing_solutions(existing_db_path, valid_qids):
             old_db.row_factory = sqlite3.Row
             rows = [dict(r) for r in old_db.execute("SELECT * FROM solutions")]
             return [r for r in rows if r["question_id"] in valid_qids]
-    except sqlite3.Error:
-        return []
+    except sqlite3.Error as exc:
+        raise RuntimeError(
+            f"無法讀取既有資料庫 {existing_db_path} 以保留詳解（可能被其他程序鎖定或檔案損壞）：{exc}；"
+            "已中止重建以免遺失既有詳解。"
+        ) from exc
 
 
 def build(exams, questions, catalog, repairs):

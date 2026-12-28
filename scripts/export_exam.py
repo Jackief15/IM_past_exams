@@ -92,6 +92,75 @@ def escape_latex(text: str) -> str:
     return "".join(replacements.get(ch, ch) for ch in text)
 
 
+PROTECTED_DIRS = ("pdf", "tex", "db", "resources", "scripts", "tests", "docs", ".agents", ".git")
+PROTECTED_FILES = ("README.md", ".gitignore", "AGENTS.md", "CLAUDE.md")
+VERBATIM_BLOCK_RE = re.compile(r"\\begin\{(lstlisting|verbatim)\}.*?\\end\{\1\}", re.S)
+
+
+def validate_output_path(out_path: Path, *, will_compile: bool = False) -> Path:
+    """Resolve output .tex path and refuse overwriting project sources, DB, templates, or site."""
+    resolved = out_path.with_suffix(".tex").resolve()
+    root_resolved = ROOT.resolve()
+    candidates = [resolved]
+    if will_compile:
+        candidates.extend(resolved.with_suffix(ext) for ext in (".pdf", ".aux", ".log", ".out", ".toc"))
+    for cand in candidates:
+        for dirname in PROTECTED_DIRS:
+            if cand.is_relative_to(root_resolved / dirname):
+                raise SystemExit(
+                    f"錯誤：輸出路徑 {cand} 位於受保護目錄 {dirname}/ 內，禁止覆蓋原始試卷、題目、資料庫、程式或網站檔案。"
+                )
+        for fname in PROTECTED_FILES:
+            if cand == (root_resolved / fname).resolve():
+                raise SystemExit(f"錯誤：輸出路徑 {cand} 不可覆蓋專案檔案 {fname}。")
+    return resolved
+
+
+def strip_leading_qnum(latex_body: str, question_num: str) -> str:
+    """Drop a leading「1.」or「4.」that merely repeats the question number shown by the container."""
+    if not question_num:
+        return latex_body
+    return re.sub(rf"^\s*{re.escape(str(question_num))}\s*[.、．](?!\d)\s*", "", latex_body)
+
+
+def strip_latex_comments(latex_body: str) -> str:
+    """Remove internal LaTeX % comments outside lstlisting/verbatim while keeping TeX line-ending %."""
+    held: list[str] = []
+
+    def hold(m: re.Match[str]) -> str:
+        held.append(m.group(0))
+        return f"\x01VERBATIM{len(held) - 1}\x02"
+
+    protected = VERBATIM_BLOCK_RE.sub(hold, latex_body)
+    cleaned_lines: list[str] = []
+    for line in protected.splitlines():
+        if re.match(r"^[ \t]*%", line):
+            continue
+        # Strip inline comment text after an unescaped %, keeping bare EOL % intact.
+        m = re.search(r"(?<!\\)((?:\\\\)*)(%.*)$", line)
+        if m:
+            comment = m.group(2)
+            if comment == "%":
+                cleaned_lines.append(line)
+            else:
+                prefix = line[: m.start(2)]
+                if prefix.endswith((" ", "\t")):
+                    cleaned_lines.append(prefix.rstrip(" \t"))
+                else:
+                    cleaned_lines.append(prefix + "%")
+        else:
+            cleaned_lines.append(line)
+    restored = "\n".join(cleaned_lines)
+    for idx, block in enumerate(held):
+        restored = restored.replace(f"\x01VERBATIM{idx}\x02", block)
+    return restored.strip()
+
+
+def clean_export_body(latex_body: str, question_num: str) -> str:
+    """Prepare a question body for standalone/reordered LaTeX export."""
+    return strip_latex_comments(strip_leading_qnum(latex_body, question_num))
+
+
 def sanitize_filename(text: str) -> str:
     cleaned = re.sub(r'[\\/:*?"<>|\s]+', "_", text).strip("_")
     return cleaned[:80] if cleaned else "exam_export"
@@ -282,8 +351,9 @@ def query_questions(con: sqlite3.Connection, args: argparse.Namespace) -> list[d
         where.append("s.question_id IS NOT NULL")
     if args.keyword:
         for kw in split_csv_args([args.keyword]):
-            where.append("(q.plain_text LIKE ? OR q.latex_body LIKE ?)")
-            like_pat = f"%{kw}%"
+            escaped = kw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            where.append(r"(q.plain_text LIKE ? ESCAPE '\' OR q.latex_body LIKE ? ESCAPE '\')")
+            like_pat = f"%{escaped}%"
             params.extend([like_pat, like_pat])
 
     if args.only_units and not unit_groups:
@@ -691,7 +761,8 @@ def render_latex(
             prob_label_tex = escape_latex(prob_label)
 
             lines.append("")
-            lines.append(f"% --- {q['question_id']} ({prob_label}) ---")
+            if not args.hide_tag:
+                lines.append(f"% --- {q['question_id']} ({prob_label}) ---")
             lines.append(f"\\gdef\\currentproblem{{{prob_label_tex}}}")
             lines.append(r"\phantomsection")
             lines.append(f"\\addcontentsline{{toc}}{{subsection}}{{{prob_label_tex}}}")
@@ -716,7 +787,7 @@ def render_latex(
                 lines.append(f"{{\\small 情境同第 {same_as} 題。\\par}}\\smallskip")
             if q.get("section_instructions"):
                 lines.append(r"{\small\bfseries " + q["section_instructions"] + r"\par}\smallskip")
-            lines.append(q["latex_body"].strip())
+            lines.append(clean_export_body(q["latex_body"], q.get("question_num", "")))
             lines.append(r"\end{exercise}")
 
             if args.with_solutions and q.get("solution_latex"):
@@ -884,9 +955,7 @@ def export_source(args):
     path = args.from_tex.resolve()
     if path.parent.parent != ROOT / "tex" or path.suffix != ".tex" or not path.is_file():
         raise SystemExit("請指定專案內的 tex/<學校>/<exam_id>.tex")
-    out = (args.output or DEFAULT_OUTPUT_DIR / f"audit_{path.stem}.tex").with_suffix(".tex").resolve()
-    if any(out.is_relative_to(ROOT / name) for name in ("pdf", "tex", "db", "resources", ".agents")):
-        raise SystemExit("稽核輸出不可覆蓋原卷、題目、資料庫或模板")
+    out = validate_output_path(args.output or DEFAULT_OUTPUT_DIR / f"audit_{path.stem}.tex", will_compile=args.compile)
     source = path.read_text(encoding="utf-8-sig")
     issues = []
     _, blocks = builder.read_exam(path, builder.curriculum_catalog(), issues, source=source)
@@ -937,9 +1006,8 @@ def main() -> None:
 
     auto_title, auto_stem = default_title_and_filename(args)
     title = args.title.strip() or auto_title
-    out_path = args.output if args.output is not None else (DEFAULT_OUTPUT_DIR / f"{auto_stem}.tex")
-    if out_path.suffix != ".tex":
-        out_path = out_path.with_suffix(".tex")
+    raw_out = args.output if args.output is not None else (DEFAULT_OUTPUT_DIR / f"{auto_stem}.tex")
+    out_path = validate_output_path(raw_out, will_compile=args.compile)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     filter_summary = build_filter_summary(args)
