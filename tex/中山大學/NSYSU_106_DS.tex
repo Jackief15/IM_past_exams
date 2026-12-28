@@ -1,0 +1,85 @@
+% =========================================================================
+% File: NSYSU_106_DS.tex
+% Source: pdf/中山大學/NSYSU_106_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{106學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{106學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{106}{中山大學}{DS}{簡答（申論）題}{I-1}{基礎資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(a)]
+        \item How long does it take to determine if an undirected graph contains a vertex that is connected to no other vertex by using the following data structures to represent a graph: (1) an adjacency matrix? (2) an adjacency list.
+        \item Suppose we use Depth-First-Search on a binary search tree, starting from the root. The edge to a left child is always traversed before an edge to the right child. In what traversal order are the nodes visited? Finished?
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{程式題}{I-2}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    A ``connected component'' consists of all the vertices reachable from a given vertex, and the edges incident on those vertices. Write an algorithm (pseudocode) based on Depth-First-Search that counts the number of connected components in an undirected graph.
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{程式題}{I-3}{中位數與順序統計量}
+\end{examtag}
+\begin{exercise}
+    Write an algorithm (pseudocode) that takes an array containing $n$ distinct integers and calculates the sum of the $k$ ($k <= n$) largest numbers in the array.
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{簡答（申論）題}{I-4}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Analyze the time required (time complexity) for the worst-case and the average-case in insertion sort.
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{程式題}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Write a recursive \textit{delete} method for singly-linked lists with integer data that deletes the first occurrence of a given integer $i$ from the list $s$ and returns the resulting list.
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{題組}{I-6}{漸近符號與時間複雜度, 分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Consider the following C-like function:
+    \begin{lstlisting}[language=C]
+int functionName(int a[], int b)
+{
+    if (b == 1) {
+        return a[0];
+    }
+    return a[b-1]*functionName(a, b/2);
+}// end of functionName
+\end{lstlisting}
+    \begin{enumerate}[(a)]
+        \item What does the above function do?
+        \item Analyze the time complexity of the above function.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{題組}{I-7}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following infix expression:
+
+    \medskip
+    (X+Y)*(W-Z)
+    \begin{enumerate}[(a)]
+        \item What are the corresponding postfix and prefix expressions?
+        \item Write an algorithm to evaluate a postfix expression.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{106}{中山大學}{DS}{簡答（申論）題}{I-8}{雜湊表, 基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Briefly explain and give an example for each of the following data structures:
+    \begin{enumerate}[(a)]
+        \item a set
+        \item a bag
+        \item a hypergraph
+        \item a bipartite graph
+        \item a hash table
+    \end{enumerate}
+\end{exercise}

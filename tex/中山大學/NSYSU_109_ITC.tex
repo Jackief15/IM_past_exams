@@ -1,0 +1,558 @@
+% =========================================================================
+% File: NSYSU_109_ITC.tex
+% Source: pdf/中山大學/NSYSU_109_ITC.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{109學年 中山大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{109學年 中山大學 資管所 計算機概論（ITC）}
+
+\subsection*{單選題}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-1}{資料處理與計算機架構, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    For any given 8-bit variable $x$, which of the following C bitwise operations does not result in 0?
+    \begin{enumerate}[A.]
+        \item \texttt{x \&= (\textasciitilde x)}
+        \item \texttt{x |= x}
+        \item \texttt{x \textasciicircum= x}
+        \item \texttt{x <{}<= 8}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about Data Lake is FALSE?
+    \begin{enumerate}[A.]
+        \item A data lake is a system/repository that stores relational data.
+        \item A data lake often refers to a way to manage big data.
+        \item Apache Hadoop Distributed File System can be used as an implementation of the data lake.
+        \item Many cloud service providers are currently providing different implementations of the data lake.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-3}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT a common type/application of big data analytics?
+    \begin{enumerate}[A.]
+        \item Descriptive Analytics
+        \item Predictive Analytics
+        \item Perspective Analytics
+        \item Prescriptive analytics
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-4}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about in-database analytics is FALSE?
+    \begin{enumerate}[A.]
+        \item Apache Spark is often used as the engines of the in-database computing.
+        \item SQL is the primary data processing language of the in-database analytics.
+        \item Massive parallel processing database system is a kind of implementation of the in-database analytics
+        \item In-database analytics focuses more on processing relational data.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-5}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Given that\\
+    $H(x)$ means ``x is a human''\\
+    $M(x)$ means ``x is mortal''
+
+    \medskip
+    What is the logical translation of the statement ``all humans are mortal''?
+    \begin{enumerate}[A.]
+        \item $\forall x(H(x) \wedge M(x))$
+        \item $\exists x(H(x) \wedge \neg M(x))$
+        \item $\forall x(\neg H(x) \wedge \neg M(x))$
+        \item $\exists x(H(x) \wedge M(x))$
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-6}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about Apache Spark is FALSE?
+    \begin{enumerate}[A.]
+        \item Spark is commonly considered an in-memory processing engine.
+        \item Spark Resilient Distributed Dataset (RDD) provides a kind of fault tolerant mechanism.
+        \item Function \textit{filter()} is an action of the RDD.
+        \item A transformation of the RDD is usually lazy-evaluated.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-7}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider below C/C++ statement. Which of the following about variable \textit{ptr} is FALSE?
+\begin{lstlisting}[language=C++]
+const int *ptr;
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item The memory address saved in \textit{ptr} can be modified.
+        \item The data value of the object that \textit{ptr} points to can be modified.
+        \item \textit{ptr} is a pointer variable that points to an object of type \textit{int}
+        \item The C statement \textit{ptr = \&y;} is valid.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-8}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    What value does below C/C++ function \textit{func()} return when called with a value of 6?
+\begin{lstlisting}[language=C++]
+int func(int n){
+  if(n <= 1) return 1;
+  else return n * func(n - 1);
+}
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item 1
+        \item 6
+        \item 720
+        \item 120
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-9}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    In C/C++ programming, opening a file will return a(n) \blank\ to a FILE structure.
+    \begin{enumerate}[A.]
+        \item NULL
+        \item file name
+        \item EOF
+        \item pointer
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-10}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider a C/C++ implementation of a stack. Which of the following statements is FALSE?
+    \begin{enumerate}[A.]
+        \item Stacks are last-in first-out (LIFO) data structures.
+        \item Stacks cannot be implemented using linked lists.
+        \item The new nodes can only be added to the top of a stack.
+        \item The last node of the stack has a NULL link.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-11}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following about data structures is FALSE?
+    \begin{enumerate}[A.]
+        \item The length of a linked list is often fixed.
+        \item Data in a linked list can be stored in arrays.
+        \item Arrays can become full.
+        \item The length of a linked list is limited to the available memory.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-12}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following about bubble sort is TRUE?
+    \begin{enumerate}[A.]
+        \item Its worst-case complexity is O($n^2$),
+        \item It is not a comparison sort.
+        \item It is a divide-and-conquer sorting algorithm
+        \item It compares random pairs of elements.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-13}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Consider the following tables, A and B, in a relational database.
+    \begin{center}
+    \begin{tabular}[t]{@{}l@{}}
+        A:\\
+        \begin{tabular}{|c|c|}
+            \hline
+            \pk{\textbf{ID}} & \textbf{V1} \\
+            \hline
+            1 & A \\
+            \hline
+            3 & X \\
+            \hline
+            5 & C \\
+            \hline
+        \end{tabular}
+    \end{tabular}
+    \hspace{2cm}
+    \begin{tabular}[t]{@{}l@{}}
+        B:\\
+        \begin{tabular}{|c|c|}
+            \hline
+            \pk{\textbf{ID}} & \textbf{V2} \\
+            \hline
+            3 & X \\
+            \hline
+            5 & Y \\
+            \hline
+            6 & Z \\
+            \hline
+        \end{tabular}
+    \end{tabular}
+    \end{center}
+    How many rows and columns in the output after running the following SQL query?
+\begin{lstlisting}[language=SQL]
+SELECT * FROM A INNER JOIN B ON A.ID = B.ID
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item 3 rows and 3 columns
+        \item 2 rows and 4 columns
+        \item 2 rows and 3 columns
+        \item 2 rows and 2 columns
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-14}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    In Python 3, which of the following data type is considered a flexible container that stores various data types?
+    \begin{enumerate}[A.]
+        \item List
+        \item Dictionary
+        \item Tuple
+        \item Set
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-15}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which of the following statement about Programming and Machine Learning (ML) is FALSE?
+    \begin{enumerate}[A.]
+        \item ML is often considered a new programming paradigm.
+        \item Building ML systems/models does not require any programming.
+        \item In programming, humans need to input rules/instructions and data to be processed.
+        \item In ML, models are trained without explicitly programmed.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-16}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following is considered a kind of unstructured data?
+    \begin{enumerate}[A.]
+        \item JSON files
+        \item Tabular data in relational databases
+        \item XML files
+        \item Video files
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-17}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Consider the following relation R:
+    \begin{center}
+    \begin{tabular}[t]{@{}l@{}}
+        R:\\
+        \begin{tabular}{|c|c|c|}
+            \hline
+            \textbf{X} & \textbf{Y} & \textbf{Z} \\
+            \hline
+            3 & 2 & 8 \\
+            \hline
+            8 & 9 & 2 \\
+            \hline
+            8 & 2 & 8 \\
+            \hline
+            5 & 3 & 5 \\
+            \hline
+        \end{tabular}
+    \end{tabular}
+    \end{center}
+    Which of the following functional dependencies does not hold on R?
+    \begin{enumerate}[A.]
+        \item Y\texttt{->}Z
+        \item Z\texttt{->}Y
+        \item X\texttt{->}Z
+        \item XY\texttt{->}Z
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-18}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Consider a relation R(A, B, C, D). Which of the following relational schema is NOT in 3NF (Third Normal Form)?
+    \begin{enumerate}[A.]
+        \item \{ A\texttt{->}BC, C\texttt{->}D \}
+        \item \{ AB\texttt{->}CD, C \texttt{->} B \}
+        \item \{ C\texttt{->}AB, B \texttt{->} CD \}
+        \item \{ A\texttt{->}BCD, B\texttt{->}D \}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-19}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which of the following about C/C++ pointer is FALSE?
+    \begin{enumerate}[A.]
+        \item It is used to represent memory address
+        \item It can be assigned to other pointers of different types
+        \item It can be assigned to void
+        \item It can be assigned to an array
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-20}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements is FALSE?
+    \begin{enumerate}[A.]
+        \item The call stack grows as functions are called and shrinks as functions complete.
+        \item The amount of memory is finite in computers, so too many function calls can lead to stack overflow.
+        \item Stack frames contain information for active functions/subroutines: parameters, local variables and the return address.
+        \item The call stack stores dynamically allocated program objects.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-21}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    TCP/IP is a network protocol that defines rules for breaking messages into \blank\ that are the basic unit of network communication.
+    \begin{enumerate}[A.]
+        \item pages
+        \item bytes
+        \item packets
+        \item bits
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-22}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about deadlock is FALSE?
+    \begin{enumerate}[A.]
+        \item Deadlock prevention ensures that the system will never enter deadlocked state.
+        \item A cycle in a resource-allocation graph is a necessary and sufficient condition for deadlock in the case that each resource has multiple instances.
+        \item Deadlock avoidance disallows deadlock by trying to determine if allowing a particular resource allocation will cause deadlock.
+        \item Most operating systems, including UNIX and Windows, choose to ignore deadlocks because deadlocks occur infrequently.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-23}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which of the following about artificial intelligence (AI) is FALSE?
+    \begin{enumerate}[A.]
+        \item Facial recognition technology can be applied to diagnose patients in healthcare without considering ethical issues.
+        \item Deepfake algorithms can create fake images and videos using neural networks.
+        \item Deep learning is a sub-field of machine learning, which is a set of algorithms inspired by the structure and function of the brain.
+        \item AI algorithms can help companies to make business predictions better.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-24}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about virtual memory is FALSE?
+    \begin{enumerate}[A.]
+        \item The area of the hard drive used for virtual memory is called a swap file.
+        \item With virtual memory, processes can run without being fully loaded into memory.
+        \item A good page replacement algorithm can reduce the number of pages faults and improve performance.
+        \item The paging technique that swaps data between memory and storage increases the memory utilization and system performance.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-25}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    \blank\ is a technique that can transfer data, usually audio and video, in a continuous flow over the Internet, which allows users to access the content while it is transmitting.
+    \begin{enumerate}[A.]
+        \item Streaming
+        \item Broadcasting
+        \item Spooling
+        \item Multitasking
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-26}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following about sorting methods is FALSE?
+    \begin{enumerate}[A.]
+        \item Quick sort takes O($n^2$) time in the worst case to sort an array of n elements.
+        \item Merge sort takes O($n^2$) time in the worst case to sort an array of n elements.
+        \item Selection sort takes O($n^2$) time in the worst case to sort an array of n elements.
+        \item Insertion sort takes O($n^2$) time in the worst case to sort an array of n elements.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-27}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Breadth-first search (BFS) is a search algorithm used for finding a shortest path in graph. Which data structure is often adopted in BFS implementation?
+    \begin{enumerate}[A.]
+        \item Stack
+        \item Binary search tree
+        \item Queue
+        \item Red-black tree
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-28}{作業系統}
+\end{examtag}
+\begin{exercise}
+    When logging in to an account on a computer, users enter a user ID and a password. Then, they enter another authentication code, which is sent as text or voice message on a mobile device. This process is referred to as \blank.
+    \begin{enumerate}[A.]
+        \item two-step verification
+        \item mobile authentication
+        \item passcode authentication
+        \item voice verification
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-29}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Which of the following is NOT an image file format?
+    \begin{enumerate}[A.]
+        \item TIFF
+        \item PNG
+        \item JPEG
+        \item MOV
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-30}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    In the context of mobile phones or tablets, \blank\ allows a phone or tablet to share its Internet connection with other computers and devices wirelessly.
+    \begin{enumerate}[A.]
+        \item broadcasting
+        \item tethering
+        \item bandwidth sharing
+        \item networking
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-31}{電腦圖學}
+\end{examtag}
+\begin{exercise}
+    Pok\'{e}mon Go is a location-based, mobile device game that allows players to locate, capture and train creatures in the real world as well as take selfie pictures with their creatures. Which technology enables this feature?
+    \begin{enumerate}[A.]
+        \item Virtual reality
+        \item Mixed reality
+        \item Augmented reality
+        \item Simulation reality
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-32}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following about operating systems is TRUE?
+    \begin{enumerate}[A.]
+        \item macOS is made for Apple's mobile devices.
+        \item Chrome OS is a Linux-based operating system.
+        \item Windows is open source software that provides a graphical user interface.
+        \item An operating system cannot run from a USB flash drive.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-33}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    How many bytes are in an IPv6 address?
+    \begin{enumerate}[A.]
+        \item 4 bytes
+        \item 16 bytes
+        \item 32 bytes
+        \item 128 bytes
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-34}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of the following is a commonly adopted method for finding the position of an element from a large sorted array?
+    \begin{enumerate}[A.]
+        \item Linear search
+        \item Quick sort
+        \item Depth-first search
+        \item Binary search
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-35}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following about Internet and network attacks is FALSE?
+    \begin{enumerate}[A.]
+        \item Phishing is a scam in which a fraudster sends an official looking email message that attempts to obtain personal data or login credentials.
+        \item Spoofing is a technique that intruders use to make their network or Internet transmission appear legitimate to a victim computer or network.
+        \item Adware is a program that locks the user out of his/her computer until a specified amount of money is paid.
+        \item A backdoor is a program that allows users to bypass normal authentication procedures when accessing a program, computer, or network.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-36}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which technology is used for contactless payment?
+    \begin{enumerate}[A.]
+        \item Near field communication (NFC)
+        \item Bluetooth
+        \item Peer-to-peer (P2P) network
+        \item Radio frequency identification (RFID)
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-37}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Which of the following about the 32-bit IEEE standard for floating point arithmetic (IEEE 754) is FALSE?
+    \begin{enumerate}[A.]
+        \item The sign bit 1 is for the decimal number -11.5 in the 32-bit IEEE format.
+        \item The exponent filed is 00000011 for the decimal number -11.5 in the 32-bit IEEE format.
+        \item Twenty three bits are allocated for the significand.
+        \item Normalized binary numbers always start with a 1, and the significand is codded with implied leading 1.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-38}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which of the following is the core technology used in Amazon Go, the Amazon's new, checkout free grocery and convenience store?
+    \begin{enumerate}[A.]
+        \item AI planning
+        \item Natural language processing
+        \item Speech recognition
+        \item Computer vision
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-39}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements about the TCP/IP model is TRUE?
+    \begin{enumerate}[A.]
+        \item The TCP/IP model is a scalable, client-server architecture.
+        \item TCP/IP stands for Transaction-centered Protocol/Internet Protocol and it contains 4 layers.
+        \item The transport layer is closest to the end user.
+        \item UDP is a connection-oriented protocol that reliably transmits data from the source to the destination.
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{109}{中山大學}{ITC}{選擇題}{I-40}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Google Docs allow users to create and manage documents over the Internet, which is an example of \blank.
+    \begin{enumerate}[A.]
+        \item IaaS
+        \item SaaS
+        \item PaaS
+        \item DaaS
+    \end{enumerate}
+\end{exercise}

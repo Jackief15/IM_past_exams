@@ -1,0 +1,212 @@
+% =========================================================================
+% File: NCU_115_DS.tex
+% Source: pdf/中央大學/NCU_115_DS.pdf
+% Audited: 2026-12-28 | Claude | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{115學年 中央大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{115學年 中央大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{【題型說明：皆依題意為問答題或程式設計題】}
+
+% --- 題組 I-1 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-1}{基礎資料結構, 雜湊表}
+\end{examtag}
+\begin{exercise}
+    A system needs to record a user's browsing history and support ``Back'' and ``Forward'' navigation functions.
+    \begin{enumerate}[(a)]
+        \item To implement this functionality, which data structure is more suitable: Singly Linked List or Doubly Linked List? Please explain your reasoning.
+        \item Define the node structure of a Doubly Linked List and demonstrate how to insert a new node after a specified node. (You may use any programming language or pseudocode)
+        \item If the browsing history may contain tens of thousands of records and we need to determine whether the user has visited a specific URL, explain how to combine a \textbf{Hash Table} with a Doubly Linked List to achieve O(1) search time. Also, briefly describe how this structure maintains the browsing order.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-2}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Given the following BST:
+
+    % [TikZ Redraw] Source: NCU_115_DS.pdf, Page 1, Q2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        every node/.style={font=\ttfamily, inner sep=2pt}
+    ]
+        \node (n50) at (0, 0) {50};
+        \node (n30) at (-1.4, -1.1) {30};
+        \node (n70) at (1.4, -1.1) {70};
+        \node (n20) at (-2.1, -2.2) {20};
+        \node (n40) at (-0.7, -2.2) {40};
+        \node (n60) at (0.7, -2.2) {60};
+        \node (n85) at (2.1, -2.2) {85};
+        \node (n10) at (-2.6, -3.3) {10};
+        \node (n65) at (1.05, -3.3) {65};
+        \node (n80) at (1.75, -3.3) {80};
+
+        \draw (n50) -- (n30);
+        \draw (n50) -- (n70);
+        \draw (n30) -- (n20);
+        \draw (n30) -- (n40);
+        \draw (n70) -- (n60);
+        \draw (n70) -- (n85);
+        \draw (n20) -- (n10);
+        \draw (n60) -- (n65);
+        \draw (n85) -- (n80);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item Write the Pre-order and Post-order traversal results of this BST.
+        \item If node 70 is to be deleted, explain the deletion steps and draw the BST after deletion.
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{115}{中央大學}{DS}{簡答（申論）題}{I-3}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Question 3 is as follows:
+    \begin{enumerate}[(a)]
+        \item Given the array [12, 35, 8, 25, 40, 15, 5, 30, 20], use the Bottom-up method to construct a \textbf{Min-Heap}. Draw the final tree structure and show the corresponding array representation.
+        \item A streaming system continuously receives data and needs to report the \textbf{median} of all current data at any time. Explain how to use two Heaps (one Max-Heap and one Min-Heap) to implement this functionality. Analyze the time complexity for inserting new data and querying the median.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-4}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    A print buffer is implemented as a queue using a fixed-size array of length N. Specifically, it utilizes two indices, front and rear, with the following operations:
+    \begin{itemize}
+        \item Insertion: array[rear] = data; rear++;
+        \item Deletion: data = array[front]; front++;
+    \end{itemize}
+    However, when the rear index reaches N, no further insertions are possible, even if free space exists due to prior deletions.
+    \begin{enumerate}[(a)]
+        \item Identify the data structure and explain the logic that can utilize the vacant space without performing data shifting, ensuring an insertion time complexity of O(1).
+        \item Provide the pseudo-code for the Insertion and Deletion operations for your solution. Ensure your code handles Queue Full and Queue Empty conditions.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-5 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-5}{漸近符號與時間複雜度, 分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    A palindrome is a string that reads the same forward and backward.
+    \begin{enumerate}[(a)]
+        \item Provide the pseudo-code of the function \texttt{isPalindrome} utilizing the left and right indices to compare characters and ``recursively'' validate string S.
+
+        \begin{center}
+            \textbf{\texttt{bool isPalindrome(char* S, int left, int right)}}
+        \end{center}
+
+        \item Analyze the time complexity and space complexity of the recursive solution of isPalindrome and compare it against an equivalent Iterative approach.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-6 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-6}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    Let $G = (V, E)$ be a weighted undirected graph, and let $T$ be its minimum spanning tree (MST). A new edge $e_{new} = (u, v)$ with weight $w_{new}$ is added to the graph, connecting vertices $u$ and $v$.
+    \begin{enumerate}[(a)]
+        \item Provide the most efficient algorithm to update $T$ such that it remains the MST of the modified graph.
+        \item Analyze the time complexity and space complexity of your solution.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-7 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-7}{紅黑樹與平衡搜尋樹, 擴充資料結構}
+\end{examtag}
+\begin{exercise}
+    A Red-Black Tree (RBT) is augmented so that each node stores \textbf{\texttt{size}}, the number of nodes in its subtree (including itself). Insert the following keys in the given order into an initially empty Red-Black Tree, following standard CLRS insertion rules:
+
+    \begin{center}
+        \texttt{30, 15, 40, 10, 20, 35, 50, 5}
+    \end{center}
+
+    \begin{enumerate}[(a)]
+        \item Draw the final Red-Black Tree. For each node, indicate: key and color (R/B).
+        \item Write the \textbf{\texttt{size}} value stored at each node.
+        \item Using only the subtree sizes, determine the 5th smallest key. Show your process.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-8 ---
+% [Audit-OK]
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-8}{程式語言與物件導向, 基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider the following pseudo-code:
+    \begin{lstlisting}
+int x = 1;
+{
+    int y = 2;
+    x = y + 1;
+    {
+        int x = 5;
+        y = x + 2;
+    }
+}
+\end{lstlisting}
+    The compiler uses:
+    \begin{itemize}
+        \item one symbol table per scope
+        \item lookup searches innermost scope first, then outward.
+    \end{itemize}
+    \begin{enumerate}[(a)]
+        \item Show the symbol tables at the end of their lifetimes. For each declared identifier, show \texttt{(name, scope\_level, value)}. Global scope = level 0.
+        \item During execution of \texttt{y = x + 2}, which \texttt{x} is referenced? Give its scope level and value.
+        \item How many total symbol-table lookups occur during execution? Count each variable occurrence in an assignment as one lookup.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-9 ---
+\begin{examtag}{115}{中央大學}{DS}{題組}{I-9}{基本排序與演算法分析入門, 雜湊表, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    A compiler performs identifier indexing using the following pipeline:
+    \begin{itemize}
+        \item \textbf{Phase 1}: Sort identifiers by a composite key
+        \item \textbf{Phase 2}: Insert them into a hash table (separate chaining)
+        \item \textbf{Phase 3}: Convert bucket sizes into items and insert them into an AVL tree
+    \end{itemize}
+    You must follow all rules exactly.
+
+    Each identifier is represented as \texttt{(name, length)}:
+
+    \noindent\textbf{\texttt{(a,1),(cc,2),(ee,2),(abc,3),(cca,3),(ccd,3),(dddd,4),(fffff,5)}}
+    \begin{enumerate}[(a)]
+        \item \textbf{Phase 1}: Identifiers are sorted by the following key in ascending order:
+        \begin{enumerate}[i.]
+            \item Primary: \texttt{length}
+            \item Secondary: number of distinct characters in \texttt{name}
+            \item Tertiary: reverse lexicographic order of \texttt{name}. (i.e., among ties, lexicographically larger \texttt{name} comes first)
+        \end{enumerate}
+        \textbf{Write the sorted identifier sequence.}
+        \item \textbf{Phase 2}: A hash table is created with:
+        \begin{enumerate}[i.]
+            \item table size \texttt{m = 4}
+            \item separate chaining
+            \item hash function: $h(name)$ = (length of name) mod 4
+            \item Identifiers are inserted in the sorted order from Phase 1.
+        \end{enumerate}
+        \textbf{Draw the final hash table. For each index 0..3, show the full chain or empty chain.}
+        \item \textbf{Phase 3}: For each hash-table index $i = 0..3$, define:
+        \begin{center}
+            $B_i$ = number of identifiers stored at index $i$
+        \end{center}
+        Construct an AVL tree by inserting pairs $(i, B_i)$ in increasing index order ($i = 0 \rightarrow 3$).
+
+        Ordering rule in the AVL tree:
+        \begin{itemize}
+            \item Primary key: $B_i$ (smaller goes left)
+            \item Tie-breaker: smaller $i$ goes left
+        \end{itemize}
+        \textbf{Draw the final AVL tree. For each node, show:}
+        \begin{itemize}
+            \item \textbf{\boldmath$(i, B_i)$}
+            \item \textbf{node height}
+            \item \textbf{Indicate all rotations performed (LL/LR/RL/RR) with pivot.}
+        \end{itemize}
+    \end{enumerate}
+\end{exercise}

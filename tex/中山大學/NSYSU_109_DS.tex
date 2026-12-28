@@ -1,0 +1,443 @@
+% =========================================================================
+% File: NSYSU_109_DS.tex
+% Source: pdf/中山大學/NSYSU_109_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{109學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{109學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{共 25 題選擇題，第 1$\sim$24 題為單選題，第 25 題為複選題}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-1}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Items 7, 3, 11, 9, and 13 are inserted into an AVL tree. What happens when 12 is inserted?
+    \begin{enumerate}[A.]
+        \item No rotation is needed
+        \item A single rotation between some node and its left child is performed
+        \item A single rotation between some node and its right child is performed
+        \item A double rotation with a node, its left child, and a third node is performed
+        \item A double rotation with a node, its right child, and a third node is performed
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-2}{紅黑樹與平衡搜尋樹, B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Which of the following trees can have height that is not logarithmic?
+    \begin{enumerate}[A.]
+        \item AA tree
+        \item AVL tree
+        \item B-tree of order 4
+        \item Red black tree
+        \item All of the above trees must have logarithmic depth
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{題組}{I-3}{基礎圖形演算法, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    The next two questions refer to the following graph:
+
+    % [TikZ Redraw] Source: NSYSU_109_DS.pdf, Page 2, Q3-Q4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=1.25,
+        nd/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt},
+        ed/.style={thick, -{Stealth[length=3mm, width=2.4mm]}},
+        w/.style={font=\small, inner sep=2pt}
+    ]
+        \node[nd] (v0) at (0, 2.5) {$V_0$};
+        \node[nd] (v1) at (2.5, 2.5) {$V_1$};
+        \node[nd] (v2) at (-1.3, 1.25) {$V_2$};
+        \node[nd] (v3) at (1.25, 1.25) {$V_3$};
+        \node[nd] (v4) at (3.75, 1.25) {$V_4$};
+        \node[nd] (v5) at (0, 0) {$V_5$};
+        \node[nd] (v6) at (2.5, 0) {$V_6$};
+        \draw[ed] (v1) -- node[w, above] {2} (v0);
+        \draw[ed] (v0) -- node[w, below right] {4} (v2);
+        \draw[ed] (v3) -- node[w, above right] {1} (v0);
+        \draw[ed] (v1) -- node[w, below right] {3} (v3);
+        \draw[ed] (v4) -- node[w, above right] {10} (v1);
+        \draw[ed] (v3) -- node[w, below] {2} (v2);
+        \draw[ed] (v4) -- node[w, below] {2} (v3);
+        \draw[ed] (v5) -- node[w, below left] {5} (v2);
+        \draw[ed] (v3) -- node[w, below right] {8} (v5);
+        \draw[ed] (v3) -- node[w, below left] {4} (v6);
+        \draw[ed] (v4) -- node[w, below right] {7} (v6);
+        \draw[ed] (v6) -- node[w, below] {1} (v5);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item[\textbf{3.}] If the start vertex is V4, then using the acyclic weighted shortest path algorithm, which is the last vertex to be declared known?
+        \begin{enumerate}[A.]
+            \item V0
+            \item V1
+            \item V2
+            \item The graph is not acyclic, so the acyclic algorithm should not be used
+            \item None of the above
+        \end{enumerate}
+        \item[\textbf{4.}] If the start vertex is V4, then using the standard weighted shortest path algorithm, which is the last vertex to be declared known?
+        \begin{enumerate}[A.]
+            \item V0
+            \item V1
+            \item V2
+            \item V4
+            \item None of the above
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{題組}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    The next two questions relate to the tree below:
+
+    % [TikZ Redraw] Source: NSYSU_109_DS.pdf, Page 2, Q5-Q6 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[nd/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt}]
+        \node[nd] (A) at (0, 0) {A};
+        \node[nd] (B) at (-1.8, -1.3) {B};
+        \node[nd] (C) at (1.7, -1.3) {C};
+        \node[nd] (D) at (0.85, -2.6) {D};
+        \node[nd] (E) at (2.55, -2.6) {E};
+        \draw[thick] (A) -- (B);
+        \draw[thick] (A) -- (C);
+        \draw[thick] (C) -- (D);
+        \draw[thick] (C) -- (E);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}
+        \item[\textbf{5.}] Which of the following is an in-order traversal of the tree?
+        \begin{enumerate}[A.]
+            \item ABCDE
+            \item ABDCE
+            \item BDECA
+            \item EDCBA
+            \item None of the above
+        \end{enumerate}
+        \item[\textbf{6.}] Suppose the post-order iteration is performed on the tree. At the time that D is output, what symbols are still on the stack?
+        \begin{enumerate}[A.]
+            \item A only
+            \item A and B, only
+            \item A and C, only
+            \item A, B, and C
+            \item None of the above
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-7}{基本排序與演算法分析入門, 快速排序}
+\end{examtag}
+\begin{exercise}
+    Which of the following sorting algorithms has the lowest worst-case time complexity?
+    \begin{enumerate}[A.]
+        \item Selection sort
+        \item Merge sort
+        \item Bubble sort
+        \item Insertion sort
+        \item Quick sort
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-8}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What is the height of a complete binary tree with 16384 nodes?
+    \begin{enumerate}[A.]
+        \item 8192
+        \item 13
+        \item 14
+        \item 15
+        \item 16
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-9}{堆積排序與優先佇列, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    A node with key 8 has a left child with key 10. Which of the following objects could this node be found in?
+    \begin{enumerate}[A.]
+        \item Binary search tree
+        \item Max heap
+        \item Min heap
+        \item Two of the above
+        \item None of A, B, and C
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-10}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Suppose we are implementing quadratic probing with a hash function Hash(X) = X mod 100. If an element with key 4592 is inserted and the first three locations attempted are already occupied, then the next cell that will be tried is
+    \begin{enumerate}[A.]
+        \item 0
+        \item 1
+        \item 9
+        \item 92
+        \item 95
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-11}{基礎資料結構, 攤銷分析}
+\end{examtag}
+\begin{exercise}
+    For the array implementation of the stack, what is the worst-case cost of a single push operation if array doubling is used?
+    \begin{enumerate}[A.]
+        \item O(1)
+        \item O($\log N$)
+        \item O($N$)
+        \item O($N \log N$)
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-12}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    If a header node is used in a linked list, which of the following indicates a list with one item?
+    \begin{enumerate}[A.]
+        \item \texttt{header != NULL}
+        \item \texttt{header == NULL}
+        \item \texttt{header != NULL \&\& header->next == NULL}
+        \item \texttt{header != NULL \&\& header->next != NULL \&\& header->next->next == NULL}
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-13}{貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following characterizes a Huffman coding tree?
+    \begin{enumerate}[A.]
+        \item All items are stored at the leaves
+        \item No nodes have one child
+        \item The tree is balanced
+        \item A and B only
+        \item All three of A, B and C
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{題組}{I-14}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    The next two questions apply to the following code fragment:
+\begin{lstlisting}[language=C++, numbers=left, numberstyle=\ttfamily\small, xleftmargin=2em]
+for( int i = 0; i < n; i++ )
+    for( int j = i; j <= n; j++ )
+        for( int k = i; k <= j; k++ )
+            sum++;
+for( int p = 0; p < n*n; p++ )
+    for( int q = 0; q < p; q++ )
+        sum--;
+\end{lstlisting}
+    \begin{enumerate}
+        \item[\textbf{14.}] How many times is statement 4 executed?
+        \begin{enumerate}[A.]
+            \item O($N$)
+            \item O($N^2$)
+            \item O($N^3$)
+            \item O($N^4$)
+            \item None of the above
+        \end{enumerate}
+        \item[\textbf{15.}] How many times is statement 7 executed?
+        \begin{enumerate}[A.]
+            \item O($N$)
+            \item O($N^2$)
+            \item O($N^3$)
+            \item O($N^4$)
+            \item None of the above
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-16}{漸近符號與時間複雜度}
+\end{examtag}
+\begin{exercise}
+    What is the running time of the following routine?
+\begin{lstlisting}[language=C++]
+bool isPrime( int n )  {
+    if( n == 2 || n == 3 )
+        return true;
+    if( n % 2 == 0 )
+        return false;
+    for( int i = 3; i <= squareRoot( n ); i+=2 )
+        if( n % i == 0 )
+            return false;
+    return true;          }
+\end{lstlisting}
+    \begin{enumerate}[A.]
+        \item O(1)
+        \item O($\log N$)
+        \item O($N$)
+        \item O($N^{1/2}$)
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-17}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which data structure is used by the compiler to implement recursion?
+    \begin{enumerate}[A.]
+        \item Map
+        \item Priority queue
+        \item Queue
+        \item Set
+        \item Stack
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-18}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    What postfix expression does the expression tree below represent?
+    % [TikZ Redraw] Source: NSYSU_109_DS.pdf, Page 5, Q18 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        nd/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt, font=\ttfamily},
+        ed/.style={thick, -{Stealth[length=3mm, width=2.4mm]}}
+    ]
+        \node[nd] (r) at (0, 0) {*};
+        \node[nd] (p) at (-1.3, -1.3) {+};
+        \node[nd] (m) at (1.3, -1.3) {$-$};
+        \node[nd] (a) at (-1.95, -2.6) {a};
+        \node[nd] (b) at (-0.65, -2.6) {b};
+        \node[nd] (c) at (0.65, -2.6) {c};
+        \node[nd] (d) at (1.95, -2.6) {d};
+        \draw[ed] (r) -- (p);
+        \draw[ed] (r) -- (m);
+        \draw[ed] (p) -- (a);
+        \draw[ed] (p) -- (b);
+        \draw[ed] (m) -- (c);
+        \draw[ed] (m) -- (d);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item a + b * c $-$ d
+        \item ( a + b ) * ( c $-$ d )
+        \item a b + c d $-$ *
+        \item a b c d + $-$ *
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-19}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following represents an infix expression followed by the postfix equivalent?
+    \begin{enumerate}[A.]
+        \item a+b$-$c and a b c $-$ +
+        \item a+b*c and a b c * +
+        \item a+b*c and a b c + *
+        \item a+b*c and a b + c *
+        \item More than one of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-20}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    The items 3, 6, 5, 2, 4, 7, 1 are inserted into a binary search tree. Which node is the deepest?
+    \begin{enumerate}[A.]
+        \item 1
+        \item 3
+        \item 4
+        \item 7
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-21}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    What is the cost of the minimum spanning tree for the following graph?
+    % [TikZ Redraw] Source: NSYSU_109_DS.pdf, Page 6, Q21 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        scale=1.25,
+        nd/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt},
+        ed/.style={thick},
+        w/.style={font=\small, inner sep=2pt}
+    ]
+        \node[nd] (v0) at (0, 2.5) {$V_0$};
+        \node[nd] (v1) at (2.5, 2.5) {$V_1$};
+        \node[nd] (v2) at (-1.3, 1.25) {$V_2$};
+        \node[nd] (v3) at (1.25, 1.25) {$V_3$};
+        \node[nd] (v4) at (3.75, 1.25) {$V_4$};
+        \node[nd] (v5) at (0, 0) {$V_5$};
+        \node[nd] (v6) at (2.5, 0) {$V_6$};
+        \draw[ed] (v0) -- node[w, above] {2} (v1);
+        \draw[ed] (v0) -- node[w, below right] {4} (v2);
+        \draw[ed] (v0) -- node[w, above right] {1} (v3);
+        \draw[ed] (v1) -- node[w, below right] {3} (v3);
+        \draw[ed] (v1) -- node[w, above right] {10} (v4);
+        \draw[ed] (v2) -- node[w, below] {9} (v3);
+        \draw[ed] (v3) -- node[w, below] {6} (v4);
+        \draw[ed] (v2) -- node[w, below left] {15} (v5);
+        \draw[ed] (v3) -- node[w, below right] {8} (v5);
+        \draw[ed] (v3) -- node[w, below left] {5} (v6);
+        \draw[ed] (v4) -- node[w, below right] {7} (v6);
+        \draw[ed] (v5) -- node[w, below] {10} (v6);
+    \end{tikzpicture}
+    \end{center}
+    \begin{enumerate}[A.]
+        \item 24
+        \item 25
+        \item 26
+        \item 27
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-22}{二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Approximately what is the maximum height of a binary search tree of $N$ nodes?
+    \begin{enumerate}[A.]
+        \item $\log N$
+        \item $1.38 \log N$
+        \item $1.44 \log N$
+        \item $2 \log N$
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-23}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which operation is not supported in constant time by a double-ended queue?
+    \begin{enumerate}[A.]
+        \item Insertion at the front or rear item
+        \item Access of the front or rear item
+        \item Deletion of the front or rear item
+        \item Access and deletion of the minimum item
+        \item All of the above are supported
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-24}{貪婪演算法}
+\end{examtag}
+\begin{exercise}
+    Which of the following algorithm types classifies Huffman's algorithm?
+    \begin{enumerate}[A.]
+        \item Backtracking algorithm
+        \item Divide and conquer algorithm
+        \item Dynamic programming algorithm
+        \item Greedy algorithm
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{109}{中山大學}{DS}{選擇題}{I-25}{堆積排序與優先佇列, 基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    (複選)Which ones of the following are true?
+    \begin{enumerate}[A.]
+        \item A full binary tree is a complete binary tree, and vice versa
+        \item When using a max heap to implement a priority queue, the time complexity of both the push and pop operations are O($\log N$)
+        \item The stack operations are according to the last-in first-out principle
+        \item The average time complexity of finding an element in a binary search tree is O($N$)
+        \item The linked list operations are according to the last-in first-out principle
+    \end{enumerate}
+\end{exercise}

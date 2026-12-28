@@ -1,0 +1,124 @@
+% =========================================================================
+% File: NSYSU_108_DS.tex
+% Source: pdf/中山大學/NSYSU_108_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{108學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{108學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{108}{中山大學}{DS}{簡答（申論）題}{I-1}{基本排序與演算法分析入門, 快速排序, 線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    The complexity and stability of sorting algorithms.
+    \begin{center}
+    \begin{tabular}{|l|l|l|l|l|}
+        \hline
+         & Best Case & Average Case & Worst Case & Stable \\
+        \hline
+        Bubble Sort & O(n) & O($n^2$) & O($n^2$) & yes \\
+        \hline
+        Insertion Sort & & & & \\
+        \hline
+        Selection Sort & & & & \\
+        \hline
+        Quick Sort & & & & \\
+        \hline
+        Merge Sort & & & & \\
+        \hline
+        Heap Sort & & & & \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{題組}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Consider a binary tree T whose preorder and inorder traversal sequences are as follows.
+
+    \textbf{Preorder}: F,B,A,D,C,E,G,I,H.
+
+    \textbf{Inorder}: A,B,C,D,E,F,G,H,I.
+    \begin{enumerate}[\bfseries A.]
+        \item Please show the postorder traversal sequence of T.
+        \item Please show the level-order traversal sequence of T.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{題組}{I-3}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Consider a sequence of keys: 9,4,8,7,12,15,3,5,14,18 for inserting into a heap.
+    \begin{enumerate}[\bfseries A.]
+        \item Please draw the result after inserting all these keys into an empty min heap.
+        \item Following A, please draw the result after deleting the root.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{簡答（申論）題}{I-4}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Consider a sequence of keys 5,19,23,13,7,17,3,2,11. Please draw the result after inserting all these keys into an empty AVL tree.
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{題組}{I-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    A complete binary tree B containing 100 nodes (with indices 1, 2, \ldots, 100) is stored in an array. Let node $i$ be in position $i$ of the array (array[0] is empty).
+    \begin{enumerate}[\bfseries A.]
+        \item What is the height of tree B?
+        \item What is the index of \textbf{the parent} of array[71]?
+        \item How many nodes are leaf nodes?
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{題組}{I-6}{數論演算法}
+\end{examtag}
+\begin{exercise}
+    Consider the following recursive program:
+\begin{lstlisting}
+Public int fact(int a, int b)
+{
+  If (a%b == 0) return b;
+  else return fact(b, a%b);
+}
+\end{lstlisting}
+    \begin{enumerate}[(1)]
+        \item What is the output given by fact(17, 3)?
+        \item What is the output given by fact(3, 9) ?
+        \item Explain briefly the purpose of the fact function.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{簡答（申論）題}{I-7}{最小生成樹}
+\end{examtag}
+\begin{exercise}
+    For a given graph $G = (V, E)$, arbitrarily partition the nodes $V$ into two disjoint sets, $V_1$ and $V_2$. Let $E_1$ be all the edges such that both nodes in the edge are in $V_1$, $E_2$ be all edges such that both nodes are in $V_2$, and $E_3$ be all edges $(u, v)$ such that $u \in V_1$ and $v \in V_2$. If we construct a minimum spanning tree $T_1$ on graph $(V_1, E_1)$ and a minimum spanning tree $T_2$ on $(V_2, E_2)$, then connect $T_1$ and $T_2$ on the lowest-weighted edge connecting $T_1$ and $T_2$. Will the connected result be a minimum spanning tree of $G$? Proof the above method if it is correct, or give a counterexample.
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{題組}{I-8}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(a)]
+        \item For a directed graph $G = (V, E)$, $V = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$, $E = \{(1, 2)$, $(1, 4)$, $(1, 5)$, $(2, 3)$, $(2, 4\}$, $(2, 5)$, $(2, 6)$, $(3, 5)$, $(3, 6)$, $(4, 7)$, $(4, 8)$, $(5, 4)$, $(5, 7)$, $(5, 8)$, $(6, 5)$, $(6, 8)$, $(6, 9)$, $(8, 7)$, $(9, 5)$, $(9, 8)\}$, and each $(u, v)$ indicates an arc from vertex $u$ to vertex $v$. Assume the adjacency lists are in sorted order: for example, when iterating through the arcs pointing from 1, consider the arc $1 \rightarrow 2$ before $1 \rightarrow 4$, $1 \rightarrow 5$. Run \textit{Depth-First Search}, starting at vertex 1. Complete the list of vertices in the order they are first discovered by DFS: 1 2 3 \_\ \_\ \_\ \_\ \_\ \_.
+        \item For the same graph $G$, run \textit{Breadth-First Search}, starting at vertex 1. Complete the list of vertices in the order in which they are enqueued: 1 2 4 5 \_\ \_\ \_\ \_\ \_.
+        \item Consider two vertices $m$ and $n$ that are simultaneously on the function-call stack at some point during the execution of depth-first search from vertex $s$ in a digraph. Which of the following must be true?
+        \begin{enumerate}[(I)]
+            \item There is both a directed path from $s$ to $m$ and a directed path from $s$ to $n$.
+            \item If there is no directed path from $m$ to $n$, then there is a directed path from $n$ to $m$.
+            \item There is both a directed path from $m$ to $n$ and a directed path from $n$ to $m$.
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{108}{中山大學}{DS}{簡答（申論）題}{I-9}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    For each of the following scenarios, give the ``best'' data structure or a combination of data structures, for example, an unsorted array, linked list, doubly linked list, circular linked list, stack, or queue. In each case, justify your answer briefly.
+    \begin{enumerate}[(a)]
+        \item Suppose that a shop decided that customers who come first will be served first.
+        \item A list must be maintained so that any element can be accessed randomly.
+        \item A program needs to remember operations it performed in opposite order.
+        \item The size of a file is unknown. The entries need to be entered as they come in. Entries must be deleted when they are no longer needed. It is important that structure has flexible memory management.
+    \end{enumerate}
+\end{exercise}

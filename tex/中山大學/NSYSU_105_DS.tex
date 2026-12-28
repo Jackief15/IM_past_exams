@@ -1,0 +1,165 @@
+% =========================================================================
+% File: NSYSU_105_DS.tex
+% Source: pdf/中山大學/NSYSU_105_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{105學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{105學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{單選題}
+
+\begin{examtag}{105}{中山大學}{DS}{選擇題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements about stacks is INCORRECT?
+    \begin{enumerate}[(a)]
+        \item stacks cannot be implemented using linked lists.
+        \item new nodes can only be added to the top of the stack.
+        \item stacks are ``last in first out'' (LIFO) data structures.
+        \item values are added and removed only from one end.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{選擇題}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Suppose you have a list of file names sorted in alphabetical order and stored in one of the following data structures. The easiest way to print the names in reverse alphabetical order would be to use a
+    \begin{enumerate}[(a)]
+        \item binary search tree
+        \item stack
+        \item queue
+        \item linked list
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{選擇題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Suppose you have a non-empty linked list implemented in C with pointers. Which of the following C code should appear in a function that adds a node to the end of the linked list? Assume \textit{newPtr} is a pointer to the new node to be added, and \textit{lastPtr} is a pointer to the current last node. Each node contains a pointer \textit{nextPtr}, which is a link to a node.
+    \begin{enumerate}[(a)]
+        \item \mbox{}
+\begin{lstlisting}[language=C]
+lastPtr = newPtr;
+lastPtr->nextPtr = newPtr;
+\end{lstlisting}
+        \item \mbox{}
+\begin{lstlisting}[language=C]
+newPtr->nextPtr = lastPtr;
+lastPtr = newPtr;
+\end{lstlisting}
+        \item \mbox{}
+\begin{lstlisting}[language=C]
+lastPtr = newPtr;
+newPtr->nextPtr = lastPtr;
+\end{lstlisting}
+        \item \mbox{}
+\begin{lstlisting}[language=C]
+lastPtr->nextPtr = newPtr;
+lastPtr = newPtr;
+\end{lstlisting}
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{問答題}
+
+\begin{examtag}{105}{中山大學}{DS}{程式題}{II-4}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Write a C-like recursive function \textit{reverse(string)} that \underline{prints} reversed string of a given string. For example, \textit{reverse}(``string'') would print ``gnirts''. Please DO NOT use any string manipulation functions.
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{題組}{II-5}{基礎資料結構, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}
+        \item[\textbf{5.}] Please construct a Binary Search Tree from the following sequence of numbers.\\
+        27, 13, 42, 6, 17, 33, 48
+        \item[\textbf{6.}] What are the pre-order, in-order, and post-order traversals of your tree for Question 5? Please write down the sequences of the numbers.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{題組}{II-7}{基礎資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Below is a small social network represented by nodes and arrows as people and the kinds of connections respectively, where\\
+    ``$A \rightarrow B$'' denotes ``A knows B, but B does not know A''.\\
+    ``$A \leftrightarrow B$'' denotes ``A and B know each other.''.
+
+    % [TikZ Redraw] Source: NSYSU_105_DS.pdf, Page 2, Q7 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        p/.style={ellipse, draw, thick, minimum width=18mm, minimum height=9mm, inner sep=1pt, font=\sffamily\small},
+        one/.style={-{Stealth[length=2.2mm]}, thick},
+        two/.style={{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[p] (Tom) at (3.0, 5.4) {Tom};
+        \node[p] (Jessica) at (6.5, 4.6) {Jessica};
+        \node[p] (Peter) at (0.9, 3.6) {Peter};
+        \node[p] (Jean) at (9.8, 3.0) {Jean};
+        \node[p] (James) at (2.6, 0.5) {James};
+        \node[p] (Mike) at (5.1, 0.5) {Mike};
+        \node[p] (Mary) at (8.5, 0.6) {Mary};
+
+        \draw[two] (Tom) -- (Peter);
+        \draw[two] (Tom) -- (Jessica);
+        \draw[two] (Tom) -- (James);
+        \draw[two] (Peter) -- (James);
+        \draw[two] (Jessica) -- (Jean);
+        \draw[two] (Mike) -- (Mary);
+        \draw[one] (James) -- (Jessica);
+        \draw[one] (Jessica) -- (Mike);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{7.}] Assume that one person can only know at most \underline{five} people. Please define your own self-referential data structure that represents a node with the arrows in the network.
+        \item[\textbf{8.}] According to the above network, do you think that Mary has chance to know Tom via her social network? Please help Mary by writing a C-like function \textit{would\_A\_know\_B}(A, B) to check whether A may know B.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{程式題}{II-9}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    % 原卷右緣框線裁切 "following"、"and" 的字尾字母，依上下文補齊
+    Assume that array A contains 10 elements, which are 2, 4, 6, 8, 10, 12, 14, 16, 18, and 20. Trace the following procedure and indicate how many steps in the repeat-until loop are required to find the numbers 1, 3, 13, and 21? (hint: in the procedure, $n = 10$, and $x$ is the number to find)
+
+    \begin{quote}
+        $i = 1$; $j = n$;\\
+        repeat $k = (i + j) \,/\, 2$\\
+        \hspace*{1.5em}if A($k$) $\leqq x$ then $i = k + 1$\\
+        \hspace*{6em}else $j = k - 1$\\
+        until $i > j$
+    \end{quote}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{題組}{II-10}{分治法與遞迴式求解}
+\end{examtag}
+\begin{exercise}
+    Ackerman's function A($m$, $n$) is defined as below:
+    \[
+        A(m,n) = \begin{cases}
+            n + 1 & \textit{if } m = 0 \\
+            A(m-1, 1) & \textit{if } n = 0 \\
+            A(m-1, A(m, n-1)) & \textit{otherwise}
+        \end{cases}
+    \]
+    \begin{enumerate}[(a)]
+        \item What is the value of A(2, 1)?
+        \item Write a recursive program to calculate A($m$,$n$).
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{題組}{II-11}{互斥集合, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(a)]
+        \item For a graph G = (V, E), V = \{0, 1, 2, 3, 4, 5, 6\}, E = \{(0, 1), (0, 2), (0, 7), (1, 2), (2, 3), (2, 7), (3, 4), (3, 5), (3, 7), (4, 5), (5, 6), (6, 7)\}, and the cost for above edges are \{13, 16, 27, 11, 20, 22, 19, 18, 29, 15, 26, 11\}, respectively. Use Kruskal's algorithm to find the minimal cost spanning tree and give the cost of the tree you derive.
+        \item Write a procedure to detect a cycle for the above algorithm.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{中山大學}{DS}{簡答（申論）題}{II-12}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Analyze the time required (time complexity) for the worst-case and the average-case in bubble sort.
+\end{exercise}

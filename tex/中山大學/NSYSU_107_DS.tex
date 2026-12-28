@@ -1,0 +1,199 @@
+% =========================================================================
+% File: NSYSU_107_DS.tex
+% Source: pdf/中山大學/NSYSU_107_DS.pdf
+% Audited: 2026-12-28 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{107學年 中山大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{107學年 中山大學 資管所 資料結構與演算法（DS）}
+
+\begin{examtag}{107}{中山大學}{DS}{簡答（申論）題}{I-1}{二元搜尋樹, 擴充資料結構}
+\end{examtag}
+\begin{exercise}
+    Assume that you have a binary search tree with $n$ elements and a height $h = \mathrm{O}(\log(n))$. Is it possible to find the $k$-th largest element without scanning through all $n$ elements (assuming $k < n$)? If yes, describe an algorithm; if not, provide a counterexample.
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{程式題}{I-2}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Write a recursive method that changes a given input tree (the data in a node is an integer) so that it becomes the mirror image of the original tree (for example, Fig.~1). Assume you have a node class that has the basic methods implemented: getLeft(), getRight(), setLeft(), setRight(), getValue().
+
+    % [TikZ Redraw] Source: NSYSU_107_DS.pdf, Page 1, Q2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        nd/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt}
+    ]
+        \node[nd] (a) at (0, 0) {A};
+        \node[nd] (b) at (-0.8, -1.5) {B};
+        \node[nd] (c) at (0.8, -1.5) {C};
+        \node[nd] (d) at (-1.15, -3) {D};
+        \draw[thick] (a) -- (b) (a) -- (c) (b) -- (d);
+
+        \draw[thick] (1.1, -0.55) -- (1.55, -0.55) -- (1.55, -0.38) -- (1.9, -0.7)
+            -- (1.55, -1.02) -- (1.55, -0.85) -- (1.1, -0.85) -- cycle;
+
+        \node[nd] (a2) at (2.9, 0) {A};
+        \node[nd] (c2) at (2.1, -1.5) {C};
+        \node[nd] (b2) at (3.7, -1.5) {B};
+        \node[nd] (d2) at (4.05, -3) {D};
+        \draw[thick] (a2) -- (c2) (a2) -- (b2) (b2) -- (d2);
+
+        \node at (1.5, -3.6) {Fig. 1};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{程式題}{I-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Assume that DLL is a doubly linked list with a head node and at least one other internal node M which is not the last node. Each node has a \textbf{next} pointer and a \textbf{prev} pointer. Write a few lines of code to manipulate the above two pointers to insert a node P immediately after the node M, and then to swap head node and M. You can draw pictures to justify your code.
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{簡答（申論）題}{I-4}{基本排序與演算法分析入門, 堆積排序與優先佇列, 線性時間排序與排序下界}
+\end{examtag}
+\begin{exercise}
+    For each of the following situations, give the best sorting algorithm.
+    \begin{enumerate}[(a)]
+        \item The array is mostly sorted already (only a few elements are in the wrong place).
+        \item In a large data set, all the data has only one of about 10 values for sorting purposes.
+        \item You need an $\mathrm{O}(n \log n)$ sort even in the worst case and you cannot use any extra space except for a few local variables.
+        \item The data to be sorted is too big to fit in memory, so most of it is on disk.
+        \item You have many data sets to sort separately, and each one has only around 10 elements.
+        \item Instead of sorting the entire data set, you only need the $k$ smallest elements where $k$ is an input to the algorithm but is likely to be much smaller than the size of the entire data set.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{題組}{I-5}{B 樹與多路搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Suppose you have a table that contains one million records. Three columns are included in the table, name (size: 5B), major (size: 7B) and address (size: 20B). Assume a block size is 4 KB, a block pointer/tree pointer is 6B, and a record pointer is 9B. Consider the following index:
+    \begin{lstlisting}[language=SQL]
+CREATE INDEXTransaction
+ONStudent (name, major, address);
+\end{lstlisting}
+    \begin{enumerate}[(a)]
+        \item Assuming all the nodes are 100\% full, how many layers are included in a B$^{+}$-tree?
+        \item Assuming all the nodes are 100\% full, how many nodes does each layer have?
+    \end{enumerate}
+    (You must show the calculation steps to defend your answers)
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{題組}{I-6}{基本排序與演算法分析入門}
+\end{examtag}
+\begin{exercise}
+    Given an array containing the input digits: 52735491
+    \begin{enumerate}[(a)]
+        \item Perform a \textit{merge} sort and show how the order of the digits changes step by step and provide its complexity.
+        \item Perform a \textit{selection} sort and show how the order of the digits changes step by step and provide its complexity.
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{題組}{I-7}{基礎圖形演算法, 最小生成樹}
+\end{examtag}
+\begin{exercise}
+    In figure 2,
+    \begin{enumerate}[(a)]
+        \item Start from vertex a and follow the alphabetical order. Perform depth first search and show the order of the visited vertices.
+        \item Show the order of adding the cost of the edges to the minimum spanning tree by using Kruskal's algorithm.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NSYSU_107_DS.pdf, Page 2, Q7 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        v/.style={inner sep=2pt, minimum size=5mm, font=\sffamily},
+        w/.style={font=\sffamily, inner sep=2pt}
+    ]
+        \node[v] (a) at (0, 0) {a};
+        \node[v] (d) at (1.8, 0) {d};
+        \node[v] (h) at (3.6, 0) {h};
+        \node[v] (j) at (5.4, 0) {j};
+        \node[v] (c) at (0, -2.2) {c};
+        \node[v] (f) at (1.8, -2.2) {f};
+        \node[v] (b) at (3.6, -2.2) {b};
+        \node[v] (k) at (5.4, -2.2) {k};
+        \draw[thick] (a) -- node[w, above] {2} (d);
+        \draw[thick] (d) -- node[w, above] {4} (h);
+        \draw[thick] (h) -- node[w, above] {3} (j);
+        \draw[thick] (a) -- node[w, left] {5} (c);
+        \draw[thick] (h) -- node[w, above left] {8} (f);
+        \draw[thick] (h) -- node[w, right] {6} (b);
+        \draw[thick] (j) -- node[w, right] {1} (k);
+        \draw[thick] (c) -- node[w, below] {9} (f);
+        \draw[thick] (b) -- node[w, below] {7} (k);
+        \node at (2.7, -3.3) {Fig. 2};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{簡答（申論）題}{I-8}{漸近符號與時間複雜度, 堆積排序與優先佇列, 二元搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Analyze the time complexity for each of the conditions. Please include appropriate explanations to defend your answers:
+    \begin{enumerate}[(a)]
+        \item In binary search tree, find the minimum value and delete it.
+        \item In binary min heap, find the minimum value and delete it.
+        \item The worst case of finding a word in a dictionary that has been categorized into a sorted array
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{題組}{I-9}{基礎圖形演算法, 離散數學與基礎數學工具}
+\end{examtag}
+\begin{exercise}
+    Suppose a graph that has $k$ nodes and its structure is similar to figure 3,
+    \begin{enumerate}[(a)]
+        \item how many edges are included in the graph?
+        \item assuming k=4, provide an adjacency matrix to represent the graph.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NSYSU_107_DS.pdf, Page 2, Q9 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        nd/.style={circle, draw, thick, minimum size=10mm, inner sep=0pt},
+        ed/.style={->, >=latex, line width=1.3pt}
+    ]
+        \node[nd] (n1) at (0, 0) {};
+        \node[nd] (n2) at (1.8, 0) {};
+        \node[nd] (n3) at (3.6, 0) {};
+        \node[nd] (n4) at (5.4, 0) {};
+        \node[nd] (nk) at (7.5, 0) {$k$};
+        \node at (6.45, -0.1) {$\cdots\cdot\cdot$};
+        \draw[ed] (n1) -- (n2);
+        \draw[ed] (n2) -- (n3);
+        \draw[ed] (n3) -- (n4);
+        \draw[ed] (n1.north) to[out=30, in=150] (n3.north);
+        \draw[ed] (n2.north) to[out=30, in=150] (n4.north);
+        \draw[ed] (n1.south) to[out=-18, in=198] (n4.south);
+        \node at (2.7, -1.6) {Fig. 3};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{107}{中山大學}{DS}{題組}{I-10}{單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(a)]
+        \item In figure 4, use Dijkstra's algorithm to compute the lowest-cost paths from A to E.
+        \item Does the path generated by the algorithm lead to the lowest cost? If positive, defend your answer; if negative, provide the best path and defend your answer.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NSYSU_107_DS.pdf, Page 3, Q10 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        nd/.style={circle, draw, thick, minimum size=9mm, inner sep=0pt, font=\sffamily\small},
+        ed/.style={->, >=latex, line width=1.3pt},
+        w/.style={font=\sffamily\small, inner sep=3pt}
+    ]
+        \node[nd] (A) at (0, 0) {A};
+        \node[nd] (B) at (2.3, 1.15) {B};
+        \node[nd] (C) at (2.3, -1.35) {C};
+        \node[nd] (D) at (4.3, 0) {D};
+        \node[nd] (E) at (6.6, 0) {E};
+        \draw[ed] (A) -- node[w, above left] {1} (B);
+        \draw[ed] (B) -- node[w, above right] {2} (D);
+        \draw[ed] (A) -- node[w, above] {4} (D);
+        \draw[ed] (A) -- node[w, below left] {2} (C);
+        \draw[ed] (C) -- node[w, below right] {-2} (D);
+        \draw[ed] (D) -- node[w, above] {3} (E);
+        \node at (3.3, -2.4) {Fig. 4};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}

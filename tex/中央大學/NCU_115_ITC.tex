@@ -1,0 +1,500 @@
+% =========================================================================
+% File: NCU_115_ITC.tex
+% Source: pdf/中央大學/NCU_115_ITC.pdf
+% Audited: 2026-12-28 | Claude | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{115學年 中央大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{115學年 中央大學 資管所 計算機概論（ITC）}
+
+\subsection*{一、單選題}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-1}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which situation is timestamp ordering concurrency control MOST effective at preventing?
+    \begin{enumerate}[(A)]
+        \item Deadlocks caused by circular waits
+        \item Non-serializable schedules caused by conflicting operations
+        \item Hardware failures during transaction execution
+        \item Starvation caused by long-running queries
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In a two-phase commit protocol, what is the primary role of the coordinator?
+    \begin{enumerate}[(A)]
+        \item To execute local transactions on behalf of participants
+        \item To decide whether all participants can safely commit
+        \item To recover failed participant databases
+        \item To optimize network communication cost
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-3}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which scenario BEST indicates the presence of a transitive dependency?
+    \begin{enumerate}[(A)]
+        \item A primary key determines all other attributes
+        \item A non-key attribute determines another non-key attribute
+        \item Two tables share the same foreign key
+        \item A composite key determines part of the table
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-4}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Why is Third Normal Form (3NF) considered sufficient for most practical database designs?
+    \begin{enumerate}[(A)]
+        \item It guarantees lossless decomposition in all cases
+        \item It eliminates insertion, update, and deletion anomalies caused by transitive dependencies
+        \item It always produces fewer tables than BCNF
+        \item It removes all functional dependencies
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which situation represents a \textbf{logical} database security threat rather than a physical or network-based threat?
+    \begin{enumerate}[(A)]
+        \item Unauthorized modification of records by a valid user
+        \item Server power failure
+        \item Network packet sniffing
+        \item Disk corruption
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-6}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which statement about \texttt{HAVING} clause in SQL is \textbf{correct}?
+    \begin{enumerate}[(A)]
+        \item \texttt{HAVING} filters rows \textbf{before} grouping, so it can replace \texttt{WHERE} in all cases
+        \item \texttt{HAVING} filters \textbf{groups after} \texttt{GROUP BY}, and it is commonly used with aggregate functions
+        \item \texttt{HAVING} can only be used when the query contains a \texttt{DISTINCT} clause
+        \item \texttt{HAVING} is evaluated \textbf{before} \texttt{FROM}, so it cannot reference aggregate results
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-7}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which constraint directly prevents a column from storing values outside its defined type or range?
+    \begin{enumerate}[(A)]
+        \item Entity integrity
+        \item Referential integrity
+        \item Domain integrity
+        \item Transaction integrity
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-8}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    When mapping a \textbf{many-to-many (M:N)} relationship from an E-R model to relational tables, which design is standard and correct?
+    \begin{enumerate}[(A)]
+        \item Place a foreign key of each entity in the other entity's table, and allow duplicates
+        \item Create an associative (junction) table containing the primary keys of both entities as foreign keys (often forming a composite primary key)
+        \item Merge the two entity tables into a single table to avoid joins
+        \item Store the relationship as a multivalued attribute in one entity table
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-9}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Why can excessive indexing degrade overall database performance?
+    \begin{enumerate}[(A)]
+        \item Indexes increase query complexity
+        \item Indexes require additional storage and maintenance during data updates
+        \item Indexes prevent table joins
+        \item Indexes violate normalization rules
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{I-10}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    In a system using \textbf{write-ahead logging (WAL)}, what must be true to ensure correct recovery?
+    \begin{enumerate}[(A)]
+        \item Data pages must be written to disk \textbf{before} the corresponding log records
+        \item Log records describing an update must be flushed to stable storage \textbf{before} the updated data page is written to disk
+        \item Log records are optional if the database performs frequent full backups
+        \item WAL guarantees that transactions never need to be rolled back
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{二、複選題（\underline{全對才給分}）}
+
+% --- 選擇題 II-11 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-11}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about Java exceptions are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item A \texttt{catch} block can catch a superclass exception type and handle its subclasses.
+        \item \texttt{throw} is used to declare that a method may pass an exception to its caller.
+        \item A \texttt{try} block can appear without any \texttt{catch} blocks if it has a finally block.
+        \item You can catch multiple exception types in a single \texttt{catch} using multi-catch syntax.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-12 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-12}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about Java variable scope and initialization are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item Local variables must be explicitly initialized before use.
+        \item Instance variables are automatically initialized with default values.
+        \item Local variables exist for the entire lifetime of the program.
+        \item Static variables are shared by all instances of a class.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-13 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-13}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about Java arrays are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item The length of an array is fixed once the array is created.
+        \item Array indices in Java start at 1.
+        \item An array object stores its length as a public field.
+        \item Accessing an invalid index causes a runtime exception.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-14 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-14}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about method overloading in Java are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item Overloaded methods must have different parameter lists.
+        \item Overloaded methods can differ only by return type.
+        \item Method overloading is resolved at compile time.
+        \item A subclass can overload a method inherited from its superclass.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-15 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-15}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following Java code:
+    \begin{lstlisting}[language=Java]
+class Counter {
+        int value;
+}
+
+public class Test {
+        static void increment(int x, Counter c) {
+        x = x + 1;
+        c.value = c.value + 1;
+        }
+
+        public static void main(String[] args) {
+                int a = 10;
+                Counter c = new Counter();
+                c.value = 10;
+                increment(a, c);
+                System.out.println(a + ", " + c.value);
+        }
+}
+    \end{lstlisting}
+    Which statements are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item The output is 10, 11.
+        \item The output is 11, 11.
+        \item Java passes primitive values by value.
+        \item Java passes object references by value.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-16 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-16}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about threads in Java are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item A thread can be created by extending the \texttt{Thread} class.
+        \item A thread can be created by implementing the \texttt{Runnable} interface.
+        \item Calling \texttt{run()} directly starts a new thread.
+        \item Calling \texttt{start()} creates a new call stack for the thread.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-17 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-17}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following Java code:
+    \begin{lstlisting}[language=Java]
+class Base {
+        Base() { init(); }
+        void init() { System.out.println("Base"); }
+}
+class Derived extends Base {
+        private String msg = "Derived";
+        @Override void init() { System.out.println(msg); }
+}
+
+public class Main {
+        public static void main(String[] args) {
+        new Derived();
+        }
+}
+    \end{lstlisting}
+    Which statements are true? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item The program compiles and runs.
+        \item It prints Derived.
+        \item It prints null.
+        \item It prints Base.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-18 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-18}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following code:
+    \begin{lstlisting}[language=Java]
+        List<String> list = new ArrayList<>();
+    \end{lstlisting}
+    Which statements are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item Only \texttt{String} objects can be added to \texttt{list}.
+        \item Elements retrieved from \texttt{list} are of type \texttt{String} without casting.
+        \item \texttt{list} can be assigned to a variable of type \texttt{List<Object>}.
+        \item Generics help detect type errors at compile time.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-19 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-19}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Consider the following code:
+    \begin{lstlisting}[language=Java]
+class A {
+        void f() { System.out.println("A"); }
+}
+
+class B extends A {
+        void f() { System.out.println("B"); }
+        void g() { System.out.println("G"); }
+}
+
+public class Test {
+        public static void main(String[] args) {
+        A x = new B();
+        x.f();
+        }
+}
+    \end{lstlisting}
+    Which statements are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item The program prints \texttt{A}.
+        \item The program prints \texttt{B}.
+        \item Method \texttt{f()} is selected at runtime based on the object type.
+        \item Method \texttt{g()} can be called using reference x without casting.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-20 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-20}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which statements about Java memory allocation are correct? (Select all that apply.)
+    \begin{enumerate}[(A)]
+        \item Objects created with new are stored on the heap.
+        \item Local variables are stored on the heap.
+        \item Each thread has its own call stack.
+        \item Instance variables belong to objects, not classes.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-21 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-21}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which following statements are correct about deadlock and livelock?
+    \begin{enumerate}[(A)]
+        \item Breaking the hold-and-wait condition could prevent deadlock, but may lead to livelock.
+        \item The Banker's Algorithm could prevent livelock directly.
+        \item Enforcing a strict resource ordering policy could reduce the risk of both deadlock and livelock occurrence.
+        \item Aggressive deadlock avoidance strategies may reduce overall system throughput.
+        \item Livelock is generally easier to detect than deadlock through system monitoring tools in OS.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-22 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-22}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Regarding hardware-based solutions to the Critical-Section Problem, which of the following statements are correct?
+    \begin{enumerate}[(A)]
+        \item Hardware atomic instructions eliminate busy waiting.
+        \item Disabling interrupts is suitable for multiprocessor systems.
+        \item Disabling interrupts guarantees mutual exclusion on a uniprocessor system.
+        \item Test-and-Set instructions can be used to implement spinlocks.
+        \item Compare-and-Swap (CAS) can be used to build mutual exclusion primitives.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-23 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-23}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which memory management strategies may suffer the internal fragmentation problem?
+    \begin{enumerate}[(A)]
+        \item Continue Memory Allocation
+        \item Segmentation
+        \item Paging
+        \item Segmentation + Paging
+        \item Segmentation + Continue Memory Allocation
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-24 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-24}{資料儲存與數位表示, 作業系統}
+\end{examtag}
+\begin{exercise}
+    Based on the characteristics of different RAID levels, which of the following are correct?
+    \begin{enumerate}[(A)]
+        \item RAID 0 uses block striping to improve performance but provides no redundancy.
+        \item RAID 1 uses mirroring, which provides high data reliability and has a storage efficiency of 100\% because no space is used for parity.
+        \item RAID 5 utilizes distributed parity and could recover data even if two disks fail simultaneously.
+        \item RAID 6 uses double parity and could tolerate the failure of up to two disks.
+        \item RAID 0+1 is generally preferred over RAID 1+0 because it offers better reliability and more efficient reconstruction.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-25 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-25}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements about Real-Time CPU Scheduling are correct?
+    \begin{enumerate}[(A)]
+        \item Hard real-time systems cannot tolerate missed deadlines.
+        \item Rate Monotonic Scheduling assigns priority based on period length.
+        \item Soft real-time systems guarantee deadlines.
+        \item Earliest Deadline First Scheduling dynamically adjusts priorities.
+        \item Earliest Deadline First Scheduling could theoretically achieve 100\% CPU utilization.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-26 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-26}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Considering the impact of the Byzantine Generals Problem on operating systems and distributed systems, which of the following statements are correct?
+    \begin{enumerate}[(A)]
+        \item The Byzantine Generals Problem has important implications for distributed file systems and distributed lock services.
+        \item Components of operating system kernel are typically assumed that they will not exhibit Byzantine faults.
+        \item Distributed systems that do not consider Byzantine faults may fail in adversarial or malicious environments.
+        \item Containerization or virtual machine isolation can completely eliminate Byzantine faults.
+        \item Byzantine fault tolerance is also relevant to blockchain systems.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-27 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-27}{作業系統}
+\end{examtag}
+\begin{exercise}
+    To tackle the synchronization and communication of processes and threads, which of the following statements are correct?
+    \begin{enumerate}[(A)]
+        \item Different processes could directly share each other's local (stack) variables by default.
+        \item Threads within the same process could communicate through shared memory.
+        \item Mutexes and semaphores could be used for thread synchronization.
+        \item Inter-process communication (IPC) usually has higher overhead than communication between threads within the same process.
+        \item Threads within the same process will not cause race conditions.
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-28 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-28}{作業系統}
+\end{examtag}
+\begin{exercise}
+    某磁碟容量 2 TB，block size 4 KB，採用 bit vector (bitmap)管理 free space，下列敘述哪些正確？
+    \begin{enumerate}[(A)]
+        \item bitmap 不需帶入記憶體中也能維持良好系統效能，因為位元運算簡單有效率。
+        \item 需要的 bitmap 大小約為 64 MB。
+        \item Counting 方法會記錄“第一個 free block 位址”以及“連續 free blocks 的數量”。
+        \item Grouping 方法中，某個“管理用 free block”會存放 n 個位址：前 (n$-$1)個指向 free blocks，最後 1 個指向下一個 grouping block。
+        \item Linked List 方法管理 free space 時，因為只需儲存第一個 free block 的指標，因此在尋找連續的 free space 供檔案配置時，效率比 bit vector 更高。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-29 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-29}{作業系統}
+\end{examtag}
+\begin{exercise}
+    關於 systemctl 的操作，下列哪些指令是正確的？
+    \begin{enumerate}[(A)]
+        \item systemctl remove nginx (移除 nginx 服務)
+        \item systemctl start nginx (啟動 nginx 服務)
+        \item systemctl enable nginx (設定開機自動啟動 nginx)
+        \item systemctl mask nginx (停止 nginx 服務)
+        \item systemctl status nginx (查看 nginx 服務狀態)
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-30 ---
+\begin{examtag}{115}{中央大學}{ITC}{選擇題}{II-30}{作業系統}
+\end{examtag}
+\begin{exercise}
+    系統管理員常利用管線組合多個指令來完成複雜任務。下列哪些指令組合是語法正確且符合管線使用邏輯的？
+    \begin{enumerate}[(A)]
+        \item \texttt{ls -l | mysavelist.txt} (將 ls -l 的結果存入 mysavelist.txt 檔案中)
+        \item \texttt{find . -name "*.tmp" | rm} (搜尋附檔名為 tmp 的檔案，並將其刪除)
+        \item \texttt{cat /var/log/syslog | tail -n 20} (讀取日誌檔並只顯示最後 20 行)
+        \item \texttt{ps aux | grep "ssh" | wc -l} (列出所有程序，篩選出 ssh 相關的，並計算其數量)
+        \item \texttt{history | grep "docker" | less} (搜尋歷史指令中的 docker 關鍵字，並使用分頁瀏覽結果)
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{三、問答題}
+
+% --- 題組 III-1 ---
+\begin{examtag}{115}{中央大學}{ITC}{題組}{III-1}{作業系統}
+\end{examtag}
+\begin{exercise}
+    作業系統中，分頁(Paging)記憶體管理策略使用 Translation Look-aside Buffer (TLB)，並配合雜湊分頁表(Hashed Page Table)的實作，能有效減少分頁表的大小且提升整體系統效能。
+    \begin{enumerate}[(1)]
+        \item 請畫出使用分頁記憶體管理加入 Translation Look-aside Buffer (TLB)與使用雜湊分頁表(Hashed Page Table)的系統架構圖。
+        \item 假設 TLB 的存取時間為 10 奈秒(nanosecond, ns)且命中率(hit ratio)為 90\%，記憶體的存取時間為 200 奈秒，雜湊分頁表中的雜湊串列的平均長度為 10，若系統中的每個分頁出現機率皆相同，且雜湊函式的計算時間可以忽略，請問此系統的有效記憶體存取時間(Effective Memory Access Time)為何？
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 III-2 ---
+\begin{examtag}{115}{中央大學}{ITC}{簡答（申論）題}{III-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    資料鏈結層（Data link layer）提供給上層的服務含有 Flow control 與 Error control。請說明這兩者的意義，然後各舉一種實現 Flow control 和 Error control 的方法並說明這些方法的原理。
+\end{exercise}
+
+% --- 簡答（申論）題 III-3 ---
+\begin{examtag}{115}{中央大學}{ITC}{簡答（申論）題}{III-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    已知某 PC 的 IP 位址為 140.115.37.36/28，則該 PC 的子網路遮罩應為 \blank~(1)，該 PC 所在網段的 Network ID 為 \blank~(2)，該網段的廣播 IP 為 \blank~(3)。
+
+    請寫下上面三個空格的正確答案，請注意，回答時需各別寫下計算過程或是說明理由，否則不予計分。
+\end{exercise}
