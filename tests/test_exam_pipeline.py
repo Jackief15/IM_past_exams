@@ -185,6 +185,49 @@ $ % \unclearfig{p}{code}
         with contextlib.closing(sqlite3.connect(self.root / "db/exams.sqlite")) as con:
             self.assertEqual(con.execute("PRAGMA foreign_key_check").fetchall(), [])
 
+    def test_exam_group_suffix_and_export(self):
+        im_path = self.root / "tex/測試/X_114_ITC_IM.tex"
+        tech_path = self.root / "tex/測試/X_114_ITC_TECH.tex"
+        bad_path = self.root / "tex/測試/X_114_ITC_UNKNOWN.tex"
+        itc_unit = "作業系統"
+        def itc_block(num, body):
+            return (f"\\begin{{examtag}}{{114}}{{測試}}{{ITC}}{{選擇題}}{{{num}}}{{{itc_unit}}}\\end{{examtag}}\n"
+                    f"\\begin{{exercise}}\n{body}\n\\end{{exercise}}\n")
+        im_src = itc_block("I-1", "IM_Q1") + itc_block("I-2", "IM_Q2")
+        tech_src = itc_block("I-1", "TECH_Q1") + itc_block("I-2", "TECH_Q2")
+        im_path.write_text(im_src, encoding="utf-8")
+        tech_path.write_text(tech_src, encoding="utf-8")
+
+        bad_issues = []
+        builder.read_exam(bad_path, self.catalog, bad_issues, source=im_src)
+        self.assertTrue(any(level == "error" for _, _, level, _ in bad_issues))
+
+        issues = []
+        im_exam, im_rows = builder.read_exam(im_path, self.catalog, issues, source=im_src)
+        tech_exam, tech_rows = builder.read_exam(tech_path, self.catalog, issues, source=tech_src)
+        self.assertFalse([m for _, _, lvl, m in issues if lvl == "error"])
+        self.assertEqual(im_exam["exam_group"], "資管組")
+        self.assertEqual(tech_exam["exam_group"], "科技組")
+        self.assertEqual(im_rows[0]["problem_label"], "測試-114-ITC（資管組）-I-1")
+        self.assertEqual(tech_rows[0]["problem_label"], "測試-114-ITC（科技組）-I-1")
+
+        builder.build([im_exam, tech_exam], im_rows + tech_rows, self.catalog, None)
+        data = json.loads((self.root / "db/questions.json").read_text(encoding="utf-8"))
+        self.assertEqual({q["exam_group"] for q in data["questions"]}, {"資管組", "科技組"})
+
+        db = ("--db", str(self.root / "db/exams.sqlite"))
+        by_exam = self.export(*db, "--group-by", "exam")
+        self.assertIn("測試-114年-計算機概論（資管組）", by_exam)
+        self.assertIn("測試-114年-計算機概論（科技組）", by_exam)
+        self.assertIn("{ITC（資管組）}", by_exam)
+        self.assertIn("{ITC（科技組）}", by_exam)
+        # Same school/year/subject groups must not interleave.
+        self.assertLess(by_exam.index("IM_Q2"), by_exam.index("TECH_Q1"))
+
+        only_tech = self.export(*db, "--groups", "TECH")
+        self.assertIn("TECH_Q1", only_tech)
+        self.assertNotIn("IM_Q1", only_tech)
+
     def test_help(self):
         for module in (builder, exporter):
             with patch.object(sys, "argv", ["script", "--help"]), \

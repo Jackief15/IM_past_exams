@@ -27,7 +27,7 @@ SITE = ROOT / "docs"  # GitHub Pages 只能從分支的根目錄或 docs/ 發布
 RESOURCES = exporter.RESOURCES_DIR
 CJK = r"\u2e80-\u303f\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef"
 SIZES = {"tiny", "scriptsize", "footnotesize", "small", "normalsize", "large"}
-SWITCHES = {"bfseries": "b", "itshape": "i", "ttfamily": "tt", "sffamily": "sf"}
+SWITCHES = {"bfseries": "b", "boldmath": "b", "itshape": "i", "ttfamily": "tt", "sffamily": "sf"}
 WRAPPERS = {
     "textbf": ("<b>", "</b>"), "textit": ("<i>", "</i>"), "emph": ("<i>", "</i>"),
     "underline": ("<u>", "</u>"), "textsuperscript": ("<sup>", "</sup>"),
@@ -40,10 +40,10 @@ SYMBOLS = {
     "ldots": "…", "dots": "…", "textbullet": "•", "textasciigrave": "`",
     "textasciicircum": "^", "textasciitilde": "~", "textbackslash": "\\",
     "textquotedbl": '"', "texttrademark": "™", "quad": "\u2003", "qquad": "\u2003\u2003",
-    "i": "ı", "textbar": "|", "textless": "<", "textgreater": ">",
+    "i": "ı", "textbar": "|", "textless": "<", "textgreater": ">", "textcurrency": "¤",
     "blank": None,
 }
-IGNORED = {"noindent", "centering", "raggedright", "relax", "hline", "hfill", "arraybackslash"}
+IGNORED = {"noindent", "centering", "raggedright", "relax", "hline", "hfill", "arraybackslash", "leavevmode"}
 ACCENTS = {'"': "\u0308", "^": "\u0302", "'": "\u0301", "`": "\u0300"}
 
 
