@@ -82,6 +82,48 @@ def env_end(text, name, start):
     raise ConvertError(f"環境未關閉：{name}")
 
 
+MATH_MARKS = {"$$": "$$", "$": "$", "\\(": "\\)", "\\[": "\\]"}
+
+
+def math_span(text, start):
+    """(content_start, content_end, after, display) for the math opening at text[start]."""
+    mark = next(m for m in MATH_MARKS if text.startswith(m, start))
+    begin = i = start + len(mark)
+    while i < len(text):
+        if text.startswith(MATH_MARKS[mark], i):
+            return begin, i, i + len(MATH_MARKS[mark]), mark in ("$$", "\\[")
+        if text[i] == "\\":
+            i += 2
+        elif text[i] == "{":
+            i = group_end(text, i)
+        else:
+            i += 1
+    raise ConvertError(f"數學式未關閉：{text[start:start + 40]!r}")
+
+
+def escape_marks(opts):
+    """listings 的 escapeinside：{(*@}{@*)}、{{(*@}{@*)}} 或 || 兩種寫法 → (開, 關)。"""
+    m = re.search(r"\bescapeinside\s*=\s*", opts)
+    if not m:
+        return None
+    rest = opts[m.end():]
+    if rest.startswith("{{"):
+        rest = rest[1:group_end(rest, 0) - 1]
+    if rest.startswith("{"):
+        end = group_end(rest, 0)
+        first, rest = rest[1:end - 1], rest[end:]
+        if rest.startswith("{"):
+            marks = first, rest[1:group_end(rest, 0) - 1]
+        else:
+            marks = first[:1], first[1:]
+    else:
+        marks = rest[:1], rest[1:2]
+    marks = tuple(re.sub(r"\\(.)", r"\1", mark) for mark in marks)
+    if not all(marks):
+        raise ConvertError(f"看不懂 escapeinside 設定：{opts!r}")
+    return marks
+
+
 def number_label(style, n):
     if style in "aA":
         return chr(ord(style) + n - 1)
@@ -112,11 +154,11 @@ class Converter:
     def protect(self, text):
         pattern = re.compile(
             r"\\begin\{(lstlisting|verbatim|tikzpicture)\}(.*?)\\end\{\1\}"
-            r"|(?<!\\)%[^\n]*(?:\n[ \t]*)?", re.S)
+            r"|(?<!\\)((?:\\\\)*)%[^\n]*(?:\n(?![ \t]*\n)[ \t]*)?", re.S)
 
         def swap(m):
             if not m[1]:
-                return ""
+                return m[3]  # 換行 \\\\ 要留下，只拿掉後面的註解
             if m[1] == "tikzpicture":
                 return self.hold("tikz", m[0])
             body, opts = m[2], ""
@@ -134,14 +176,18 @@ class Converter:
         body, opts = data
         body = re.sub(r"^[ \t]*\n", "", body).rstrip()
         body = body.expandtabs(4)
-        if "mathescape=true" in opts:
-            parts = re.split(r"(?<!\\)\$(.*?)(?<!\\)\$", body)
-            out = "".join(self.math(p) if k % 2 else html.escape(p) for k, p in enumerate(parts))
-        elif "escapeinside" in opts:
-            parts = re.split(r"\(\*@(.*?)@\*\)", body)
-            out = "".join(self.inline(p) if k % 2 else html.escape(p) for k, p in enumerate(parts))
-        else:
-            out = html.escape(body)
+        escapes = []  # (樣式, 轉換方式)：listings 內仍要當 LaTeX 處理的片段
+        if re.search(r"\bmathescape\b(?!\s*=\s*false)", opts):
+            escapes.append((r"(?<!\\)\$(.*?)(?<!\\)\$", self.math))
+        marks = escape_marks(opts)
+        if marks:
+            escapes.append((f"{re.escape(marks[0])}(.*?){re.escape(marks[1])}", self.inline))
+        out, last = "", 0
+        if escapes:
+            for m in re.finditer("|".join(rx for rx, _ in escapes), body):
+                out += html.escape(body[last:m.start()]) + escapes[m.lastindex - 1][1](m[m.lastindex])
+                last = m.end()
+        out += html.escape(body[last:])
         if "numbers=left" in opts:
             out = "".join(f'<span class="ln">{line}</span>\n' for line in out.split("\n")).rstrip("\n")
             return f'<pre class="code numbered">{out}</pre>'
@@ -225,13 +271,8 @@ class Converter:
                 nodes.append(("b", self.held_html(int(s[i + 1:end]))))
                 i = end + 1
             elif ch == "$":
-                display = s.startswith("$$", i)
-                mark = "$$" if display else "$"
-                m = re.compile(r"(?<!\\)" + re.escape(mark)).search(s, i + len(mark))
-                if not m:
-                    raise ConvertError(f"數學式未關閉：{s[i:i + 40]!r}")
-                add(self.math(s[i + len(mark):m.start()], display))
-                i = m.end()
+                begin, end, i, display = math_span(s, i)
+                add(self.math(s[begin:end], display))
             elif ch == "{":
                 end = group_end(s, i)
                 nodes += self.parse(s[i + 1:end - 1], tt)
@@ -242,7 +283,7 @@ class Converter:
                 m = re.compile(r"\\([a-zA-Z]+\*?|.)", re.S).match(s, i)
                 name, i = m[1], m.end()
                 if name[0].isalpha():
-                    if name.endswith("*") and name[:-1] not in ("hspace", "vspace"):
+                    if name.endswith("*") and name[:-1] not in ("hspace", "vspace", "subsection"):
                         name, i = name[:-1], i - 1  # e.g. \textbackslash*
                     while i < n and s[i] in " \t":
                         i += 1
@@ -261,10 +302,8 @@ class Converter:
                 elif name in ("!", "/", "-"):
                     pass
                 elif name in ("(", "["):
-                    close = "\\)" if name == "(" else "\\]"
-                    end = s.index(close, i)
-                    add(self.math(s[i:end], name == "["))
-                    i = end + 2
+                    begin, end, i, display = math_span(s, m.start())
+                    add(self.math(s[begin:end], display))
                 elif name in ACCENTS:
                     if i < n and s[i] == "{":
                         base = {"\\i": "i"}.get(s[i + 1:group_end(s, i) - 1], s[i + 1:group_end(s, i) - 1])
@@ -328,7 +367,7 @@ class Converter:
                     where, what = arg(), arg()
                     nodes.append(("b", '<div class="unclear"><b>這張圖從掃描卷無法完整辨識</b>'
                                        f"<p>{html.escape(where)}</p><p>{self.inline(what)}</p></div>"))
-                elif name == "subsection":
+                elif name in ("subsection", "subsection*"):
                     nodes.append(("b", f"<h4>{self.inline(arg(), tt)}</h4>"))
                 elif name in SIZES or name in SWITCHES:
                     rest = self.parse(s[i:], tt or name == "ttfamily")
@@ -427,12 +466,12 @@ class Converter:
                 depth, i = depth + 1, i + 7
             elif text.startswith("\\end{", i):
                 depth, i = depth - 1, i + 5
+            elif text[i] == "$" or text.startswith(("\\(", "\\["), i):
+                i = math_span(text, i)[2]
             elif text[i] == "\\":
                 i += 2
             elif text[i] == "{":
                 i = group_end(text, i)
-            elif text[i] == "$":
-                i = re.compile(r"(?<!\\)\$").search(text, i + 1).end()
             else:
                 i += 1
         parts.append((text[last:], None))
@@ -565,33 +604,33 @@ def matrix_source(tex):
     return f"$\\displaystyle {tex.strip()}$"
 
 
-def figure_sources(latex):
-    yield from re.findall(r"\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}", latex, re.S)
-    for array in re.findall(r"\\begin\{array\}.*?\\end\{array\}", latex, re.S):
-        if r"\multicolumn" in array:
-            yield matrix_source(array)
+class Wanted(dict):
+    """第一輪轉換用：轉換器查圖時順便登記原始碼，清單就不會和第二輪查的對不上。"""
+
+    def __missing__(self, source):
+        self[source] = ""
+        return ""
 
 
-def build_figures(questions):
+def build_figures(sources):
     """Return {tikz source: svg filename}; compile only sources without a cached SVG."""
     folder = SITE / "figures"
     folder.mkdir(parents=True, exist_ok=True)
     preamble, names = tikz_preamble(), {}
-    for q in questions:
-        for source in figure_sources(q["latex_body"]):
-            digest = hashlib.sha256(("papersize" + preamble + source).encode()).hexdigest()[:12]
-            names.setdefault(source, f"{digest}.svg")
+    for source in sources:
+        digest = hashlib.sha256(("papersize" + preamble + source).encode()).hexdigest()[:12]
+        names[source] = f"{digest}.svg"
     todo = [s for s, name in names.items() if not (folder / name).is_file()]
     if todo:
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "f.tex").write_text(preamble + "".join(
                 f"\\begin{{webfig}}\n{s}\n\\end{{webfig}}\n" for s in todo) + "\\end{document}\n",
                 encoding="utf-8")
-            run = subprocess.run(["xelatex", "-no-pdf", "-interaction=nonstopmode", "-halt-on-error", "f.tex"],
+            run = subprocess.run([exporter.tex_tool("xelatex"), "-no-pdf", "-interaction=nonstopmode", "-halt-on-error", "f.tex"],
                                  cwd=tmp, capture_output=True, text=True, errors="replace", timeout=300)
             if run.returncode:
                 raise SystemExit("TikZ 編譯失敗：\n" + run.stdout[-2500:])
-            subprocess.run(["dvisvgm", "--no-fonts", "--bbox=papersize", "-p1-", "-v3", "-o", "%p.svg", "f.xdv"],
+            subprocess.run([exporter.tex_tool("dvisvgm"), "--no-fonts", "--bbox=papersize", "-p1-", "-v3", "-o", "%p.svg", "f.xdv"],
                            cwd=tmp, check=True, timeout=300)
             made = {int(p.stem): p for p in Path(tmp).glob("*.svg")}
             if len(made) != len(todo):
@@ -607,17 +646,15 @@ def build_figures(questions):
 
 # --- shared scenario (reference_notes) ----------------------------------------------------
 def scenarios(exam, questions):
-    """Exam-wide passages such as「請閱讀以下陳述，並回答第 1—25 題」→ (html, question ids)."""
-    text = re.sub(r"\\subsection\*\{.*?\}[ \t]*$", "", exam["reference_notes"], flags=re.M).strip()
-    if not text:
+    """Exam-wide passages such as「請閱讀以下陳述，並回答第 1—25 題」→ (latex, question ids)."""
+    found = exporter.shared_scenario(exam["reference_notes"])
+    if not found:
         return None
-    m = re.search(r"(\d+)\s*(?:—|–|--|-|~|to)\s*(\d+)", text)
-    if not m:
+    text, span = found
+    if not span:
         raise ConvertError("共用情境沒有寫明適用題號")
-    lo, hi = int(m[1]), int(m[2])
-    ids = [q["question_id"] for q in questions if q["exam_id"] == exam["exam_id"]
-           and q["section_num"] == "I" and q["question_num"].isdigit() and lo <= int(q["question_num"]) <= hi]
-    return text, ids
+    return text, [q["question_id"] for q in questions
+                  if q["exam_id"] == exam["exam_id"] and exporter.uses_scenario(q, span)]
 
 
 def tex_template():
@@ -640,10 +677,9 @@ def write_js(path, name, value):
     path.write_text(f"window.{name}={text};\n", encoding="utf-8")
 
 
-def main():
-    data = json.loads((ROOT / "db/questions.json").read_text(encoding="utf-8"))
+def convert_all(data, figures):
+    """→ (題目列, 共用情境 HTML, 共用情境 LaTeX, 題目 LaTeX, 錯誤訊息)."""
     questions, errors = data["questions"], []
-    figures = build_figures(questions)
 
     def convert(where, source):
         try:
@@ -664,7 +700,6 @@ def main():
                 context_of[qid] = len(shared)
             shared.append(convert(exam["exam_id"], found[0]))
             shared_tex.append(found[0])
-            print(f"共用情境：{exam['exam_id']} 套用 {len(found[1])} 題")
 
     def without_number(q):
         """Drop a leading「1.」that merely repeats the question number shown by the page."""
@@ -687,10 +722,17 @@ def main():
             row["x"] = 1
         rows.append(row)
         bodies[q["question_id"]] = [q["latex_body"], q["section_instructions"]]
+    return rows, shared, shared_tex, bodies, errors
 
+
+def main():
+    data = json.loads((ROOT / "db/questions.json").read_text(encoding="utf-8"))
+    wanted = Wanted()
+    errors = convert_all(data, wanted)[-1]
     if errors:
         print(f"\n{len(errors)} 處無法轉換：", *errors, sep="\n", file=sys.stderr)
         raise SystemExit(1)
+    rows, shared, shared_tex, bodies, _ = convert_all(data, build_figures(list(wanted)))
 
     units = [[u["unit_code"], u["unit_name"], u["subject"]] for u in builder.curriculum_catalog().values()]
     (SITE / "data").mkdir(parents=True, exist_ok=True)
@@ -700,7 +742,7 @@ def main():
     write_js(SITE / "data/tex.js", "EXAM_TEX", {
         "head": tex_template(), "shared": shared_tex, "bodies": bodies})
     size = (SITE / "data/questions.js").stat().st_size
-    print(f"已輸出 {len(rows)} 題、{len(data['exams'])} 份試卷至 docs/（題庫 {size / 1e6:.1f} MB）")
+    print(f"已輸出 {len(rows)} 題、{len(data['exams'])} 份試卷、{len(shared)} 篇共用情境至 docs/（題庫 {size / 1e6:.1f} MB）")
 
 
 if __name__ == "__main__":
