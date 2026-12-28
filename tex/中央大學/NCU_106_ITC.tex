@@ -1,6 +1,7 @@
 % =========================================================================
 % File: NCU_106_ITC.tex
 % Source: pdf/中央大學/NCU_106_ITC.pdf
+% Audited: 2026-12-28 | Claude | PDF+TikZ+Compile verified
 % =========================================================================
 \section*{106學年 中央大學 資管所 計算機概論（ITC）}
 \addcontentsline{toc}{section}{106學年 中央大學 資管所 計算機概論（ITC）}
@@ -11,14 +12,14 @@
 \begin{exercise}
     1. 簡短回答以下電腦網路相關問題：
     \begin{enumerate}[(a)]
-        \item TCP/IP 網路模型裏，送、收雙方如何維繫 Internet 層的邏輯連線（Logical Connection）？
+        \item TCP/IP 網路模型裏，送、收兩方如何維繫 Internet 層的邏輯連線（Logical Connection）？
         \item ARP（Address Resolution Protocol）的作用為何？
         \item 就序列傳輸而言，為何 Asynchronous 的傳輸效能比 Synchronous 佳？
         \item ADSL 如何利用 DMT 調變技術達到上、下載速度不一？
         \item CSMA/CD 如何「偵測」碰撞？
         \item 在 Bluetooth 中如何串接兩個 piconets 成為一個 scatternet？
         \item DCF 是無線傳輸中 MAC 子層的主要協定，其中 NAV（Network Allocation Vector）機制的主要工作為何？
-        \item 安全通道的傳輸為何不適合全程使用非對稱加密法（Public Key Encryption）？
+        \item 安全通道的傳輸為何不適合全程使用非對稱式加密法（Public Key Encryption）？
     \end{enumerate}
 \end{exercise}
 
@@ -89,7 +90,9 @@
 \begin{examtag}{106}{中央大學}{ITC}{程式題}{I-8}{演算法基礎, 資料抽象與資料結構}
 \end{examtag}
 \begin{exercise}
-    8. 寫一個程式來完成下列任務（需要用文字說明您的想法，不能只寫程式碼，才能得分）：
+    8. 寫一個程式來完成下列任務（需要用文字說明您的想法，不能只寫程式碼，才能得高分）：
 
     一個陣列有 $n-1$ 個元素，這些元素是 $n$ 個連續整數中少了一個（例如：3, 6, 9, 7, 8, 4，連續整數範圍為 3-9，少了 5），試著找到最快的方法算出少了哪一個？
+
+    （評分時，程式的空間複雜度為 $O(1)$ 者，得分上限高於 $O(N)$ 者。）
 \end{exercise}

@@ -2,7 +2,7 @@
 
 共 **114** 份已轉錄試卷、**1889** 道試題區塊（題組以單一區塊計）。
 標準路徑與檔名的 PDF 已轉錄 **114 / 129** 份，整體進度 **88.4%**。
-轉錄稽核進度（`% Audited:`）：**40 / 114** 份試卷已稽核；題目狀態 `verified=726`、`unverified=1162`、`flagged=1`。
+轉錄稽核進度（`% Audited:`）：**69 / 114** 份試卷已稽核；題目狀態 `verified=1339`、`unverified=549`、`flagged=1`。
 
 ## 各校轉錄進度
 
@@ -43,9 +43,9 @@
 | 題型 | 題數 |
 | --- | --- |
 | 選擇題 | 1308 |
-| 簡答（申論）題 | 350 |
+| 簡答（申論）題 | 344 |
 | 程式題 | 66 |
-| 題組 | 165 |
+| 題組 | 171 |
 
 ## 64 個標準單元題數分布（MIS / ITC / DS）
 
@@ -154,11 +154,11 @@
 | NCKU_115_DS__08 | DS | ITC | ITC-06 | 程式語言與物件導向 | tex/成功大學/NCKU_115_DS.tex:141 |
 | NCKU_115_DS__08 | DS | ITC | ITC-07 | 軟體工程 | tex/成功大學/NCKU_115_DS.tex:141 |
 | NCKU_115_ITC__06 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/成功大學/NCKU_115_ITC.tex:77 |
-| NCU_105_ITC__06 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:101 |
-| NCU_105_ITC__07 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:109 |
-| NCU_111_DS__09 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_111_DS.tex:93 |
-| NCU_111_ITC__01 | ITC | DS | DS-12 | 二元搜尋樹 | tex/中央大學/NCU_111_ITC.tex:10 |
-| NCU_112_DS__06 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_112_DS.tex:72 |
+| NCU_105_ITC__06 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:102 |
+| NCU_105_ITC__07 | ITC | MIS | MIS-14 | 資訊系統專案管理與商業評估 | tex/中央大學/NCU_105_ITC.tex:110 |
+| NCU_111_DS__09 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_111_DS.tex:94 |
+| NCU_111_ITC__01 | ITC | DS | DS-12 | 二元搜尋樹 | tex/中央大學/NCU_111_ITC.tex:11 |
+| NCU_112_DS__06 | DS | ITC | ITC-12 | 計算理論與密碼學 | tex/中央大學/NCU_112_DS.tex:73 |
 | NSYSU_110_ITC__10 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:120 |
 | NSYSU_110_ITC__34 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_110_ITC.tex:437 |
 | NSYSU_112_ITC__19 | ITC | MIS | MIS-05 | 資訊科技基礎設施與新興科技 | tex/中山大學/NSYSU_112_ITC.tex:249 |
@@ -220,19 +220,19 @@
 
 | 題目 ID | LaTeX 來源 | 原題號 | 單元 |
 | --- | --- | --- | --- |
-| NCU_107_DS__01 | tex/中央大學/NCU_107_DS.tex:11 | I-1 | 基礎資料結構 |
-| NCU_107_DS__03 | tex/中央大學/NCU_107_DS.tex:44 | I-3 | 基礎資料結構 |
-| NCU_108_DS__03 | tex/中央大學/NCU_108_DS.tex:25 | I-C | 基礎圖形演算法 |
-| NCU_109_DS__03 | tex/中央大學/NCU_109_DS.tex:25 | I-3 | 基礎圖形演算法 |
-| NCU_109_DS__04 | tex/中央大學/NCU_109_DS.tex:60 | I-4 | 基礎圖形演算法, 離散數學與基礎數學工具 |
-| NCU_110_DS__04 | tex/中央大學/NCU_110_DS.tex:47 | I-4 | 基礎資料結構 |
-| NCU_112_MIS__04 | tex/中央大學/NCU_112_MIS.tex:37 | I-4 | 全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 決策支援與商業分析 |
-| NCU_113_DS__04 | tex/中央大學/NCU_113_DS.tex:35 | I-4 | B 樹與多路搜尋樹 |
-| NCU_113_DS__05 | tex/中央大學/NCU_113_DS.tex:60 | I-5 | 最小生成樹 |
-| NCU_114_DS__02 | tex/中央大學/NCU_114_DS.tex:18 | I-2 | 基礎資料結構, 二元搜尋樹 |
-| NCU_114_DS__03 | tex/中央大學/NCU_114_DS.tex:50 | I-3 | 堆積排序與優先佇列 |
-| NCU_114_DS__04 | tex/中央大學/NCU_114_DS.tex:82 | I-4 | 基礎圖形演算法, 最小生成樹 |
-| NCU_114_DS__09 | tex/中央大學/NCU_114_DS.tex:164 | I-9 | B 樹與多路搜尋樹 |
+| NCU_107_DS__01 | tex/中央大學/NCU_107_DS.tex:12 | I-1 | 基礎資料結構 |
+| NCU_107_DS__03 | tex/中央大學/NCU_107_DS.tex:45 | I-3 | 基礎資料結構 |
+| NCU_108_DS__03 | tex/中央大學/NCU_108_DS.tex:26 | I-C | 基礎圖形演算法 |
+| NCU_109_DS__03 | tex/中央大學/NCU_109_DS.tex:26 | I-3 | 基礎圖形演算法 |
+| NCU_109_DS__04 | tex/中央大學/NCU_109_DS.tex:61 | I-4 | 基礎圖形演算法, 離散數學與基礎數學工具 |
+| NCU_110_DS__04 | tex/中央大學/NCU_110_DS.tex:48 | I-4 | 基礎資料結構 |
+| NCU_112_MIS__04 | tex/中央大學/NCU_112_MIS.tex:38 | I-4 | 全球電子化企業與協同合作, 資訊系統的倫理與社會議題, 決策支援與商業分析 |
+| NCU_113_DS__04 | tex/中央大學/NCU_113_DS.tex:36 | I-4 | B 樹與多路搜尋樹 |
+| NCU_113_DS__05 | tex/中央大學/NCU_113_DS.tex:61 | I-5 | 最小生成樹 |
+| NCU_114_DS__02 | tex/中央大學/NCU_114_DS.tex:19 | I-2 | 基礎資料結構, 二元搜尋樹 |
+| NCU_114_DS__03 | tex/中央大學/NCU_114_DS.tex:51 | I-3 | 堆積排序與優先佇列 |
+| NCU_114_DS__04 | tex/中央大學/NCU_114_DS.tex:83 | I-4 | 基礎圖形演算法, 最小生成樹 |
+| NCU_114_DS__09 | tex/中央大學/NCU_114_DS.tex:165 | I-9 | B 樹與多路搜尋樹 |
 | NSYSU_110_ITC__40 | tex/中山大學/NSYSU_110_ITC.tex:541 | I-40 | 資料抽象與資料結構 |
 | NSYSU_111_DS__03 | tex/中山大學/NSYSU_111_DS.tex:35 | I-3 | 基礎資料結構, 基礎圖形演算法 |
 | NSYSU_111_DS__07 | tex/中山大學/NSYSU_111_DS.tex:125 | I-7 | 最小生成樹 |
