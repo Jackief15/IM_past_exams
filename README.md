@@ -59,12 +59,16 @@ tex/<學校>/<學校代碼>_<年度>_<考科>.tex
 - `<年度>`：3 碼民國學年度（如 `105`～`115`）。
 - `<考科>`：嚴格限定 **`MIS`**（管理資訊系統）、**`ITC`**（計算機概論）、**`DS`**（資料結構與演算法）。
 
-### 3. 三科 64 個標準單元列表
+### 3. 單元分類依據與三科 64 個標準單元
 
-完整對照表（含單元編碼、英文原章名、各節重點與跨科消歧義規則）位於 [`resources/curriculum_units.md`](resources/curriculum_units.md)：
-- **MIS（15 單元，`MIS-01`～`MIS-15`）**：對應 Laudon & Laudon (17e) Ch 1–15
-- **ITC（13 單元，`ITC-00`～`ITC-12`）**：對應 Brookshear & Brylow (12e) Ch 0–12
-- **DS（36 單元，`DS-01`～`DS-35` + `DS-APP`）**：對應 CLRS (4e) Ch 1–35 + Appendix A–D
+本題庫的單元架構依據資管研究所三科最主流之核心教科書章節目錄（TOC）訂定，共計 **64 個全域唯一標準單元**：
+- **MIS（15 單元，`MIS-01`～`MIS-15`）**：依據 Kenneth C. Laudon & Jane P. Laudon, *Management Information Systems: Managing the Digital Firm* (17th Ed.) Ch 1–15
+- **ITC（13 單元，`ITC-00`～`ITC-12`）**：依據 J. Glenn Brookshear & Dennis Brylow, *Computer Science: An Overview* (12th Global Ed.) Ch 0–12
+- **DS（36 單元，`DS-01`～`DS-35` + `DS-APP`）**：依據 Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest & Clifford Stein (CLRS), *Introduction to Algorithms* (4th Ed.) Ch 1–35 與 Appendix A–D
+
+標註原則與詳細對照表（含單元編碼、英文原章名、各節判定依據與跨科消歧義規則）位於 [`resources/curriculum_units.md`](resources/curriculum_units.md)：
+- 每題依核心考點標註 **1～3 個單元**（大型綜合題組最多 4 個並經人工複核），優先對應原考科單元，僅在明確考查他科專屬主題時跨科標註。
+- 統計學專屬題目（機率分布、估計、假設檢定、迴歸報表判讀等，不在上述 64 單元白名單內）保留於 `.tex` 原始檔，但以 `% [DB-Exclude]` 排除而不收錄進題庫網站與資料庫。
 
 ---
 

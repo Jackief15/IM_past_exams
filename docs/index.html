@@ -4,84 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>資管所考古題題庫</title>
-<meta name="description" content="依學校、年度、考科、單元篩選資管所考古題，組成自己的練習卷。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23dfeee5'/%3E%3Crect x='4' y='11' width='24' height='10' rx='5' fill='%23262a2c'/%3E%3C/svg%3E">
+<meta name="description" content="依學校、年度、考科、單元篩選台灣資管所歷屆考古題，線上瀏覽、隨機抽題、列印或匯出 LaTeX 練習卷。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M8 10h16M8 16h11M8 22h14' stroke='%23f8fafc' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='16' r='2.2' fill='%233b82f6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
-  <h1>資管所考古題題庫</h1>
-  <nav aria-label="主要頁面">
-    <button type="button" id="tab-browse" aria-current="page">選題</button>
-    <button type="button" id="tab-paper">我的試卷 <span id="paper-count">0</span></button>
-  </nav>
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">IM</span>
+      <h1>資管所考古題題庫</h1>
+      <span id="db-stats" class="db-stats"></span>
+    </div>
+    <nav aria-label="主要頁面">
+      <button type="button" id="tab-browse" aria-current="page">題庫瀏覽</button>
+      <button type="button" id="tab-paper">我的試卷 <span id="paper-count">0</span></button>
+    </nav>
+  </div>
 </header>
 
 <main id="browse">
-  <button type="button" id="open-filters" aria-expanded="false" aria-controls="filters">篩選條件</button>
-  <form id="filters" class="card-sheet" aria-label="篩選條件">
-    <label class="search">
-      <span>關鍵字</span>
-      <input type="search" id="keyword" placeholder="例如：正規化、Dijkstra" autocomplete="off">
-    </label>
-    <fieldset><legend>考科</legend><div id="f-k" class="bubbles wide"></div></fieldset>
-    <fieldset>
-      <legend>學校與年度</legend>
-      <button type="button" id="all-e" class="link all">全選</button>
-      <p class="hint">點校名選該校所有年度，點年度選該年所有學校。</p>
-      <table id="f-e"></table>
-      <p id="picked-e" class="hint"></p>
-    </fieldset>
-    <fieldset><legend>題型</legend><div id="f-t" class="bubbles wide"></div></fieldset>
-    <fieldset>
-      <legend>單元</legend>
-      <button type="button" id="all-u" class="link all">全選</button>
-      <input type="search" id="unit-search" placeholder="找單元" aria-label="找單元" autocomplete="off">
-      <div id="f-u"></div>
-    </fieldset>
-    <fieldset>
-      <legend>其他</legend>
-      <label class="check"><input type="checkbox" id="only-verified"> 只看已對照原卷核對的題目</label>
-      <label class="check"><input type="checkbox" id="hide-unclear"> 不要附圖缺漏的題目</label>
-    </fieldset>
-    <button type="button" id="show-results">看結果</button>
+  <section class="basis-bar" aria-label="單元分類依據">
+    <span class="basis-label">單元分類依據（64 單元）</span>
+    <ul class="basis-list">
+      <li><span class="subj-tag subj-MIS">MIS</span> Laudon &amp; Laudon, <em>Management Information Systems</em> (17e, Ch 1–15)</li>
+      <li><span class="subj-tag subj-ITC">ITC</span> Brookshear &amp; Brylow, <em>Computer Science: An Overview</em> (12e, Ch 0–12)</li>
+      <li><span class="subj-tag subj-DS">DS</span> CLRS, <em>Introduction to Algorithms</em> (4e, Ch 1–35 + App. A–D)</li>
+    </ul>
+  </section>
+
+  <div class="mobile-bar">
+    <button type="button" id="open-filters" aria-expanded="false" aria-controls="filters">篩選條件</button>
+  </div>
+
+  <form id="filters" class="filter-dock" aria-label="篩選條件">
+    <div class="filter-row primary-row">
+      <label class="search-wrap">
+        <span class="sr-only">關鍵字搜尋</span>
+        <input type="search" id="keyword" placeholder="搜尋關鍵字、單元、出處（例如：正規化、Dijkstra、臺大 114）" autocomplete="off">
+      </label>
+      <div id="f-k" class="seg-group" role="group" aria-label="考科"></div>
+    </div>
+
+    <div class="filter-row secondary-row">
+      <div class="drawer-triggers">
+        <button type="button" id="toggle-exams" class="drawer-btn" aria-expanded="false" aria-controls="panel-exams">
+          學校與年度 <span id="badge-e" class="badge"></span>
+        </button>
+        <button type="button" id="toggle-units" class="drawer-btn" aria-expanded="false" aria-controls="panel-units">
+          單元分類 <span id="badge-u" class="badge"></span>
+        </button>
+      </div>
+      <div id="f-t" class="chip-group" role="group" aria-label="題型"></div>
+      <div class="flag-group">
+        <label class="flag-check"><input type="checkbox" id="only-verified"><span>僅已核對原卷</span></label>
+        <label class="flag-check"><input type="checkbox" id="hide-unclear"><span>排除缺圖題</span></label>
+      </div>
+    </div>
+
+    <div id="panel-exams" class="drawer-panel" hidden>
+      <div class="panel-head">
+        <div>
+          <strong>學校 × 年度</strong>
+          <span class="hint">點擊單格、校名或年度切換選取；數字為符合目前條件的題數</span>
+        </div>
+        <button type="button" id="all-e" class="link">全選</button>
+      </div>
+      <div class="matrix-wrap"><table id="f-e"></table></div>
+      <p id="picked-e" class="panel-foot"></p>
+    </div>
+
+    <div id="panel-units" class="drawer-panel" hidden>
+      <div class="panel-head">
+        <input type="search" id="unit-search" placeholder="篩選單元名稱或編碼（例如：DS-14、資料庫、網路）" aria-label="找單元" autocomplete="off">
+        <button type="button" id="all-u" class="link">全選</button>
+      </div>
+      <div id="f-u" class="unit-grid"></div>
+    </div>
+
+    <div id="active-chips" class="active-chips" hidden></div>
+    <button type="button" id="show-results" class="primary">套用並查看結果</button>
   </form>
 
-  <section id="results" aria-label="題目">
+  <section id="results" aria-label="題目列表">
     <div class="toolbar">
-      <p id="summary" role="status"></p>
-      <button type="button" id="clear" class="link">清除篩選</button>
-      <form id="draw">
-        <label>從結果隨機抽 <input type="number" id="draw-n" min="1" max="200" value="10" inputmode="numeric"> 題</label>
-        <button type="submit">抽題加入試卷</button>
-      </form>
+      <div class="toolbar-left">
+        <p id="summary" role="status"></p>
+        <button type="button" id="clear" class="link">清除篩選</button>
+      </div>
+      <div class="toolbar-right">
+        <div class="view-switch" role="group" aria-label="檢視模式">
+          <button type="button" id="view-full" aria-pressed="true">全文</button>
+          <button type="button" id="view-compact" aria-pressed="false">精簡列表</button>
+        </div>
+        <form id="draw">
+          <label>隨機抽 <input type="number" id="draw-n" min="1" max="200" value="10" inputmode="numeric"> 題</label>
+          <button type="submit">加入試卷</button>
+        </form>
+      </div>
     </div>
     <div id="list"></div>
-    <button type="button" id="more">顯示更多題目</button>
+    <button type="button" id="more">載入更多題目</button>
   </section>
 </main>
 
 <main id="paper" hidden>
-  <aside class="card-sheet" aria-label="試卷設定">
-    <label class="search"><span>試卷標題</span><input type="text" id="title" maxlength="60"></label>
-    <fieldset>
-      <legend>排列</legend>
+  <aside class="paper-aside" aria-label="試卷設定">
+    <div class="aside-section">
+      <label class="field-label"><span>試卷標題</span><input type="text" id="title" maxlength="60"></label>
+    </div>
+    <fieldset class="aside-section">
+      <legend>排序方式</legend>
       <div class="row">
         <button type="button" id="sort">依題型排列</button>
         <button type="button" id="shuffle">打亂順序</button>
       </div>
     </fieldset>
-    <fieldset>
-      <legend>印出內容</legend>
-      <label class="check"><input type="checkbox" id="p-source"> 題目出處</label>
-      <label class="check"><input type="checkbox" id="p-units"> 單元名稱</label>
-      <label class="check"><input type="checkbox" id="p-space"> 非選擇題留作答空間</label>
+    <fieldset class="aside-section">
+      <legend>輸出項目（列印與 LaTeX 共用）</legend>
+      <label class="check"><input type="checkbox" id="p-source"> 顯示題目出處</label>
+      <label class="check"><input type="checkbox" id="p-units"> 顯示單元名稱</label>
+      <label class="check"><input type="checkbox" id="p-space"> 非選擇題預留作答空間</label>
     </fieldset>
     <div class="stack">
-      <button type="button" id="print" class="primary">列印或存成 PDF</button>
-      <button type="button" id="tex">下載 LaTeX 檔</button>
-      <button type="button" id="empty" class="link">清空試卷</button>
+      <button type="button" id="print" class="primary">列印 / 另存 PDF</button>
+      <button type="button" id="tex">下載 LaTeX (.tex)</button>
+      <button type="button" id="empty" class="link danger">清空試卷</button>
     </div>
   </aside>
   <article id="sheet"></article>

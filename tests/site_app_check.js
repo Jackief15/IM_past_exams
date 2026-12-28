@@ -64,10 +64,15 @@ const total = page.run('DATA.questions.length');
 const count = (test) => page.run(`DATA.questions.filter((q) => ${test}).length`);
 assert.equal(page.run('matches.length'), total);
 
-// 關鍵字：出處、原卷說明、共用情境
+// 關鍵字：出處（含簡稱與不加空白年度）、原卷說明、共用情境
 assert.equal(page.search('成功大學'), count("q.s === '成功大學'"));
 assert.ok(page.search('臺灣大學 114') >= count("q.s === '臺灣大學' && q.y === 114"));
 assert.equal(page.search('台灣大學'), page.search('臺灣大學'));
+assert.ok(page.search('臺大114') >= count("q.s === '臺灣大學' && q.y === 114"));
+assert.equal(page.search('台大114'), page.search('臺大114'));
+assert.ok(page.search('成大115') >= count("q.s === '成功大學' && q.y === 115"));
+assert.ok(page.search('政大 113') >= count("q.s === '政治大學' && q.y === 113"));
+assert.ok(page.search('NTU114') >= count("q.s === '臺灣大學' && q.y === 114"));
 assert.ok(page.search('複選題') >= count("(q.i || '').includes('複選題')"));
 for (const [i, story] of page.run('sharedText').entries()) {
   const phrase = story.replace(/\s+/g, ' ').trim().slice(0, 24).trim();
