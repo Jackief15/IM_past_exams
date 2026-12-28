@@ -1,0 +1,121 @@
+% =========================================================================
+% File: NCCU_114_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_114_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{114學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{114學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{Short-Answer Questions}
+
+% --- 題組 I-1 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{I-1}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Answer the following questions about linear models.
+    \begin{enumerate}
+        \item[\textbf{1.1.}] Briefly explain linear regression and logistic regression. Highlight their major differences.
+        \item[\textbf{1.2.}] Consider the following steps to learn a binary classifier. First, label the two classes as 0 and 1. Second, learn a linear regression $y = f(\overline{x})$ using usual supervised learning. Third, decide a threshold $t$ such that $f(\overline{x}) \ge t$ gives classification outcome 1, and $f(\overline{x}) < t$ gives classification outcome 0. Does this method make sense? Please detail your reasons.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{I-2}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    In a software company, several teams simultaneously work on separate features in the same codebase, which is maintained using Git and GitHub.
+    \begin{enumerate}
+        \item[\textbf{2.1.}] What is a Git workflow, and what is a GitHub workflow? Highlight their major differences.
+        \item[\textbf{2.2.}] Suppose two teams create their own feature branch from the main branch. When they attempt to merge their changes back into the main branch, the merge fails due to conflicts in the code. Explain the steps required to identify and resolve the merge conflicts.
+        \item[\textbf{2.3.}] Explain how to create a pull request to commit new changes to the main branch. Your explanation should start with forking the repository and end with successfully merging the pull request.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{114}{政治大學}{ITC}{題組}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    A network packet has different headers. Please answer the following questions regarding the IP header corresponding to the Internet Protocol (IP).
+    \begin{enumerate}
+        \item[\textbf{3.1.}] During packet transmission, which type of network device typically examines the IP address in the IP header to decide the packet's destination?
+        \item[\textbf{3.2.}] Which layer of the OSI model does the action mentioned above correspond to?
+        \item[\textbf{3.3.}] The IP header contains a TTL (Time to Live) field. Please explain its functionality.
+        \item[\textbf{3.4.}] Do packets transmitted over a network always have an IP header? Why or why not?
+        \item[\textbf{3.5.}] Suppose Host $A$ wants to send a packet to Host $B$. Given their IP addresses, how do we determine whether $A$ and $B$ belong to the same subnetwork?
+        \item[\textbf{3.6.}] IP addresses are divided into private IPs and public IPs. Please explain their definitions and use cases. Can a host with a public IP send a packet to a host with a private IP address? Why or why not?
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-4 ---
+% [Audit-OK]
+\begin{examtag}{114}{政治大學}{ITC}{簡答（申論）題}{I-4}{演算法基礎, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    Briefly describe how Dijkstra's shortest path algorithm works. Explain why it cannot handle graphs that contain negative edges.
+\end{exercise}
+
+% --- 簡答（申論）題 I-5 ---
+\begin{examtag}{114}{政治大學}{ITC}{簡答（申論）題}{I-5}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Explain the meaning and purpose of hashing, encoding, and encryption. Highlight their differences and how they contribute to data processing and security.
+\end{exercise}
+
+% --- 程式題 I-6 ---
+\begin{examtag}{114}{政治大學}{ITC}{程式題}{I-6}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    In the following function, \code{a}, \code{b}, \code{n} are nonnegative integers. Explain what \code{f(a,b,n)} computes.
+    \begin{lstlisting}
+function f(a, b, n) {
+  if (n==0)
+    return a;
+  if (n%2==0)
+    return f(a, b*b, n/2);
+  else
+    return f(a*b, b, n-1);
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 I-7 ---
+\begin{examtag}{114}{政治大學}{ITC}{簡答（申論）題}{I-7}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Consider the following processes. Please draw the schedules (Gantt Chart) and calculate the average waiting time for the \underline{Preemptive Shortest Job First}, and \underline{Round Robin} (time-quantum = 4 ms) scheduling policies, respectively.
+
+    \begin{center}
+    \begin{tabular}{lll}
+        \toprule
+        Process & Arrival Time & CPU Burst Time \\
+        \midrule
+        P1 & 0 ms & 15 ms \\
+        P2 & 3 ms & 7 ms \\
+        P3 & 5 ms & 2 ms \\
+        P4 & 7 ms & 3 ms \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 程式題 I-8 ---
+% [Audit-OK]
+\begin{examtag}{114}{政治大學}{ITC}{程式題}{I-8}{演算法基礎, 資料抽象與資料結構, 基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Suppose that we have a class \code{Agent} with the following interface.
+    \begin{lstlisting}
+class Agent {
+  Position getPosition();  // get the current position of the agent
+  bool foundFlag();        // check if the agent found a flag at the current position
+  bool moveLeft();         // move one step leftward from the current position
+  bool moveRight();        // move one step rightward from the current position
+  bool moveUp();           // move one step upward from the current position
+  bool moveDown();         // move one step downward from the current position
+}
+    \end{lstlisting}
+    Note that a move is successful only when the invocation returns \code{true}. (For example, suppose you call \code{moveLeft}. If it returns false, then the agent stays still after the invocation. Otherwise, it moves one step leftward.) Please implement a function \code{findFlag} that leads an agent to find a flag. The function should either return the flag's position or return \code{null} when no flag is reachable from the agent's starting position.
+    \begin{lstlisting}
+Position findFlag(Agent a) { ... }
+    \end{lstlisting}
+\end{exercise}

@@ -1,0 +1,237 @@
+% =========================================================================
+% File: NCCU_110_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_110_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{110學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{110學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{一、是非題（\underline{請使用 O 表示正確；X 表示錯誤}。）}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    以下是一組基於 Hamming distance 所設計的 error-correcting code，於 unreliable data transfer channel 收到 \code{010100} 的 bit pattern 時，其修正後值為 D。
+
+    \begin{center}
+    \begin{tabular}{cc}
+        \toprule
+        Symbol & Code \\
+        \midrule
+        A & \code{000000} \\
+        B & \code{001111} \\
+        C & \code{010011} \\
+        D & \code{011100} \\
+        E & \code{100110} \\
+        F & \code{101001} \\
+        G & \code{110101} \\
+        H & \code{111010} \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-2}{資料儲存與數位表示, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    IEEE 802.11ax（Wi-Fi 6）的理論最高速率為 9.6 Gbps，若在只有一台手機以及 AP 的單純網路環境下，傳遞 8K（$7680 * 4320$）解析度、真彩（24-bit）未壓縮的 120 fps 串流影片會是順暢的。
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    在分時多工（time-sharing, multitasking）的作業系統中，多個 processes 可以輪流在 CPU 上執行。在切換不同 process 時，需要進行 context switch，流程通常是由主機板上的 timer circuit 觸發一個 CPU interrupt，然後由 kernel 的 handler 進行切換。
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    比特幣使用 P2P 網路來傳遞交易訊息，當有越多 P2P 使用者參與比特幣網路時，該網路的安全性就越低。
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+% [Audit-OK]
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-5}{演算法基礎, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    考慮經典的 Dijkstra's Algorithm 中，若有 $V$ 個節點以及 $E$ 個邊，完成計算最短路徑其 worst-case 時間複雜度是 $\mathcal{O}(|V|+|E|)$，因為最糟的情況是演算法需要遍歷所有的節點，而每一次遍歷節點時都需要再遍歷所有的邊。
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-6}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    在程式語言中，pass by reference 會比 pass by value 較有效率，尤其在該參數是表示一個較大的資料塊時。但 pass by reference 的缺陷是對資料的安全性較無保護。
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-7}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    傳統的軟體開發生命週期為 requirement analysis, design, implementation, testing。若開發方要求所有的 requirement specification 文件必須要在 design 階段之前完成，那麼此類型的開發方法稱之為 waterfall model。
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-8}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    根據 T1, T2 資料表，執行 SQL 語法 \code{SELECT * FROM T1 RIGHT JOIN T2 ON T1.ID=T2.ID;} 以及 \code{SELECT * FROM T2 LEFT JOIN T1 ON T1.ID=T2.ID;} 若不論欄與列的排列順序，這兩者查詢出來的資料是一樣的。
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-9}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    CNN（convolutional neural network）在進行運算時，會考慮局部區域的資料 pattern。RNN（recurrent neural network）在進行運算時，會考慮連續區域的資料 pattern。
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{110}{政治大學}{ITC}{選擇題}{I-10}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    在類神經網路演算法中，使用 dropout layer 的理由是避免 overfitting。使用整流線性單位激發函數（ReLU, Rectified Linear Unit）activation function 是為了模擬線性的輸入輸出關係。
+\end{exercise}
+
+\subsection*{二、問答題}
+
+% --- 簡答（申論）題 II-1 ---
+\begin{examtag}{110}{政治大學}{ITC}{簡答（申論）題}{II-1}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    蘋果公司於 2020 年 11 月發表基於 ARM 架構的 M1 SoC 晶片，有別於一般 PC 採用的 Intel x86-64 架構，請試說明分屬 RISC 與 CISC 兩類型 CPU 有何設計理念上的差別？並說明各自優劣。
+\end{exercise}
+
+% --- 題組 II-2 ---
+\begin{examtag}{110}{政治大學}{ITC}{題組}{II-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    下圖為 RFC 793 部分的 finite state machine。(a) 當 client 位於 \code{SYN_SENT} 狀態時，若收到 server 回傳 SYN 事件，請問該 client 應當如何處置？(b) 當 server 位於 \code{SYN_RCVD} 狀態時，若無收到任何來自於 client 訊息而導致 timer timeout，請問該 server 應當如何處置？
+
+    % [TikZ Redraw] Source: NCCU_110_ITC_TECH.pdf, Page 2, Q2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        state/.style={draw, rectangle, minimum width=18mm, minimum height=9mm, align=center, font=\ttfamily\footnotesize},
+        lbl/.style={font=\ttfamily\scriptsize, align=center, fill=white, inner sep=1.5pt},
+        arr/.style={-{Stealth[length=2mm]}, thick}
+    ]
+        \node[state] (closed) at (0, 6.6) {CLOSED};
+        \node[state] (listen) at (0, 4.1) {LISTEN};
+        \node[state, minimum height=24mm] (synrcvd) at (-4.6, 1.2) {SYN\\RCVD};
+        \node[state, minimum height=24mm] (synsent) at (4.6, 1.2) {SYN\\SENT};
+        \node[state] (estab) at (0, -1.9) {ESTAB};
+
+        % CLOSED <-> LISTEN
+        \draw[arr] ([xshift=-3mm]closed.south) -- node[lbl, left] {\underline{passive OPEN}\\create TCB} ([xshift=-3mm]listen.north);
+        \draw[arr] ([xshift=3mm]listen.north) -- node[lbl, right] {\underline{CLOSE}\\delete TCB} ([xshift=3mm]closed.south);
+
+        % CLOSED <-> SYN SENT
+        \draw[arr] ([yshift=1.5mm]closed.east) to[out=0,in=70] node[lbl, above right, pos=0.45] {\underline{active OPEN}\\create TCB\\snd SYN} ([xshift=5mm]synsent.north);
+        \draw[arr] ([xshift=-2mm]synsent.north) to[out=100,in=-5] node[lbl, below left, pos=0.32] {\underline{CLOSE}\\delete TCB} ([yshift=-1.5mm]closed.east);
+
+        % LISTEN -> SYN RCVD & SYN SENT
+        \draw[arr] ([xshift=-3mm]listen.south) |- node[lbl, above left, pos=0.72] {\underline{rcv SYN}\\snd SYN,ACK} ([yshift=9mm]synrcvd.east);
+        \draw[arr] ([xshift=3mm]listen.south) |- node[lbl, above right, pos=0.72] {\underline{SEND}\\snd SYN} ([yshift=9mm]synsent.west);
+
+        % SYN SENT -> SYN RCVD
+        \draw[arr] (synsent.west) -- node[lbl, above, pos=0.5] {rcv SYN} node[lbl, below, pos=0.5] {snd ACK} (synrcvd.east);
+
+        % SYN RCVD -> ESTAB
+        \draw[arr] ([yshift=-9mm]synrcvd.east) -| node[lbl, below, pos=0.25] {\underline{rcv ACK of SYN}\\x} ([xshift=-3mm]estab.north);
+
+        % SYN SENT -> ESTAB
+        \draw[arr] ([yshift=-9mm]synsent.west) -| node[lbl, below, pos=0.25] {\underline{rcv SYN,ACK}\\snd ACK} ([xshift=3mm]estab.north);
+
+        % Partial outgoing edges at bottom (matching cropped RFC 793 figure)
+        \draw[arr] ([xshift=-4mm]synrcvd.south) -- node[lbl, right] {\underline{CLOSE}\\snd FIN} (-5.0, -1.6);
+        \draw[thick] ([xshift=-3mm]estab.south) -- node[lbl, left] {CLOSE} (-0.3, -3.1);
+        \draw[thick] ([xshift=3mm]estab.south) -- node[lbl, right] {rcv FIN} (0.3, -3.1);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 II-3 ---
+\begin{examtag}{110}{政治大學}{ITC}{簡答（申論）題}{II-3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    試說明在機器學習領域中，何謂「損失函數（loss function）」以及其意涵為何？並說明 MSE（Mean Square Error）以及 Cross Entropy 的概念與適用時機？請多以專業術語答題。
+\end{exercise}
+
+% --- 簡答（申論）題 II-4 ---
+\begin{examtag}{110}{政治大學}{ITC}{簡答（申論）題}{II-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    下圖為區域網路中的一個封包，試說明其用處以及應如何回應該封包。
+
+    \begin{lstlisting}
+> Frame 27: 42 bytes on wire (336 bits), 42 bytes captured (336 bits) on interface en0, id 0
+v Ethernet II, Src: Google_6e:ad:d5 (20:df:b9:6e:ad:d5), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+  > Destination: Broadcast (ff:ff:ff:ff:ff:ff)
+  > Source: Google_6e:ad:d5 (20:df:b9:6e:ad:d5)
+    Type: ARP (0x0806)
+v Address Resolution Protocol (request)
+    Hardware type: Ethernet (1)
+    Protocol type: IPv4 (0x0800)
+    Hardware size: 6
+    Protocol size: 4
+    Opcode: request (1)
+    Sender MAC address: Google_6e:ad:d5 (20:df:b9:6e:ad:d5)
+    Sender IP address: 192.168.1.113
+    Target MAC address: 00:00:00_00:00:00 (00:00:00:00:00:00)
+    Target IP address: 192.168.1.106
+    \end{lstlisting}
+\end{exercise}
+
+% --- 簡答（申論）題 II-5 ---
+\begin{examtag}{110}{政治大學}{ITC}{簡答（申論）題}{II-5}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    試說明何謂推薦系統中的「冷啟動（Cold Start）」問題、「探索-利用困境（Exploration-Exploitation Dilemma）」以及「稀疏性（Sparsity）」問題？請分別提出在人工智慧系統中，如何解決這三個問題。請多以專業術語答題。
+\end{exercise}
+
+% --- 簡答（申論）題 II-6 ---
+\begin{examtag}{110}{政治大學}{ITC}{簡答（申論）題}{II-6}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    下圖為區域網路中的一個封包，試說明其用處以及應如何回應該封包。
+
+    \begin{lstlisting}
+> Frame 27: 42 bytes on wire (336 bits), 42 bytes captured (336 bits) on interface en0, id 0
+v Ethernet II, Src: Google_6e:ad:d5 (20:df:b9:6e:ad:d5), Dst: Broadcast (ff:ff:ff:ff:ff:ff)
+  > Destination: Broadcast (ff:ff:ff:ff:ff:ff)
+  > Source: Google_6e:ad:d5 (20:df:b9:6e:ad:d5)
+    Type: ARP (0x0806)
+v Address Resolution Protocol (request)
+    Hardware type: Ethernet (1)
+    Protocol type: IPv4 (0x0800)
+    Hardware size: 6
+    Protocol size: 4
+    Opcode: request (1)
+    Sender MAC address: Google_6e:ad:d5 (20:df:b9:6e:ad:d5)
+    Sender IP address: 192.168.1.113
+    Target MAC address: 00:00:00_00:00:00 (00:00:00:00:00:00)
+    Target IP address: 192.168.1.106
+    \end{lstlisting}
+\end{exercise}
+
+% --- 題組 II-7 ---
+\begin{examtag}{110}{政治大學}{ITC}{題組}{II-7}{計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    函式 \code{SHA256(int)} 為一雜湊函式（Hash Function），此函式可接受任意大小之正整數為參數，其函式輸出值域範圍為 $[0, 2^{256}-1]$。今有一已知的任意大小之正整數定值 $X$，且有另一正整數值 $c$（$c$ 的儲存空間為 4-byte 長）。
+    \begin{enumerate}[(a)]
+        \item 試求出 $\text{SHA256}(X) = 0$ 之機率。
+        \item 試求出 $\text{SHA256}(X) < T$ 之機率。$0 \le T \le 2^{256}-1$。
+        \item 試問平均要嘗試幾次不同的 $c$ 值，可使 $\text{SHA256}(X+c) < T$。令 $T = 2^{218}$。
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 II-8 ---
+\begin{examtag}{110}{政治大學}{ITC}{程式題}{II-8}{資料儲存與數位表示, 演算法基礎}
+\end{examtag}
+\begin{exercise}
+    請寫 pseudocode 來解決以下問題。若給定一個陣列 \code{arr}，內含若干個非負整數，你必須以下列規則輸出排序後的陣列。排列規則為將該陣列內的整數改以二進位方式表示，陣列排列以該數字之二進位含有多少個 1 來遞增排列。若兩數字具有共同數量的 1，則以 10 進位大小遞增排列。例如，輸入 \code{arr = [0,1,2,3,4,5,6,7,8]}，則輸出 \code{[0,1,2,4,8,3,5,6,7]}，因為 0 的二進制表示方式中沒有任何 1，而 1, 2, 4, 8 的二進制表示方式皆含有 1 個 1，而 7 的二進制表示方式含有 3 個 1。
+\end{exercise}

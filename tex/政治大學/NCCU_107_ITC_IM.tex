@@ -1,0 +1,366 @@
+% =========================================================================
+% File: NCCU_107_ITC_IM.tex
+% Source: pdf/政治大學/NCCU_107_ITC_IM.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{107學年 政治大學 資管所 計算機概論（ITC｜資管組）}
+\addcontentsline{toc}{section}{107學年 政治大學 資管所 計算機概論（ITC｜資管組）}
+
+\subsection*{I. Multiple Choices}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-1}{作業系統, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Which is the capability of control the access of multiple threads to any shared resource?
+    \begin{enumerate}[a.]
+        \item Serialization
+        \item Synchronization
+        \item Internationalization
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which frames are used to transport user data and control information relating to user data (piggybacking)?
+    \begin{enumerate}[a.]
+        \item I-frames
+        \item S-frames
+        \item V-frames
+        \item None of the above
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-3}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Which data structure does not keep its elements in any type of order?
+    \begin{enumerate}[a.]
+        \item set
+        \item queue
+        \item list
+        \item stack
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-4}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    If a set was implemented using a linked list, then what complexity would be testing for containment have?
+    \begin{enumerate}[a.]
+        \item $O(1)$
+        \item $O(\log_2 n)$
+        \item $O(n)$
+        \item $O(n^2)$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-5}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    If we insert into an empty binary search tree the following sequence of nodes with the specified keys, what will be the result?\\
+    Keys: 6, 7, 9, 12, 13, 25, 44
+    \begin{enumerate}[a.]
+        \item the tree will resemble a list
+        \item the tree will be balanced
+        \item the root will have key = 12
+        \item the root will have key = 44
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-6}{程式語言與物件導向, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    In Java, a class that depends on the interfaces of many other classes is said to be:
+    \begin{enumerate}[a.]
+        \item cohesive
+        \item incohesive
+        \item loosely coupled
+        \item strongly coupled
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-7}{程式語言與物件導向, 軟體工程}
+\end{examtag}
+\begin{exercise}
+    In Java, a class's public interface exposes a coherent set of functionality closely related to a single concept. This class is:
+    \begin{enumerate}[a.]
+        \item coherent
+        \item focused
+        \item cohesive
+        \item coupled
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-8}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Which of these sorts (mergesort, quicksort, heapsort, insertion sort) uses the most memory?
+    \begin{enumerate}[a.]
+        \item quicksort
+        \item insertion sort
+        \item heapsort
+        \item mergesort
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-9}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Suppose thread one is downloading a 800KB file while another thread is processing the same file on a single CPU machine. Suppose further that one time slice allows the first thread to download about 10KB and that the second thread can process 10KB of the file in one time slice. Approximately how does the time to complete the entire job compare to having a single thread do the work?
+    \begin{enumerate}[a.]
+        \item the threaded way will be twice as fast
+        \item the threaded way will be twice as slow
+        \item the time depends heavily on the thread scheduler
+        \item both ways will take about the same time
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-10}{作業系統, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Under what conditions are locks unnecessary for multi-threaded programs?
+    \begin{enumerate}[a.]
+        \item when the threads are all of the same class
+        \item when the threads are different classes
+        \item when the threads do not share data
+        \item when the shared data only has a single method
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-11 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-11}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Which of the following scenarios may not cause a deadlock among two threads?
+    \begin{enumerate}[I]
+        \item thread one is in an infinite loop and has acquired a lock
+        \item both threads are in an infinite loop, and one thread has acquired a lock
+        \item both threads are in an infinite loop, and both threads have acquired locks
+    \end{enumerate}
+    \begin{enumerate}[a.]
+        \item I
+        \item II
+        \item III
+        \item I, II and III
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-12 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-12}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    When a socket is created, which Internet address is used?
+    \begin{enumerate}[a.]
+        \item The address of the computer to which you want to connect
+        \item The address of your computer
+        \item The address of your ISP
+        \item The address of your proxy
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-13 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-13}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    How many recursive calls are made from the original call to fib(4) (not counting the original call)?
+    \begin{lstlisting}[language=Java]
+int fib(int n) {  // assumes n >= 0
+    if (n <= 1)
+        return n;
+    else
+        return (fib(n - 1) + fib(n - 2));
+}
+    \end{lstlisting}
+    \begin{enumerate}[a.]
+        \item 1
+        \item 2
+        \item 4
+        \item 8
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-14 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-14}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    A unique permutation is one that is different from any other generated permutation. How many unique permutations does the string ``aaa'' have?
+    \begin{enumerate}[a.]
+        \item 0
+        \item 1
+        \item 2
+        \item 3
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-15 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-15}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Why does the best recursive method usually run slightly slower than its iterative counterpart?
+    \begin{enumerate}[a.]
+        \item testing the terminating condition takes longer
+        \item each recursion method call takes processor time
+        \item multiple recursive cases must be considered
+        \item checking multiple terminating conditions take more processor time
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-16 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-16}{電腦網路與網際網路, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    The \blank\ standard defines interfaces and methods to analyze and modify the tree structure that represents an XML document.
+    \begin{enumerate}[a.]
+        \item JAXP
+        \item SAX
+        \item DOM
+        \item API
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-17 ---
+\begin{examtag}{107}{政治大學}{ITC}{題組}{I-17}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    The following code applies to questions 17-18
+    \begin{lstlisting}[language=Java]
+public interface Moveable{ void move();}
+public abstract class Animal implements Moveable{
+    private String name;
+    public abstract void eat();
+    public void move(){System.out.println("animal moves");}
+    public void sleep(){..}
+}
+public class Mammal extends Animal{
+    public void eat(){System.out.println("gimme meat!");}
+    public void regulateTemperature(){..}
+}
+public class Human extends Mammal{
+    public void think(){..}
+    public void move(){System.out.println("human walks");}
+}
+    \end{lstlisting}
+    \begin{enumerate}
+        \item[\textbf{17.}] What is the result of executing the following code:
+        \begin{lstlisting}[language=Java]
+Movable m = new Mammal();
+m.eat();
+        \end{lstlisting}
+        \begin{enumerate}[a.]
+            \item invoke Animal eat() method
+            \item invoke Movable eat() method
+            \item invoke Mammal eat() method
+            \item compiler error
+        \end{enumerate}
+        \item[\textbf{18.}] What is the result of executing the following code:
+        \begin{lstlisting}[language=Java]
+Animal a = new Human();
+Movable m = a;
+m.move();
+        \end{lstlisting}
+        \begin{enumerate}[a.]
+            \item invoke Animal move() method
+            \item invoke Movable move() method
+            \item invoke Human move() method
+            \item compiler error
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{II. Answer the following questions}
+
+% --- 題組 II-1 ---
+\begin{examtag}{107}{政治大學}{ITC}{題組}{II-1}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Describe the output for the following sequence of
+    \begin{enumerate}[a.]
+        \item Stack operations: \code{push(6)}, \code{push(3)}, \code{pop()}, \code{push(8)}, \code{pop()}
+        \item Queue operations: \code{enqueue(9)}, \code{enqueuer(8)}, \code{enqueuer(3)}, \code{dequeuer()}, \code{enqueuer(7)}, \code{dequeuer()}, \code{dequeue()}
+        \item Deque operations: \code{addFirst(2)}, \code{addFirst(9)}, \code{addLast(6)}, \code{removeLast()}, \code{last()}, \code{first()}, \code{removeFirst()}
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 II-2 ---
+\begin{examtag}{107}{政治大學}{ITC}{簡答（申論）題}{II-2}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Suppose an algorithm tasks 5 seconds to handle a data set of 1,000 records. Fill in the following table, which shows the approximate growth of the execution times depending on the complexity of the algorithm.
+    For example, because $3{,}000^2 / 1{,}000^2 = 9$, the algorithm would take 9 times as long, or 45 seconds, to handle a data set of 3,000 records.
+
+    \begin{center}
+    \begin{tabular}{lccccc}
+        \toprule
+        & $O(n)$ & $O(n^2)$ & $O(n^3)$ & $O(n \log(n))$ & $O(2^n)$ \\
+        \midrule
+        1,000  & 5  & 5  & 5 & 5 & 5 \\
+        2,000  & 10 &    &   &   & x \\
+        3,000  &    & 45 &   &   & x \\
+        10,000 &    &    &   &   & x \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 程式題 II-3 ---
+\begin{examtag}{107}{政治大學}{ITC}{程式題}{II-3}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Write a recursive method in JAVA, \code{void reverse()} that reverses a sentence. For example:
+    \begin{lstlisting}[language=Java]
+Sentence greeting = new Sentence("Hello!");
+greeting.reverse();
+System.out.println(greeting.getText());
+    \end{lstlisting}
+    Prints the string ``!olleH''. Implement a recursive solution by removing the first character, reversing a sentence consisting of the remaining text, and combining the two.
+\end{exercise}
+
+% --- 題組 II-4 ---
+\begin{examtag}{107}{政治大學}{ITC}{題組}{II-4}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Given the following tree T, please visit nodes in T with three traversal methods.
+    \begin{enumerate}[a.]
+        \item What is the POSTORDER traversal of T?
+        \item What is the INORDER traversal of T?
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NCCU_107_ITC_IM.pdf, Page 5, II-4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        treenode/.style={circle, draw, thick, minimum size=8mm, font=\sffamily},
+        edge/.style={thick}
+    ]
+        \node[treenode] (Q) at (0, 0) {Q};
+        \node[treenode] (F) at (-1.8, -1.2) {F};
+        \node[treenode] (U) at (1.8, -1.2) {U};
+        \node[treenode] (A) at (-2.7, -2.5) {A};
+        \node[treenode] (L) at (-0.9, -2.5) {L};
+        \node[treenode] (S) at (0.9, -2.5) {S};
+        \node[treenode] (Z) at (2.7, -2.5) {Z};
+        \node[treenode] (I) at (-1.6, -3.8) {I};
+        \node[treenode] (N) at (-0.2, -3.8) {N};
+
+        \draw[edge] (Q) -- (F);
+        \draw[edge] (Q) -- (U);
+        \draw[edge] (F) -- (A);
+        \draw[edge] (F) -- (L);
+        \draw[edge] (L) -- (I);
+        \draw[edge] (L) -- (N);
+        \draw[edge] (U) -- (S);
+        \draw[edge] (U) -- (Z);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}

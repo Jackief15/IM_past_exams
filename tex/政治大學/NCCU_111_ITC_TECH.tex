@@ -1,0 +1,369 @@
+% =========================================================================
+% File: NCCU_111_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_111_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{111學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{111學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{一、是非題（\underline{請使用 T 表示正確；F 表示錯誤}。）}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    假設有一個二進位數字 $D = 1011101$，且 $r = 3$，則 $D * 2^r$ 為十進位之 $1350$。
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    一隻 userspace 的程式想要與作業系統核心（kernel）溝通時，可以透過系統呼叫（system call），此時 CPU 會觸發一個系統中斷要求（system interrupt request），並查詢 interrupt vector table，找到後續 interrupt handlers（或稱 interrupt service routine）的位址，並執行相對應的中斷處理程式。
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Pipeline 是網路傳輸上重要的機制，可以使得 sender 同時傳送多的封包給 receiver。在 Go-Back-N 的 pipeline 機制中，若發生封包 timeout，則 sender 必定會一次性重傳 $N$ 個封包。
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    802.11ax 技術可支援 ISM 頻段的 2.4GHz 與 5GHz 頻段，其主要新技術為正交頻分多址（OFDMA），相較於傳統的 OFDM 架構，可使得使用頻譜的效率上升，但 OFDMA 需要較精確的時間同步。
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    考慮以下兩個資料庫表格與操作語法，\code{JOIN A and B where A.N < B.Y} 所產生新的資料庫表格共有三個 tuples。
+
+    \begin{center}
+    \begin{tabular}[t]{@{}c@{\hspace{2em}}c@{}}
+        \begin{tabular}{ccc}
+            \multicolumn{3}{c}{A relation} \\
+            \toprule
+            L & M & N \\
+            \midrule
+            X & P & 1 \\
+            Y & Q & 7 \\
+            Z & R & 6 \\
+            \bottomrule
+        \end{tabular}
+        &
+        \begin{tabular}{cc}
+            \multicolumn{2}{c}{B relation} \\
+            \toprule
+            X & Y \\
+            \midrule
+            9 & 7 \\
+            4 & 3 \\
+            \bottomrule
+        \end{tabular}
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+% [Audit-OK]
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-6}{電腦網路與網際網路, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    考慮 Dijkstra's Algorithm 中，若有 $N$ 個節點以及 $E$ 個邊，完成計算其最短路徑時間為 $\mathcal{O}(|N|^2)$，所需要交換的訊息數量為 $\mathcal{O}(|N| * |E|)$。
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-7}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    考慮以下兩個邏輯閘，若輸入皆為 $0$ 的時候，其輸出皆為 $0$。
+
+    % [TikZ Redraw] Source: NCCU_111_ITC_TECH.pdf, Page 1, Q7 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[thick, scale=0.85]
+        % Helper style: manual NAND and XOR gates (circuits.logic.US not loaded)
+        % --- Left Circuit: 4-NAND XOR ---
+        % Inputs
+        \draw (-0.2, 1.95) -- (0, 1.8) -- (-0.2, 1.65);
+        \draw (-0.2, 0.15) -- (0, 0.0) -- (-0.2, -0.15);
+
+        % NAND 1 (left center, y around 0.9)
+        \draw (1.2, 1.35) -- (1.2, 0.45) -- (1.55, 0.45) arc (-90:90:0.45) -- cycle;
+        \draw (2.07, 0.9) circle (0.07);
+        % Wiring to NAND 1
+        \draw (0, 1.8) -- (0.6, 1.8) |- (1.2, 1.1);
+        \draw (0, 0.0) -- (0.6, 0.0) |- (1.2, 0.7);
+
+        % NAND 2 (top right, y around 1.6)
+        \draw (3.2, 2.05) -- (3.2, 1.15) -- (3.55, 1.15) arc (-90:90:0.45) -- cycle;
+        \draw (4.07, 1.6) circle (0.07);
+        % Wiring to NAND 2
+        \draw (0.6, 1.8) -- (3.2, 1.8);
+        \draw (2.14, 0.9) -- (2.6, 0.9) |- (3.2, 1.4);
+
+        % NAND 3 (bottom right, y around 0.2)
+        \draw (3.2, 0.65) -- (3.2, -0.25) -- (3.55, -0.25) arc (-90:90:0.45) -- cycle;
+        \draw (4.07, 0.2) circle (0.07);
+        % Wiring to NAND 3
+        \draw (2.6, 0.9) |- (3.2, 0.4);
+        \draw (0.6, 0.0) -- (3.2, 0.0);
+
+        % NAND 4 (output gate, y around 0.9)
+        \draw (5.4, 1.35) -- (5.4, 0.45) -- (5.75, 0.45) arc (-90:90:0.45) -- cycle;
+        \draw (6.27, 0.9) circle (0.07);
+        % Wiring to NAND 4
+        \draw (4.14, 1.6) -- (4.8, 1.6) |- (5.4, 1.1);
+        \draw (4.14, 0.2) -- (4.8, 0.2) |- (5.4, 0.7);
+        % Output arrow
+        \draw (6.34, 0.9) -- (7.3, 0.9);
+        \draw (7.1, 1.05) -- (7.3, 0.9) -- (7.1, 0.75);
+
+        % --- Right Circuit: 2-XOR ---
+        \begin{scope}[xshift=8.2cm]
+            % Inputs
+            \draw (-0.2, 1.85) -- (0, 1.7) -- (-0.2, 1.55);
+            \draw (-0.2, 0.25) -- (0, 0.1) -- (-0.2, -0.05);
+
+            % XOR 1 (bottom, center around x=1.7, y=0.3)
+            \draw (1.1, -0.15) to[out=60,in=-60] (1.1, 0.75);
+            \draw (1.25, -0.15) to[out=60,in=-60] (1.25, 0.75);
+            \draw (1.25, 0.75) to[out=0,in=130] (2.4, 0.3) to[out=-130,in=0] (1.25, -0.15);
+            % Wiring to XOR 1
+            \draw (0, 1.7) -- (0.6, 1.7) |- (1.17, 0.5);
+            \draw (0, 0.1) -- (1.17, 0.1);
+
+            % XOR 2 (top right, center around x=4.0, y=1.5)
+            \draw (3.4, 1.05) to[out=60,in=-60] (3.4, 1.95);
+            \draw (3.55, 1.05) to[out=60,in=-60] (3.55, 1.95);
+            \draw (3.55, 1.95) to[out=0,in=130] (4.7, 1.5) to[out=-130,in=0] (3.55, 1.05);
+            % Wiring to XOR 2
+            \draw (0.6, 1.7) -- (3.47, 1.7);
+            \draw (2.4, 0.3) -- (2.95, 0.3) |- (3.47, 1.3);
+            % Output arrow
+            \draw (4.7, 1.5) -- (5.6, 1.5);
+            \draw (5.4, 1.65) -- (5.6, 1.5) -- (5.4, 1.35);
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-8}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    10.10.10.10 是屬於 private IP address，這是屬於 Class A 區段的 IP。一個 Class A 可以包含 $2^{24}$ 個 IP address。Class A 也可以表示為 /8。
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-9}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    NAT 的服務可以不需要依賴 DHCP。
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{111}{政治大學}{ITC}{選擇題}{I-10}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    子樹 K 的 BFS（Breadth First Search）之順序為 H、J、L、I、M、K。
+
+    % [TikZ Redraw] Source: NCCU_111_ITC_TECH.pdf, Page 1, Q10 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        every node/.style={font=\sffamily},
+        level 1/.style={sibling distance=42mm, level distance=11mm},
+        level 2/.style={sibling distance=22mm, level distance=11mm},
+        level 3/.style={sibling distance=13mm, level distance=11mm},
+        edge from parent/.style={draw, thick}
+    ]
+        \node {G}
+            child {node {D}
+                child {node {B}
+                    child {node {A}}
+                    child {node {C}}
+                }
+                child {node {F}
+                    child {node {E}}
+                    child[missing]
+                }
+            }
+            child {node {K}
+                child {node {I}
+                    child {node {H}}
+                    child {node {J}}
+                }
+                child {node {M}
+                    child {node {L}}
+                    child[missing]
+                }
+            };
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\subsection*{二、問答題}
+
+% --- 簡答（申論）題 II-1 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-1}{資料儲存與數位表示, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    網路封包標頭中常常使用 checksum 作為資料是否傳遞正確的檢查機制，請計算以下兩個十六位元的數字的 sum 以及 checksum 值？
+
+    \noindent\code{01100110 01100000} \quad \code{01010101 01010101}
+\end{exercise}
+
+% --- 簡答（申論）題 II-2 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-2}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    假設有一份 40 terabytes 的資料要從波士頓到拉斯維加斯的資料中心（約 2715.4 英里，4370 公里），若你有一條專用的 1Gbps 光纖（propagation speed $2.5 * 10^8\text{ m/s}$）於兩資料中心之間，請問使用光纖傳遞此資料較快，抑或是使用 FedEx over-night delivery（24 小時到貨）實體傳輸 40 terabytes 的硬碟較快？請給出計算過程與結果。
+\end{exercise}
+
+% --- 簡答（申論）題 II-3 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    請說明一個 12GB 的大型程式，如何在一個只有 8GB 實體記憶體的 64 位元電腦上被執行？請以作業系統中 context switch、memory \& process management 等觀念說明（但不限於這些觀念）。
+\end{exercise}
+
+% --- 簡答（申論）題 II-4 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-4}{電腦網路與網際網路, 計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    請說明以下加解密的流程之用意。
+
+    % [TikZ Redraw] Source: NCCU_111_ITC_TECH.pdf, Page 2, Q4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        box/.style={draw, rounded corners, minimum width=17mm, minimum height=9mm, align=center, font=\small\sffamily},
+        key/.style={draw, dashed, rounded corners, minimum width=22mm, minimum height=7mm, align=center, font=\footnotesize\sffamily},
+        doc/.style={draw, align=left, inner sep=2pt, font=\tiny\ttfamily},
+        arr/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+        \node[box] (S) at (0, 0) {Sender (S)};
+        \node[box] (E1) at (3.4, 0) {Encrypt};
+        \node[box] (E2) at (6.8, 0) {Encrypt};
+        \node[box] (R) at (12.6, -1.2) {Receiver (R)};
+        \node[key] (K1) at (3.4, -1.7) {R's Public Key};
+        \node[key] (K2) at (6.8, -1.7) {S's Private Key};
+
+        % Documents carried on each hop (plain text, then encrypted bits)
+        \node[draw, font=\scriptsize\bfseries\sffamily] at (1.7, 0.75) {TXT};
+        \node[doc] at (5.1, 1.0) {010\\111\\1100110\\1101101\\1100001};
+        \node[doc] at (8.9, 0.85) {010\\111\\1100110\\1101101\\1100001};
+
+        % Unlabelled network cloud
+        \draw[thick] (9.0, -1.45) to[out=170, in=190, looseness=1.8] (9.1, -0.95)
+            to[out=95, in=130, looseness=1.6] (9.75, -0.75)
+            to[out=70, in=100, looseness=1.6] (10.45, -0.85)
+            to[out=20, in=20, looseness=1.8] (10.5, -1.4)
+            to[out=-80, in=-60, looseness=1.4] (9.8, -1.6)
+            to[out=-110, in=-90, looseness=1.4] (9.0, -1.45);
+
+        \draw[arr] (S) -- (E1);
+        \draw[arr] (E1) -- (E2);
+        \draw[arr] (E2.east) -- (8.85, -0.75);
+        \draw[arr, dashed] (10.95, -1.2) -- (R.west);
+        \draw[arr] (K1) -- (E1);
+        \draw[arr] (K2) -- (E2);
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 II-5 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-5}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    試說明在類神經網路中，若遇到 overfitting 以及 imbalance 資料時，分別應該如何處理？
+\end{exercise}
+
+% --- 題組 II-6 ---
+\begin{examtag}{111}{政治大學}{ITC}{題組}{II-6}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    請說明下圖各區塊與線段的意義。
+
+    % [TikZ Redraw] Source: NCCU_111_ITC_TECH.pdf, Page 2, Q6 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[scale=0.95, >=Stealth]
+        % Axes
+        \draw[thick] (0, 0) -- (0, 4.3);
+        \draw[thick] (0, 0) -- (8.8, 0);
+
+        % Bell-shaped curve 1: Without disease (peak at x=2.8, ends at x=0.5 and x=5.1)
+        \draw[thin] (0.5, 0) .. controls (1.2, 2.0) and (2.1, 3.8) .. (2.8, 3.8)
+                             .. controls (3.5, 3.8) and (4.4, 2.0) .. (5.1, 0);
+
+        % Bell-shaped curve 2: With disease (peak at x=5.1, ends at x=2.8 and x=7.4)
+        \draw[very thick] (2.8, 0) .. controls (3.5, 2.0) and (4.4, 3.8) .. (5.1, 3.8)
+                                   .. controls (5.8, 3.8) and (6.7, 2.0) .. (7.4, 0);
+
+        % Vertical line A (x=2.8)
+        \draw[thick] (2.8, 0) -- (2.8, 4.2) node[above, font=\small\sffamily] {A};
+        % Vertical dashed threshold line (x=3.95)
+        \draw[dashed, thick] (3.95, 0) -- (3.95, 4.2);
+        % Vertical line B (x=5.1)
+        \draw[thick] (5.1, 0) -- (5.1, 4.2) node[above, font=\small\sffamily] {B};
+
+        % Labels inside regions
+        \node[align=center, font=\footnotesize\sffamily] at (1.9, 1.35) {True\\Negative};
+        \node[align=center, font=\footnotesize\sffamily] at (6.0, 1.35) {True\\Positive};
+
+        % Arrows for False Negative and False Positive
+        \node[align=center, font=\footnotesize\sffamily] (FN) at (1.9, -0.95) {False\\Negative};
+        \draw[->, thick] (FN.north east) -- (3.45, 0.55);
+
+        \node[align=center, font=\footnotesize\sffamily] (FP) at (6.0, -0.95) {False\\Positive};
+        \draw[->, thick] (FP.north west) -- (4.45, 0.55);
+
+        % Legend box
+        \node[draw, fill=gray!10, align=left, font=\scriptsize\sffamily, anchor=north west] at (6.8, 4.2) {
+            \begin{tabular}{@{}cl@{}}
+                \rule[0.5ex]{1.2em}{0.4pt} & Without disease \\
+                \rule[0.5ex]{1.2em}{1.2pt} & With disease \\
+                A & 100\% Sensitivity \\
+                B & 100\% Specificity
+            \end{tabular}
+        };
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[1)]
+        \item False Positive 區塊之線下面積之意義。
+        \item True Negative 之意義
+        \item 中間虛線之意義。
+        \item 標記為 A 之線段 100\% sensitivity 之意義。
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 II-7 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-7}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    請說明為何 802.11 的 RTS/CTS 功能可以解決 Hidden Terminal Problem。
+\end{exercise}
+
+% --- 簡答（申論）題 II-8 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-8}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    請寫出 \code{(A*B-C)*D+E} 的 1) expression tree、2) prefix 表示式以及 3) postfix 表示式。
+\end{exercise}
+
+% --- 簡答（申論）題 II-9 ---
+\begin{examtag}{111}{政治大學}{ITC}{簡答（申論）題}{II-9}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    請說明 Ethernet 的 binary back-off 機制。
+\end{exercise}
+
+% --- 程式題 II-10 ---
+\begin{examtag}{111}{政治大學}{ITC}{程式題}{II-10}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    請寫 pseudocode 解決以下問題。給定一個非負整數 $n$，請撰寫一個函式 \code{isPowerofTwo(n)}，若 $n$ 可表示為 $2^x$，且 $x$ 為整數，則該函式 return True，反之則 False。
+\end{exercise}

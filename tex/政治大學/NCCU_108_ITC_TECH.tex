@@ -1,0 +1,294 @@
+% =========================================================================
+% File: NCCU_108_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_108_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{108學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{108學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{一、是非題（\underline{請使用 Y 或 O 表示正確；N 或 X 表示錯誤}。）}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-1}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    在 binary tree 之中，一個 node 最多只有兩個 child。
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-2}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    在 stack 資料結構中，\code{pop()}函式總是會拿出 stack 最底層的 item。
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-3}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    $O(e^n) > O(n!)$
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-4}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    對一個 linked list 進行 \code{append()}動作時，time complexity 為 $O(n)$。註：\code{append()}是將 item 放置在 list 的最後方。
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    SMTP (simple mail transfer protocol)在傳送信件時，收信方的 UA (user agent)需要在線上。
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+% [Audit-OK]
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-6}{演算法基礎, 單源最短路徑}
+\end{examtag}
+\begin{exercise}
+    最基本的 Dijkstra's shortest path algorithm 時間複雜度是 $O(|V|^2)$，$|V|$為 node 之個數。
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-7}{資料儲存與數位表示, 資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    一個 64 位元的 CPU 最多可以定址 $2^{64}$ 個記憶體位址，因此理論上可使用 $2^{64}$ bit 的 RAM 空間。
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-8}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    一般來說，一個 subnet 的邊界應該是 router，而一個 router 不應該將 destination IP 屬於 \code{10.0.0.0/8} 以及 \code{192.168.0.0/16} 的封包傳送到 Internet。
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+% [Audit-OK]
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-9}{演算法基礎, 動態規劃}
+\end{examtag}
+\begin{exercise}
+    字串``GGTTGACTA''與字串``TGTTACGG''的 minimum edit distance 是 4。
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-10}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    在 relational database 中，foreign key 必為另一個 table 的 primary key。
+\end{exercise}
+
+% --- 選擇題 I-11 ---
+% [Audit-OK]
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{I-11}{資料抽象與資料結構, 雜湊表}
+\end{examtag}
+\begin{exercise}
+    對於一個設計良好的 hash function 來說，若其輸出的雜湊值是介於 $0$ 至 $N-1$ 之間。在該區間內，其輸出值的分佈應為 normal distribution。
+\end{exercise}
+
+\subsection*{二、選擇題（\underline{請選出所有的正確選項}）}
+
+% --- 選擇題 II-1 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    若八位元之浮點數字設計如下，請問下列何者數字無法被表示？
+
+    % [TikZ Redraw] Source: NCCU_108_ITC_TECH.pdf, Page 1, II-1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[font=\sffamily\small]
+        % Sign bit (1 box)
+        \draw[thick] (0, 0) rectangle (0.38, 0.72);
+        % Exponent (3 boxes)
+        \draw[thick] (0.65, 0) rectangle (1.03, 0.72);
+        \draw[thick] (1.15, 0) rectangle (1.53, 0.72);
+        \draw[thick] (1.65, 0) rectangle (2.03, 0.72);
+        % Mantissa (4 boxes)
+        \draw[thick] (2.30, 0) rectangle (2.68, 0.72);
+        \draw[thick] (2.80, 0) rectangle (3.18, 0.72);
+        \draw[thick] (3.30, 0) rectangle (3.68, 0.72);
+        \draw[thick] (3.80, 0) rectangle (4.18, 0.72);
+
+        % Bit positions bracket on the right
+        \draw[thick] (4.30, 0.72) -- (4.45, 0.72) -- (4.45, 0) -- (4.30, 0);
+        \draw[thick] (4.45, 0.36) -- (4.65, 0.36) node[right] {Bit positions};
+
+        % Sign bit pointer
+        \draw[thick] (0.19, 0) -- (0.19, -1.55) node[below] {\textbf{Sign bit}};
+
+        % Exponent bracket
+        \draw[thick] (0.84, -0.15) -- (0.84, -0.45) -- (1.84, -0.45) -- (1.84, -0.15);
+        \draw[thick] (1.34, -0.45) -- (1.34, -1.05) node[below] {Exponent};
+
+        % Mantissa bracket
+        \draw[thick] (2.49, -0.15) -- (2.49, -0.45) -- (3.99, -0.45) -- (3.99, -0.15);
+        \draw[thick] (3.24, -0.45) -- (3.24, -0.68) node[below] {Mantissa};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(A)]
+        \item $-15/2$
+        \item $31/32$
+        \item $-15/4$
+        \item $7/32$
+        \item 以上數字均可被表示
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-2 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-2}{資料儲存與數位表示, 資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    以下運算何者結果為 0？
+    \begin{enumerate}[(A)]
+        \item \code{(11010011 AND 01101010) AND 10000100}
+        \item \code{(10110101 OR 10101011) OR 01000000}
+        \item \code{(10010101 XOR 10101010) XOR 00111111}
+        \item \texttt{00000011 >{}> 2}
+        \item \code{NOT 1}
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-3 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    以下作業系統之描述，何者正確？
+    \begin{enumerate}[(A)]
+        \item 作業系統的分頁大小 (page size) 越小，page fault ratio 越大。
+        \item 作業系統的分頁大小 (page size) 越小，I/O 時間越長。
+        \item 作業系統的分頁大小 (page size) 越小，記憶體破碎程度越大。
+        \item 當系統中 process 數量太過多時，CPU 會有一大部分的時間在做 page fault。
+        \item 一般來說，page fault 與 system call 會伴隨出現。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-4 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    下列作業系統 deadlock 與 starvation 的敘述何者正確？
+    \begin{enumerate}[(A)]
+        \item Process 一定不可以搶奪其他 process 所持有的資源。
+        \item Deadlock 必定發生於某一 process 持有部分資源而又等待其他 process 所持有的資源。
+        \item Deadlock 會造成 CPU utilization 與 throughput 大幅降低。
+        \item 若有 preemptive 機制則可使 starvation 不發生。
+        \item 以上皆錯誤。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-5 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下網路技術之敘述何者正確？
+    \begin{enumerate}[(A)]
+        \item CSMA/CD 機制可以避免 collision。
+        \item CSMA/CA 機制可以避免 collision。
+        \item Hidden Terminal Problem 只會出現在無線網路的環境。
+        \item RTS/CTS 可以完全避免碰撞問題。
+        \item CSMA/CA 機制需要 receiver 回傳 ACK，而 receiver 能優先獲得頻道通訊權是因為 access point 已保留 receiver 之 ACK 通訊時間。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-6 ---
+\begin{examtag}{108}{政治大學}{ITC}{選擇題}{II-6}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下網際網路技術之敘述何者正確？
+    \begin{enumerate}[(A)]
+        \item TCP sender 的 retransmission 機制可由 sender 端 timeout 觸發或由 receiver 端 timeout 觸發。
+        \item TCP sender 每成功接收一個 ACK 便會加大 congestion window (cwnd)。
+        \item TCP receiver 每成功接收一個 message 便會加大 receiving window (rwnd)。
+        \item TCP 處於 slow start 階段時，成長速度較慢，其 cwnd 為線性成長。
+        \item 以上皆錯誤。
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{三、問答題}
+
+% --- 簡答（申論）題 III-1 ---
+\begin{examtag}{108}{政治大學}{ITC}{簡答（申論）題}{III-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    請說明一個 \code{192.168.100.0/24} 的 subnet 應該如何切割為四個子 subnets？請列出四個子 subnets 之 network id、IP range 以及 netmask，請使用 CIDR (Classless Inter-Domain Routing) 之表示法。
+\end{exercise}
+
+% --- 簡答（申論）題 III-2 ---
+\begin{examtag}{108}{政治大學}{ITC}{簡答（申論）題}{III-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    請以下兩表說明關聯式資料庫的兩個重要概念：(a) inner join、(b) cross join。
+
+    \begin{center}
+    \begin{tabular}[t]{cc}
+        \multicolumn{2}{c}{\textbf{雇員表(Employee)}} \\
+        \toprule
+        \textbf{LastName} & \textbf{DepartmentID} \\
+        \midrule
+        Rafferty & 31 \\
+        Jones & 33 \\
+        Steinberg & 33 \\
+        Robinson & 34 \\
+        Jasper & \texttt{NULL} \\
+        \bottomrule
+    \end{tabular}
+    \hspace{1.2cm}
+    \begin{tabular}[t]{cc}
+        \multicolumn{2}{c}{\textbf{部門表(Department)}} \\
+        \toprule
+        \textbf{DepartmentID} & \textbf{DepartmentName} \\
+        \midrule
+        31 & 銷售部 \\
+        33 & 工程部 \\
+        34 & 秘書 \\
+        35 & 市場部 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 III-3 ---
+% [Audit-OK]
+\begin{examtag}{108}{政治大學}{ITC}{簡答（申論）題}{III-3}{計算理論與密碼學, 雜湊表}
+\end{examtag}
+\begin{exercise}
+    試說明何謂「雜湊函數 (Hash Function)」？請舉出兩個雜湊函數應有的特點。
+\end{exercise}
+
+% --- 程式題 III-4 ---
+\begin{examtag}{108}{政治大學}{ITC}{程式題}{III-4}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    請寫出一份 pseudocode，其輸出內容為 1 至 100 的整數中，為偶數且不能被三整除，但可以被五整除的數字。
+\end{exercise}
+
+% --- 程式題 III-5 ---
+\begin{examtag}{108}{政治大學}{ITC}{程式題}{III-5}{資料儲存與數位表示, 演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    試完成以下的 \code{Dec_to_Hex()}函式，其函式之輸入是一個十進位整數 $n$，其輸出是一個起頭為\code{"0x"}的字串，該字串表示該 $n$ 值的十六進位數值。例如：輸入為十進位之整數 100 時，其輸出為\code{"0x64"}。十六進位數字請使用\code{"0123456789ABCDEF"}，亦可自行定義函式。
+\begin{lstlisting}[language=C++]
+string Dec_to_Hex(int n) {
+    string b = "0x";
+    ...
+    return b;
+}
+\end{lstlisting}
+\end{exercise}
+
+% --- 程式題 III-6 ---
+\begin{examtag}{108}{政治大學}{ITC}{程式題}{III-6}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    給定一集合 $S$，該 $S$ 包含 $n$ 個整數。請撰寫一個 pseudocode 函式，該函式可以輸出該集合 $S$ 的所有可能 subsets (也就是 $S$ 的 power set)。集合物件可使用 \code{empty()}、\code{add()}等自定義函式；函式亦可使用 recursive 寫法。
+\end{exercise}
+
+% --- 程式題 III-7 ---
+\begin{examtag}{108}{政治大學}{ITC}{程式題}{III-7}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    給定一個 unsorted array，該 array 包含 $n$ 個整數。試寫出一個 pseudocode function，可回傳該 unsorted array 中，最長連續項目的序列。例如：\code{[100, 4, 2, 1, 3]} 應輸出 \code{[1, 2, 3, 4]} 之序列。
+\end{exercise}

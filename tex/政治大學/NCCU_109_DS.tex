@@ -1,0 +1,91 @@
+% =========================================================================
+% File: NCCU_109_DS.tex
+% Source: pdf/政治大學/NCCU_109_DS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{109學年 政治大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{109學年 政治大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{Answer the following questions:}
+
+% --- 題組 I-1 ---
+\begin{examtag}{109}{政治大學}{DS}{題組}{I-1}{動態規劃}
+\end{examtag}
+\begin{exercise}
+    Find the longest common subsequence of $X$ and $Y$, where
+
+    \medskip
+    \noindent $X = \texttt{BAACBBSCHAA}$\\
+    $Y = \texttt{ABABCSCAH}$
+
+    \begin{enumerate}
+        % Note: original PDF prints uppercase I in L[I, j-1]
+        \item[\textbf{1.1}] Let $L[i, j]$ denote the longest common subsequence of $X[0..i]$ and $Y[0..j]$. ($X[0..-1]$ and $Y[0..-1]$ denote an empty string.). Show the equivalence relation on $L[i, j]$ with $L[i-1, j-1]$, $L[i-1, j]$ and $L[I, j-1]$ and the base cases.
+        \item[\textbf{1.2}] Describe a dynamic programming algorithm with the above equivalence relation to find the longest common subsequence between two strings $X[0..m]$ and $Y[0..n]$.
+        \item[\textbf{1.3}] Run the algorithm on the above $X$ and $Y$ and show the complete table on $L[i, j]$ ($-1 \le i \le 10$, $-1 \le j \le 8$) to derive the value of $L[10, 8]$.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{109}{政治大學}{DS}{題組}{I-2}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    AVL Binary Search Trees:
+    \begin{enumerate}
+        \item[\textbf{2.1}] Build an AVL binary search tree by inserting the following keys. (Hint: rebalance tri-nodes when the difference of heights of sub trees is larger than 1)
+
+        5, 6, 12, 7, 11, 35, 28, 16, 13, 29, 20, 2, 58, 18, 22, 42.
+        \item[\textbf{2.2}] From 2.1, show the tree after removing the key 22
+        \item[\textbf{2.3}] From 2.2, show the tree after removing the key 35
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-3 ---
+\begin{examtag}{109}{政治大學}{DS}{題組}{I-3}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Hash Tables:
+
+    Consider a hash table storing the following keys:
+
+    98, 77, 19, 29, 41, 82, 12, 108, 53, 25, 54, 42.
+
+    Let $N = 17$. $h(k) = k \bmod 17$.
+    \begin{enumerate}
+        \item[\textbf{3.1}] Show the hash table that handles collision with separate chaining.
+        \item[\textbf{3.2}] Show the hash table that handles collision with linear probing.
+        % Note: original PDF prints 3.2 for the third sub-question as well
+        \item[\textbf{3.2}] Show the hash table that handles collision with double hashing. (Let $d(k) = 11 - k \bmod 11$.)
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{109}{政治大學}{DS}{題組}{I-4}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Graph Constructions:
+
+    Tom plans to travel around Taiwan. Below is the cost between two places (undirected).
+
+    \medskip
+    \begin{tabular}{@{}l@{}}
+        Taipei, Kaoshiung, 850 \\
+        Taipei, Taidong, 750 \\
+        Taipei, Hualian, 500 \\
+        Hualian, Taidong, 350 \\
+        Hualian, GreenIsland, 1650 \\
+        Taidong, Kaoshiung, 450 \\
+        Taidong, GreenIsland, 800 \\
+        Kaoshiung, Kenting, 400 \\
+        Taidong, Kenting, 550 \\
+        Taipei, Taichung, 400 \\
+        Taichung, Nanto, 200 \\
+        Nanto, Hualian, 700 \\
+    \end{tabular}
+
+    \begin{enumerate}
+        \item[\textbf{4.1}] Draw an edge-list structure to represent the graph. A node carries the name and an edge carries the edge.
+        \item[\textbf{4.2}] Define a DFS algorithm to traverse all the nodes. Run the algorithm starting from ``Taipei'' and show the nodes and edges that are visited.
+        \item[\textbf{4.3}] Define a BFS algorithm to traverse all the nodes. Run the algorithm starting from ``Kaoshiung'' and show the nodes and edges that are visited.
+    \end{enumerate}
+\end{exercise}

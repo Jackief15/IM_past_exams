@@ -72,6 +72,7 @@ assert.ok(page.search('臺大114') >= count("q.s === '臺灣大學' && q.y === 1
 assert.equal(page.search('台大114'), page.search('臺大114'));
 assert.ok(page.search('成大115') >= count("q.s === '成功大學' && q.y === 115"));
 assert.ok(page.search('政大 113') >= count("q.s === '政治大學' && q.y === 113"));
+assert.ok(page.search('政大 資管組') >= count("q.s === '政治大學' && q.g === '資管組'"));
 assert.ok(page.search('NTU114') >= count("q.s === '臺灣大學' && q.y === 114"));
 assert.ok(page.search('複選題') >= count("(q.i || '').includes('複選題')"));
 for (const [i, story] of page.run('sharedText').entries()) {
@@ -158,6 +159,16 @@ assert.equal(plainMd.split('情境同第 1 題').length, 3);
 const mdNames = page.run(`unitText(byId.get('${essay}'))`);
 assert.ok(md({ source: true, units: true, space: true }).includes(`單元：${mdNames}`));
 assert.equal(md({ space: true }).split('作答筆記').length, 2);
+
+// 分組試卷（如政大資管組）：標題、精簡列、Markdown 與 LaTeX 下載皆標註組別
+const groupedId = page.run("DATA.questions.find((q) => q.g === '資管組')?.id");
+assert.ok(groupedId, '應存在標註資管組的題目');
+assert.ok(page.run(`label(byId.get('${groupedId}'))`).includes('計算機概論（資管組）'));
+assert.ok(page.run(`compactOrigin(byId.get('${groupedId}'))`).includes('資管組'));
+assert.ok(page.run(`questionCard(byId.get('${groupedId}')).innerHTML`).includes('（資管組） · '));
+assert.ok(page.run(`questionToMd(byId.get('${groupedId}'))`).includes('計算機概論（資管組）'));
+page.paper_ = { ids: [groupedId], title: '組別測試', source: true, units: false, space: false };
+assert.ok(page.run('buildTex(EXAM_TEX, paper_)').includes('{ITC（資管組）}'));
 
 // 載入中連點只載入、下載一次；失敗後可以重試
 let finished = false; // 若有 Promise 永遠不結束，node 會直接退出，不能當成通過

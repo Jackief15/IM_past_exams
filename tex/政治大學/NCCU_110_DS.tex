@@ -1,0 +1,41 @@
+% =========================================================================
+% File: NCCU_110_DS.tex
+% Source: pdf/政治大學/NCCU_110_DS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{110學年 政治大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{110學年 政治大學 資管所 資料結構與演算法（DS）}
+
+% --- 題組 I-1 ---
+\begin{examtag}{110}{政治大學}{DS}{題組}{I-1}{堆積排序與優先佇列, 雜湊表, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Consider the following keys: 2, 4, 26, 25, 13, 14, 51, 9, 17, 43, 68
+    \begin{enumerate}[1.]
+        \item Insert the keys into a min heap one by one. Reconstruct the heap when it violates the heap order (for all node $v$, $v.\text{key} > v.\text{parent}.\text{key}$). Show each step and the final result.
+        \item Insert the keys into a hash table that handles collision with double hashing. Let $N = 17$. $h(k) = k \bmod 17$. $d(k) = 13 - k \bmod 13$. Show each step and the final result.
+        \item Insert the keys into an AVL tree one by one. Reconstruct the AVL tree when it violates the AVL property (for all node $v$, $|v.\text{leftsubtree}.\text{height} - v.\text{rightsubtree}.\text{height}| \le 1$). Show each step and the final result.
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-1 ---
+\begin{examtag}{110}{政治大學}{DS}{題組}{II-1}{堆積排序與優先佇列, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    To sort the above keys in I, describe a sorting algorithm
+    \begin{enumerate}[1.]
+        \item that uses the heap constructed in I.1
+        \item that uses the AVL tree constructed in I.3
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 III-1 ---
+\begin{examtag}{110}{政治大學}{DS}{題組}{III-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Describe an algorithm to evaluate the expression $13 + 5 - 6 * 3 < 4 - 6 + 9 / 3$
+    \begin{enumerate}[1.]
+        \item that uses recursive call on the binary tree representation of the expression
+        \item that uses two stacks for operators and operands (values) respectively
+    \end{enumerate}
+\end{exercise}

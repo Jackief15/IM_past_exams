@@ -1,0 +1,319 @@
+% =========================================================================
+% File: NCCU_109_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_109_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{109學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{109學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{一、是非題（\underline{請使用 Y 或 O 表示正確；N 或 X 表示錯誤}。）}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    當輸入皆為 1 時，以下兩組邏輯閘的輸出皆為 1。
+
+    % [TikZ Redraw] Source: NCCU_109_ITC_TECH.pdf, Page 1, I-1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[thick, scale=0.95]
+        % Helper macro style via coordinates:
+        % Left Circuit: 4 NAND gates (XOR implementation)
+        % Input terminals
+        \draw (-0.2, 2.3) -- (0.0, 2.2) -- (-0.2, 2.1);
+        \draw (-0.2, 0.3) -- (0.0, 0.2) -- (-0.2, 0.1);
+        \coordinate (in1) at (0.0, 2.2);
+        \coordinate (in2) at (0.0, 0.2);
+
+        % Gate 1 (left-middle NAND) at center (1.4, 1.2)
+        \draw (0.95, 0.85) -- (0.95, 1.55) -- (1.45, 1.55) arc[start angle=90, end angle=-90, radius=0.35] -- cycle;
+        \draw[fill=white] (1.86, 1.2) circle[radius=0.06];
+
+        % Gate 2 (top-middle NAND) at center (3.1, 2.04)
+        \draw (2.65, 1.69) -- (2.65, 2.39) -- (3.15, 2.39) arc[start angle=90, end angle=-90, radius=0.35] -- cycle;
+        \draw[fill=white] (3.56, 2.04) circle[radius=0.06];
+
+        % Gate 3 (bottom-middle NAND) at center (3.1, 0.36)
+        \draw (2.65, 0.01) -- (2.65, 0.71) -- (3.15, 0.71) arc[start angle=90, end angle=-90, radius=0.35] -- cycle;
+        \draw[fill=white] (3.56, 0.36) circle[radius=0.06];
+
+        % Gate 4 (right NAND) at center (5.0, 1.2)
+        \draw (4.55, 0.85) -- (4.55, 1.55) -- (5.05, 1.55) arc[start angle=90, end angle=-90, radius=0.35] -- cycle;
+        \draw[fill=white] (5.46, 1.2) circle[radius=0.06];
+
+        % Wiring for Left Circuit
+        \draw (in1) -- (2.65, 2.2);
+        \draw (0.55, 2.2) |- (0.95, 1.36);
+        \draw (in2) -- (2.65, 0.2);
+        \draw (0.55, 0.2) |- (0.95, 1.04);
+
+        \draw (1.92, 1.2) -- (2.25, 1.2);
+        \draw (2.25, 1.2) |- (2.65, 1.88);
+        \draw (2.25, 1.2) |- (2.65, 0.52);
+
+        \draw (3.62, 2.04) -- (4.15, 2.04) |- (4.55, 1.36);
+        \draw (3.62, 0.36) -- (4.15, 0.36) |- (4.55, 1.04);
+
+        % Output arrow
+        \draw (5.52, 1.2) -- (6.35, 1.2);
+        \draw (6.15, 1.3) -- (6.35, 1.2) -- (6.15, 1.1);
+
+        % Right Circuit: 2 XOR gates (shifted right by 7.2)
+        \begin{scope}[xshift=7.2cm]
+            \draw (-0.2, 2.3) -- (0.0, 2.2) -- (-0.2, 2.1);
+            \draw (-0.2, 0.3) -- (0.0, 0.2) -- (-0.2, 0.1);
+            \coordinate (rin1) at (0.0, 2.2);
+            \coordinate (rin2) at (0.0, 0.2);
+
+            % XOR 1 (bottom-left) around (1.7, 0.4)
+            \draw (1.10, 0.0) .. controls (1.28, 0.4) .. (1.10, 0.8);
+            \draw (1.20, 0.0) .. controls (1.38, 0.4) .. (1.20, 0.8)
+                  .. controls (1.65, 0.8) and (1.95, 0.6) .. (2.15, 0.4)
+                  .. controls (1.95, 0.2) and (1.65, 0.0) .. (1.20, 0.0);
+
+            % XOR 2 (top-right) around (3.6, 2.0)
+            \draw (3.00, 1.6) .. controls (3.18, 2.0) .. (3.00, 2.4);
+            \draw (3.10, 1.6) .. controls (3.28, 2.0) .. (3.10, 2.4)
+                  .. controls (3.55, 2.4) and (3.85, 2.2) .. (4.05, 2.0)
+                  .. controls (3.85, 1.8) and (3.55, 1.6) .. (3.10, 1.6);
+
+            % Wiring for Right Circuit
+            \draw (rin1) -- (3.08, 2.2);
+            \draw (0.55, 2.2) |- (1.18, 0.6);
+            \draw (rin2) -- (1.18, 0.2);
+            \draw (2.15, 0.4) -- (2.60, 0.4) |- (3.08, 1.8);
+
+            % Output arrow
+            \draw (4.05, 2.0) -- (4.95, 2.0);
+            \draw (4.75, 2.1) -- (4.95, 2.0) -- (4.75, 1.9);
+        \end{scope}
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-2}{資料儲存與數位表示, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    在 IEEE 802.11b 的環境中，若只有一台主機以及一台 AP，傳遞 Full HD 24-bit 的未壓縮 30 fps 串流影片會是順暢的。
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    ICMP 封包的 IP header 中，其 protocol field 為 \code{0x01}；而 TCP 封包為 \code{0x06}，UDP 封包為 \code{0x11}。這三者為常見的 network layer protocols。
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-4}{資料處理與計算機架構, 作業系統}
+\end{examtag}
+\begin{exercise}
+    在現代的作業系統核心 (kernel) 與 CPU 中，MMU (memory management unit) 是利用 page tables 實現虛擬記憶體的 memory map 功能。這個功能可以節省 physical memory 的使用。
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-5}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    (P OR Q) 與 (not P) 兩式可邏輯推導至 (not Q)。
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-6}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    若將 Tower of Hanoi 遊戲的最少移動次數表示為 $H(n)$，$n$ 表示遊戲共有 $n$ 個 disks。其 $H(1) = 1$，$H(2) = 3$，$H(3) = 7$，$H(n) = 2^n - 1$。而使用單純的 recursion 計算 Fibonacci 數 $F(n) = F(n-1) + F(n-2)$ 時，其時間複雜度也是 $O(2^n)$。
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-7}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    在軟體工程中的白箱測試 (white-box testing) 中，進行 code coverage 測試時，測試工程師需要設計 test cases 將所有的 statement 都至少執行過一次。而黑箱測試 (block-box testing) 則因為無法取得 source code，所以在測試時不需要 programming knowledge。
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-8}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    根據以下 Customers 資料表，執行 SQL 語法 \code{SELECT COUNT(ID), Country FROM Customers GROUP BY Country;} 後，共會產生 4 筆資料。執行 \code{SELECT COUNT(ID), Country FROM Customers;} 後，共會產生 5 筆資料。
+
+    \begin{center}
+    \begin{tabular}{rllll}
+        \toprule
+        \textbf{ID} & \textbf{CustomerName} & \textbf{City} & \textbf{PostalCode} & \textbf{Country} \\
+        \midrule
+        1 & Alfreds Futterkiste & Berlin & 12209 & Germany \\
+        2 & Ana Trujillo Emparedados & México D.F. & 05021 & Mexico \\
+        3 & Antonio Moreno Taquería & México D.F. & 05023 & Mexico \\
+        4 & Around the Horn & London & WA1 1DP & UK \\
+        5 & Berglunds snabbköp & Luleå & S-958 22 & Sweden \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-9}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    在類神經網路演算法中，使用 L2-norm loss function (least squares error, LSE) 的主要目的是該函式是可微分的 (differentiable)，求其解較容易。而使用 L2 regularization 其主要目的是避免 overfitting。以上兩者無法同時使用。
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{I-10}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    K-Nearest Neighbor 是一種 supervised classification 演算法；k-means 是一種 unsupervised clustering 演算法。兩者的 k 值皆可由人工設定。
+\end{exercise}
+
+\subsection*{二、選擇題（\underline{請選出所有的正確選項}）}
+
+% --- 選擇題 II-1 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{II-1}{電腦網路與網際網路, 計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    下列資訊安全原理之敘述，何者正確？
+    \begin{enumerate}[(A)]
+        \item 甲方使用非對稱式加密演算法傳送資料至乙方，若要確保資料只能由乙方解讀，應使用甲方之公鑰加密資訊。
+        \item 甲方使用非對稱式加密演算法傳送資料至乙方，若要確保資料確實來自甲方，應使用甲方之密鑰加密資訊。
+        \item 甲方使用非對稱式加密演算法傳送資料至乙方，若要確保資料內容正確未被竄改，應使用甲方之密鑰加密資訊。
+        \item 甲乙兩方若要確保不產生中間人攻擊 (man-in-the-middle attack)，加密資訊前兩方應使用公開金鑰基礎建設 (Public Key Infrastructure, PKI) 取得一次性的對稱式加密金鑰。但 PKI 需要憑證頒發機構 (Certificate Authority, CA) 的支援。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-2 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{II-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    下列資料庫正規化 (normalization) 之敘述，何者正確？
+    \begin{enumerate}[(A)]
+        \item 正規化的程度越高，資料的重複性會降低
+        \item 正規化的程度越高，資料存取效能亦會越高
+        \item 正規化的程度越高，資料表格的數量亦會增多
+        \item 正規化程序可避免更新異常
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-3 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{II-3}{作業系統}
+\end{examtag}
+\begin{exercise}
+    下列作業系統之敘述，何者正確？
+    \begin{enumerate}[(A)]
+        \item 虛擬機器 (virtual machine) 和容器 (container) 的不同在於目前容器內外的作業系統必須是相同的，而虛擬機器內外的作業系統架構 (architecture) 可以不同。
+        \item 若一個 Linux 檔案的存取權限為 655，則此檔案擁有者之外的使用者可以執行該檔案。
+        \item 作業系統的分頁大小 (page size) 越大，page fault 的機率就越大。
+        \item 一組 parent 與 child process 會在 fork 時共享記憶體分頁 (page)，一旦分頁內容被其中一個 process 修改，在 CoW 的情況下，另一個 process 也會因為共享分頁而同步被修改。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-4 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{II-4}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    下列網際網路之敘述，何者正確？
+    \begin{enumerate}[(A)]
+        \item 連線 HTTP 與 SMTP 之前，可能需要 DNS server 幫忙解析 domain name。
+        \item P2P 檔案傳輸服務的瓶頸在於檔案持有者的上傳頻寬、下載者的最小頻寬、上傳頻寬的總和
+        \item Web proxy 可以減輕對外頻寬的負擔；local DNS server 可以減輕 root DNS server 的負擔。
+        \item 一個 TCP 的 socket 是以 src IP、dst IP、src port、dst port 四個值定義。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 II-5 ---
+\begin{examtag}{109}{政治大學}{ITC}{選擇題}{II-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    下列無線網路技術之敘述，何者正確？
+    \begin{enumerate}[(A)]
+        \item CSMA/CD 機制可以偵測 collision，CSMA/CA 機制可以避免 collision。
+        \item Hidden Terminal Problem 只會出現在無線網路的環境，且 RTS/CTS 可以完全避免此問題。
+        \item 802.11 frame 的 MAC address 在每一個 Layer 2 的 hop 之後，都會更換。
+        \item IP datagram 的 IP address 在每一個 Layer 3 的 hop 之後，都會更換。
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{三、問答題}
+
+% --- 簡答（申論）題 III-1 ---
+\begin{examtag}{109}{政治大學}{ITC}{簡答（申論）題}{III-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    試說明 NAT (network address translation) 運作之原理與 NAT table 建立與使用之步驟。
+\end{exercise}
+
+% --- 程式題 III-2 ---
+\begin{examtag}{109}{政治大學}{ITC}{程式題}{III-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    假定下方左資料表名為 \code{scores}，請寫出一個或複合多個 SQL 語法產生其右方之資料表，其內容為 \code{scores} 資料表之排名 (Rank)。請注意同分之 entries 應有相同的 Rank 值，並且下一個 Rank 值應為接續之數字，不應跳過。注意：可使用標準 \code{COUNT}、\code{DISTINCT}、\code{VIEW}、\code{ORDER BY}、\code{GROUP BY} 語法，勿使用個別 SQL server 特殊之 \code{rank} 或 \code{dense_rank} 語法。
+
+    \begin{center}
+    \begin{tabular}{rr}
+        \toprule
+        Id & Score \\
+        \midrule
+        1 & 3.50 \\
+        2 & 3.65 \\
+        3 & 4.00 \\
+        4 & 3.85 \\
+        5 & 4.00 \\
+        6 & 3.65 \\
+        \bottomrule
+    \end{tabular}
+    \hspace{1.5cm}
+    \begin{tabular}{rr}
+        \toprule
+        Score & Rank \\
+        \midrule
+        4.00 & 1 \\
+        4.00 & 1 \\
+        3.85 & 2 \\
+        3.65 & 3 \\
+        3.65 & 3 \\
+        3.50 & 4 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 III-3 ---
+\begin{examtag}{109}{政治大學}{ITC}{簡答（申論）題}{III-3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    試說明在機器學習領域中，何謂「模型 (model)」？以及如何評估模型的有效性？
+\end{exercise}
+
+% --- 簡答（申論）題 III-4 ---
+\begin{examtag}{109}{政治大學}{ITC}{簡答（申論）題}{III-4}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    試說明何謂「生成對抗網路 (Generative Adversarial Network, GAN 」以及「潛在空間 (latent space)」於 GAN 中的用途？請多以專業術語答題。
+\end{exercise}
+
+% --- 簡答（申論）題 III-5 ---
+% [Audit-OK]
+\begin{examtag}{109}{政治大學}{ITC}{簡答（申論）題}{III-5}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    試說明雲端運算的三個服務模型：IaaS、PaaS、SaaS。
+\end{exercise}
+
+% --- 程式題 III-6 ---
+\begin{examtag}{109}{政治大學}{ITC}{程式題}{III-6}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    \code{strstr()} 是各種程式語言中常見的字串函式，其定義是回傳某子字串 (sub-string) 出現於另一字串第一次出現之位置 (位置 index 從 0 開始計數)。請使用任意語言實作該函式。該函式應接收兩個字串變數 \code{s} 與 \code{t} 作為參數。該函式回傳一整數，表示 \code{s} 子字串在 \code{t} 字串之中第一次出現的位置。若 \code{s} 為空字串，則回傳 0。若 \code{s} 不為 \code{t} 的子字串，則回傳 -1。注意：若實作之答案包含其他內建字串函式，則不予計分。
+\end{exercise}
+
+% --- 程式題 III-7 ---
+\begin{examtag}{109}{政治大學}{ITC}{程式題}{III-7}{資料儲存與數位表示, 演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}[(a)]
+        \item 請寫一個 pseudocode function，而該函式可判別 (return True or False) 一個輸入的正整數 $n$ 是否為 2 的次方數，例如：1, 2, 4, 16, 32, 64, \dots。
+        \item 請再實作 a 小題，但請勿使用任何廣義的 loop 或 recursion，並請附上註解說明之。
+    \end{enumerate}
+\end{exercise}

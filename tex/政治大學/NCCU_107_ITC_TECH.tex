@@ -1,0 +1,408 @@
+% =========================================================================
+% File: NCCU_107_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_107_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{107學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{107學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{一、選擇題（答錯不倒扣）}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-1}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    若八位元之浮點數字設計如下，請問下列何者數字無法被表示？
+
+    % [TikZ Redraw] Source: NCCU_107_ITC_TECH.pdf, Page 1, I-1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[thick, scale=0.95]
+        % 8 bit positions: 1 sign bit, 3 exponent bits, 4 mantissa bits
+        \foreach \i in {0,...,7} {
+            \fill[gray!35] (\i*0.75, 0.15) rectangle ++(0.32, 0.45);
+            \draw[thick] (\i*0.75 - 0.04, 0) -- (\i*0.75 + 0.36, 0);
+        }
+        % Sign bit line and label
+        \draw (0.16, -0.1) -- (0.16, -1.6) node[below, font=\sffamily] {Sign bit};
+        % Exponent bracket and label (bits 1..3)
+        \draw (0.91, -0.2) -- (0.91, -0.55) -- (2.41, -0.55) -- (2.41, -0.2);
+        \draw (1.66, -0.55) -- (1.66, -1.2) node[below, font=\sffamily] {Exponent};
+        % Mantissa bracket and label (bits 4..7)
+        \draw (3.16, -0.2) -- (3.16, -0.55) -- (5.41, -0.55) -- (5.41, -0.2);
+        \draw (4.285, -0.55) -- (4.285, -0.95) node[below, font=\sffamily] {Mantissa};
+        % Bit positions bracket on the right
+        \draw (5.75, 0.62) -- (5.92, 0.62) -- (5.92, 0.13) -- (5.75, 0.13);
+        \draw (5.92, 0.375) -- (6.15, 0.375) node[right, font=\sffamily] {Bit positions};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}[(A)]
+        \item $1/2$
+        \item $-3/4$
+        \item $21/8$
+        \item $-7/16$
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-2}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    % Note: original PDF prints identical options (A) and (C): 010101001
+    以下二進位的位元數值何者不符合 even parity？
+    \begin{enumerate}[(A)]
+        \item \texttt{010101001}
+        \item \texttt{101010100}
+        \item \texttt{010101001}
+        \item \texttt{100010100}
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-3}{資料儲存與數位表示, 資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    以下運算何者結果為 1？
+    \begin{enumerate}[(A)]
+        \item \texttt{10010101 AND 01101010}
+        \item \texttt{10100101 OR 10101000}
+        \item \texttt{10010101 XOR 10101010}
+        \item \texttt{00000011 >> 2}
+        \item 以上皆非
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-4}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    以下二進位數字 \texttt{1110.0111} 所對應之十六進位數字為何？
+    \begin{enumerate}[(A)]
+        \item \texttt{14.4375}
+        \item \texttt{E.4375}
+        \item \texttt{14.7}
+        \item \texttt{E.7}
+        \item 以上皆非
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-5}{作業系統}
+\end{examtag}
+\begin{exercise}
+    以下作業系統之描述，何者錯誤？
+    \begin{enumerate}[(A)]
+        \item 在分時 (time-sharing) 的作業系統中，程序 (process) 交換的動作稱為 context switch。
+        \item 若程序 (process) 需要使用作業系統核心 (kernel) 的功能，可以呼叫 system call。
+        \item 主機板上的 clock 會定時向 CPU 發出 interrupt。
+        \item 作業系統中保存所有程序 (process) 的資料結構稱為 process table。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-6}{作業系統}
+\end{examtag}
+\begin{exercise}
+    下列哪一選項並不是造成資源 deadlock 的主要原因？
+    \begin{enumerate}[(A)]
+        \item 使用共享的資源 (sharable resource)
+        \item 分階段要求使用資源 (request on partial basis)
+        \item 不可中斷其他 process (no preemption)
+        \item 多任務的設計 (multi-tasking)
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-7}{資料儲存與數位表示, 資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    若某一電腦的 instruction pointer 之長度為 16 bits，請問其主記憶體最多為多少位元？
+    \begin{enumerate}[(A)]
+        \item $16$
+        \item $16 * 8$
+        \item $2^{16}$
+        \item $2^{16} * 8$
+        \item 以上皆非
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-8}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下網路技術之敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item 802.11ac 採用星狀 (star) 的網路拓樸 (topology)。
+        \item 802.11b 採用 CSMA/CA 的網路協定。
+        \item 802.3 採用 bus 的網路拓樸 (topology)。
+        \item 802.3 協定在發出封包前會先進行 carrier sense 的動作。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-9}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下網際網路技術之敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item DNS 服務負責解析 URL 以及 email server 的 domain name。
+        \item FTP 傳輸協定不具有加密帳號功能。
+        \item SMTP 協定是文字型的 email 通訊協定，無法傳輸圖片或檔案。
+        \item POP3 協定可將電子郵件下載至 email client 當中。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-10}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下關於 IP 網路之敘述何者正確？
+    \begin{enumerate}[(A)]
+        \item TCP 協定具有 flow control 以及 congestion control 之設計，因此 TCP 為 reliable 的 transport layer protocol。
+        \item UDP 協定在設計上不具有 retransmission 之功能。
+        \item IP 協定規定了如何在路由器 (router) 之間轉送封包。
+        \item ICMP 的封包被包含在 IP 封包之內，屬於第四層協定。
+        \item 以上皆正確
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-11 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-11}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    對於一個 sorted list 來說，binary search 演算方法的平均時間效率為？
+    \begin{enumerate}[(A)]
+        \item $O(\log n)$
+        \item $O(n \log n)$
+        \item $O(n)$
+        \item $O(n^2)$
+        \item 以上皆錯誤
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-12 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-12}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    以下關於複雜度的公式何者錯誤？
+    \begin{enumerate}[(A)]
+        \item $\mathrm{mod}(n) = O(1)$; \code{mod()} is the modulo operation.
+        \item $\mathrm{md5}(n) = O(n)$, \code{md5()} is Message-Digest Algorithm and $n$ is the size of message.
+        \item $3n^2 + 2n + 1 = O(n^2)$
+        \item $2^n + n! + n^2 + \log n + n + 1 = O(2^n)$
+        \item 以上皆正確
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-13 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-13}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    針對運算式 \texttt{x+y*z}，以下何者敘述錯誤？
+    \begin{enumerate}[(A)]
+        \item 其 prefix 表示式為 \texttt{+x*yz}
+        \item 其 postfix 表示式為 \texttt{xyz*+}
+        \item 其 expression tree 的 root 為 \texttt{+} 號
+        \item 其 expression tree 為 binary tree
+        \item 以上皆正確
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-14 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-14}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    MVC (model-view-control) 為軟體工程中常見的軟體開發架構，請問下列敘述何者為錯誤？
+    \begin{enumerate}[(A)]
+        \item Model 使資料庫專家進行資料管理和設計。
+        \item View 使介面設計人員進行圖形介面設計
+        \item Control 使程式設計師編寫邏輯與流程，轉發請求 (request)、處理請求。
+        \item MVC 的優點是耦合性低、重用性高、降低系統結構的複雜性。
+        \item MVC 的缺點是較不適合小型的開發專案。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-15 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-15}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    下列關於資料結構的敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item 在 stack 中，物件項目 (entry) 的增加或移除都會在 top 的位置。
+        \item 在 queue 中，物件項目 (entry) 的增加或移除都會在 head 的位置。
+        \item 在 tree 中，root 沒有 parent。
+        \item 在 tree 中，leaf 沒有 child。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-16 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-16}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    下列資料庫的原理敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item SELECT operation 作用在資料表 (table) 的列 (row) 上。
+        \item PROJECT operation 作用在資料表 (table) 的欄 (column) 上。
+        \item JOIN operation 若作用在兩個資料表 (分別有 5 列與 7 列) 時，共會產生 35 列資料。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-17 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-17}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    以下關於 relational database 之敘述，何者錯誤？
+    \begin{enumerate}[(A)]
+        \item Primary key 不為空值。
+        \item Relational database 通常可以保持資料的簡潔，減少重複的 (redundancy) 資料。
+        \item 將一個 relation 拆分為多個 relation 時，可能會造成資料遺失 (lossless decomposition)。
+        \item Foreign key 必為同一表格 (table) 之 primary key。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-18 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-18}{資料庫系統, 人工智慧}
+\end{examtag}
+\begin{exercise}
+    資料探勘 (data mining) 是指發掘數據中隱藏關係的技術。請問下列何者說明有誤？
+    \begin{enumerate}[(A)]
+        \item 監督式的學習演算方法必須在訓練時給定目標 (target)。
+        \item 非監督式的學習演算方法不需要在訓練時給定目標 (target)。
+        \item Outlier analysis 的目的是辨識出資料集中是否有不符合基準 (norm) 資料的資料點。
+        \item 分群 (clustering) 演算方法的精神是將資料根據相似度區分為多群。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-19 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-19}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    以下關於資訊安全偵測技術的敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item 誤用 (misuse) 偵測技術有高偵測率。
+        \item 誤用 (misuse) 偵測技術有低誤判率。
+        \item 異常 (anomaly) 偵測技術可能發現過去沒有見過的新攻擊。
+        \item 異常 (anomaly) 偵測技術描述的是正常 (norm) 的行為。
+        \item 以上皆正確。
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-20 ---
+\begin{examtag}{107}{政治大學}{ITC}{選擇題}{I-20}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    以下程式敘述何者錯誤？
+    \begin{enumerate}[(A)]
+        \item Java 是物件導向的程式語言。
+        \item Python 需要 interpreter 才能執行。
+        \item C 是 imperative 的程式語言。
+        \item Machine language 是 declarative 的程式語言。
+        \item 以上皆非
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{二、問答題}
+
+% --- 簡答（申論）題 II-1 ---
+\begin{examtag}{107}{政治大學}{ITC}{簡答（申論）題}{II-1}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    請說明物件導向的程式語言中，其兩個重要概念：(a) 封裝、(b) 繼承。
+\end{exercise}
+
+% --- 簡答（申論）題 II-2 ---
+\begin{examtag}{107}{政治大學}{ITC}{簡答（申論）題}{II-2}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    請依下圖例說明浮點數運算的兩個重要概念：(a) overflow、(b) truncation error（或稱之為 round-off error）。
+
+    % [TikZ Redraw] Source: NCCU_107_ITC_TECH.pdf, Page 4, II-2 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[thick, scale=0.95]
+        % 8 bit positions: 1 sign bit, 3 exponent bits, 4 mantissa bits
+        \foreach \i in {0,...,7} {
+            \fill[gray!35] (\i*0.75, 0.15) rectangle ++(0.32, 0.45);
+            \draw[thick] (\i*0.75 - 0.04, 0) -- (\i*0.75 + 0.36, 0);
+        }
+        % Sign bit line and label
+        \draw (0.16, -0.1) -- (0.16, -1.6) node[below, font=\sffamily] {Sign bit};
+        % Exponent bracket and label (bits 1..3)
+        \draw (0.91, -0.2) -- (0.91, -0.55) -- (2.41, -0.55) -- (2.41, -0.2);
+        \draw (1.66, -0.55) -- (1.66, -1.2) node[below, font=\sffamily] {Exponent};
+        % Mantissa bracket and label (bits 4..7)
+        \draw (3.16, -0.2) -- (3.16, -0.55) -- (5.41, -0.55) -- (5.41, -0.2);
+        \draw (4.285, -0.55) -- (4.285, -0.95) node[below, font=\sffamily] {Mantissa};
+        % Bit positions bracket on the right
+        \draw (5.75, 0.62) -- (5.92, 0.62) -- (5.92, 0.13) -- (5.75, 0.13);
+        \draw (5.92, 0.375) -- (6.15, 0.375) node[right, font=\sffamily] {Bit positions};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+% --- 簡答（申論）題 II-3 ---
+\begin{examtag}{107}{政治大學}{ITC}{簡答（申論）題}{II-3}{電腦網路與網際網路, 資料庫系統}
+\end{examtag}
+\begin{exercise}
+    試說明在一個網頁登入帳密的情況下，以下的輸入會造成何種資料庫的攻擊效果？並解釋其攻擊成功的原因與解決辦法。
+
+    \medskip
+    \begin{tabular}{@{}r@{\;\;}l@{}}
+        \textbf{UserID:} & \fbox{\texttt{Admin}} \\[2mm]
+        \textbf{Password:} & \fbox{\texttt{Any' or 1=1;}}
+    \end{tabular}
+\end{exercise}
+
+% --- 程式題 II-4 ---
+\begin{examtag}{107}{政治大學}{ITC}{程式題}{II-4}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    請寫出以下 pseudocode 之輸出內容。
+    \begin{lstlisting}
+for (i=1; i<5; i++)
+  for (j=i; j<13; j++)
+    if (i*j % 3 == 1)
+      print(i, j, '\n') // 輸出 i,j 與一個換行字元
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 II-5 ---
+\begin{examtag}{107}{政治大學}{ITC}{程式題}{II-5}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    試以記憶體之觀點說明以下 call by value 的 function call 為何無法交換 \code{main()} 中的 \code{a} 與 \code{b} 值？並請寫出修正後的 \code{main()} 以及 \code{swap()} 兩個函式。
+    \begin{lstlisting}[language=C]
+void swap(int a, int b) {
+    int temp = a;
+    a = b;
+    b = temp;
+}
+int main() {
+    int a = 1;
+    int b = 0;
+    swap(a, b);
+    return 0;
+}
+    \end{lstlisting}
+\end{exercise}
+
+% --- 程式題 II-6 ---
+\begin{examtag}{107}{政治大學}{ITC}{程式題}{II-6}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    % Note: original PDF prints "psudocode"
+    一個 self-dividing number 是指一個十進位的整數數字可以被其每一個位數的數字整除。例如，數字 128 可以被 1、2 與 8 整除，亦即 $128 \% 1 == 0$, $128 \% 2 == 0$, and $128 \% 8 == 0$。注意：self-dividing number 是不可以包含 0 這個數字的！請寫一份 psudocode 可以列出介於 0 至 100 之間的 self-dividing number。注意：請只寫出 psudocode，而不需要輸出答案。
+\end{exercise}
+
+% --- 程式題 II-7 ---
+\begin{examtag}{107}{政治大學}{ITC}{程式題}{II-7}{演算法基礎, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    迴文 (palindrome) 是指一個字串正讀與反讀其結果都相同。例如：\texttt{abba}、\texttt{abcdcba}、\texttt{qwerttrewq}。請設計一函式能判斷輸入之字串是否為迴文，若是迴文則回傳 \code{true}；若非則回傳 \code{false}。
+\end{exercise}

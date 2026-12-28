@@ -1,0 +1,190 @@
+% =========================================================================
+% File: NCCU_115_DS.tex
+% Source: pdf/政治大學/NCCU_115_DS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{115學年 政治大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{115學年 政治大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{Tree Traversal and Heap Construction}
+
+\begin{examtag}{115}{政治大學}{DS}{程式題}{I-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Figure 1 shows a binary tree in which each node stores a string.
+
+    % [TikZ Redraw] Source: NCCU_115_DS.pdf, Page 1, Figure 1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        treenode/.style={rectangle, draw=black, fill=black!90, text=white, rounded corners=2pt, inner xsep=8pt, inner ysep=5pt, font=\sffamily\small},
+        edge/.style={thick}
+    ]
+        \node[treenode] (root) at (0, 0) {Computers\textquotedbl{}R\textquotedbl{}Us};
+        \node[treenode] (sales) at (-3.2, -1.4) {Sales};
+        \node[treenode] (mfg) at (3.2, -1.4) {Manufacturing};
+        \node[treenode] (us) at (-5.2, -2.8) {US};
+        \node[treenode] (intl) at (-1.8, -2.8) {International};
+        \node[treenode] (laptops) at (1.6, -2.8) {Laptops};
+        \node[treenode] (desktops) at (4.5, -2.8) {Desktops};
+        \node[treenode] (asia) at (-3.0, -4.2) {Asia};
+        \node[treenode] (canada) at (-0.6, -4.2) {Canada};
+
+        \draw[edge] (root) -- (sales);
+        \draw[edge] (root) -- (mfg);
+        \draw[edge] (sales) -- (us);
+        \draw[edge] (sales) -- (intl);
+        \draw[edge] (mfg) -- (laptops);
+        \draw[edge] (mfg) -- (desktops);
+        \draw[edge] (intl) -- (asia);
+        \draw[edge] (intl) -- (canada);
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Figure 1. A Binary Tree of Computers\textquotedbl{}R\textquotedbl{}Us}
+    \end{center}
+
+    Define a recursive \textbf{pre-order} traversal algorithm that prints the strings stored in the nodes of a binary tree. You may write the algorithm in pseudocode or Java. Then, apply your algorithm to the binary tree shown in Figure 1 and write down the resulting output sequence.
+\end{exercise}
+
+\begin{examtag}{115}{政治大學}{DS}{簡答（申論）題}{I-2}{堆積排序與優先佇列}
+\end{examtag}
+\begin{exercise}
+    Construct a min heap by inserting the strings one by one in the order obtained from Q1. The heap ordering rule is defined as follows:
+    \begin{enumerate}[(1)]
+        \item Strings with shorter length have higher priority.
+        \item If two strings have the same length, they are compared lexicographically from left to right using the Ord encoding defined below.
+    \end{enumerate}
+    The character encoding Ord is defined as:
+    \begin{quote}
+        \texttt{Ord('A') = 1, Ord('B') = 2, ..., Ord('Z') = 26}\\
+        \texttt{Ord('a') = 27, Ord('b') = 28, ..., Ord('z') = 52}\\
+        \texttt{Ord('\textquotedbl{}') = 0}
+    \end{quote}
+    Draw the heap as a binary tree after all insertions.
+\end{exercise}
+
+\subsection*{AVL Tree Construction}
+
+\begin{examtag}{115}{政治大學}{DS}{程式題}{II-3}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Figure 1 shows a binary tree in which each node stores a string.
+
+    % [TikZ Redraw] Source: NCCU_115_DS.pdf, Page 1, Figure 1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        treenode/.style={rectangle, draw=black, fill=black!90, text=white, rounded corners=2pt, inner xsep=8pt, inner ysep=5pt, font=\sffamily\small},
+        edge/.style={thick}
+    ]
+        \node[treenode] (root) at (0, 0) {Computers\textquotedbl{}R\textquotedbl{}Us};
+        \node[treenode] (sales) at (-3.2, -1.4) {Sales};
+        \node[treenode] (mfg) at (3.2, -1.4) {Manufacturing};
+        \node[treenode] (us) at (-5.2, -2.8) {US};
+        \node[treenode] (intl) at (-1.8, -2.8) {International};
+        \node[treenode] (laptops) at (1.6, -2.8) {Laptops};
+        \node[treenode] (desktops) at (4.5, -2.8) {Desktops};
+        \node[treenode] (asia) at (-3.0, -4.2) {Asia};
+        \node[treenode] (canada) at (-0.6, -4.2) {Canada};
+
+        \draw[edge] (root) -- (sales);
+        \draw[edge] (root) -- (mfg);
+        \draw[edge] (sales) -- (us);
+        \draw[edge] (sales) -- (intl);
+        \draw[edge] (mfg) -- (laptops);
+        \draw[edge] (mfg) -- (desktops);
+        \draw[edge] (intl) -- (asia);
+        \draw[edge] (intl) -- (canada);
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Figure 1. A Binary Tree of Computers\textquotedbl{}R\textquotedbl{}Us}
+    \end{center}
+
+    Define an \textbf{in-order} traversal algorithm that prints the strings stored in the nodes of a binary tree. Apply it to the tree in Figure 1 and write down the resulting output sequence.
+\end{exercise}
+
+\begin{examtag}{115}{政治大學}{DS}{簡答（申論）題}{II-4}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Construct an AVL tree by inserting the strings one by one according to the output sequence of Q3. Use the same string comparison rule as in Q2 when ordering keys in the AVL tree. Clearly indicate where rotations occur and show the resulting tree.
+
+    \medskip
+    \noindent String comparison rule in Q2:
+    \begin{enumerate}[(1)]
+        \item Strings with shorter length have higher priority.
+        \item If two strings have the same length, they are compared lexicographically from left to right using the Ord encoding defined below.
+    \end{enumerate}
+    The character encoding Ord is defined as:
+    \begin{quote}
+        \texttt{Ord('A') = 1, Ord('B') = 2, ..., Ord('Z') = 26}\\
+        \texttt{Ord('a') = 27, Ord('b') = 28, ..., Ord('z') = 52}\\
+        \texttt{Ord('\textquotedbl{}') = 0}
+    \end{quote}
+\end{exercise}
+
+\subsection*{Hash Table Construction}
+
+\begin{examtag}{115}{政治大學}{DS}{程式題}{III-5}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    Figure 1 shows a binary tree in which each node stores a string.
+
+    % [TikZ Redraw] Source: NCCU_115_DS.pdf, Page 1, Figure 1 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        treenode/.style={rectangle, draw=black, fill=black!90, text=white, rounded corners=2pt, inner xsep=8pt, inner ysep=5pt, font=\sffamily\small},
+        edge/.style={thick}
+    ]
+        \node[treenode] (root) at (0, 0) {Computers\textquotedbl{}R\textquotedbl{}Us};
+        \node[treenode] (sales) at (-3.2, -1.4) {Sales};
+        \node[treenode] (mfg) at (3.2, -1.4) {Manufacturing};
+        \node[treenode] (us) at (-5.2, -2.8) {US};
+        \node[treenode] (intl) at (-1.8, -2.8) {International};
+        \node[treenode] (laptops) at (1.6, -2.8) {Laptops};
+        \node[treenode] (desktops) at (4.5, -2.8) {Desktops};
+        \node[treenode] (asia) at (-3.0, -4.2) {Asia};
+        \node[treenode] (canada) at (-0.6, -4.2) {Canada};
+
+        \draw[edge] (root) -- (sales);
+        \draw[edge] (root) -- (mfg);
+        \draw[edge] (sales) -- (us);
+        \draw[edge] (sales) -- (intl);
+        \draw[edge] (mfg) -- (laptops);
+        \draw[edge] (mfg) -- (desktops);
+        \draw[edge] (intl) -- (asia);
+        \draw[edge] (intl) -- (canada);
+    \end{tikzpicture}
+
+    \smallskip
+    {\small Figure 1. A Binary Tree of Computers\textquotedbl{}R\textquotedbl{}Us}
+    \end{center}
+
+    Define a \textbf{post-order} traversal algorithm that prints the strings stored in the nodes of a binary tree. Apply it to the tree in Figure 1 and write down the resulting output sequence.
+\end{exercise}
+
+\begin{examtag}{115}{政治大學}{DS}{簡答（申論）題}{III-6}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Construct a hash table of size 13 by inserting the strings in the order obtained from Q5. Use double hashing to resolve collisions.
+
+    \medskip
+    \noindent The character encoding Ord is defined as:
+    \begin{quote}
+        \texttt{Ord('A') = 1, Ord('B') = 2, ..., Ord('Z') = 26}\\
+        \texttt{Ord('a') = 27, Ord('b') = 28, ..., Ord('z') = 52}\\
+        \texttt{Ord('\textquotedbl{}') = 0}
+    \end{quote}
+
+    \medskip
+    \noindent For a string $s$:
+    \begin{align*}
+        \mathrm{HashCode}(s) &= \text{the sum of } \mathrm{Ord}(c) \text{ for each character } c \text{ in } s. \\
+        &\quad \text{(Use the Ord encoding defined above.)} \\
+        \mathrm{H}(s) &= \mathrm{HashCode}(s) \bmod 13 \\
+        \mathrm{D}(s) &= 11 - (\mathrm{HashCode}(s) \bmod 11)
+    \end{align*}
+    The $i^{\text{th}}$ probe position is given by $(\mathrm{H}(s) + i \cdot \mathrm{D}(s)) \bmod 13$, for $i = 0, 1, 2, \dots$
+
+    \medskip
+    \noindent You may assume that the probing sequence will not cycle and that an empty slot will always be found. Show the probing sequence ($i = 0, 1, 2, \dots$) for each insertion.
+\end{exercise}

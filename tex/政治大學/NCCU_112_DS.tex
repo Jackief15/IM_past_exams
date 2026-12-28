@@ -1,0 +1,72 @@
+% =========================================================================
+% File: NCCU_112_DS.tex
+% Source: pdf/政治大學/NCCU_112_DS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{112學年 政治大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{112學年 政治大學 資管所 資料結構與演算法（DS）}
+
+\subsection*{I. Dynamic Programming:}
+
+% --- 題組 I-1 ---
+\begin{examtag}{112}{政治大學}{DS}{題組}{I-1}{動態規劃}
+\end{examtag}
+\begin{exercise}
+    Given two strings $X$ and $Y$, the longest common subsequence (LCS) problem is to find a longest subsequence common to both $X$ and $Y$.
+    \begin{enumerate}
+        \item[\textbf{1.1}] \code{L[m,n]} denote the LCS of two strings \code{X[0..m]} and \code{Y[0..n]}. Define the recurrence equation on \code{L[m,n]}, and define the dynamic programming algorithm to solve the LCS problem.
+        \item[\textbf{1.2}] Consider the following two strings:
+        \begin{align*}
+            X &= \texttt{ACACACBAACCAA} \\
+            Y &= \texttt{CAACABCACA}
+        \end{align*}
+        Show the complete table $L$ to compute \code{L[12, 9]}.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{II. AVL and Splay Binary Search Tree:}
+
+% --- 題組 II-1 ---
+\begin{examtag}{112}{政治大學}{DS}{題組}{II-1}{二元搜尋樹, 紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    An AVL tree is a binary search tree where the difference on height of sub trees is less than or equal to 1. A Splay tree is a binary search tree where a node is splayed after it is accessed. ``splay'' means to move the splay node to the root. For \code{T.get(k)}, the splay node is the node that has key $k$, or the parent node of the exiting external node. For \code{T.put(k)}, the splay node is the node that has key $k$.
+    \begin{enumerate}
+        \item[\textbf{2.1}] Build an AVL tree $T$ by inserting the following keys one by one.
+        \[
+            108, 72, 99, 29, 97, 22, 69, 120, 208, 27, 33, 53, 54, 48, 26, 49.
+        \]
+        \item[\textbf{2.2}] Define a sorting algorithm that takes $T$ and prints its keys in an increasing order. Apply the algorithm on the tree constructed in 2.1.
+        \item[\textbf{2.3}] Consider the result of 2.2 as a splay tree $T$. Show $T$ and the result after calling \code{T.put(118)}
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{III. Hash Table:}
+
+% --- 題組 III-1 ---
+\begin{examtag}{112}{政治大學}{DS}{題組}{III-1}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Consider a hash table storing the following keys:
+    \[
+        108, 72, 99, 29, 97, 22, 69, 120, 208, 27, 33, 53, 54, 48, 26, 49.
+    \]
+    Let $N=27$. $h(k) = k \bmod 27$.
+    \begin{enumerate}
+        \item[\textbf{3.1}] Show the hash table that handles collision with liner probing.
+        \item[\textbf{3.2}] Show the hash table that handles collision with double hashing. Let $d(k) = 13 - (k \bmod 13)$.
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{IV. Tree Traversal:}
+
+% --- 題組 IV-1 ---
+\begin{examtag}{112}{政治大學}{DS}{題組}{IV-1}{基礎資料結構}
+\end{examtag}
+\begin{exercise}
+    \begin{enumerate}
+        \item[\textbf{4.1}] Represent the expression $9 * (3 * 5) - 28/(8 - 1) < 105 + 2 * (3 + 4) - 18$ using a binary tree. (An internal node stores an operator, e.g., \code{*}, \code{/}, \code{+}, \code{-}, and an external node stores a value, e.g., 3, 5.)
+        \item[\textbf{4.2}] Write the pseudo code that evaluates such kind of an expression.
+        \item[\textbf{4.3}] Write the pseudo code that prints a binary tree expression given the root node $v$ with correct parentheses.
+    \end{enumerate}
+\end{exercise}

@@ -1,0 +1,331 @@
+% =========================================================================
+% File: NCCU_113_ITC_TECH.tex
+% Source: pdf/政治大學/NCCU_113_ITC_TECH.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{113學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+\addcontentsline{toc}{section}{113學年 政治大學 資管所 計算機概論（ITC｜科技組）}
+
+\subsection*{I. Multiple choice questions}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-1}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    The CAP theorem explains some of the competing requirements in a distributed system with replication. Which statements are accurate regarding this theorem?
+    \begin{enumerate}[A)]
+        \item C means ``Consistency'', which guarantees that the nodes will have the same copies of a replicated data item in various transactions.
+        \item A means ``Atomicity'', which guarantees that each transaction is a single unit that either succeeds completely or fails completely.
+        \item P means ``Partition tolerance'', which guarantees that the system can continue operating even if the network fails and the nodes form disconnected partitions.
+        \item Distributed databases like MongoDB and Cassandra tend to prioritize ``C'' and ``P'' at the cost of sacrificing ``A''.
+        \item A MySQL database configured in the Master-Slave setting satisfies ``C'' and ``A'' but compromises ``P''.
+    \end{enumerate}
+    (1) AB \quad (2) AC \quad (3) CD \quad (4) DE \quad (5) BD
+\end{exercise}
+
+% --- 選擇題 I-2 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-2}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Which statements about SQL and NoSQL databases are most accurate?
+    \begin{enumerate}[A)]
+        \item SQL is based on a structured query language with a fixed schema, while NoSQL is schema-less and can store unstructured data.
+        \item NoSQL is designed to handle distributed data stores, making them a common choice for cloud storage and big data applications.
+        \item Database normalization (i.e.\ 1NF, 2NF, 3NF, and 4NF) does not apply to NoSQL databases.
+        \item NoSQL databases often sacrifice some of the ACID (Atomicity, Consistency, Isolation, Durability) properties for better scalability and performance.
+        \item SQL is predominantly better at handling complex queries due to its rigid and well-defined schema.
+    \end{enumerate}
+    (1) ABD \quad (2) BCD \quad (3) ABC \quad (4) ABDE \quad (5) ABCDE
+\end{exercise}
+
+% --- 選擇題 I-3 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Which statements are most accurate regarding network protocol behavior and standards?
+    \begin{enumerate}[A)]
+        \item OSPF is a routing protocol that calculates the shortest path for data packets to travel within an IP network using a path cost metric.
+        \item ARP operates at the Internet layer to translate network addresses such as IP addresses into physical MAC (Media Access Control) addresses.
+        \item ICMP is used for establishing and managing session states, often implemented at the Transport layer, alongside TCP and UDP.
+        \item HTTP/2 introduces multiplexing of requests over a single TCP connection to reduce the amount of required connections.
+        \item SSL/TLS protocols work at the Network layer to provide secure encryption capabilities for data packets transmitted across networks.
+    \end{enumerate}
+    (1) AB \quad (2) BC \quad (3) AD \quad (4) CD \quad (5) DE
+\end{exercise}
+
+% --- 選擇題 I-4 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-4}{作業系統}
+\end{examtag}
+\begin{exercise}
+    What are the pros and cons of using threads compared to processes in parallel programming?
+    \begin{enumerate}[A)]
+        \item Threads lead to more efficient system resource utilization than separate processes.
+        \item Threads have lower context-switch overhead because they do not need to switch the memory space.
+        \item Processes are more resilient to errors since one process crashing does not affect other processes. In contrast, thread errors can cause the entire process to crash.
+        \item Threads need more complex synchronization mechanisms to manage shared resources and to avoid concurrency issues.
+        \item Processes are generally easier to implement and debug, while threads can introduce complicated debugging scenarios because of shared state and asynchronous execution.
+    \end{enumerate}
+    (1) ABE \quad (2) BCD \quad (3) ACE \quad (4) ABD \quad (5) ABCDE
+\end{exercise}
+
+% --- 選擇題 I-5 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-5}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    Which statements about the Unified Modeling Language (UML) are most accurate?
+    \begin{enumerate}[A)]
+        \item Sequence diagram shows the interaction between objects in a system by modeling messages exchanged between them over time.
+        \item Activity diagram shows the workflow of a system by modeling activities, actions, and control flows.
+        \item Use case diagram shows the functionality of a system by modeling actors, use cases, and their relationships.
+        \item Composition represents a ``has-a'' relationship, while Aggregation represents an ``is-part-of'' relationship between the aggregated object and the aggregate object.
+        \item A UML use case describes the overall behavior of the system from the perspective of the system.
+    \end{enumerate}
+    (1) AED \quad (2) ABC \quad (3) BCD \quad (4) BDE \quad (5) ABCDE
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-6}{電腦網路與網際網路, 計算理論與密碼學}
+\end{examtag}
+\begin{exercise}
+    Which statements are most accurate regarding cybersecurity?
+    \begin{enumerate}[A)]
+        \item A rootkit is a set of specialized tools for system administrators to manage and monitor system security.
+        \item A Zero-Day attack targets a vulnerability after the vulnerability is disclosed and before it is fixed.
+        \item Post-quantum cryptography exploits quantum mechanics to secure communication and enhance cryptography.
+        \item Social engineering is a type of attack that manipulates individuals into sharing confidential information that they should not share.
+        \item Two-factor authentication (2FA) is a security process aiming to prevent the Man-in-the-Middle attack.
+    \end{enumerate}
+    (1) AB \quad (2) BC \quad (3) CD \quad (4) BD \quad (5) AD
+\end{exercise}
+
+% --- 選擇題 I-7 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-7}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements accurately describes the mechanisms of the GPT (Generative Pre-trained Transformer) architecture?
+    \begin{enumerate}[A)]
+        \item GPT uses an attention mechanism to focus on relevant parts of the input sequence and to facilitate context-aware text generation.
+        \item GPT uses a pre-training phase on a large text corpus to learn general language patterns before fine-tuning on task-specific datasets.
+        \item GPT uses recurrent neural layers that process input text sequentially, retaining state information across different positions in the text.
+        \item GPT uses reinforcement learning to improve its predictions based on user feedback.
+        \item GPT relies on stacked transformer blocks that utilize both self-attention and feed-forward neural networks within each block.
+    \end{enumerate}
+    (1) ABE \quad (2) BCD \quad (3) ACE \quad (4) BCE \quad (5) ABCDE
+\end{exercise}
+
+% --- 選擇題 I-8 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-8}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    Which of the following statements are correct about Redundant Array of Independent Disks (RAID)?
+    \begin{enumerate}[A)]
+        \item RAID 0 offers no data redundancy and distributes data across all disks to improve performance through stripping.
+        \item RAID 1 substantially increases read and write speeds while offering complete data redundancy by mirroring data across all disks.
+        \item RAID 5 requires at least three disks and provides data redundancy by distributing parity information across all disks in the array.
+        \item RAID 6 is like RAID 5 but requires only two disks and uses double striping instead of parity for fault tolerance.
+        \item RAID 10 (1+0) can tolerate the failure of at least one drive in each mirrored pair and typically requires more storage capacity than RAID 5 or 6.
+    \end{enumerate}
+    (1) ABE \quad (2) BCD \quad (3) ACE \quad (4) BCE \quad (5) ABCDE
+\end{exercise}
+
+% --- 選擇題 I-9 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-9}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    Which statements about software development are most accurate?
+    \begin{enumerate}[A)]
+        \item Waterfall development sets clear milestones in each stage and moves to the next stage only after the goal of the current stage is fulfilled.
+        \item Waterfall development appreciates a high degree of customer involvement so that the project outcome can be adjusted in a timely manner.
+        \item Waterfall development is more suitable than Agile when multiple software components must be designed in parallel for final integration.
+        \item Agile allows the team members to be involved with other work depending on the phases, while Waterfall demands highly devoted team members throughout the development.
+        \item Agile relies on careful documentation and testing to ensure the quality and understanding of the software deliverables.
+    \end{enumerate}
+    (1) AD \quad (2) BC \quad (3) AE \quad (4) AC \quad (5) CE
+\end{exercise}
+
+% --- 選擇題 I-10 ---
+\begin{examtag}{113}{政治大學}{ITC}{選擇題}{I-10}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    What statements about open-source licenses are most accurate?
+    \begin{enumerate}[A)]
+        \item If the software uses GPL-licensed code, it must disclose source code when it is distributed.
+        \item The MIT license requires including the copyright and permission notice in all copies of the software.
+        \item The Apache license allows the software to be patented but prohibits using the licensor's trademark.
+        \item GPL allows both the right to patent the software and the right to use the licensor's trademark.
+        \item MIT and Apache allow commercial use of the licensed software, but GPL does not.
+    \end{enumerate}
+    (1) ABDE \quad (2) ABCE \quad (3) ABCD \quad (4) BCDE \quad (5) ABCDE
+\end{exercise}
+
+\subsection*{II. Short-Answer Questions}
+
+% --- 簡答（申論）題 II-1 ---
+\begin{examtag}{113}{政治大學}{ITC}{簡答（申論）題}{II-1}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    What problems would imbalanced training data cause in machine learning? How do you mitigate these problems? Give at least one problem and one solution.
+\end{exercise}
+
+% --- 簡答（申論）題 II-2 ---
+\begin{examtag}{113}{政治大學}{ITC}{簡答（申論）題}{II-2}{作業系統}
+\end{examtag}
+\begin{exercise}
+    Explain the major differences between virtual machines (VMs) and containers. Give a scenario where VMs are preferable to containers, and a scenario where containers are preferable to VMs.
+\end{exercise}
+
+% --- 簡答（申論）題 II-3 ---
+% [Audit-OK]
+\begin{examtag}{113}{政治大學}{ITC}{簡答（申論）題}{II-3}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    Give a short definition and at least one example for each of the following:
+    \begin{itemize}
+        \item Data as a Service (DaaS)
+        \item Software as a Service (SaaS)
+        \item Platform as a Service (PaaS)
+        \item Infrastructure as a Service (IaaS)
+    \end{itemize}
+\end{exercise}
+
+% --- 題組 II-4 ---
+\begin{examtag}{113}{政治大學}{ITC}{題組}{II-4}{作業系統, 程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    Inspect the following multi-threaded Java program and answer the questions.
+    \begin{lstlisting}[language=Java]
+public class Main {
+    public static void main(String[] args) {
+        Lock lock = new Lock();
+        for (int i = 1; i <= 10; i++) {
+            final int tid = i;
+            Thread t = new Thread(new Runnable() {
+                public void run() {
+                    lock.acquire();
+                    System.out.println("Thread " + tid);
+                    lock.release();
+                }
+            });
+            t.start();
+        }
+    }
+}
+    \end{lstlisting}
+    \begin{lstlisting}[language=Java]
+class Lock {
+    Object lock = new Object();
+    int now = 0, next = 0;
+    void acquire() {
+        int id;
+        synchronized(this) {
+            id = next;
+            next++;
+        }
+        while(id != now) {}
+    }
+    void release() {
+        now++;
+    }
+}
+    \end{lstlisting}
+    \begin{enumerate}
+        \item[\textbf{4.1}] Argue that no two threads can print to the terminal at the same time.
+        \item[\textbf{4.2}] Is the program still thread-safe after we change \code{synchronized(this)} to \code{synchronized(lock)}? Why?
+        \item[\textbf{4.3}] Is it true that every thread eventually prints a message? Why?
+    \end{enumerate}
+\end{exercise}
+
+% --- 程式題 II-5 ---
+\begin{examtag}{113}{政治大學}{ITC}{程式題}{II-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Consider a table \code{Customers} that contains fields \code{CustomerID} and \code{Country}. Write a MySQL code to list the number of customers in each country, ordered by the country with the most customers first.
+
+    \medskip
+    \textbf{Sample output:}
+    \begin{center}
+    \begin{tabular}{l|r}
+        \toprule
+        Country & Count \\
+        \midrule
+        Taiwan & 1236 \\
+        USA & 452 \\
+        Japan & 87 \\
+        Korea & 31 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 程式題 II-6 ---
+\begin{examtag}{113}{政治大學}{ITC}{程式題}{II-6}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    Suppose that you have two tables, \code{Customers} and \code{Orders}. Each entry of \code{Customers} contains two fields: \code{CustomerID} and \code{CustomerName}. Each entry of \code{Orders} contains two fields: \code{CustomerID} and an \code{OrderID}. A customer can be related to several orders through \code{CustomerID}. Write a MySQL code to list the customer names and the number of orders associated with each customer.
+
+    \medskip
+    \textbf{Sample output:}
+    \begin{center}
+    \begin{tabular}{l|r}
+        \toprule
+        Name & Count \\
+        \midrule
+        Alice & 120 \\
+        Bob & 75 \\
+        Carl & 256 \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+% --- 程式題 II-7 ---
+\begin{examtag}{113}{政治大學}{ITC}{程式題}{II-7}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Pascal's triangle is defined as below. The row number starts from $1$ (e.g., Row $1$ is $[1]$, Row $2$ is $[1\ 1]$, Row $3$ is $[1\ 2\ 1]$, etc.). Write a function that takes a row number $k \ge 1$ and returns Row $k$ of the triangle. Your program should run in $O(k^2)$ time and $O(k)$ space.
+
+    \medskip
+    \noindent Examples:
+    \begin{center}
+    \begin{minipage}[c]{0.42\linewidth}
+        \begin{tabular}{ll}
+            Input: 1 & Output: [1] \\
+            Input: 3 & Output: [1 2 1] \\
+            Input: 4 & Output: [1 3 3 1] \\
+        \end{tabular}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.52\linewidth}
+        \centering
+        % [TikZ Redraw] Source: NCCU_113_ITC_TECH.pdf, Page 6, II-7 (verify visual accuracy)
+        \begin{tikzpicture}[
+            cell/.style={draw, minimum width=6mm, minimum height=5.5mm, inner sep=0pt, font=\small\sffamily},
+            shaded/.style={cell, fill=gray!25}
+        ]
+            % Row 1
+            \node[cell] (r1c1) at (0, 3.2) {1};
+            % Row 2
+            \node[cell] (r2c1) at (-0.3, 2.4) {1};
+            \node[cell] (r2c2) at (0.3, 2.4) {1};
+            % Row 3
+            \node[cell] (r3c1) at (-0.6, 1.6) {1};
+            \node[cell] (r3c2) at (0, 1.6) {2};
+            \node[cell] (r3c3) at (0.6, 1.6) {1};
+            % Row 4
+            \node[shaded] (r4c1) at (-0.9, 0.8) {1};
+            \node[shaded] (r4c2) at (-0.3, 0.8) {3};
+            \node[cell] (r4c3) at (0.3, 0.8) {3};
+            \node[cell] (r4c4) at (0.9, 0.8) {1};
+            % Row 5
+            \node[cell] (r5c1) at (-1.2, 0) {1};
+            \node[shaded] (r5c2) at (-0.6, 0) {4};
+            \node[cell] (r5c3) at (0, 0) {6};
+            \node[cell] (r5c4) at (0.6, 0) {4};
+            \node[cell] (r5c5) at (1.2, 0) {1};
+
+            \draw[-{Stealth[length=1.8mm]}, thick] (r4c1.south) -- (r5c2.north);
+            \draw[-{Stealth[length=1.8mm]}, thick] (r4c2.south) -- (r5c2.north);
+        \end{tikzpicture}
+    \end{minipage}
+    \end{center}
+\end{exercise}

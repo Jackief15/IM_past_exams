@@ -1,0 +1,61 @@
+% =========================================================================
+% File: NCCU_105_DS.tex
+% Source: pdf/政治大學/NCCU_105_DS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{105學年 政治大學 資管所 資料結構與演算法（DS）}
+\addcontentsline{toc}{section}{105學年 政治大學 資管所 資料結構與演算法（DS）}
+
+% --- 題組 I-1 ---
+\begin{examtag}{105}{政治大學}{DS}{題組}{I-1}{動態規劃}
+\end{examtag}
+\begin{exercise}
+    Find the longest common subsequence of two strings $X[0..m-1]$ and $Y[0..n-1]$, where $X$ and $Y$ are two strings with length $m$ and $n$, respectively. Let $L[i,j]$ be the longest common subsequence of $X[0..i]$ and $Y[0..j]$.
+
+    \begin{enumerate}[(1)]
+        \item Specify the recurrence relation of $L[i,j]$ for dynamic programming
+        \item Consider $X = \texttt{AABBSCHAAA}$, $Y = \texttt{BABCSCA}$. Show the values of $L[i,j]$ in a two dimension array
+    \end{enumerate}
+\end{exercise}
+
+% --- 簡答（申論）題 I-2 ---
+\begin{examtag}{105}{政治大學}{DS}{簡答（申論）題}{I-2}{紅黑樹與平衡搜尋樹}
+\end{examtag}
+\begin{exercise}
+    Build an AVL binary search tree by inserting the following keys.
+
+    \medskip
+    \noindent $15, 3, 12, 7, 35, 28, 16, 13, 29, 20, 2, 38, 18, 22, 36$
+
+    \medskip
+    \noindent Show the construction step by step. (Hint: rebalance tri-nodes when the difference of heights of sub trees is larger than 1)
+\end{exercise}
+
+% --- 簡答（申論）題 I-3 ---
+\begin{examtag}{105}{政治大學}{DS}{簡答（申論）題}{I-3}{雜湊表}
+\end{examtag}
+\begin{exercise}
+    Consider a hash table storing the following keys:
+
+    \medskip
+    \noindent $105, 9, 25, 54, 42, 26, 33, 36, 29, 41, 22, 12, 8, 53.$
+
+    \medskip
+    \noindent Let $N=23$. $h(k) = k \bmod 23$ and $d(k) = 11 - k \bmod 11$. Show the hash table that handles collision with double hashing.
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{105}{政治大學}{DS}{題組}{I-4}{基礎圖形演算法}
+\end{examtag}
+\begin{exercise}
+    Below is the cost between two places (undirected).
+
+    % Note: original PDF spells "Haulian" in "Taipei, Haulian, 500" and "Hualian" elsewhere, as well as "Kaoshiung" and "Nanto".
+    \medskip
+    \noindent Taidong, Kaoshiung, 450; Taidong, GreenIsland, 800; Kaoshiung, Kenting, 400; Taipei, Kaoshiung, 650; Taipei, Taidong, 750; Taipei, Haulian, 500; Hualian, Taidong, 350; Hualian, GreenIsland, 850; Taidong, Kenting, 300; Taipei, Taichung, 400; Taichung, Nanto, 300; Nanto, Hualian, 400
+
+    \begin{enumerate}[(1)]
+        \item Draw an undirected graph that includes all the above information with vertices (labeled with the place name) and edges (labeled with the cost)
+        \item Represent the graph using the structure of adjacency matrices
+    \end{enumerate}
+\end{exercise}

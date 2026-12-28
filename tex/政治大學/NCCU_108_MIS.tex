@@ -1,0 +1,275 @@
+% =========================================================================
+% File: NCCU_108_MIS.tex
+% Source: pdf/政治大學/NCCU_108_MIS.pdf
+% Audited: 2026-12-29 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{108學年 政治大學 資管所 管理資訊系統（MIS）}
+\addcontentsline{toc}{section}{108學年 政治大學 資管所 管理資訊系統（MIS）}
+
+\subsection*{I. Multiple Choice: Write the Capital letter ONLY that represents the \underline{best answer} to the questions below.}
+
+% --- 選擇題 I-1 ---
+\begin{examtag}{108}{政治大學}{MIS}{選擇題}{I-1}{電子商務、數位市場與行動商務}
+\end{examtag}
+\begin{exercise}
+    The founder of 奧丁丁市集 built the startup because ``他發現醬油、鮮奶、水果這些小農的產品還沒人賣過。'' Why are these products slow to e-commerce?
+    \begin{enumerate}[A.]
+        \item Agriculture is the traditional industry so it is slow to e-commerce
+        \item Farmers do not know how to use computers and sell produces online
+        \item The nature of products is not suitable for selling online
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-2 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{I-2}{電信、網際網路與無線科技}
+\end{examtag}
+\begin{exercise}
+    \textbf{Figure 1}
+    % Note: 原卷截圖中 IPv4 位址最後一組數字遮蔽，最末列文字亦遭裁切，保留其餘完整欄位。
+    \begin{center}
+    \begin{tabular}{ll}
+        \toprule
+        名稱： & 區域連線 \\
+        描述： & Broadcom NetXtreme Gigabit Ethernet \\
+        實體位址 (MAC)： & \code{74:27:ea:5a:c7:0f} \\
+        狀態： & 可運作 \\
+        傳輸單元最大值： & 1500 \\
+        連線速度 (接收/傳輸)： & 100/100 (Mbps) \\
+        DHCP 已啟用： & 否 \\
+        IPv4 位址： & \code{140.119.114.[...]} \\
+        IPv6 位址： & \texttt{fe80::958f:d01c:b1c2:a12c\%5/64} \\
+        預設閘道： & \code{140.119.114.254} \\
+        DNS 伺服器： & \code{140.119.1.110} \\
+        \bottomrule
+    \end{tabular}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{2.}] The above figure is the network configuration of a computer. What would happen if DNS server is broken?
+        \begin{enumerate}[A.]
+            \item cannot receive emails
+            \item cannot browse websites
+            \item Both A \& B are correct
+        \end{enumerate}
+        \item[\textbf{3.}] According Figure 1, which of the following is correct?
+        \begin{enumerate}[A.]
+            \item In a LAN, a switch only recognizes MAC address
+            \item Default gateway specifies the port linking to a router
+            \item Both A \& B are correct
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 I-4 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{I-4}{資訊科技基礎設施與新興科技, 電信、網際網路與無線科技, 資訊安全與系統控制}
+\end{examtag}
+\begin{exercise}
+    \textbf{Figure 2}
+
+    % [TikZ Redraw] Source: NCCU_108_MIS.pdf, Page 2, I-4 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        font=\sffamily\scriptsize,
+        box/.style={draw, rounded corners=4pt, thick},
+        tag/.style={draw, rounded corners=3pt, fill=black!80, text=white, font=\sffamily\tiny\bfseries},
+        gw/.style={circle, draw, fill=black!80, text=white, inner sep=0pt, minimum size=6mm, font=\sffamily\tiny\bfseries},
+        tbl/.style={inner sep=0pt, font=\sffamily\tiny}
+    ]
+        % Region and VPC frames
+        \draw[box] (0, 0) rectangle (6.4, 10.1);
+        \node[tag] at (0.7, 10.1) {AWS};
+        \node[font=\sffamily\small] at (3.2, 0.3) {Region};
+        \draw[box] (0.7, 0.6) rectangle (5.7, 9.6);
+        \node[tag] at (1.5, 9.6) {VPC};
+        \node at (3.2, 1.35) {\textbf{VPC 1}};
+        \node at (3.2, 0.95) {10.0.0.0/16};
+
+        % Availability Zone A
+        \draw[dashed] (0, 5.6) rectangle (6.4, 9.1);
+        \draw[box] (1.2, 6.25) rectangle (4.6, 8.8);
+        \node[anchor=west] at (1.4, 8.45) {\textbf{10.0.0.5}};
+        \node[anchor=west] at (1.4, 8.07) {\textbf{10.0.0.6}};
+        \node[anchor=west] at (1.4, 7.69) {\textbf{10.0.0.7}};
+        \foreach \k in {0,1,2} \draw[fill=black!75, draw=white] ({3.2+0.28*\k}, {8.05-0.2*\k}) rectangle ++(0.6, 0.55);
+        \node at (3.0, 7.25) {EC2 Instances};
+        \node at (3.0, 6.88) {Subnet 1};
+        \node at (3.0, 6.52) {10.0.0.0/24};
+        \node at (3.0, 5.92) {Availability Zone A};
+
+        % Availability Zone B
+        \draw[dashed] (0, 1.8) rectangle (6.4, 5.3);
+        \draw[box] (1.2, 2.45) rectangle (4.6, 5.0);
+        \node[anchor=west] at (1.4, 4.65) {\textbf{10.0.1.5}};
+        \node[anchor=west] at (1.4, 4.27) {\textbf{10.0.1.6}};
+        \node[anchor=west] at (1.4, 3.89) {\textbf{10.0.1.7}};
+        \foreach \k in {0,1,2} \draw[fill=black!75, draw=white] ({3.2+0.28*\k}, {4.25-0.2*\k}) rectangle ++(0.6, 0.55);
+        \node at (3.0, 3.45) {EC2 Instances};
+        \node at (3.0, 3.08) {Subnet 2};
+        \node at (3.0, 2.72) {10.0.1.0/24};
+        \node at (3.0, 2.12) {Availability Zone B};
+
+        % Router, virtual private gateway, VPN and customer gateway
+        \node[gw] (router) at (5.2, 5.45) {R};
+        \node[gw] (vgw) at (6.4, 5.45) {VGW};
+        \node[tag] (vpn) at (8.4, 5.45) {VPN};
+        \draw[box] (10.4, 4.2) rectangle (13.2, 5.95);
+        \node at (11.85, 4.5) {Corporate network};
+        \draw[fill=black!80] (12.8, 5.45) rectangle (13.4, 6.15);
+        \node[gw] (cgw) at (10.4, 5.45) {CGW};
+        \draw (router) -- (vgw) -- (vpn) -- (cgw);
+        \node[fill=white, inner sep=1pt] at (5.2, 4.95) {Router};
+        \node[anchor=north west, align=left, inner sep=1pt] at (6.5, 5.1) {Virtual private\\gateway};
+        \node[anchor=north east, align=right, inner sep=1pt] at (10.3, 5.1) {Customer\\gateway};
+        \node at (8.4, 5.9) {VPN connection};
+        % Instances connected to the router
+        \draw[thin, densely dotted] (4.36, 8.0) -| (router.north);
+        \draw[thin, densely dotted] (4.36, 4.2) -| (router.south);
+
+        % Route tables
+        \node at (9.7, 9.05) {\textbf{Custom route table}};
+        \node[tbl] (crt) at (9.7, 8.2) {
+            \begin{tabular}{|c|c|}
+                \hline
+                Destination & Target \\
+                \hline
+                10.0.0.0/16 & local \\
+                \hline
+                0.0.0.0/0 & \textit{vgw-id} \\
+                \hline
+            \end{tabular}
+        };
+        \draw[thin] (4.6, 7.3) -- (crt.west);
+        \node at (9.7, 3.35) {\textbf{Main route table}};
+        \node[tbl] (mrt) at (9.7, 2.7) {
+            \begin{tabular}{|c|c|}
+                \hline
+                Destination & Target \\
+                \hline
+                10.0.0.0/16 & local \\
+                \hline
+            \end{tabular}
+        };
+        \draw[thin] (4.6, 3.6) -- (mrt.west);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{4.}] The above figure is originated from AWS. Which of the following statement is correct?
+        \begin{enumerate}[A.]
+            \item AWS EC2 is classified as platform as a service
+            \item VPN refers to an internet connection from the external to a corporate network
+            \item Both A \& B are incorrect
+        \end{enumerate}
+        \item[\textbf{5.}] How do EC2 instances in the figure 2 address cyber-attacks?
+        \begin{enumerate}[A.]
+            \item EC2 instances are located within AWS's network, which has better security protection than ordinary firms.
+            \item EC2 instances are assigned with private IP address, isolated from the Internet.
+            \item Both A \& B are incorrect
+        \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+% --- 選擇題 I-6 ---
+\begin{examtag}{108}{政治大學}{MIS}{選擇題}{I-6}{資訊系統專案管理與商業評估}
+\end{examtag}
+\begin{exercise}
+    How do we interpret the diagram below? Choose the best answer.
+    \begin{enumerate}[A.]
+        \item NPV of Project I is lower so we should decline Project I
+        \item Standard deviation of Project Y is higher so we should decline Project Y
+        \item Standard deviation of Project I is lower indicating the risk of project I is lower.
+    \end{enumerate}
+
+    % [TikZ Redraw] Source: NCCU_108_MIS.pdf, Page 2, I-6 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[font=\sffamily\scriptsize]
+        % Axes
+        \draw[thin, gray] (0, 0) -- (0, 3.4);
+        \draw[dashed, gray!70] (0, 0.76) -- (5.2, 0.76); % y = 0 line
+
+        % Y-axis ticks (-200,000 to 700,000; step 100,000 = 0.38cm; y=0 at 0.76)
+        \foreach \val/\lbl in {
+            0/{-200,000},
+            0.38/{-100,000},
+            0.76/{0},
+            1.14/{100,000},
+            1.52/{200,000},
+            1.90/{300,000},
+            2.28/{400,000},
+            2.66/{500,000},
+            3.04/{600,000},
+            3.42/{700,000}
+        }{
+            \draw[gray] (-0.08, \val) -- (0, \val);
+            \node[left] at (-0.1, \val) {\lbl};
+        }
+        \node[rotate=90, anchor=south] at (-1.35, 1.71) {\textbf{NPV (Nu)}};
+
+        % X-axis labels
+        \node[below] at (0.9, 0.35) {Best case};
+        \node[below] at (2.6, 0.35) {Medium case};
+        \node[below] at (4.3, 0.35) {Worst case};
+
+        % Solid line: Ice Cream (Best ~420k -> 2.36, Medium ~180k -> 1.44, Worst ~-20k -> 0.68)
+        \draw[thick] (0.9, 2.36) -- (2.6, 1.44) -- (4.3, 0.68);
+        % Dashed line: Yoghurt (Best ~600k -> 3.04, Medium ~210k -> 1.56, Worst ~-140k -> 0.23)
+        \draw[thick, densely dashed] (0.9, 3.04) -- (2.6, 1.56) -- (4.3, 0.23);
+
+        % Legend
+        \draw[thick] (4.3, 1.9) -- (4.9, 1.9) node[right] {Ice Cream};
+        \draw[thick, densely dashed] (4.3, 1.5) -- (4.9, 1.5) node[right] {Yoghurt};
+
+        % Right side NPV summary
+        \node[anchor=west, font=\rmfamily\normalsize] at (6.5, 2.4) {NPV of Project Y(yoghurt): 369,761};
+        \node[anchor=west, font=\rmfamily\normalsize] at (6.5, 1.85) {NPV of Project I (ice cream): 224,761};
+    \end{tikzpicture}
+    \end{center}
+\end{exercise}
+
+\subsection*{II. Essay Questions}
+
+% --- 題組 II-1 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{II-1}{資訊科技基礎設施與新興科技, 電子商務、數位市場與行動商務}
+\end{examtag}
+\begin{exercise}
+    雙 11 becomes the key activity for online platforms and stores. For example, momo announces that 13 million of people visit the site on 11/11/2018, and the number of orders is ten times of the daily average. If you were momo's IT manager,
+    \begin{enumerate}[(1)]
+        \item Please explain \underline{in details} whether it would be an issue to the website.
+        \item Momo adopts cloud computing to address the concern. Can you think of a situation where momo still shutdowns the website even after adopting cloud computing?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-2 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{II-2}{知識管理與人工智慧應用, 資訊系統專案管理與商業評估}
+\end{examtag}
+\begin{exercise}
+    In 2017, E.SUN bank (玉山銀行) introduces a Chatbot application to supplement its online customer service. The Chatbot application aims to answer customers' questions on the three most consulted areas: mortgage, selection of credit cards, and currency exchange. Say you work in another financial institution.
+    \begin{enumerate}[(1)]
+        \item How would you propose a concise business memo to convince your manager the investment on Chatbot?
+        \item Chatbot has been gained traction in industries nowadays. What is the most critical component of a Chatbot application?
+        \item While E.SUN bank successfully adopted the Chatbot, can you provide a \underline{concise discussion} on why another financial institution may fail the adoption?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-3 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{II-3}{資訊系統、組織與競爭策略, 資料庫與商業智慧基礎, 電子商務、數位市場與行動商務}
+\end{examtag}
+\begin{exercise}
+    蝦皮 is an e-commerce platform:
+    \begin{enumerate}[(1)]
+        \item Why are cross-side network effects critical to 蝦皮?
+        \item What action did 蝦皮 take to achieve cross-side network effects?
+        \item It is possible to have an application based on block chain to replace e-commerce platform like 蝦皮. What is the key feature of block chain to enable such a change? Is this new system better than the existing system like 蝦皮?
+    \end{enumerate}
+\end{exercise}
+
+% --- 題組 II-4 ---
+\begin{examtag}{108}{政治大學}{MIS}{題組}{II-4}{資訊系統的倫理與社會議題, 全球資訊系統管理}
+\end{examtag}
+\begin{exercise}
+    EU enforced the new regulation called GDPR this year.
+    \begin{enumerate}[(1)]
+        \item What is GDPR? Can you provide an example impacted/regulated by GDPR?
+        \item Are firms in Taiwan impacted by GDPR?
+    \end{enumerate}
+\end{exercise}
