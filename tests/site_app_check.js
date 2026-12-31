@@ -288,6 +288,70 @@ assert.ok(!cleanTex.includes('\\begin{exercise}\n4.'));
 // 確認 questions.js 與 tex.js 共用版本號且載入時帶上 ?v=
 assert.ok(page.run('Boolean(DATA.version && EXAM_TEX.version && DATA.version === EXAM_TEX.version)'));
 
+// 多單元交集（AND）篩選與命題分析分頁互動跳轉
+{
+  const orCount = count("q.u.includes('MIS-04') || q.u.includes('MIS-11')");
+  const andCount = count("q.u.includes('MIS-04') && q.u.includes('MIS-11')");
+  assert.ok(andCount > 0 && orCount > andCount);
+  assert.deepEqual(at('#u=MIS-04,MIS-11'), [orCount, '#u=MIS-04%2CMIS-11']);
+  assert.deepEqual(at('#u=MIS-04,MIS-11&ua=1'), [andCount, '#u=MIS-04%2CMIS-11&ua=1']);
+  assert.deepEqual(at('#u=MIS-04&ua=1'), [count("q.u.includes('MIS-04')"), '#u=MIS-04']);
+
+  // 英文代表題號一律包含羅馬大題與原題號（如 NCKU_115_ITC I-15）
+  assert.equal(page.run("DATA.questions.every((q) => /^[A-Z]+_\\d{3}_[A-Z]+(?:_[A-Z]+)? [IVX]+-/.test(englishRef(q)))"), true);
+
+  const anPage = open();
+  anPage.run("show('analysis')");
+  assert.equal(anPage.el('analysis').hidden, false);
+  assert.equal(anPage.el('browse').hidden, true);
+  assert.ok(anPage.el('analysis').innerHTML.includes('高頻跨單元整合'));
+  const summary = JSON.parse(anPage.run('JSON.stringify(computeAnalytics())'));
+  assert.equal(summary.totalExams, 164);
+  assert.equal(summary.totalQuestions, total);
+  assert.equal(summary.cooccurrence.ALL.length, 15);
+  assert.equal(summary.themes.length, 9);
+  for (const theme of summary.themes) {
+    for (const ref of theme.recentRefs) {
+      assert.match(ref.ref, /^[A-Z]+_\d{3}_[A-Z]+(?:_[A-Z]+)? [IVX]+-/);
+    }
+  }
+
+  // 點「單元組合」中的單一單元 → 篩選該單一單元
+  const pair = summary.cooccurrence.ALL[0];
+  anPage.run(`jumpToFilter({ u: ['${pair.u1}'] })`);
+  assert.equal(anPage.el('browse').hidden, false);
+  assert.equal(anPage.run('filters.ua'), false);
+  assert.equal(anPage.run('matches.length'), count(`q.u.includes('${pair.u1}')`));
+
+  // 點「單元組合」共現題數 → 篩選同時包含兩單元（AND），題數與分析表一致
+  anPage.run(`jumpToFilter({ u: ['${pair.u1}', '${pair.u2}'], ua: true })`);
+  assert.equal(anPage.run('filters.ua'), true);
+  assert.ok(anPage.location.hash.includes('ua=1'));
+  assert.equal(anPage.run('matches.length'), pair.qCount);
+
+  // 點「近期代表題號」→ 精準跳轉單題
+  const sampleRef = summary.themes[0].recentRefs[0];
+  anPage.run(`jumpToFilter({ id: '${sampleRef.id}' })`);
+  assert.equal(anPage.run('matches.length'), 1);
+  assert.equal(anPage.location.hash, `#id=${sampleRef.id}`);
+
+  // 點政大科技組 ITC → 精準對應分析表總題數
+  const techRow = summary.overview.find((r) => r.subject === 'ITC' && r.group === '科技組');
+  anPage.run(`jumpToFilter({ k: ['ITC'], e: yearsOf('${techRow.schoolCode}').map((y) => '${techRow.schoolCode}-' + y), q: '科技組' })`);
+  assert.equal(anPage.run('matches.length'), techRow.qCount);
+
+  // 題庫瀏覽列表排序：年度新→舊、舊→新與還原預設順序，且跨篩選保留
+  anPage.run("setBrowseSort('year-desc')");
+  assert.equal(anPage.run('matches[0].y >= matches[matches.length - 1].y && matches[0].y === 115 && matches[matches.length - 1].y === 105'), true);
+  anPage.run("setBrowseSort('year-asc')");
+  assert.equal(anPage.run('matches[0].y <= matches[matches.length - 1].y && matches[0].y === 105 && matches[matches.length - 1].y === 115'), true);
+  // 切換篩選時應維持目前年度排序
+  anPage.run("jumpToFilter({ k: ['MIS'] })");
+  assert.equal(anPage.run('matches[0].y === 105 && matches[matches.length - 1].y === 115'), true);
+  anPage.run("setBrowseSort('default')");
+  assert.equal(anPage.run('matches.every((q, i) => i === 0 || DATA_INDEX.get(matches[i - 1].id) < DATA_INDEX.get(q.id))'), true);
+}
+
 // 載入中連點只載入、下載一次；失敗後可以重試
 let finished = false; // 若有 Promise 永遠不結束，node 會直接退出，不能當成通過
 process.on('exit', (code) => { if (!code && !finished) { console.error('LaTeX 下載測試沒有跑完'); process.exitCode = 1; } });

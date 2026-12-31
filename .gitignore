@@ -5,9 +5,10 @@
 # Textbook TOC PDFs (copyrighted extracts; units already cataloged in curriculum_units.md)
 *_TOC.pdf
 
-# Original scanned exam papers (local only)
+# Original scanned exam papers & local study materials (local only)
 pdf/
 資管/
+materials/
 
 # Exported exam papers / build outputs
 output/

@@ -9,6 +9,7 @@ const SUBJECTS = [['MIS', '管理資訊系統'], ['ITC', '計算機概論'], ['D
 const SUBJECT_NAME = Object.fromEntries(SUBJECTS);
 const UNIT_NAME = Object.fromEntries(DATA.units.map(([code, name]) => [code, name]));
 const byId = new Map(DATA.questions.map((q) => [q.id, q]));
+const DATA_INDEX = new Map(DATA.questions.map((q, i) => [q.id, i]));
 // 政大 110–115 計概改以組別區分（_IM / _TECH）前的 74 個舊題目 ID，內容與資管組版完全一致。
 const LEGACY_IM_EXAMS = new Set([
   'NCCU_110_ITC', 'NCCU_111_ITC', 'NCCU_112_ITC',
@@ -46,7 +47,11 @@ const ALL = { k: SUBJECTS.map(([code]) => code), e: [...EXAMS], t: TYPES, u: DAT
 const subjectLabel = (q) => (q.g ? `${SUBJECT_NAME[q.k]}（${q.g}）` : SUBJECT_NAME[q.k]);
 const label = (q) => `${q.s} ${q.y} 年 ${subjectLabel(q)} ${q.n}`;
 const compactOrigin = (q) => `${q.s} ${q.y}${q.g ? ` ${q.g}` : ''} · ${q.n}`;
+const englishRef = (q) => `${q.id.split('__')[0]} ${q.n}`;
 const unitText = (q) => q.u.map((c) => UNIT_NAME[c]).join('／');
+const UNIT_ORDER = Object.fromEntries(DATA.units.map(([code], idx) => [code, idx]));
+const escHtml = (s) => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const SITE_URL = 'https://jackief15.github.io/IM_past_exams/';
 const REPORT_FORM = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSf2beI4EeaL7_qUcoLqyS-k07Yti64sd5WxDXKQzzF3j534Nw/viewform',
@@ -101,13 +106,17 @@ const snippetOf = (html) => plain(html.replace(/<(?:\/p|\/li|\/div|\/tr|\/td|br\
   .replace(/([_^])\{([^{}]+)\}/g, '$1$2')
   .replace(/\s+/g, ' ').trim();
 const sharedText = DATA.shared.map(plain);
+const spacedPlain = (html) => plain(html.replace(/<(?:\/p|\/li|\/div|\/tr|\/td|\/th|br\b[^>]*)>/gi, ' '));
 for (const q of DATA.questions) {
   const schoolCode = q.id.split('_')[0];
   const alias = SCHOOL_ALIAS[schoolCode] || '';
-  const own = `${plain(q.h)} ${unitText(q)}`.replace(/\s+/g, ' ');
+  const bodyPlain = spacedPlain(q.h);
+  const instrPlain = q.i ? spacedPlain(q.i) : '';
+  const own = `${bodyPlain} ${unitText(q)}`.replace(/\s+/g, ' ');
+  q.raw = instrPlain ? `${bodyPlain}\n${instrPlain}` : bodyPlain;
   q.snippet = snippetOf(q.h).slice(0, 120) || label(q);
   q.fits = own.length < 900; // 只看題目本身的長度，決定列印時能否整題不跨頁
-  q.text = normalize([own, label(q), alias, schoolCode, `${schoolCode}${q.y}`, q.k, q.i ? plain(q.i) : '', q.c === undefined ? '' : sharedText[q.c]].join(' '));
+  q.text = normalize([own, label(q), alias, schoolCode, `${schoolCode}${q.y}`, q.k, instrPlain, q.c === undefined ? '' : sharedText[q.c]].join(' '));
 }
 
 /* ---------- 狀態：篩選寫進網址，試卷存在瀏覽器 ---------- */
@@ -115,13 +124,14 @@ const KEYS = ['k', 'e', 't', 'u'];
 const DEFAULT_TITLE = '資管所考古題練習卷';
 const PAPER_KEY = 'im-exam-paper';
 const PAPER_BACKUP_KEY = 'im-exam-paper-backup';
-const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), q: '', id: '', v: false, x: false };
+const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), ua: false, q: '', id: '', v: false, x: false };
 const paper = { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false };
 let syncedWithStorage = false;
 let lastSavedRaw = null;
 let storageWriteBlocked = false;
 let matches = [];
 let viewMode = 'full'; // 'full' | 'compact'
+let browseSort = 'default'; // 'default' | 'year-desc' | 'year-asc'
 let shown = PAGE;
 const pageStep = () => (viewMode === 'compact' ? COMPACT_PAGE : PAGE);
 
@@ -139,6 +149,7 @@ function readHash() {
     }
     filters[key] = new Set(picked.filter((v) => ALL[key].includes(v)));
   }
+  filters.ua = p.has('ua') && filters.u.size > 1;
   filters.id = resolveQuestionId(p.get('id') || '');
   filters.q = p.get('q') || '';
   filters.v = p.has('v');
@@ -153,6 +164,7 @@ function filterParams() {
     else if (key === 'e') p.set(key, pickedYears().map(([school, years]) => [school, ...years].join('-')).join(','));
     else p.set(key, [...filters[key]].join(','));
   }
+  if (filters.ua && filters.u.size > 1) p.set('ua', '1');
   if (filters.id) p.set('id', filters.id);
   if (filters.q.trim()) p.set('q', filters.q.trim());
   if (filters.v) p.set('v', '1');
@@ -175,7 +187,7 @@ function resetPaperState() {
 function refreshPaperView() {
   $('paper-count').textContent = paper.ids.length;
   if (!$('paper').hidden) drawPaper();
-  else drawList();
+  else if (!$('browse').hidden) drawList();
 }
 
 function loadPaper({ silent = false } = {}) {
@@ -317,7 +329,12 @@ function test(q, skip) {
   if (skip !== 'k' && f.k.size && !f.k.has(q.k)) return false;
   if (skip !== 'e' && f.e.size && !f.e.has(q.e)) return false;
   if (skip !== 't' && f.t.size && !f.t.has(q.t)) return false;
-  if (skip !== 'u' && f.u.size && !q.u.some((c) => f.u.has(c))) return false;
+  if (skip !== 'u' && f.u.size) {
+    const unitOk = f.ua && f.u.size > 1
+      ? [...f.u].every((c) => q.u.includes(c))
+      : q.u.some((c) => f.u.has(c));
+    if (!unitOk) return false;
+  }
   if (f.v && !q.v) return false;
   if (f.x && q.x) return false;
   return words.every((w) => q.text.includes(w));
@@ -466,8 +483,15 @@ function drawActiveChips() {
   }
   if (filters.u.size && filters.u.size < ALL.u.length) {
     for (const code of filters.u) {
-      addChip(`${code} ${UNIT_NAME[code]}`, () => { filters.u.delete(code); update(); });
+      addChip(`${code} ${UNIT_NAME[code]}`, () => {
+        filters.u.delete(code);
+        if (filters.u.size < 2) filters.ua = false;
+        update();
+      });
     }
+  }
+  if (filters.ua && filters.u.size > 1) {
+    addChip('單元交集（同時含全部已選單元）', () => { filters.ua = false; update(); });
   }
   root.hidden = !root.children.length;
 }
@@ -478,9 +502,20 @@ function toggle(key, value) {
   update();
 }
 
+function sortMatches() {
+  if (browseSort === 'year-desc') {
+    matches.sort((a, b) => (b.y - a.y) || (DATA_INDEX.get(a.id) - DATA_INDEX.get(b.id)));
+  } else if (browseSort === 'year-asc') {
+    matches.sort((a, b) => (a.y - b.y) || (DATA_INDEX.get(a.id) - DATA_INDEX.get(b.id)));
+  } else {
+    matches.sort((a, b) => DATA_INDEX.get(a.id) - DATA_INDEX.get(b.id));
+  }
+}
+
 function update() {
   words = normalize(filters.q).split(' ').filter(Boolean);
   matches = DATA.questions.filter((q) => test(q));
+  if (browseSort !== 'default') sortMatches();
   shown = pageStep();
   writeHash();
   drawFilters();
@@ -526,6 +561,7 @@ function drawFilters() {
   $('badge-u').textContent = filters.u.size && filters.u.size < ALL.u.length ? `${filters.u.size}` : '';
   $('toggle-units').classList.toggle('has-active', Boolean(filters.u.size && filters.u.size < ALL.u.length));
   if ($('keyword').value !== filters.q) $('keyword').value = filters.q;
+  $('unit-match-all').checked = filters.ua;
   $('only-verified').checked = filters.v;
   $('hide-unclear').checked = filters.x;
   drawActiveChips();
@@ -1194,6 +1230,507 @@ async function downloadTex() {
   }
 }
 
+/* ---------- 命題分析（由題庫即時計算，零後端） ---------- */
+const ANALYSIS_THEMES = [
+  ['生成式 AI / LLM / Prompt / RAG', [
+    '\\bLLMs?\\b', '\\bChatGPT\\b', '\\bGPT-[345o]\\b', '\\bGenerative\\s+AI\\b', '\\bGenAI\\b',
+    '生成式\\s*(?:AI|人工智慧)', '大型語言模型', '\\bTransformer\\b', '\\bRAG\\b',
+    'Retrieval[- ]Augmented', '\\bPrompt(?:\\s+Engineering)?\\b', '提示工程',
+    '\\bHallucination\\b', '\\bAI\\s+Agents?\\b', '\\bAgentic\\b', '\\bDiffusion\\s+Model', '\\bFine[- ]tuning\\b',
+  ]],
+  ['機器學習 / 深度學習基礎', [
+    '\\bMachine\\s+Learning\\b', '機器學習', '\\bDeep\\s+Learning\\b', '深度學習',
+    '\\bNeural\\s+Networks?\\b', '(?:類)?神經網路', '\\b(?:CNN|RNN|LSTM|GAN)\\b',
+    '\\bRandom\\s+Forest\\b', '\\bSVM\\b', '\\bSupport\\s+Vector\\b', '\\bK[- ]?means\\b',
+    '\\bBackpropagation\\b', '\\bGradient\\s+Descent\\b', '\\bOverfitting\\b', '過度擬合',
+    '\\bReinforcement\\s+Learning\\b', '強化學習',
+  ]],
+  ['資安治理 / 零信任 / 攻擊防禦 / 隱私', [
+    '\\bZero\\s+Trust\\b', '零信任', '\\bRansomware\\b', '勒索(?:軟體|病毒)', '\\bPhishing\\b', '釣魚',
+    '\\bGDPR\\b', '個資法|個人資料保護', '\\bMFA\\b', '\\bMulti[- ]Factor\\b', '多因素驗證|雙因素',
+    '\\bDDoS\\b', '\\bSQL\\s+Injection\\b', '\\bXSS\\b', '\\bSocial\\s+Engineering\\b', '社交工程',
+    '\\bSupply\\s+Chain\\s+Attack', '供應鏈攻擊',
+  ]],
+  ['雲端 / 容器 / 微服務 / 邊緣運算', [
+    '\\bCloud\\s+Computing\\b', '雲端(?:運算|服務|平台|架構)', '\\b(?:SaaS|PaaS|IaaS)\\b',
+    '\\bDocker\\b', '\\bKubernetes\\b', '\\bMicroservices?\\b', '微服務', '\\bServerless\\b',
+    '\\bDevOps\\b', '\\bCI/CD\\b', '\\bEdge\\s+Computing\\b', '邊緣運算', '\\bContainer(?:ization)?\\b',
+  ]],
+  ['大數據 / 資料倉儲 / NoSQL / 資料治理', [
+    '\\bBig\\s+Data\\b', '大數據|巨量資料', '\\bData\\s+Warehouse\\b', '資料倉儲',
+    '\\bData\\s+Lake(?:house)?\\b', '資料湖', '\\bNoSQL\\b', '\\bHadoop\\b', '\\bMapReduce\\b',
+    '\\bSpark\\b', '\\bETL\\b', '\\bData\\s+Governance\\b', '資料治理', '\\bData\\s+Mining\\b', '資料探勘',
+  ]],
+  ['區塊鏈 / Web3 / FinTech / 元宇宙', [
+    '\\bBlockchain\\b', '區塊鏈', '\\bSmart\\s+Contracts?\\b', '智慧合約|智能合約',
+    '\\bNFTs?\\b', '\\bMetaverse\\b', '元宇宙', '\\bFinTech\\b', '金融科技',
+    '\\bBitcoin\\b', '比特幣', '\\bWeb\\s*3(?:\\.0)?\\b', '\\bDeFi\\b',
+  ]],
+  ['數位轉型 / 平台經濟 / 全通路', [
+    '\\bDigital\\s+Transformation\\b', '數位轉型', '\\bPlatform\\s+(?:Economy|Business|Strategy)\\b',
+    '平台經濟|雙邊市場|多邊平台', '\\bSharing\\s+Economy\\b', '共享經濟', '\\bOmnichannel\\b', '全通路',
+    '\\bO2O\\b', '\\bSubscription\\b', '訂閱(?:制|經濟)', '\\bNetwork\\s+Effect', '網路效應',
+  ]],
+  ['IoT / 5G / 智慧製造與數位孿生', [
+    '\\bIoT\\b', '\\bInternet\\s+of\\s+Things\\b', '物聯網', '\\b5G\\b',
+    '\\bIndustry\\s*4\\.0\\b', '工業\\s*4\\.0', '\\bDigital\\s+Twin\\b', '數位孿生',
+    '智慧製造|智慧醫療|智慧城市',
+  ]],
+  ['ESG / 永續 / 供應鏈韌性', [
+    '\\bESG\\b', '永續(?:發展|經營|供應鏈)', '\\bSustainability\\b', '淨零|碳中和|碳排放',
+    '\\bNet\\s+Zero\\b', '\\bGreen\\s+(?:IT|Computing)\\b', '綠色資訊',
+    '供應鏈韌性|\\bSupply\\s+Chain\\s+Resilience\\b',
+  ]],
+].map(([name, patterns]) => [name, new RegExp(patterns.join('|'), 'i')]);
+
+const anState = { overviewSubj: 'ALL', profileSubj: 'MIS', trendSubj: 'MIS', coSubj: 'ALL' };
+let analyticsCache;
+
+function computeAnalytics() {
+  if (analyticsCache) return analyticsCache;
+  const examMap = new Map();
+  for (const q of DATA.questions) {
+    const examId = q.id.split('__')[0];
+    let ex = examMap.get(examId);
+    if (!ex) {
+      const schoolCode = q.id.split('_')[0];
+      const group = q.g || '';
+      ex = {
+        examId, schoolCode, school: q.s, subject: q.k, group,
+        cohort: group ? `${q.s}（${group}）` : q.s,
+        year: q.y, questions: [], shares: {},
+      };
+      examMap.set(examId, ex);
+    }
+    ex.questions.push(q);
+  }
+  const exams = [...examMap.values()];
+  for (const ex of exams) {
+    const n = ex.questions.length;
+    if (!n) continue;
+    for (const q of ex.questions) {
+      const w = 1 / (q.u.length || 1) / n;
+      for (const u of q.u) ex.shares[u] = (ex.shares[u] || 0) + w;
+    }
+  }
+
+  const cohortMap = new Map();
+  for (const ex of exams) {
+    const key = `${ex.subject}|${ex.cohort}`;
+    if (!cohortMap.has(key)) {
+      cohortMap.set(key, { subject: ex.subject, schoolCode: ex.schoolCode, school: ex.school, group: ex.group, cohort: ex.cohort, exams: [] });
+    }
+    cohortMap.get(key).exams.push(ex);
+  }
+
+  const overview = [];
+  const profiles = {};
+  const trends = {};
+  for (const [subj] of SUBJECTS) {
+    const cohorts = [...cohortMap.values()]
+      .filter((c) => c.subject === subj)
+      .sort((a, b) => a.cohort.localeCompare(b.cohort, 'zh-Hant'));
+    const subjExams = exams.filter((ex) => ex.subject === subj);
+    const seenUnits = [...new Set(subjExams.flatMap((ex) => Object.keys(ex.shares)))]
+      .sort((a, b) => UNIT_ORDER[a] - UNIT_ORDER[b]);
+    const baseShare = {};
+    for (const u of seenUnits) {
+      baseShare[u] = subjExams.reduce((sum, ex) => sum + (ex.shares[u] || 0), 0) / (subjExams.length || 1);
+    }
+
+    profiles[subj] = [];
+    for (const c of cohorts) {
+      const qs = c.exams.flatMap((ex) => ex.questions);
+      const tcnt = Object.fromEntries(TYPES.map((t) => [t, 0]));
+      for (const q of qs) tcnt[q.t] = (tcnt[q.t] || 0) + 1;
+      const ys = c.exams.map((ex) => ex.year);
+      overview.push({
+        subject: subj, schoolCode: c.schoolCode, school: c.school, group: c.group, cohort: c.cohort,
+        minY: Math.min(...ys), maxY: Math.max(...ys),
+        examCount: c.exams.length, qCount: qs.length, avgQ: qs.length / c.exams.length,
+        tcnt,
+      });
+
+      const stats = [];
+      for (const u of seenUnits) {
+        const pres = c.exams.filter((ex) => (ex.shares[u] || 0) > 0).length / c.exams.length;
+        if (!pres) continue;
+        const share = c.exams.reduce((sum, ex) => sum + (ex.shares[u] || 0), 0) / c.exams.length;
+        const base = baseShare[u] || 0;
+        const lift = base > 1e-6 ? share / base : 0;
+        stats.push({ u, pres, share, base, lift });
+      }
+      const topCore = [...stats].sort((a, b) => (b.share - a.share) || (b.pres - a.pres)).slice(0, 5);
+      const topLift = stats
+        .filter((x) => x.pres >= 0.30 && x.lift >= 1.25)
+        .sort((a, b) => (b.lift - a.lift) || (b.share - a.share))
+        .slice(0, 3);
+      profiles[subj].push({
+        schoolCode: c.schoolCode, school: c.school, group: c.group, cohort: c.cohort,
+        examCount: c.exams.length, topCore, topLift,
+      });
+    }
+
+    const earlyExs = subjExams.filter((ex) => ex.year >= 105 && ex.year <= 109);
+    const recentExs = subjExams.filter((ex) => ex.year >= 111 && ex.year <= 115);
+    const y114Exs = subjExams.filter((ex) => ex.year === 114);
+    const y115Exs = subjExams.filter((ex) => ex.year === 115);
+    const diffs = seenUnits.map((u) => {
+      const ep = earlyExs.filter((ex) => ex.shares[u]).length / (earlyExs.length || 1);
+      const rp = recentExs.filter((ex) => ex.shares[u]).length / (recentExs.length || 1);
+      const es = earlyExs.reduce((s, ex) => s + (ex.shares[u] || 0), 0) / (earlyExs.length || 1);
+      const rs = recentExs.reduce((s, ex) => s + (ex.shares[u] || 0), 0) / (recentExs.length || 1);
+      return {
+        u, ep, rp, dp: rp - ep, es, rs, ds: rs - es,
+        c114: y114Exs.filter((ex) => ex.shares[u]).length,
+        c115: y115Exs.filter((ex) => ex.shares[u]).length,
+      };
+    });
+    trends[subj] = {
+      nPerYear: y115Exs.length,
+      rising: diffs.filter((d) => d.ds > 0.005 || d.dp >= 0.08).sort((a, b) => (b.ds - a.ds) || (b.dp - a.dp)).slice(0, 6),
+      cooling: diffs.filter((d) => d.ds < -0.005 || d.dp <= -0.08).sort((a, b) => (a.ds - b.ds) || (a.dp - b.dp)).slice(0, 5),
+    };
+  }
+
+  const buildCo = (subjFilter) => {
+    const map = new Map();
+    for (const q of DATA.questions) {
+      if (subjFilter !== 'ALL' && q.k !== subjFilter) continue;
+      if (q.u.length < 2) continue;
+      const us = [...q.u].sort((a, b) => UNIT_ORDER[a] - UNIT_ORDER[b]);
+      const examId = q.id.split('__')[0];
+      for (let i = 0; i < us.length; i++) {
+        for (let j = i + 1; j < us.length; j++) {
+          const key = `${us[i]}|${us[j]}`;
+          let rec = map.get(key);
+          if (!rec) {
+            rec = { u1: us[i], u2: us[j], qCount: 0, exams: new Set(), subjs: {} };
+            map.set(key, rec);
+          }
+          rec.qCount += 1;
+          rec.exams.add(examId);
+          rec.subjs[q.k] = (rec.subjs[q.k] || 0) + 1;
+        }
+      }
+    }
+    return [...map.values()]
+      .map((r) => ({
+        u1: r.u1, u2: r.u2, qCount: r.qCount, examCount: r.exams.size,
+        subjs: Object.entries(r.subjs).sort((a, b) => b[1] - a[1]),
+      }))
+      .sort((a, b) => (b.examCount - a.examCount) || (b.qCount - a.qCount))
+      .slice(0, 15);
+  };
+  const cooccurrence = { ALL: buildCo('ALL'), MIS: buildCo('MIS'), ITC: buildCo('ITC'), DS: buildCo('DS') };
+
+  const themes = ANALYSIS_THEMES.map(([name, rx]) => {
+    const hits = DATA.questions.filter((q) => rx.test(q.raw));
+    const byYear = new Map();
+    const bySchool = new Map();
+    for (const q of hits) {
+      const examId = q.id.split('__')[0];
+      if (!byYear.has(q.y)) byYear.set(q.y, new Set());
+      byYear.get(q.y).add(examId);
+      if (!bySchool.has(q.s)) bySchool.set(q.s, new Set());
+      bySchool.get(q.s).add(examId);
+    }
+    const sumYears = (from, to) => {
+      let s = 0;
+      for (let y = from; y <= to; y++) s += byYear.get(y)?.size || 0;
+      return s;
+    };
+    const recentRefs = [...hits]
+      .sort((a, b) => (b.y - a.y) || a.id.localeCompare(b.id))
+      .slice(0, 3)
+      .map((q) => ({ id: q.id, ref: englishRef(q), title: label(q) }));
+    const topSchools = [...bySchool.entries()]
+      .map(([school, set]) => [school, set.size])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+    return {
+      name,
+      qCount: hits.length,
+      earlyExams: sumYears(105, 109),
+      recentExams: sumYears(111, 115),
+      spark: [112, 113, 114, 115].map((y) => byYear.get(y)?.size || 0),
+      topSchools,
+      recentRefs,
+    };
+  });
+
+  analyticsCache = { totalExams: exams.length, totalQuestions: DATA.questions.length, overview, profiles, trends, cooccurrence, themes };
+  return analyticsCache;
+}
+
+const fmtPct = (v) => `${(v * 100).toFixed(1)}%`;
+const fmtPp = (v) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)} pp`;
+
+function jumpToFilter({ k = [], e = [], t = [], u = [], ua = false, q = '', id = '', v = false, x = false } = {}) {
+  for (const key of KEYS) filters[key].clear();
+  for (const val of k) if (ALL.k.includes(val)) filters.k.add(val);
+  for (const val of e) if (ALL.e.includes(val)) filters.e.add(val);
+  for (const val of t) if (ALL.t.includes(val)) filters.t.add(val);
+  for (const val of u) if (ALL.u.includes(val)) filters.u.add(val);
+  filters.ua = Boolean(ua && filters.u.size > 1);
+  filters.q = q || '';
+  filters.id = resolveQuestionId(id || '');
+  filters.v = Boolean(v);
+  filters.x = Boolean(x);
+  $('unit-search').value = '';
+  update();
+  show('browse');
+}
+
+function renderSegBar(groupKey, current, includeAll) {
+  const opts = includeAll ? [['ALL', '全部'], ...SUBJECTS.map(([c]) => [c, c])] : SUBJECTS.map(([c, name]) => [c, `${c} ${name}`]);
+  return `<div class="an-seg" role="group">${opts.map(([val, text]) =>
+    `<button type="button" class="an-seg-btn" data-an-group="${groupKey}" data-an-val="${val}" aria-pressed="${current === val}">${text}</button>`
+  ).join('')}</div>`;
+}
+
+function drawAnalysis() {
+  const an = computeAnalytics();
+  const root = $('analysis');
+
+  const ovRows = an.overview.filter((r) => anState.overviewSubj === 'ALL' || r.subject === anState.overviewSubj);
+  const ovHtml = ovRows.map((r) => {
+    const tot = r.qCount || 1;
+    const segs = TYPES.map((t, idx) => {
+      const pctVal = (r.tcnt[t] / tot) * 100;
+      return pctVal > 0 ? `<i class="an-t${idx}" style="width:${pctVal.toFixed(1)}%" title="${t} ${r.tcnt[t]} 題（${pctVal.toFixed(0)}%）"></i>` : '';
+    }).join('');
+    return `<tr>
+      <td><span class="subj-tag subj-${r.subject}">${r.subject}</span></td>
+      <td><button type="button" class="an-link-btn" data-jump="1" data-k="${r.subject}" data-s="${r.schoolCode}" data-g="${escHtml(r.group)}" title="查看 ${escHtml(r.cohort)} ${r.subject} 全部試題">${escHtml(r.cohort)}</button></td>
+      <td class="num">${r.minY}–${r.maxY}</td>
+      <td class="num">${r.examCount}</td>
+      <td class="num">${r.qCount}</td>
+      <td class="num">${r.avgQ.toFixed(1)}</td>
+      <td class="an-type-cell">
+        <div class="an-stack" aria-hidden="true">${segs}</div>
+        <span class="an-type-nums">${TYPES.map((t, idx) => `<span class="an-tl${idx}">${r.tcnt[t]}</span>`).join(' / ')}</span>
+      </td>
+    </tr>`;
+  }).join('');
+
+  const profSubj = anState.profileSubj;
+  const profHtml = an.profiles[profSubj].map((p) => {
+    const coreChips = p.topCore.map((item) => {
+      const tip = `該校占比 ${fmtPct(item.share)} ÷ 同科平均 ${fmtPct(item.base)} = Lift ${item.lift.toFixed(2)}×｜點擊查看真題`;
+      return `<button type="button" class="an-unit-chip" data-jump="1" data-k="${profSubj}" data-s="${p.schoolCode}" data-g="${escHtml(p.group)}" data-u="${item.u}" data-tip="${escHtml(tip)}" aria-label="${escHtml(p.cohort)} ${profSubj} ${item.u} ${escHtml(UNIT_NAME[item.u])}，${escHtml(tip)}">
+        <span class="an-u-code">${item.u}</span>
+        <span class="an-u-name">${escHtml(UNIT_NAME[item.u])}</span>
+        <span class="an-u-stat">${fmtPct(item.share)} · 出題率 ${fmtPct(item.pres)}</span>
+      </button>`;
+    }).join('');
+    const liftChips = p.topLift.length
+      ? p.topLift.map((item) => {
+        const tip = `Lift = 該校占比 ${fmtPct(item.share)} ÷ ${profSubj} 平均 ${fmtPct(item.base)} = ${item.lift.toFixed(2)}×｜點擊查看真題`;
+        return `<button type="button" class="an-unit-chip lift" data-jump="1" data-k="${profSubj}" data-s="${p.schoolCode}" data-g="${escHtml(p.group)}" data-u="${item.u}" data-tip="${escHtml(tip)}" aria-label="${escHtml(p.cohort)} ${profSubj} ${item.u} ${escHtml(UNIT_NAME[item.u])}，${escHtml(tip)}">
+          <span class="an-u-code">${item.u}</span>
+          <span class="an-u-name">${escHtml(UNIT_NAME[item.u])}</span>
+          <span class="an-u-stat">${item.lift.toFixed(2)}×（出題率 ${fmtPct(item.pres)}）</span>
+        </button>`;
+      }).join('')
+      : '<span class="an-muted">分布與各校平均接近</span>';
+    return `<article class="an-school-row">
+      <div class="an-school-head">
+        <button type="button" class="an-link-btn an-school-name" data-jump="1" data-k="${profSubj}" data-s="${p.schoolCode}" data-g="${escHtml(p.group)}">${escHtml(p.cohort)}</button>
+        <span class="an-muted">${p.examCount} 卷</span>
+      </div>
+      <div class="an-school-body">
+        <div class="an-chip-row"><span class="an-row-lab">核心常考</span><div class="an-chips">${coreChips}</div></div>
+        <div class="an-chip-row"><span class="an-row-lab">校別偏重</span><div class="an-chips">${liftChips}</div></div>
+      </div>
+    </article>`;
+  }).join('');
+
+  const trSubj = anState.trendSubj;
+  const trData = an.trends[trSubj];
+  const renderTrendRows = (list, dir) => list.map((d) => `<tr>
+    <td><span class="an-dir ${dir}">${dir === 'up' ? '▲ 升溫' : '▼ 降溫'}</span></td>
+    <td><button type="button" class="an-unit-btn" data-jump="1" data-k="${trSubj}" data-u="${d.u}" title="查看 ${trSubj}「${d.u} ${escHtml(UNIT_NAME[d.u])}」全部年度題目"><code>${d.u}</code> ${escHtml(UNIT_NAME[d.u])}</button></td>
+    <td class="num">${fmtPct(d.ep)}</td>
+    <td class="num">${fmtPct(d.rp)}</td>
+    <td class="num ${d.dp >= 0 ? 'pos' : 'neg'}">${fmtPp(d.dp)}</td>
+    <td class="num">${fmtPct(d.es)}</td>
+    <td class="num">${fmtPct(d.rs)}</td>
+    <td class="num ${d.ds >= 0 ? 'pos' : 'neg'}">${fmtPp(d.ds)}</td>
+    <td class="num"><button type="button" class="an-mini-btn" data-jump="1" data-k="${trSubj}" data-u="${d.u}" data-years="114,115" title="查看 114–115 年 ${trSubj}「${d.u}」題目">${d.c114}/${trData.nPerYear} · ${d.c115}/${trData.nPerYear}</button></td>
+  </tr>`).join('');
+
+  const coSubj = anState.coSubj;
+  const coSubjAttr = coSubj !== 'ALL' ? ` data-k="${coSubj}"` : '';
+  const coRows = an.cooccurrence[coSubj].map((r, idx) => {
+    const subjBtns = r.subjs.map(([s, n]) =>
+      `<button type="button" class="an-subj-mini subj-${s}" data-jump="1" data-k="${s}" data-u="${r.u1},${r.u2}" data-ua="1" title="篩選 ${s} 同時包含 ${r.u1} 與 ${r.u2} 的 ${n} 題">${s}(${n})</button>`
+    ).join(' ');
+    return `<tr>
+      <td class="num">${idx + 1}</td>
+      <td class="an-pair-cell">
+        <button type="button" class="an-unit-btn" data-jump="1"${coSubjAttr} data-u="${r.u1}" title="篩選單元 ${r.u1} ${escHtml(UNIT_NAME[r.u1])}"><code>${r.u1}</code> ${escHtml(UNIT_NAME[r.u1])}</button>
+        <span class="an-mul" aria-hidden="true">×</span>
+        <button type="button" class="an-unit-btn" data-jump="1"${coSubjAttr} data-u="${r.u2}" title="篩選單元 ${r.u2} ${escHtml(UNIT_NAME[r.u2])}"><code>${r.u2}</code> ${escHtml(UNIT_NAME[r.u2])}</button>
+      </td>
+      <td class="num"><button type="button" class="an-pair-btn" data-jump="1"${coSubjAttr} data-u="${r.u1},${r.u2}" data-ua="1" title="篩選同時包含 ${r.u1} 與 ${r.u2} 的交集題目">${r.qCount} 題 →</button></td>
+      <td class="num">${r.examCount} 卷</td>
+      <td class="an-subjs-cell">${subjBtns}</td>
+    </tr>`;
+  }).join('');
+
+  const themeRows = an.themes.map((t) => {
+    const refs = t.recentRefs.length
+      ? t.recentRefs.map((ref) =>
+        `<button type="button" class="an-ref-btn" data-jump="1" data-id="${ref.id}" title="開啟單題：${escHtml(ref.title)}">${escHtml(ref.ref)}</button>`
+      ).join('')
+      : '<span class="an-muted">—</span>';
+    const schools = t.topSchools.length
+      ? t.topSchools.map(([s, n]) => `${escHtml(s)}(${n}卷)`).join('、')
+      : '—';
+    return `<tr>
+      <td class="an-theme-name">${escHtml(t.name)}</td>
+      <td class="num">${t.qCount}</td>
+      <td class="num">${t.earlyExams} 卷</td>
+      <td class="num">${t.recentExams} 卷</td>
+      <td class="num an-spark">${t.spark.join('→')}</td>
+      <td>${schools}</td>
+      <td class="an-refs-cell">${refs}</td>
+    </tr>`;
+  }).join('');
+
+  root.innerHTML = `
+    <section class="basis-bar an-intro" aria-label="分析口徑說明">
+      <div class="an-intro-text">
+        <span class="basis-label">命題結構與趨勢分析（105–115 年 · ${an.totalExams} 卷 · ${an.totalQuestions.toLocaleString()} 題）</span>
+        <p>跨校與跨年比較均以<strong>出題率</strong>（含該單元之考卷比例）與<strong>卷內平均占比</strong>（每份試卷權重相等）標準化，避免選擇題多寡造成權重失真。點擊任一校名、單元、單元組合或代表題號，皆可直接連回「題庫瀏覽」套用對應篩選。</p>
+      </div>
+      <nav class="an-toc" aria-label="分析段落">
+        <button type="button" class="an-toc-btn" data-scroll="an-overview">一、各校題型結構</button>
+        <button type="button" class="an-toc-btn" data-scroll="an-profile">二、各校常考與偏重單元</button>
+        <button type="button" class="an-toc-btn" data-scroll="an-trend">三、跨校年度趨勢</button>
+        <button type="button" class="an-toc-btn" data-scroll="an-co">四、單元組合共現</button>
+        <button type="button" class="an-toc-btn" data-scroll="an-themes">五、時事主題雷達</button>
+      </nav>
+    </section>
+
+    <section class="an-sec" id="an-overview">
+      <div class="an-sec-head">
+        <div>
+          <h2>一、各校題型結構</h2>
+          <p class="an-sub">檢視各校卷均題數與題型組成（<span class="an-tl0">選擇</span> / <span class="an-tl1">簡答申論</span> / <span class="an-tl2">程式</span> / <span class="an-tl3">題組</span>）；點擊校系組別可看該校全歷屆試題。</p>
+        </div>
+        ${renderSegBar('overviewSubj', anState.overviewSubj, true)}
+      </div>
+      <div class="an-table-wrap">
+        <table class="an-table">
+          <thead>
+            <tr><th>考科</th><th>校系組別</th><th class="num">年份</th><th class="num">卷數</th><th class="num">總題數</th><th class="num">卷均題數</th><th>題型分布（選擇 / 簡答 / 程式 / 題組）</th></tr>
+          </thead>
+          <tbody>${ovHtml}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="an-sec" id="an-profile">
+      <div class="an-sec-head">
+        <div>
+          <h2>二、各校常考與偏重單元</h2>
+          <p class="an-sub"><strong>核心常考</strong>依該校卷均占比排序；<strong>校別偏重</strong>以 <strong>Lift（偏重倍數）＝ 該校卷均占比 ÷ 同考科全體平均占比</strong> 衡量（如 <code>2.0×</code> 代表為同科平均的 2 倍；僅列 Lift ≥ 1.25× 且出題率 ≥ 30% 者）。滑鼠移上各單元標籤會即時顯示算式，點擊可直接查看該校真題。</p>
+        </div>
+        ${renderSegBar('profileSubj', profSubj, false)}
+      </div>
+      <div class="an-school-list">${profHtml}</div>
+    </section>
+
+    <section class="an-sec" id="an-trend">
+      <div class="an-sec-head">
+        <div>
+          <h2>三、跨校年度趨勢：前期（105–109）vs 近期（111–115）</h2>
+          <p class="an-sub">對照兩個對稱 5 年視窗辨識多校共同升溫／降溫單元（<code>pp</code> 為百分點變化）；點單元看歷屆全部，點 114/115 卷數看近兩年真題。</p>
+        </div>
+        ${renderSegBar('trendSubj', trSubj, false)}
+      </div>
+      <div class="an-table-wrap">
+        <table class="an-table">
+          <thead>
+            <tr><th>趨勢</th><th>單元</th><th class="num">前期出題率</th><th class="num">近期出題率</th><th class="num">出題率變化</th><th class="num">前期占比</th><th class="num">近期占比</th><th class="num">占比變化</th><th class="num">114 · 115 卷數</th></tr>
+          </thead>
+          <tbody>${renderTrendRows(trData.rising, 'up')}${renderTrendRows(trData.cooling, 'down')}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="an-sec" id="an-co">
+      <div class="an-sec-head">
+        <div>
+          <h2>四、高頻跨單元整合（單元組合 Top 15）</h2>
+          <p class="an-sub">點組合中的<strong>任一單元</strong>可篩選該單元全部題目；點右側<strong>共現題數</strong>或考科標記，可一次篩選出「同時包含這兩個單元（AND）」的整合題。</p>
+        </div>
+        ${renderSegBar('coSubj', coSubj, true)}
+      </div>
+      <div class="an-table-wrap">
+        <table class="an-table">
+          <thead>
+            <tr><th class="num">#</th><th>單元組合（可單點單元或查交集）</th><th class="num">共現題數</th><th class="num">跨考卷數</th><th>主要出現考科</th></tr>
+          </thead>
+          <tbody>${coRows}</tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="an-sec" id="an-themes">
+      <div class="an-sec-head">
+        <div>
+          <h2>五、時事與新興科技主題雷達</h2>
+          <p class="an-sub">以嚴格詞邊界關鍵字掃描題幹與原卷說明（零誤判子字串）；點擊「近期代表題號」（英文校碼＋羅馬大題題號）可直接開啟該單題。</p>
+        </div>
+      </div>
+      <div class="an-table-wrap">
+        <table class="an-table">
+          <thead>
+            <tr><th>時事主題</th><th class="num">命中題數</th><th class="num">前期 (105–109)</th><th class="num">近期 (111–115)</th><th class="num">112→113→114→115</th><th>最常考學校 (Top 3)</th><th>近期代表題號</th></tr>
+          </thead>
+          <tbody>${themeRows}</tbody>
+        </table>
+      </div>
+      <p class="an-footnote">註：第五節為詞彙規則初篩，未包含「未使用英文關鍵字但概念相關」之純中文情境題；單元分析則完整涵蓋全部 2,607 題。</p>
+    </section>`;
+}
+
+function handleAnalysisClick(e) {
+  const toc = e.target.closest?.('button[data-scroll]');
+  if (toc) {
+    $(toc.dataset.scroll)?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
+    return;
+  }
+  const seg = e.target.closest?.('button[data-an-group]');
+  if (seg) {
+    anState[seg.dataset.anGroup] = seg.dataset.anVal;
+    drawAnalysis();
+    return;
+  }
+  const btn = e.target.closest?.('button[data-jump]');
+  if (!btn) return;
+  const d = btn.dataset;
+  if (d.id) {
+    jumpToFilter({ id: d.id });
+    return;
+  }
+  const spec = {};
+  if (d.k) spec.k = d.k.split(',');
+  if (d.u) spec.u = d.u.split(',');
+  if (d.ua === '1') spec.ua = true;
+  if (d.g) spec.q = d.g;
+  if (d.s) {
+    spec.e = yearsOf(d.s).map((y) => `${d.s}-${y}`);
+  } else if (d.years) {
+    const ys = d.years.split(',').map(Number);
+    spec.e = ys.flatMap((y) => schoolsIn(y).map((s) => `${s}-${y}`));
+  }
+  jumpToFilter(spec);
+}
+
 /* ---------- 介面 ---------- */
 let toastTimer;
 function toast(message) {
@@ -1205,13 +1742,18 @@ function toast(message) {
 
 function show(page) {
   $('browse').hidden = page !== 'browse';
+  $('analysis').hidden = page !== 'analysis';
   $('paper').hidden = page !== 'paper';
-  for (const name of ['browse', 'paper']) {
+  for (const name of ['browse', 'analysis', 'paper']) {
     if (name === page) $(`tab-${name}`).setAttribute('aria-current', 'page');
     else $(`tab-${name}`).removeAttribute('aria-current');
   }
-  syncFromStorageIfChanged();
-  if (page === 'paper') drawPaper(); else drawList();
+  if (page === 'analysis') {
+    drawAnalysis();
+  } else {
+    syncFromStorageIfChanged();
+    if (page === 'paper') drawPaper(); else drawList();
+  }
   scrollTo(0, 0);
 }
 
@@ -1239,22 +1781,37 @@ function setViewMode(mode) {
   drawList();
 }
 
+function setBrowseSort(mode) {
+  if (browseSort === mode) return;
+  browseSort = mode;
+  shown = pageStep();
+  $('sort-default').setAttribute('aria-pressed', mode === 'default');
+  $('sort-browse-desc').setAttribute('aria-pressed', mode === 'year-desc');
+  $('sort-browse-asc').setAttribute('aria-pressed', mode === 'year-asc');
+  sortMatches();
+  drawList();
+}
+
 let typing;
 $('keyword').addEventListener('input', (e) => {
   clearTimeout(typing);
   typing = setTimeout(() => { filters.id = ''; filters.q = e.target.value; update(); }, 180);
 });
 $('unit-search').addEventListener('input', drawFilters);
+$('unit-match-all').addEventListener('change', (e) => { filters.id = ''; filters.ua = e.target.checked; update(); });
 $('only-verified').addEventListener('change', (e) => { filters.id = ''; filters.v = e.target.checked; update(); });
 $('hide-unclear').addEventListener('change', (e) => { filters.id = ''; filters.x = e.target.checked; update(); });
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('toggle-exams').addEventListener('click', () => toggleDrawer('exams'));
 $('toggle-units').addEventListener('click', () => toggleDrawer('units'));
+$('sort-default').addEventListener('click', () => setBrowseSort('default'));
+$('sort-browse-desc').addEventListener('click', () => setBrowseSort('year-desc'));
+$('sort-browse-asc').addEventListener('click', () => setBrowseSort('year-asc'));
 $('view-full').addEventListener('click', () => setViewMode('full'));
 $('view-compact').addEventListener('click', () => setViewMode('compact'));
 $('clear').addEventListener('click', () => {
   for (const key of KEYS) filters[key].clear();
-  Object.assign(filters, { q: '', id: '', v: false, x: false });
+  Object.assign(filters, { ua: false, q: '', id: '', v: false, x: false });
   $('unit-search').value = '';
   update();
 });
@@ -1263,7 +1820,9 @@ $('draw').addEventListener('submit', drawRandom);
 $('open-filters').addEventListener('click', () => openFilters(!$('filters').classList.contains('open')));
 $('show-results').addEventListener('click', () => { openFilters(false); scrollTo(0, 0); });
 $('tab-browse').addEventListener('click', () => show('browse'));
+$('tab-analysis').addEventListener('click', () => show('analysis'));
 $('tab-paper').addEventListener('click', () => show('paper'));
+$('analysis').addEventListener('click', handleAnalysisClick);
 $('title').addEventListener('input', (e) => {
   if (syncFromStorageIfChanged()) return;
   paper.title = e.target.value;
@@ -1279,7 +1838,6 @@ for (const [id, key] of [['p-source', 'source'], ['p-units', 'units'], ['p-space
     drawPaper();
   });
 }
-const DATA_INDEX = new Map(DATA.questions.map((q, i) => [q.id, i]));
 function sortPaper(mode) {
   if (syncFromStorageIfChanged()) return;
   paper.ids.sort((a, b) => {

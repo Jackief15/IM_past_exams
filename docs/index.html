@@ -19,6 +19,7 @@
     </div>
     <nav aria-label="主要頁面">
       <button type="button" id="tab-browse" aria-current="page">題庫瀏覽</button>
+      <button type="button" id="tab-analysis">命題分析</button>
       <button type="button" id="tab-paper">我的試卷 <span id="paper-count">0</span></button>
     </nav>
   </div>
@@ -78,7 +79,10 @@
     <div id="panel-units" class="drawer-panel" hidden>
       <div class="panel-head">
         <input type="search" id="unit-search" placeholder="篩選單元名稱或編碼（例如：DS-14、資料庫、網路）" aria-label="找單元" autocomplete="off">
-        <button type="button" id="all-u" class="link">全選</button>
+        <div class="panel-head-actions">
+          <label class="flag-check" title="勾選後僅顯示同時包含所有已選單元的跨單元題目"><input type="checkbox" id="unit-match-all"><span>同時符合全部已選單元 (AND)</span></label>
+          <button type="button" id="all-u" class="link">全選</button>
+        </div>
       </div>
       <div id="f-u" class="unit-grid"></div>
     </div>
@@ -94,6 +98,11 @@
         <button type="button" id="clear" class="link">清除篩選</button>
       </div>
       <div class="toolbar-right">
+        <div class="view-switch" role="group" aria-label="排序方式">
+          <button type="button" id="sort-default" aria-pressed="true" title="依學校與考卷原序排列">預設</button>
+          <button type="button" id="sort-browse-desc" aria-pressed="false" title="依年度由新到舊（115 → 105）">年度 新→舊</button>
+          <button type="button" id="sort-browse-asc" aria-pressed="false" title="依年度由舊到新（105 → 115）">年度 舊→新</button>
+        </div>
         <div class="view-switch" role="group" aria-label="檢視模式">
           <button type="button" id="view-full" aria-pressed="true">全文</button>
           <button type="button" id="view-compact" aria-pressed="false">精簡列表</button>
@@ -108,6 +117,8 @@
     <button type="button" id="more">載入更多題目</button>
   </section>
 </main>
+
+<main id="analysis" hidden></main>
 
 <main id="paper" hidden>
   <aside class="paper-aside" aria-label="試卷設定">
