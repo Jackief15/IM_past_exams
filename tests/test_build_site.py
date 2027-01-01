@@ -50,6 +50,15 @@ class ConverterTests(unittest.TestCase):
     def test_starred_subsection(self):
         self.assertEqual(convert("\\subsection*{T} x"), convert("\\subsection{T} x"))
 
+    def test_resizebox_keeps_only_its_content(self):
+        table = TABLE % "left"
+        self.assertEqual(convert(f"\\resizebox{{\\linewidth}}{{!}}{{%\n{table}%\n}}"), convert(table))
+
+    def test_shortstack_breaks_lines_inside_one_cell(self):
+        out = convert(TABLE % r"\shortstack{甲\\乙}")
+        self.assertEqual((out.count("<td"), out.count("<tr")), (2, 1))
+        self.assertIn("甲<br>乙</span>", out)
+
     def test_listing_escapes(self):
         for options in ("mathescape=true", "mathescape", "language=C, mathescape = true"):
             self.assertIn('<span class="math">\\leq</span>', listing(options, "a $\\leq$ b"))

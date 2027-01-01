@@ -1,0 +1,89 @@
+% =========================================================================
+% File: NTPU_113_ITC.tex
+% Source: pdf/臺北大學/NTPU_113_ITC.pdf
+% Audited: 2027-01-01 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{113學年 臺北大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{113學年 臺北大學 資管所 計算機概論（ITC）}
+
+% [Audit-OK]
+\begin{examtag}{113}{臺北大學}{ITC}{題組}{I-1}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    雲端遷移（Migration）已在全球產業形成不可逆的趨勢，例如台灣的金管會已於 2023 年大幅簡化了上雲申請流程，促使金融業展開新一波加速上雲的浪潮。而在法規上極為嚴苛的鄰國日本，亦於 2023 年底廢除 FD（floppy disk）、CD-ROM 等阻礙發展線上應用和公部門數位轉型的過時儲存媒體，在不指定特定媒體的情況下，讓雲端工具成為可能的選項。試問：
+    \begin{enumerate}
+        \item[(1)] 為何公有雲（Public Cloud）對雲端遷移來說十分重要？
+        \item[(2)] 請用名詞條列的方式，列舉至少三項、至多五項雲端運算（Cloud Computing）的特性，並說明之。
+        \item[(3)] 請以校園資訊中心為例，針對自身所觀察到適合進行雲端搬遷的資訊服務現況進行說明，闡述適合搬遷的評估或分析準則，並提出搬遷規劃。
+    \end{enumerate}
+\end{exercise}
+
+% [Audit-OK]
+\begin{examtag}{113}{臺北大學}{ITC}{題組}{I-2}{資訊科技基礎設施與新興科技, 電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    請根據下表運算服務（Computing Services）的服務類型以及服務描述，以三大公有雲（AWS、GCP、Azure）為範圍，在各服務類型下各自舉出「一項合適的服務名稱」以及「兩項以上的服務特色」。
+
+    \begin{center}
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|p{0.12\linewidth}|p{0.16\linewidth}|p{0.21\linewidth}|p{0.17\linewidth}|p{0.18\linewidth}|}
+        \hline
+        \shortstack{服務\\類型} & \centering IaaS & \centering PaaS & \centering Serverless logic & \centering Container-based computing & \centering\arraybackslash Serverless platform \\
+        \hline
+        \shortstack{服務\\描述} & \raggedright Virtual machines & \raggedright A flexible, zero ops platform for building highly available apps, such as web applications. & \raggedright A lightweight fully managed serverless execution environment for building and connecting cloud services & \raggedright Cluster manager and orchestration engine built on container experience & \raggedright\arraybackslash A fully managed serverless platform for developing and deploying scalable containerized applications \\
+        \hline
+        \shortstack{服務\\名稱} & & & & & \\
+        \hline
+        \shortstack{服務\\特色} & & & & & \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    ※答題格式：
+
+    服務類型 / 公有雲廠牌 / 服務名稱
+    \begin{enumerate}
+        \item[1.] 服務特色 1
+        \item[2.] 服務特色 2
+    \end{enumerate}
+
+    答題範例 1：以 Storage 服務類型為例（非題目所述之運算服務）
+
+    Storage / AWS / Amazon S3
+
+    服務特色：
+    \begin{enumerate}
+        \item[1.] 可提供 11 個 9 的資料耐久性（durability）
+        \item[2.] 可依照使用情境挑選不同的 class，例如 Standard、S3 Standard-IA、S3 One Zone-IA。
+    \end{enumerate}
+
+    答題範例 2：以 Storage 服務類型為例（非題目所述之運算服務）
+
+    Storage / GCP / Cloud Storage
+    \begin{enumerate}
+        \item[1.] 可設定生命週期（Lifecycle）。
+        \item[2.] 可依照使用情境挑選不同的 class，例如 Standard、Nearline、Coldline。
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{113}{臺北大學}{ITC}{簡答（申論）題}{I-3}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Define and differentiate between Artificial General Intelligence (AGI), General AI (GAI), and Generative AI. Provide a detailed comparison in terms of their capabilities, theoretical frameworks, and potential applications.
+
+    How does each type of AI address different challenges and objectives in the field of artificial intelligence?
+\end{exercise}
+
+\begin{examtag}{113}{臺北大學}{ITC}{簡答（申論）題}{I-4}{資料儲存與數位表示, 人工智慧}
+\end{examtag}
+\begin{exercise}
+    Why is quantization essential for improving the computational efficiency of generative AI models? What are the different types of quantization techniques used in generative AI models? Please calculate the GPU VRAM requirements for a Large Language Model (LLM) with 7 billion parameters using three different data formats: FP32, INT8, and INT4. Provide the specific VRAM values in gigabytes for each format and explain how the memory requirement changes with each data format.
+\end{exercise}
+
+\begin{examtag}{113}{臺北大學}{ITC}{簡答（申論）題}{I-5}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    What are the differences and similarities in data representation and modeling between Vector Databases and Graph Databases?
+\end{exercise}

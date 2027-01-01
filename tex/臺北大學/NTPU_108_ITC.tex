@@ -1,0 +1,162 @@
+% =========================================================================
+% File: NTPU_108_ITC.tex
+% Source: pdf/臺北大學/NTPU_108_ITC.pdf
+% Audited: 2027-01-01 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{108學年 臺北大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{108學年 臺北大學 資管所 計算機概論（ITC）}
+
+\begin{examtag}{108}{臺北大學}{ITC}{題組}{I-1}{資料庫系統}
+\end{examtag}
+\begin{exercise}
+    現擬建構一所大學的 Relational DB。請回答以下問題：
+    \begin{enumerate}[1、]
+        \item 滿足以下所有需求，建立 ER Model，並繪製 ER Diagram。
+        \begin{itemize}
+            \item ER Diagram 包含以下個體（Entity）：COLLEGE、DEPARTMENT、STUDENT、TEACHER、COURSE。
+            \item 有下列個體間的關係：\\
+                $<$COLLEGE, DEPARTMENT$>$ - 學院有許多學系\\
+                $<$DEPARTMENT, STUDENT$>$ - 學系有許多學生\\
+                $<$DEPARTMENT, TEACHER$>$ - 學系有許多老師\\
+                $<$DEPARTMENT, COURSE, TEACHER$>$ - 學系各老師開設許多課程\\
+                $<$STUDENT, COURSE$>$ - 每學期每個學生應至少選讀一門課程並記錄成績\\
+                $<$TEACHER, COURSE$>$ - 各老師應開設多門課程且一門課程可以由多個老師共同課設
+            \item 應繪出個體的相關屬性（attributes）以表達個體間關係。
+            \item 個體間關係以菱形表示，請參考圖 1。
+
+% [TikZ Redraw] Source: NTPU_108_ITC.pdf, Page 1, Q1 圖 1 (verify visual accuracy)
+\begin{center}
+\begin{tikzpicture}[thick, ent/.style={draw, minimum width=2cm, minimum height=7mm, font=\bfseries}]
+    \node[ent] (C) at (0,0) {Company};
+    \node[ent] (E) at (0,-2.8) {Employee};
+    \node[ent] (P) at (0,-5.8) {Projects};
+    % Company - diamond - Employee
+    \draw (C.south) -- (0,-0.95);
+    \draw (-0.18,-0.75) -- (0.18,-0.75);
+    \draw (0,-0.95) -- (0.6,-1.25) -- (0,-1.55) -- (-0.6,-1.25) -- cycle;
+    \draw (0,-1.55) -- (E.north);
+    \draw (-0.18,-1.8) -- (0.18,-1.8);
+    \draw (0,-2.0) -- (-0.2,-2.45) (0,-2.0) -- (0.2,-2.45);
+    % Employee - diamond - Projects
+    \draw (E.south) -- (0,-4.0);
+    \draw (0,-3.6) -- (-0.2,-3.15) (0,-3.6) -- (0.2,-3.15);
+    \draw (-0.18,-3.8) -- (0.18,-3.8);
+    \draw (0,-4.0) -- (0.6,-4.3) -- (0,-4.6) -- (-0.6,-4.3) -- cycle;
+    \draw (0,-4.6) -- (P.north);
+    \draw[fill=white] (0,-4.85) circle (0.1);
+    \draw (0,-5.05) -- (-0.2,-5.45) (0,-5.05) -- (0.2,-5.45);
+\end{tikzpicture}\\
+圖 1 ER Diagram 範例
+\end{center}
+
+            \item 個體間的關係，請以圖 2 的符號繪圖表達。
+
+% [TikZ Redraw] Source: NTPU_108_ITC.pdf, Page 1, Q1 圖 2 (verify visual accuracy)
+\begin{center}
+\begin{tikzpicture}[thick, font=\sffamily, lab/.style={anchor=west}]
+    \node[lab] at (0,0) {from Zero to Many};
+    \draw (5,0) -- (6.6,0);
+    \draw[fill=white] (5.9,0) circle (0.13);
+    \draw (6.1,0) -- (6.6,0.28) (6.1,0) -- (6.6,-0.28);
+
+    \node[lab] at (0,-1) {from One to Many};
+    \draw (5,-1) -- (6.6,-1);
+    \draw (5.9,-0.75) -- (5.9,-1.25);
+    \draw (6.1,-1) -- (6.6,-0.72) (6.1,-1) -- (6.6,-1.28);
+
+    \node[lab] at (0,-1.9) {from One to One};
+    \node[lab, font=\sffamily\footnotesize] at (0.4,-2.4) {i.e., one and only one};
+    \draw (5,-2.1) -- (6.6,-2.1);
+    \draw (5.9,-1.85) -- (5.9,-2.35) (6.05,-1.85) -- (6.05,-2.35);
+
+    \node[lab] at (0,-3.2) {from Zero to One};
+    \draw (5,-3.2) -- (6.6,-3.2);
+    \draw[fill=white] (5.9,-3.2) circle (0.13);
+    \draw (6.25,-2.95) -- (6.25,-3.45);
+\end{tikzpicture}\\
+圖 2 個體的關係符號
+\end{center}
+        \end{itemize}
+        \item 請寫出 SQL 命令，找出修課成績低於 60 分的同學的學號、姓名、課程名稱。
+    \end{enumerate}
+\end{exercise}
+
+\subsection*{請回答下列有關後序表示式（postfix expression）的運算處理。}
+\begin{examtag}{108}{臺北大學}{ITC}{簡答（申論）題}{II-1}{資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    後序表示式 AB-C*DE/F+/的前序表示式（prefix expression）為何？
+\end{exercise}
+
+\begin{examtag}{108}{臺北大學}{ITC}{程式題}{II-2}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    請以 pseudo-code 或您所熟悉的程式語言，寫出中序表示式轉成後序表示式的演算法。
+\end{exercise}
+
+\begin{examtag}{108}{臺北大學}{ITC}{簡答（申論）題}{III-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    目前流行的線上遊戲（例如：Freefire 生存射擊遊戲），它讓多人組隊線上對戰，戰敗者也可以繼續觀看生存者的過程，你可以想像背後網路要如何將遊戲過程群播給所有參賽者或是觀賽者嗎？請搭配（1）繪製網路簡圖，提出（2）前置處理和（3）遊戲對戰多人連線遊戲訊息傳送的群播方法，以使分布在不同地區的玩家可以在最短時間收到遊戲現況資料。
+\end{exercise}
+
+\begin{examtag}{108}{臺北大學}{ITC}{簡答（申論）題}{IV-1}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    請分析一旦自動駕駛（甚至是無人駕駛）結合共享經濟之下，將帶來生活怎樣的影響？請就個人、社會、以及環境等三方面來探討。
+\end{exercise}
+
+\begin{examtag}{108}{臺北大學}{ITC}{簡答（申論）題}{V-1}{作業系統, 演算法基礎}
+\end{examtag}
+\begin{exercise}
+    程式分流是大量雲端運算節能的方法之一，於下圖的四則運算程式範例中，當選擇做加法，就會跳到加法的執行程式，作答完就會跳到檢查的程式，如果答對就顯示 Correct，反之則顯示 Wrong，不同練習程式執行所需的資源是有所差異的。倘若時段 A 有非常龐大的使用者（如：數千萬位小朋友）同時上線練習加法，另一個時段 B 上線練習乘法，你如何依下圖的程式結構和提示，提出適當的主機處理\textbf{資源配置演算法}，以達到部分雲端主機關機或進入睡眠節能狀態，又能達到服務品質而不發生練習過程停頓的現象？
+
+% [TikZ Redraw] Source: NTPU_108_ITC.pdf, Page 2, Q5 (verify visual accuracy)
+\begin{center}
+圖、雲端分流運算範例程式\par\smallskip
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[font=\sffamily\small,
+    box/.style={draw, fill=black!5, inner sep=4pt, align=left, anchor=north, execute at begin node={\setstretch{1}}},
+    case/.style={text=black!70},
+    link/.style={-{latex}, black!55}]
+    \node[box] (M) at (0,0) {\begin{minipage}{6.6cm}
+        Main()\hfill\textbf{Cloud Host \#0}\\
+        \hspace*{1.5em}Please input the operator number for $x_1$\\
+        \hspace*{1.5em}Select Case operator $x_1$\\
+        \hspace*{3em}Case 1: Add()\\
+        \hspace*{3em}Case 2: Substract()\\
+        \hspace*{3em}Case 3: Multiply()\\
+        \hspace*{3em}Case 4: Divide()\\
+        \hspace*{1.5em}End Select
+    \end{minipage}};
+    % speech bubble
+    \draw[fill=black!5] (3.75,-1.8) -- (4.6,-1.15) -- (4.6,-1.9) -- cycle;
+    \node[draw, ellipse, fill=black!5, align=left, inner sep=3pt] at (7.3,-1.6)
+        {\setstretch{1}The range of is $x_1$ = 1-4\\Once $x_1$ is determined\\Once $x_1$ is determined\\Only Cloud Host \#n is\\determined};
+
+    \foreach \n/\x/\fn/\h/\op/\sh in {1/-6.9/Add()/1/+/20, 2/-2.3/Substract()/2/-/3, 3/2.3/Multiply()/3/*/3, 4/6.9/Divide()/4/{/}/30} {
+        \node[box, fill=black!\sh] (H\n) at (\x,-4.8) {\begin{minipage}{4.15cm}
+            \fn\hfill\textbf{Cloud Host \#\h}\\
+            \hspace*{1.5em}$x_2$ = Random()\\
+            \hspace*{1.5em}$x_3$ = Random()\\
+            \hspace*{1.5em}$R$ = $x_2$ $\op$ $x_3$\\[1.5ex]
+            Please input the answer for\\
+            $x_2$ $\op$ $x_3$\\
+            \hspace*{1.5em}Check($R$, \textit{answer})
+        \end{minipage}};
+        \draw[link] (M.south) -- (H\n.north);
+    }
+    \node[case] at (-7.7,-4.5) {Case 1};
+    \node[case] at (-3,-4.5) {Case 2};
+    \node[case] at (3,-4.5) {Case 3};
+    \node[case] at (7.7,-4.5) {Case 4};
+
+    \node[box] (K) at (0,-9.4) {\begin{minipage}{6cm}
+        Check(R, answer)\hfill\textbf{Cloud Host \#5}\\
+        \hspace*{1.5em}if (R == answer)\ \ Correct\\
+        \hspace*{1.5em}else\hspace{6.3em}Wrong
+    \end{minipage}};
+    \foreach \n in {1,2,3,4} {\draw[link] (H\n.south) -- (K.north);}
+\end{tikzpicture}}
+\end{center}
+\end{exercise}

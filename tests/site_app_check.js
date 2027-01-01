@@ -98,6 +98,8 @@ assert.equal(page.search('台大114'), page.search('臺大114'));
 assert.ok(page.search('成大115') >= count("q.s === '成功大學' && q.y === 115"));
 assert.ok(page.search('政大 113') >= count("q.s === '政治大學' && q.y === 113"));
 assert.ok(page.search('政大 資管組') >= count("q.s === '政治大學' && q.g === '資管組'"));
+assert.ok(page.search('北大114') >= count("q.s === '臺北大學' && q.y === 114"));
+assert.equal(page.search('台北大學'), page.search('臺北大學'));
 assert.ok(page.search('NTU114') >= count("q.s === '臺灣大學' && q.y === 114"));
 assert.ok(page.search('複選題') >= count("(q.i || '').includes('複選題')"));
 for (const [i, story] of page.run('sharedText').entries()) {
@@ -306,7 +308,7 @@ assert.ok(page.run('Boolean(DATA.version && EXAM_TEX.version && DATA.version ===
   assert.equal(anPage.el('browse').hidden, true);
   assert.ok(anPage.el('analysis').innerHTML.includes('高頻跨單元整合'));
   const summary = JSON.parse(anPage.run('JSON.stringify(computeAnalytics())'));
-  assert.equal(summary.totalExams, 164);
+  assert.equal(summary.totalExams, page.run('DATA.exams'));
   assert.equal(summary.totalQuestions, total);
   assert.equal(summary.cooccurrence.ALL.length, 15);
   assert.equal(summary.themes.length, 9);

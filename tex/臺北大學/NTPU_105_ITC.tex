@@ -1,0 +1,219 @@
+% =========================================================================
+% File: NTPU_105_ITC.tex
+% Source: pdf/臺北大學/NTPU_105_ITC.pdf
+% Audited: 2027-01-01 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{105學年 臺北大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{105學年 臺北大學 資管所 計算機概論（ITC）}
+
+\begin{examtag}{105}{臺北大學}{ITC}{選擇題}{I-1}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    程式 (program) 與演算法 (algorithm) 的不同
+    \begin{enumerate}[(a)]
+        \item 演算法描述抽象的運算步驟，程式是演算法的具體實現
+        \item 演算法是有限的數學運算，但程式可以進行任何運算
+        \item 演算法可以使一支執行緩慢的程式加快
+        \item 演算法處理電腦硬體有關運作而程式則處理軟體相關運作
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{選擇題}{I-2}{計算機科學導論}
+\end{examtag}
+\begin{exercise}
+    電腦計算思維 (computational mode of thinking) 的方式就是
+    \begin{enumerate}[(a)]
+        \item 演繹思考 (Deduction) 的方式
+        \item 人工智慧 (Artificial Intelligence) 計算的方式
+        \item 所有的事情都可以把它想成是由數值與方程式所構成的數學問題
+        \item 將目標函式 (objective function) 最佳化的方式
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{選擇題}{I-3}{計算機科學導論}
+\end{examtag}
+\begin{exercise}
+    哪些是所有電腦都可以做的事
+    \begin{enumerate}[(a)]
+        \item 將電位轉為數值
+        \item 計算與計錄結果
+        \item 在螢幕上顯示結果
+        \item 接收網路來的資訊
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{選擇題}{I-4}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    有一五分鐘長的音樂以 44kHz 雙聲道取樣，每個聲道的樣本以 8 位元 (bit) 儲存，這音樂需要多少空間來儲存?
+    \begin{enumerate}[(a)]
+        \item 13.2 Mbytes
+        \item 26.4 Mbytes
+        \item 52.8 Mbytes
+        \item 105.6 Mbytes
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{選擇題}{I-5}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    若你的電腦 IP 位址為 120.126.146.191 且子網路遮罩 (subnet mask) 設為 255.255.0.0，那你的電腦可以連線到以下列哪一個 IP 開頭的所有電腦?
+    \begin{enumerate}[(a)]
+        \item 120
+        \item 120.126
+        \item 120.126.0
+        \item 120.126.146
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{題組}{I-6}{資料處理與計算機架構}
+\end{examtag}
+\begin{exercise}
+    有一個簡單的邏輯線路如下圖，此線路有 16 個記憶區塊(M1-M16)，有加法器與減法器(ADD/SUB)，兩個輸入暫存器(IA, IB)及一個輸出暫存器(OUT)，所有的記憶區塊與暫存器都是 4 個位元(bit)長。三個指令(MOV、ADD、SUB)可用來控制這個邏輯線路，指令之語法如下表:
+
+    % [TikZ Redraw] Source: NTPU_105_ITC.pdf, Page 1, Q6 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        box/.style={draw, rectangle, inner sep=0pt},
+        wire/.style={-{Stealth[length=2mm]}}
+    ]
+        \node[box, minimum width=0.85cm, minimum height=1.55cm] (OUT) at (1.0, 2.05) {OUT};
+        \node[box, minimum width=2.5cm, minimum height=3.6cm, align=left] (ALU) at (3.65, 1.9) {ADD\\/SUB};
+        \node[box, minimum width=0.85cm, minimum height=1.55cm] (IA) at (6.25, 2.95) {IA};
+        \node[box, minimum width=0.85cm, minimum height=1.55cm] (IB) at (6.3, 1.25) {IB};
+        \node[box, minimum width=2.05cm, minimum height=3.6cm] (MEM) at (8.7, 1.95) {Memory};
+
+        \draw[wire] (MEM.west |- 0,3.05) -- (IA.east |- 0,3.05);
+        \draw[wire] (IA.west |- 0,3.05) -- (ALU.east |- 0,3.05);
+        \draw[wire] (MEM.west |- 0,1.35) -- (IB.east |- 0,1.35);
+        \draw[wire] (IB.west |- 0,1.35) -- (ALU.east |- 0,1.35);
+        \draw[wire] (ALU.west |- 0,1.95) -- (OUT.east |- 0,1.95);
+        \draw[thick] (OUT.west |- 0,1.95) -- (-0.2, 1.95) -- (-0.2, -1.1) -- (8.7, -1.1);
+        \draw[wire] (3.65, -1.1) -- (ALU.south);
+        \draw[wire] (8.7, -1.1) -- (8.7, 0 |- MEM.south);
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|l|l|}
+        \hline
+        語法 & 作用 \\
+        \hline
+        MOV X Y & 將 Y 的內容移到 X \\
+        \hline
+        ADD X Y & OUT = X+Y \\
+        \hline
+        SUB X Y & OUT = X-Y \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+\begin{lstlisting}
+----------------
+MOV IA M1
+MOV IB M2
+ADD IA IB
+MOV IA OUT
+MOV IB M3
+ADD IA IB
+MOV M4 OUT
+----------------
+\end{lstlisting}
+    \begin{enumerate}
+        \item[\textbf{6-1.}] 若初始值 M1 = 0010、M2 =0001、M3=0010、M4=0000，上列程式執行完時，M4 的值為何?
+    \begin{enumerate}[(a)]
+        \item 0010
+        \item 0011
+        \item 0111
+        \item 0101
+    \end{enumerate}
+    \end{enumerate}
+\begin{lstlisting}
+----------------
+MOV IA M1
+MOV IB M2
+ADD IA IB
+MOV IA OUT
+MOV IB M3
+SUB IA IB
+MOV M4 OUT
+----------------
+\end{lstlisting}
+    \begin{enumerate}
+        \item[\textbf{6-2.}] 若初始值 M1 = 0011、M2 =0010、M3=0001、M4=0000，上列程式執行完時，M4 的值為何?
+    \begin{enumerate}[(a)]
+        \item 0010
+        \item 0011
+        \item 0100
+        \item 0101
+    \end{enumerate}
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{題組}{I-7}{資料儲存與數位表示}
+\end{examtag}
+\begin{exercise}
+    以下問題請參考下列示意圖 (schematic diagram)回答
+
+    % [TikZ Redraw] Source: NTPU_105_ITC.pdf, Page 2, Q7 (verify visual accuracy)
+    \begin{center}
+    \begin{tikzpicture}[
+        box/.style={draw, rectangle, minimum width=1.3cm, minimum height=1.6cm, inner sep=0pt},
+        wire/.style={-{Stealth[length=2mm]}}
+    ]
+        \node[box] (A) at (0, 0) {};
+        \node[box] (B) at (2.65, -0.05) {};
+        \node at (0, 0.3) {A};
+        \node at (2.65, 0.25) {B};
+
+        \draw[wire] (-0.3, -1.9) -- (-0.3, 0 |- A.south);
+        \draw[wire] (0.35, -1.9) -- (0.35, 0 |- A.south);
+        \draw[wire] (3.0, -1.95) -- (3.0, 0 |- B.south);
+        \draw[wire] (A.north) -- (0, 1.85);
+        \draw[wire] (B.north) -- (2.65, 1.8);
+        \draw[wire] (0, 1.3) -- (1.3, 1.3) -- (1.3, -1.4) -- (2.4, -1.4) -- (2.4, 0 |- B.south);
+
+        \node at (0, 2.2) {X};
+        \node at (2.65, 2.2) {Y};
+        \node at (-0.3, -2.45) {1};
+        \node at (0.35, -2.45) {0};
+        \node at (3.0, -2.45) {1};
+    \end{tikzpicture}
+    \end{center}
+
+    \begin{enumerate}
+        \item[\textbf{7-1.}] 若 A 是 XOR 且 B 是 AND 閘 (gate)，X 與 Y 的輸出分別為何?
+
+        (a) X = 0, Y = 0\quad (b) X = 0, Y = 1\quad (c) X = 1, Y = 0,\quad (d) X = 1, Y = 1
+        \item[\textbf{7-2.}] 若 A 與 B 都是 OR 閘，X 與 Y 的輸出分別為何?
+
+        (a) X = 0, Y = 0\quad (b) X = 0, Y = 1\quad (c) X = 1, Y = 0,\quad (d) X = 1, Y = 1
+        \item[\textbf{7-3.}] 若 A 是 OR 且 B 是 NAND 閘，X 與 Y 的輸出分別為何?
+
+        (a) X = 0, Y = 0\quad (b) X = 0, Y = 1\quad (c) X = 1, Y = 0,\quad (d) X = 1, Y = 1
+        \item[\textbf{7-4.}] 若 A 與 B 都是 NAND 閘，X 與 Y 的輸出分別為何?
+
+        (a) X = 0, Y = 0\quad (b) X = 0, Y = 1\quad (c) X = 1, Y = 0,\quad (d) X = 1, Y = 1
+        \item[\textbf{7-5.}] 若 A 是 AND 且 B 是 OR 閘，X 與 Y 的輸出分別為何?
+
+        (a) X = 0, Y = 0\quad (b) X = 0, Y = 1\quad (c) X = 1, Y = 0,\quad (d) X = 1, Y = 1
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{簡答（申論）題}{I-8}{程式語言與物件導向}
+\end{examtag}
+\begin{exercise}
+    What are the roles of assemblers, linkers, compilers, and loaders in computing? How they co-work in the execution of a program?
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{簡答（申論）題}{I-9}{演算法基礎, 資料抽象與資料結構}
+\end{examtag}
+\begin{exercise}
+    Please explain what is an algorithm ? What is the relation between algorithms and data structures?
+\end{exercise}
+
+\begin{examtag}{105}{臺北大學}{ITC}{程式題}{I-10}{演算法基礎}
+\end{examtag}
+\begin{exercise}
+    Please write down the algorithms of (1) bubble-sort and (2) quick-sort. Explain your algorithms with sufficient details so the readers can understand it without ambiguity.
+\end{exercise}

@@ -613,16 +613,6 @@ input::placeholder { color: var(--muted); }
   line-height: 1.45;
   flex: none;
 }
-.verified-dot {
-  color: var(--ok);
-  font-size: 12px;
-  white-space: nowrap;
-}
-.unverified-dot {
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
-}
 
 /* 題目列表（全文模式：乾淨扁平分隔線，去浮動卡片感） */
 #list { border-bottom: 1px solid var(--border-subtle); }

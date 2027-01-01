@@ -37,6 +37,7 @@ const SCHOOL_ALIAS = {
   NCCU: '政大',
   NCU: '央大 中央',
   NSYSU: '中山',
+  NTPU: '北大',
 };
 const SCHOOLS = Object.keys(SCHOOL_NAME).sort((a, b) => SCHOOL_NAME[a].localeCompare(SCHOOL_NAME[b], 'zh-Hant'));
 const YEARS = [...new Set(DATA.questions.map((q) => q.y))].sort((a, b) => b - a);
@@ -124,7 +125,7 @@ const KEYS = ['k', 'e', 't', 'u'];
 const DEFAULT_TITLE = '資管所考古題練習卷';
 const PAPER_KEY = 'im-exam-paper';
 const PAPER_BACKUP_KEY = 'im-exam-paper-backup';
-const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), ua: false, q: '', id: '', v: false, x: false };
+const filters = { k: new Set(), e: new Set(), t: new Set(), u: new Set(), ua: false, q: '', id: '', x: false };
 const paper = { ids: [], title: DEFAULT_TITLE, source: true, units: false, space: false };
 let syncedWithStorage = false;
 let lastSavedRaw = null;
@@ -152,7 +153,6 @@ function readHash() {
   filters.ua = p.has('ua') && filters.u.size > 1;
   filters.id = resolveQuestionId(p.get('id') || '');
   filters.q = p.get('q') || '';
-  filters.v = p.has('v');
   filters.x = p.has('x');
 }
 
@@ -167,7 +167,6 @@ function filterParams() {
   if (filters.ua && filters.u.size > 1) p.set('ua', '1');
   if (filters.id) p.set('id', filters.id);
   if (filters.q.trim()) p.set('q', filters.q.trim());
-  if (filters.v) p.set('v', '1');
   if (filters.x) p.set('x', '1');
   return p.toString();
 }
@@ -335,7 +334,6 @@ function test(q, skip) {
       : q.u.some((c) => f.u.has(c));
     if (!unitOk) return false;
   }
-  if (f.v && !q.v) return false;
   if (f.x && q.x) return false;
   return words.every((w) => q.text.includes(w));
 }
@@ -562,7 +560,6 @@ function drawFilters() {
   $('toggle-units').classList.toggle('has-active', Boolean(filters.u.size && filters.u.size < ALL.u.length));
   if ($('keyword').value !== filters.q) $('keyword').value = filters.q;
   $('unit-match-all').checked = filters.ua;
-  $('only-verified').checked = filters.v;
   $('hide-unclear').checked = filters.x;
   drawActiveChips();
 }
@@ -648,7 +645,7 @@ function questionCard(q) {
     toggleBtn.addEventListener('click', () => {
       const open = detail.hidden;
       if (open && !detail.dataset.filled) {
-        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)} ｜ ${q.v ? '✓ 已核對原卷' : '未核對原卷'}</span><span class="q-compact-actions">${copyMdBtnHtml}${reportLinkHtml(q)}</span></div><div class="body">${bodyHtml(q)}</div>`;
+        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)}</span><span class="q-compact-actions">${copyMdBtnHtml}${reportLinkHtml(q)}</span></div><div class="body">${bodyHtml(q)}</div>`;
         wireCopyButton(detail.querySelector('.q-copy'), q);
         renderMath(detail);
         detail.dataset.filled = '1';
@@ -665,7 +662,6 @@ function questionCard(q) {
           <span class="subj-tag subj-${q.k}">${q.k}</span>
           <h3>${q.s} ${q.y} 年${q.g ? `（${q.g}）` : ''} · ${q.n}</h3>
           <span class="type-tag">${q.t === '簡答（申論）題' ? '簡答申論' : q.t}</span>
-          <span class="${q.v ? 'verified-dot' : 'unverified-dot'}">${q.v ? '✓ 已核對' : '未核對'}</span>
         </div>
         <p class="meta">${unitText(q)}</p>
       </div>
@@ -1466,7 +1462,7 @@ function computeAnalytics() {
 const fmtPct = (v) => `${(v * 100).toFixed(1)}%`;
 const fmtPp = (v) => `${v >= 0 ? '+' : ''}${(v * 100).toFixed(1)} pp`;
 
-function jumpToFilter({ k = [], e = [], t = [], u = [], ua = false, q = '', id = '', v = false, x = false } = {}) {
+function jumpToFilter({ k = [], e = [], t = [], u = [], ua = false, q = '', id = '', x = false } = {}) {
   for (const key of KEYS) filters[key].clear();
   for (const val of k) if (ALL.k.includes(val)) filters.k.add(val);
   for (const val of e) if (ALL.e.includes(val)) filters.e.add(val);
@@ -1475,7 +1471,6 @@ function jumpToFilter({ k = [], e = [], t = [], u = [], ua = false, q = '', id =
   filters.ua = Boolean(ua && filters.u.size > 1);
   filters.q = q || '';
   filters.id = resolveQuestionId(id || '');
-  filters.v = Boolean(v);
   filters.x = Boolean(x);
   $('unit-search').value = '';
   update();
@@ -1799,7 +1794,6 @@ $('keyword').addEventListener('input', (e) => {
 });
 $('unit-search').addEventListener('input', drawFilters);
 $('unit-match-all').addEventListener('change', (e) => { filters.id = ''; filters.ua = e.target.checked; update(); });
-$('only-verified').addEventListener('change', (e) => { filters.id = ''; filters.v = e.target.checked; update(); });
 $('hide-unclear').addEventListener('change', (e) => { filters.id = ''; filters.x = e.target.checked; update(); });
 $('filters').addEventListener('submit', (e) => e.preventDefault());
 $('toggle-exams').addEventListener('click', () => toggleDrawer('exams'));
@@ -1811,7 +1805,7 @@ $('view-full').addEventListener('click', () => setViewMode('full'));
 $('view-compact').addEventListener('click', () => setViewMode('compact'));
 $('clear').addEventListener('click', () => {
   for (const key of KEYS) filters[key].clear();
-  Object.assign(filters, { ua: false, q: '', id: '', v: false, x: false });
+  Object.assign(filters, { ua: false, q: '', id: '', x: false });
   $('unit-search').value = '';
   update();
 });

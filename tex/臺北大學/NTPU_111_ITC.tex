@@ -1,0 +1,91 @@
+% =========================================================================
+% File: NTPU_111_ITC.tex
+% Source: pdf/臺北大學/NTPU_111_ITC.pdf
+% Audited: 2027-01-01 | Claude Opus 5.6 | PDF+TikZ+Compile verified
+% =========================================================================
+\section*{111學年 臺北大學 資管所 計算機概論（ITC）}
+\addcontentsline{toc}{section}{111學年 臺北大學 資管所 計算機概論（ITC）}
+
+\begin{examtag}{111}{臺北大學}{ITC}{題組}{I-1}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    試想像一家用網路環境，現有用戶端設備如下：
+
+    \begin{center}
+    \footnotesize
+    \begin{tabular}{|p{0.17\linewidth}|p{0.09\linewidth}|p{0.25\linewidth}|p{0.34\linewidth}|}
+        \hline
+        \textbf{設備} & \textbf{代號} & \textbf{IPv4 位置} & \textbf{備註} \\
+        \hline
+        數據機\newline (Modem) & Modem & Public IP:\newline 120.126.100.1/29\newline\newline Private IP: 192.168.0.1/24 & 1. 已透過光纖連接至網際網路\newline 2. 具有 A、B、C、D 共四孔 LAN port\newline 3. DHCP enable: 192.168.0.0/24\newline 4. NAT enable，但無設定 \\
+        \hline
+        無線分享器\newline (Access Point,\newline AP) & AP & WAN IP:\newline 192.168.0.2\newline\newline LAN IP: 192.168.1.1/24 & 1. 具有 1 孔 WAN\newline 2. 具有 E、F、G、H 共四孔 LAN port\newline 3. DHCP enable: 192.168.1.0/24\newline 4. NAT enable，但無設定 \\
+        \hline
+        桌上型電腦 1 & PC1 & 192.168.0.101 & 連接有線網路 \\
+        \hline
+        桌上型電腦 2 & PC2 & 192.168.0.102 & 連接有線網路 \\
+        \hline
+        筆記型電腦 & NB & 192.168.1.103 & 連接無線網路 \\
+        \hline
+        網路儲存裝置\newline (Network\newline Attached\newline Storage, NAS) & NAS & 192.168.0.104 & 連接有線網路 \\
+        \hline
+        無線攝影機 & Camera & 192.168.1.105 & 1. 連接無線網路\newline 2. ONIVIF 服務通訊埠：2020\newline 3. RTSP 服務通訊埠：554 \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{enumerate}
+        \item[1.1] 假設 AP 的 WAN 孔與 Modem 的 LAN A 孔透過網路線相連，請根據上表繪製出網路拓樸(Topology)，並在各網路節點上標示出如上表的「代號」。各節點連接至 Modem 與 AP 時，請於節點與線的交會處旁標註使用哪一網孔(A、B、C、D、WAN、E、F、G、H)，有線網路使用實線連接，無線網路使用虛線連接。
+        \item[1.2] 承 1.1 所述，假設 NAS 可透過 ONIVIF 以及 RTSP 兩協定與 Camera 進行連接，可將影像直接備份於 NAS 內。現於 NAS 的網頁設定畫面中指定 Camera 的 IPv4 位置為 192.168.1.105，但連接不上；透過 ssh 從 NAS 使用 ping 指令測試 192.168.1.105 會顯示封包 100\%遺失，從 NB 使用 ping 指令測試 192.168.1.105 卻顯示 0\%遺失。請嘗試說明可能的原因以及解法。
+        \item[1.3] 承 1.1 所述，若想將網路架構改為單一 DHCP 同時派送有線及無線的 IPv4 位置，且所有設備仍需維持上表中的 IPv4 位置並正常連網，請嘗試說明可能的解法與原因。
+    \end{enumerate}
+\end{exercise}
+
+\begin{examtag}{111}{臺北大學}{ITC}{題組}{I-2}{電腦網路與網際網路, 電腦圖學}
+\end{examtag}
+\begin{exercise}
+    根據維基百科所示，2021 年 10 月，Facebook, Inc. 將其公司名稱更改為 Meta Platforms, Inc.，或簡稱為「Meta」，因為它將重點轉移到構建「元宇宙」上。這一變化不會影響 Facebook 社群網路服務本身的名稱，而是類似於 2015 年 Alphabet 作為 Google 的母公司的建立。
+    \begin{enumerate}
+        \item[2.1] 由於元宇宙包含的設備甚廣，請嘗試解釋 Augmented Reality (AR)、Virtual Reality (VR)與 Mixed Reality (MR)之間的差異與使用情境。
+        \item[2.2] 知名電影「一級玩家」(Ready Player One)描繪出一種想像中的未來生活，也被大眾認為是最容易想像的元宇宙情境。請根據當今雲端運算以及第五代行動通訊網路(5G)所提供的軟硬體設備及特性，以表格的方式進行說明，並參考下表內的頭盔作為範例，嘗試列舉五組除了頭盔以外組成「元宇宙」所需具備的元素，不論用戶端、基礎建設端(Infrastructure)皆可。
+    \end{enumerate}
+
+    \begin{center}
+    \footnotesize
+    \begin{tabular}{|p{0.06\linewidth}|p{0.14\linewidth}|p{0.14\linewidth}|p{0.26\linewidth}|p{0.22\linewidth}|}
+        \hline
+        \textbf{設備} & \textbf{元宇宙內所發揮的功能} & \textbf{關注的指標} & \textbf{與雲端服務的關係} & \textbf{與 5G 特性的關係} \\
+        \hline
+        頭盔 & 如親眼所見 & 每秒幀數、解析度、視野。 & 透過資料中心內的伺服器負責渲染(rendering)，而非於頭盔上進行運算。 & 串流畫面須透過高速率進行傳遞。 \\
+        \hline
+        & & & & \\
+        \hline
+        & & & & \\
+        \hline
+        & & & & \\
+        \hline
+        & & & & \\
+        \hline
+        & & & & \\
+        \hline
+    \end{tabular}
+    \end{center}
+\end{exercise}
+
+\begin{examtag}{111}{臺北大學}{ITC}{簡答（申論）題}{I-3}{電腦網路與網際網路}
+\end{examtag}
+\begin{exercise}
+    What are the core technologies and major characteristics of Web 3.0, Web 2.0, and Web 1.0? What are the relationships between Web 3.0 and Metaverse?
+\end{exercise}
+
+\begin{examtag}{111}{臺北大學}{ITC}{簡答（申論）題}{I-4}{人工智慧}
+\end{examtag}
+\begin{exercise}
+    Please define Explainable Artificial Intelligence (XAI). Why is Explainable AI so important to AI systems? What are the main properties of Explainable AI methods?
+\end{exercise}
+
+\begin{examtag}{111}{臺北大學}{ITC}{簡答（申論）題}{I-5}{軟體工程}
+\end{examtag}
+\begin{exercise}
+    What are the key responsibilities of project manager, business analyst, cloud architect, and software developer in the enterprise?
+\end{exercise}

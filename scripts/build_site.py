@@ -378,6 +378,13 @@ class Converter:
                                     for k, v in rest]
                     nodes += rest
                     i = n
+                elif name == "resizebox":  # 只縮放外框；網頁由 CSS 控制寬度
+                    arg(), arg()
+                    nodes += self.parse(arg(), tt)
+                elif name == "shortstack":
+                    optional()
+                    add('<span style="display:inline-block;text-align:center;white-space:nowrap">'
+                        + self.inline(arg(), tt) + "</span>")
                 elif name == "setlength" or name == "renewcommand":
                     arg(), arg()
                 elif name == "newcommand":
@@ -718,8 +725,6 @@ def convert_all(data, figures):
             row["i"] = convert(q["question_id"], q["section_instructions"])
         if q["question_id"] in context_of:
             row["c"] = context_of[q["question_id"]]
-        if q["audit_status"] == "verified":
-            row["v"] = 1
         if q["has_unclear_fig"]:
             row["x"] = 1
         rows.append(row)
