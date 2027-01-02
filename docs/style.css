@@ -186,10 +186,11 @@ input::placeholder { color: var(--muted); }
   align-items: center;
   gap: 5px;
   padding: 0 12px;
-  color: var(--ds-fg);
-  font-weight: 600;
+  color: var(--muted);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
+  transition: color .12s;
 }
 .top nav a.nav-notes:hover { color: var(--ink); text-decoration: none; }
 .top nav button[aria-current] { color: var(--ink); font-weight: 600; }
