@@ -1,6 +1,7 @@
 'use strict';
 
 const DATA = window.EXAM_DATA;
+const NOTE_LINKS = (window.NOTE_LINKS && typeof window.NOTE_LINKS === 'object') ? window.NOTE_LINKS : {};
 const $ = (id) => document.getElementById(id);
 const PAGE = 25;
 const COMPACT_PAGE = 50;
@@ -623,6 +624,18 @@ function wireCopyButton(btn, q) {
   btn.addEventListener('click', () => copyText(questionToMd(q), '已複製本題 Markdown'));
 }
 
+function noteLinksHtml(q) {
+  const entries = NOTE_LINKS[q.id];
+  if (!entries || !entries.length) return '';
+  const total = entries.reduce((n, e) => n + e.parts.length, 0);
+  const items = entries.flatMap((e) => e.parts.map((p) =>
+    `<li><a href="notes.html#deck/${encodeURIComponent(e.deck_id)}/${encodeURIComponent(p.section_id)}~from=${encodeURIComponent('q/' + q.id)}">${escHtml(e.deck_title)} · ${escHtml(p.section_num)} ${escHtml(p.section_title)}</a>` +
+    `<span class="q-notes-meta">${escHtml(e.course_label)} · ${escHtml(p.part)}（${escHtml(p.task)}）· ${escHtml(e.scope_label)}</span>` +
+    `<p class="q-notes-reason">${escHtml(p.reason)}</p></li>`
+  )).join('');
+  return `<details class="q-notes"><summary>複習筆記（${total}）</summary><ul class="q-notes-list">${items}</ul></details>`;
+}
+
 function questionCard(q) {
   const el = document.createElement('article');
   el.className = 'q';
@@ -645,7 +658,7 @@ function questionCard(q) {
     toggleBtn.addEventListener('click', () => {
       const open = detail.hidden;
       if (open && !detail.dataset.filled) {
-        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)}</span><span class="q-compact-actions">${copyMdBtnHtml}${reportLinkHtml(q)}</span></div><div class="body">${bodyHtml(q)}</div>`;
+        detail.innerHTML = `<div class="q-compact-meta"><span>${label(q)} ｜ ${q.t} ｜ ${unitText(q)}</span><span class="q-compact-actions">${copyMdBtnHtml}${reportLinkHtml(q)}</span></div><div class="body">${bodyHtml(q)}</div>${noteLinksHtml(q)}`;
         wireCopyButton(detail.querySelector('.q-copy'), q);
         renderMath(detail);
         detail.dataset.filled = '1';
@@ -671,7 +684,7 @@ function questionCard(q) {
         <button type="button" class="q-add"></button>
       </div>
     </header>
-    <div class="body">${bodyHtml(q)}</div>`;
+    <div class="body">${bodyHtml(q)}</div>${noteLinksHtml(q)}`;
   wireCopyButton(el.querySelector('.q-copy'), q);
   wireAddButton(el.querySelector('.q-add'), q);
   renderMath(el);

@@ -180,6 +180,18 @@ input::placeholder { color: var(--muted); }
   font-weight: 500;
 }
 .top nav button:hover:not(:disabled) { background: transparent; border-color: transparent; color: var(--ink); }
+.top nav a.nav-notes {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 12px;
+  color: var(--ds-fg);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.top nav a.nav-notes:hover { color: var(--ink); text-decoration: none; }
 .top nav button[aria-current] { color: var(--ink); font-weight: 600; }
 .top nav button[aria-current]::after {
   content: "";
@@ -1286,6 +1298,31 @@ td.bl { border-left: 1px solid currentColor; } td.br { border-right: 1px solid c
   .q-compact-row .q-add { grid-area: add; }
   .q-compact-expand { padding: 12px; }
 }
+
+/* 題目卡片中的摺疊複習筆記連結 */
+.q-notes {
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 13px;
+}
+.q-notes summary {
+  cursor: pointer;
+  color: var(--ds-fg);
+  font-weight: 600;
+  list-style: none;
+}
+.q-notes summary::-webkit-details-marker { display: none; }
+.q-notes summary::before { content: "▸ "; font-size: 11px; }
+.q-notes[open] summary::before { content: "▾ "; }
+.q-notes-list { margin: 8px 0 2px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.q-notes-list li { padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+.q-notes-list a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.q-notes-list a:hover { text-decoration: underline; }
+.q-notes-meta { color: var(--muted); font-size: 12px; margin-left: 6px; }
+.q-notes-reason { margin: 2px 0 0; color: var(--ink-2); font-size: 12.5px; }
 
 @page { size: A4; margin: 18mm 16mm; }
 @media print {
